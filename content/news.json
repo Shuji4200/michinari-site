@@ -1,0 +1,122 @@
+[
+  {
+    "id": "logo",
+    "slug": "2026-11-01-logo",
+    "date": "2026-11-01",
+    "ja": {
+      "cat": "お知らせ",
+      "title": "MICHINARIのブランドロゴを公開しました",
+      "description": "MICHINARI（ミチナリ）のブランドロゴを公開しました。シンボルマークの「m」や、ワードマークの赤い点に込めた思いを紹介します。",
+      "thumb": {
+        "img": "images/news-logo.webp",
+        "square": true
+      },
+      "body": [
+        [
+          "p",
+          "このたび、MICHINARI（ミチナリ）のブランドロゴを公開しました。"
+        ],
+        [
+          "h",
+          "ロゴに込めた思い"
+        ],
+        [
+          "p",
+          "ロゴと一緒に掲げる言葉は「人、企業、社会と。ともに道を歩む。」です。お客さまの会社、経営者や働く人、そして社会。そのすべてと同じ道を歩み、ともに成長していくというMICHINARIの姿勢を表しています。"
+        ],
+        [
+          "p",
+          "シンボルマークは、アルファベットの「m」をもとにしています。「道なり」という名前のとおり、お客さまの事業の道のりに寄り添い、一歩ずつ一緒に前へ進んでいく姿をイメージしました。"
+        ],
+        [
+          "p",
+          "ワードマーク「michinari」の「i」の点には赤を使っています。中小企業が日本を明るく照らす存在になる、という「Be the Light of Japan.」の思いを込めました。"
+        ],
+        [
+          "p",
+          "名刺や資料、Webサイトなど、これから順次このロゴに切り替えてまいります。"
+        ]
+      ]
+    },
+    "en": {
+      "cat": "News",
+      "title": "We’ve unveiled the MICHINARI brand logo",
+      "description": "MICHINARI has unveiled its brand logo. Here is the idea behind the “m” symbol and the red dot in the wordmark.",
+      "thumb": {
+        "img": "images/news-logo.webp",
+        "square": true
+      },
+      "body": [
+        [
+          "p",
+          "We have unveiled the MICHINARI brand logo."
+        ],
+        [
+          "h",
+          "The idea behind the logo"
+        ],
+        [
+          "p",
+          "The words we carry alongside the logo are “With people, businesses and society—walking the path together.” Your company, the people who work there, its owners and employees, and society: we walk the same path with all of them and grow together. That is the stance MICHINARI stands for."
+        ],
+        [
+          "p",
+          "The symbol is based on the letter “m.” True to our name—michinari means “along the road” in Japanese—it represents walking alongside our clients on their business journey, moving forward together step by step."
+        ],
+        [
+          "p",
+          "The dot on the “i” in the michinari wordmark is red. It expresses our motto, “Be the Light of Japan.”—small and mid-sized businesses becoming a light that brightens the whole country."
+        ],
+        [
+          "p",
+          "We will gradually switch our business cards, materials, website and more to this logo."
+        ]
+      ]
+    },
+    "updated": "2026-11-01"
+  },
+  {
+    "id": "site-open",
+    "slug": "2026-11-01-site-open",
+    "date": "2026-11-01",
+    "ja": {
+      "cat": "お知らせ",
+      "title": "ホームページを公開しました",
+      "description": "MICHINARI（ミチナリ）のホームページを公開しました。事業内容、支援実績、ご相談の流れを掲載しています。",
+      "thumb": {
+        "img": "images/hero-tokyo.webp",
+        "label": "Website Open"
+      },
+      "body": [
+        [
+          "p",
+          "MICHINARIのホームページを公開しました。"
+        ],
+        [
+          "p",
+          "事業内容、支援実績、ご相談の流れを掲載しています。今後はこのお知らせページで、MICHINARIからのお知らせやWebマーケティングに関するコラムも発信していきます。"
+        ]
+      ]
+    },
+    "en": {
+      "cat": "News",
+      "title": "Our website is now live",
+      "description": "The MICHINARI website is now live, covering our services, case studies and how we work with clients.",
+      "thumb": {
+        "img": "images/hero-tokyo.webp",
+        "label": "Website Open"
+      },
+      "body": [
+        [
+          "p",
+          "The MICHINARI website is now live."
+        ],
+        [
+          "p",
+          "It covers our services, case studies and how we work with clients. Going forward, we will also share updates and articles on digital marketing on this News page."
+        ]
+      ]
+    },
+    "updated": "2026-11-01"
+  }
+]

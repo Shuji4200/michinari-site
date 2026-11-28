@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks/
+Disallow: /en/thanks/
+
+Sitemap: https://michinari-inc.jp/sitemap.xml

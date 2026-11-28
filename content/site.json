@@ -1,0 +1,31 @@
+{
+  "_note": "サイト共通の設定。変更したら python3 tools/build_site.py を実行してください。空欄（\"\"）の項目は出力されません。",
+  "origin": "https://michinari-inc.jp",
+  "updated": "2026-11-29",
+  "org": {
+    "name": "MICHINARI",
+    "alternateName": "ミチナリ",
+    "logo": "https://michinari-inc.jp/icon-512.png",
+    "description_ja": "MICHINARI（ミチナリ）は、中小企業の社外マーケティング責任者（外部CMO）として、Web集客の戦略づくりから広告・ホームページ・LINEの運用、社内で運用できる体制づくりまでを支援しています。",
+    "description_en": "MICHINARI (ミチナリ) works as an outside CMO for small and mid-sized businesses in Japan, supporting digital marketing from strategy to ads, websites and LINE, and helping teams run marketing in-house.",
+    "foundingDate": "",
+    "email": "",
+    "address_ja": "",
+    "address_en": ""
+  },
+  "person": {
+    "name": "河本修司",
+    "alternateName": "Shuji Kawamoto",
+    "jobTitle_ja": "代表",
+    "jobTitle_en": "Founder & Representative"
+  },
+  "sameAs": [
+    "https://note.com/shuji2000_jp",
+    "https://x.com/shuji2000_jp",
+    "https://www.threads.net/@michinari_cmo"
+  ],
+  "verification": {
+    "google": "",
+    "bing": ""
+  }
+}
