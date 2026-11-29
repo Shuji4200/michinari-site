@@ -62,7 +62,7 @@ def org_person(lang):
     if org.get('foundingDate'): o["foundingDate"] = org['foundingDate']
     if org.get('email'): o["email"] = org['email']
     addr = org.get('address_ja' if lang == 'ja' else 'address_en')
-    if addr: o["address"] = {"@type": "PostalAddress", "streetAddress": addr, "addressCountry": "JP"}
+    if addr: o["address"] = {"@type": "PostalAddress", "addressLocality": addr, "addressCountry": "JP"}
     p = {"@type": "Person", "@id": PERSON_ID,
          "name": per['name'] if lang == 'ja' else per['alternateName'],
          "alternateName": per['alternateName'] if lang == 'ja' else per['name'],
@@ -346,6 +346,16 @@ def build_news(lang):
 
 
 # ---------- 事業者情報・プライバシーポリシー ----------
+def fmt_date_ja(iso):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return '%d年%d月%d日' % (y, m, d)
+
+
+def fmt_date_en(iso):
+    import datetime
+    return datetime.date(*(int(x) for x in iso.split('-'))).strftime('%B %-d, %Y')
+
+
 def todo(s):
     return '<span class="todo">%s</span>' % s
 
@@ -358,7 +368,7 @@ def build_about(lang):
                 ('事業内容', '<ul><li>CMO代行（外部CMO・社外マーケティング責任者）</li><li>ブランディング</li><li>Web集客（広告・ホームページ・SNS・LINEの運用）</li><li>GA4の設定・アクセス解析</li><li>Webマーケティング研修（担当者育成・内製化）</li></ul>'),
                 ('所在地', e(org['address_ja']) if org.get('address_ja') else todo('【所在地：公開する範囲を記入】')),
                 ('対応地域', '東京・広島・福岡を中心に、全国に対応（打ち合わせはオンラインでも行います）'),
-                ('開業', e(org['foundingDate']) if org.get('foundingDate') else todo('【開業年月を記入】')),
+                ('開業', fmt_date_ja(org['foundingDate']) if org.get('foundingDate') else todo('【開業年月を記入】')),
                 ('お問い合わせ', '<a href="/#contact">お問い合わせフォーム</a>／<a href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINE ↗</a>' + (('／<a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else '')),
                 ('関連リンク', '<a href="https://note.com/shuji2000_jp" target="_blank" rel="noopener">note ↗</a>／<a href="https://x.com/shuji2000_jp" target="_blank" rel="noopener">X ↗</a>／<a href="https://www.threads.com/@michinari_cmo" target="_blank" rel="noopener">Threads ↗</a>')]
         title = '事業者情報｜MICHINARI（ミチナリ）'
@@ -369,7 +379,7 @@ def build_about(lang):
                 ('Services', '<ul><li>Outside CMO (fractional marketing lead)</li><li>Branding</li><li>Digital marketing (ads, websites, social media and LINE)</li><li>GA4 setup and analytics</li><li>Digital marketing training (in-house team building)</li></ul>'),
                 ('Location', e(org['address_en']) if org.get('address_en') else todo('[Location: enter what you want to publish]')),
                 ('Service area', 'Tokyo, Hiroshima and Fukuoka, and anywhere in Japan (meetings online as well)'),
-                ('Founded', e(org['foundingDate']) if org.get('foundingDate') else todo('[Enter month and year]')),
+                ('Founded', fmt_date_en(org['foundingDate']) if org.get('foundingDate') else todo('[Enter month and year]')),
                 ('Contact', '<a href="/en/#contact">Contact form</a> / <a href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">LINE ↗</a>' + ((' / <a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else ''))]
         title = 'Company | MICHINARI (ミチナリ)'
         desc = 'Company information for MICHINARI (ミチナリ), led by founder Shuji Kawamoto (河本修司): outside CMO, branding, digital marketing, GA4 setup and marketing training.'
