@@ -155,6 +155,8 @@ EXTRA_CSS = """<style>
 .legal ul{list-style:disc}.legal ol{list-style:decimal}
 .legal .todo{background:#fff4d6;border-radius:4px;padding:0 4px}
 .news-list .nthumb img{width:100%;height:100%;object-fit:cover}
+.article .body .nlink{margin-top:16px;background:#f4f6f9;border-radius:8px;padding:12px 16px;font-weight:700}
+.article .body .nlink a{color:var(--ink)}
 </style>"""
 
 
@@ -236,6 +238,7 @@ def body_html(blocks):
         if k == 'h': out.append('<h2>%s</h2>' % e(v))
         elif k == 'ul': out.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in v))
         elif k == 'memo': out.append('<p class="memo">%s</p>' % e(v))
+        elif k == 'link': out.append('<p class="nlink"><a href="%s">%s →</a></p>' % (e(v[1]), e(v[0])))
         else: out.append('<p>%s</p>' % e(v))
     return '\n'.join(out)
 
@@ -499,7 +502,8 @@ def update_top(lang, items):
     for n in items:
         c = n[lang]; th = dict(c.get('thumb') or {})
         if th.get('img') and lang == 'en': th['img'] = '../' + th['img']
-        arr.append({"id": n['id'], "date": jd(n['date']), "cat": c['cat'], "thumb": th, "title": c['title'], "body": c['body'], "url": news_url(n, lang)})
+        body = [['p', b[1][0]] if b[0] == 'link' else b for b in c['body']]
+        arr.append({"id": n['id'], "date": jd(n['date']), "cat": c['cat'], "thumb": th, "title": c['title'], "body": body, "url": news_url(n, lang)})
     js = 'var NEWS = ' + json.dumps(arr, ensure_ascii=False, indent=2) + ';'
     s = re.sub(r'(/\* NEWS:BEGIN[^\n]*\*/\n).*?(\n/\* NEWS:END \*/)', lambda m: m.group(1) + js + m.group(2), s, count=1, flags=re.S)
     home = '/' if lang == 'ja' else '/en/'
