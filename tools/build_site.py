@@ -529,6 +529,10 @@ def sitemap(items_ja, items_en):
         if en_ok: add(news_url(n, 'en'), news_url(n, 'ja'), news_url(n, 'en'), d)
     add('/about/', '/about/', '/en/about/', upd); add('/en/about/', '/about/', '/en/about/', upd)
     add('/privacy/', '/privacy/', None, upd)
+    if COLUMNS:
+        add('/column/', '/column/', None, max(c.get('updated') or c['date'] for c in COLUMNS))
+        for c in COLUMNS:
+            add(col_url(c), col_url(c), None, c.get('updated') or c['date'])
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for loc, ja, en, d in urls:
@@ -542,9 +546,146 @@ def sitemap(items_ja, items_en):
     write('sitemap.xml', '\n'.join(out) + '\n')
 
 
+# ---------- コラム（SEO記事） ----------
+COLUMNS = json.loads((ROOT / 'content/columns.json').read_text(encoding='utf-8')) if (ROOT / 'content/columns.json').exists() else []
+COLUMNS.sort(key=lambda c: c['date'], reverse=True)
+COL_CSS = """<style>
+/* コラム記事 */
+.article .hero-img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;display:block}
+.article .updated{color:var(--muted)}
+.article .body h3{margin-top:22px;font-size:17px;font-weight:900}
+.article .col-lead{background:#f4f6f9;border-radius:10px;padding:18px 22px}
+.article .col-lead p{margin-top:0}
+.article .toc{margin-top:24px;border:1px solid var(--line);border-radius:10px;padding:16px 22px}
+.article .toc-title{margin:0!important;font-weight:900;font-size:15px!important}
+.article .toc ol{margin-top:8px;padding-left:1.4em;list-style:decimal;display:grid;gap:4px}
+.article .toc li{padding-left:0}.article .toc li::before{display:none}
+.article .toc a{font-size:15px}
+.article .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.article .role{border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;padding:14px 16px;background:#fff}
+.article .role h3{margin-top:4px}
+.article .role p{font-size:14.5px;line-height:1.9;margin-top:6px}
+.article .role .role-n{font:500 13px var(--mono);color:var(--red);margin:0}
+.article .tbl-wrap{margin-top:16px;overflow-x:auto}
+.article .col-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:520px}
+.article .col-table caption{text-align:left;font-weight:900;font-size:14px;margin-bottom:6px}
+.article .col-table th,.article .col-table td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.article .col-table thead th{background:#1d2352;color:#fff;font-weight:700}
+.article .col-table tbody th{background:#f4f6f9;font-weight:700;white-space:nowrap}
+.article .note{font-size:13.5px!important;color:var(--muted)}
+.article .fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.article .fit-col{border-radius:8px;padding:14px 18px}
+.article .fit-col.good{background:#eef7f7}.article .fit-col.bad{background:#fbf1ef}
+.article .fit-col h3{margin-top:0}
+.article .steps{margin-top:14px;padding-left:1.4em;list-style:decimal;display:grid;gap:8px}
+.article .steps li{padding-left:2px;line-height:1.9}.article .steps li::before{display:none}
+.article .faq{margin-top:14px;display:grid;gap:8px}
+.article .faq details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:#fff}
+.article .faq summary{font-weight:700;cursor:pointer}
+.article .faq details p{margin-top:8px;font-size:15px}
+.article .author{margin-top:36px;display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:18px}
+.article .author img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none}
+.article .author p{margin-top:2px!important}
+.article .author-role{font:500 12px var(--mono)!important;color:var(--muted)}
+.article .author-name{font-weight:900;font-size:15.5px!important}
+.article .author-bio{font-size:14px!important;line-height:1.9!important}
+.article .col-cta{margin-top:28px;background:#1d2352;color:#fff;border-radius:12px;padding:24px}
+.article .col-cta p{color:#fff;margin-top:6px}
+.article .col-cta-t{font-weight:900;font-size:18px!important;margin-top:0!important}
+.article .col-cta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.article .col-cta .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+.col-list{display:grid;gap:16px}
+.col-card a{display:grid;grid-template-columns:240px 1fr;gap:18px;text-decoration:none;color:inherit;align-items:center}
+.col-card img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:8px}
+.col-card .t{font-weight:900;font-size:17px;line-height:1.6}
+.col-card .d{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.8}
+@media (max-width:640px){.col-card a{grid-template-columns:1fr}.article .author{flex-direction:column}}
+</style>"""
+
+
+def col_url(c):
+    return '/column/' + c['slug'] + '/'
+
+
+def col_og(c):
+    src = ROOT / c['image']; out = 'images/og/column-%s.jpg' % c['slug']
+    try:
+        from PIL import Image
+        im = Image.open(src).convert('RGB'); W, H = 1200, 630
+        r = max(W / im.width, H / im.height)
+        im = im.resize((round(im.width * r), round(im.height * r)))
+        l, tp = (im.width - W) // 2, (im.height - H) // 2
+        (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
+        im.crop((l, tp, l + W, tp + H)).save(ROOT / out, 'JPEG', quality=85)
+        return O + '/' + out
+    except Exception:
+        return O + '/images/ogp.jpg'
+
+
+def faq_from(body):
+    qs = []
+    for q, a in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>', body, flags=re.S):
+        qs.append({"@type": "Question", "name": html.unescape(re.sub('<[^>]+>', '', q)),
+                   "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub('<[^>]+>', '', a))}})
+    return qs
+
+
+def build_columns():
+    if not COLUMNS:
+        return []
+    lp = '/column/'
+    cards = []
+    for c in COLUMNS:
+        path = col_url(c); img = col_og(c)
+        body = (ROOT / c['body']).read_text(encoding='utf-8')
+        upd = c.get('updated') or c['date']
+        upd_html = '<span class="updated">更新 <time datetime="%s">%s</time></span>' % (upd, jd(upd)) if upd != c['date'] else ''
+        art = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <a href="{lp}">コラム</a> / <span>{title}</span></p>
+  <article class="article">
+<img class="hero-img" src="/{img}" width="1200" height="630" alt="{alt}">
+<div class="article-meta" style="margin-top:16px"><time datetime="{d}">{dj}</time>{upd}<span class="cat">{cat}</span><span>河本修司</span></div>
+<h1>{title}</h1>
+<div class="body">
+{body}
+</div>
+<div class="article-foot"><a class="back" href="{lp}">コラム一覧へ戻る</a><a class="back" href="/news/">お知らせ一覧</a></div>
+  </article></section>""".format(lp=lp, title=e(c['title']), img=c['image'], alt=e(c.get('image_alt', '')), d=c['date'], dj=jd(c['date']),
+                                 upd=upd_html, cat=e(c['cat']), body=body)
+        objs = [{"@type": "BlogPosting", "@id": O + path + '#article', "mainEntityOfPage": O + path, "headline": c['title'][:110],
+                 "description": c['description'], "image": [img], "datePublished": iso(c['date']), "dateModified": iso(upd),
+                 "inLanguage": "ja", "keywords": c.get('keywords', []), "articleSection": c['cat'],
+                 "author": {"@type": "Person", "@id": PERSON_ID, "name": SITE['person']['name'], "jobTitle": "MICHINARI 代表", "url": O + '/about/'},
+                 "publisher": {"@type": "Organization", "@id": ORG_ID, "name": SITE['org']['name'],
+                               "logo": {"@type": "ImageObject", "url": SITE['org']['logo']}}},
+                crumbs([('TOP', '/'), ('コラム', lp), (c['title'], path)])]
+        faq = faq_from(body)
+        if faq:
+            objs.append({"@type": "FAQPage", "@id": O + path + '#faq', "mainEntity": faq})
+        write(path.lstrip('/') + 'index.html',
+              page('ja', c['title'] + '｜MICHINARI（ミチナリ）', c['description'], path, path, None, art, objs, img,
+                   og_type='article', published=c['date']).replace('</head>', COL_CSS + '\n</head>', 1))
+        cards.append('<li class="col-card"><a href="%s"><img src="/%s" alt="" loading="lazy" width="1200" height="630"><div><div class="article-meta"><time datetime="%s">%s</time><span class="cat">%s</span></div><p class="t">%s</p><p class="d">%s</p></div></a></li>'
+                     % (path, c['image'], c['date'], jd(c['date']), e(c['cat']), e(c['title']), e(c['description'])))
+    body = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <span>コラム</span></p>
+  <h1 style="font-size:clamp(24px,3vw,32px);font-weight:900">コラム</h1>
+  <p style="margin-top:10px">中小企業のWebマーケティング、外部CMO、内製化、AI活用について、支援の現場で見てきたことをまとめています。</p>
+  <ul class="col-list" style="margin-top:24px">
+{cards}
+  </ul></section>""".format(cards='\n'.join(cards))
+    objs = [{"@type": "CollectionPage", "@id": O + lp, "url": O + lp, "name": "コラム｜MICHINARI（ミチナリ）", "inLanguage": "ja",
+             "isPartOf": {"@id": O + '/#website'},
+             "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": O + col_url(c)} for i, c in enumerate(COLUMNS)]}},
+            crumbs([('TOP', '/'), ('コラム', lp)])]
+    write('column/index.html', page('ja', 'コラム｜MICHINARI（ミチナリ）',
+          'MICHINARI（ミチナリ）代表・河本修司のコラム。中小企業のWebマーケティング、外部CMO、内製化、AI活用について、支援の現場から解説します。',
+          lp, lp, None, body, objs, O + '/images/ogp.jpg').replace('</head>', COL_CSS + '\n</head>', 1))
+    return COLUMNS
+
+
 if __name__ == '__main__':
     ja = build_news('ja'); en = build_news('en')
     build_about('ja'); build_about('en'); build_privacy()
     update_top('ja', ja); update_top('en', en)
+    build_columns()
     sitemap(ja, en)
     print('built: %d ja news, %d en news' % (len(ja), len(en)))
