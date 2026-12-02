@@ -15,6 +15,228 @@
     "image": "images/v2-cmo.webp",
     "image_alt": "打ち合わせをするマーケティング責任者のイメージ",
     "body": "content/columns/external-cmo.html",
-    "related": []
+    "related": [],
+    "publish": true
+  },
+  {
+    "updated": "2026-12-10",
+    "body": "content/columns/cmo-vs-agency.html",
+    "slug": "cmo-vs-agency",
+    "date": "2026-12-10",
+    "cat": "外部CMO",
+    "publish": false,
+    "title": "外部CMO・マーケ顧問・広告代理店の違いと選び方｜向いている会社・向いていない会社",
+    "description": "外部CMO・マーケティング顧問・広告代理店は、どこからどこまでを持つかが違います。役割・費用・社内に残るものを比較し、自社に合う選び方を3つの質問で整理しました。",
+    "keywords": [
+      "外部CMO 広告代理店 違い",
+      "マーケティング顧問 外部CMO",
+      "マーケティング 外注 選び方"
+    ],
+    "image": "images/biz-cmo.webp",
+    "image_alt": "打ち合わせのイメージ",
+    "related": [
+      "external-cmo",
+      "btob-shodan"
+    ],
+    "cta_title": "自社にはどれが合う？30分の無料相談で一緒に整理しましょう"
+  },
+  {
+    "updated": "2026-12-17",
+    "body": "content/columns/btob-shodan.html",
+    "slug": "btob-shodan",
+    "date": "2026-12-17",
+    "cat": "BtoB集客",
+    "publish": false,
+    "title": "BtoBの商談を増やす方法｜問い合わせから商談化までの設計と90日の進め方",
+    "description": "BtoBで商談を増やすには、問い合わせ→商談→受注のどこで止まっているかを数字で確かめることが近道です。集客・商談化・フォローの3つに分けて、すぐに使える型と90日の進め方をまとめました。",
+    "keywords": [
+      "BtoB 商談 増やす",
+      "商談化率",
+      "BtoB 集客",
+      "問い合わせ 商談化"
+    ],
+    "image": "images/biz-web.webp",
+    "image_alt": "商談数のグラフを見るイメージ",
+    "related": [
+      "external-cmo",
+      "first-3-months"
+    ],
+    "cta_title": "自社の商談、どこで止まっている？30分で一緒に確かめませんか"
+  },
+  {
+    "updated": "2026-12-24",
+    "body": "content/columns/first-3-months.html",
+    "slug": "first-3-months",
+    "date": "2026-12-24",
+    "cat": "外部CMO",
+    "publish": false,
+    "title": "マーケティング責任者がいない中小企業が、最初の3か月でやること",
+    "description": "マーケティングの責任者がいない中小企業が最初の3か月でやるべきことは「目標を数字にする」「今を計る」「ひとつに絞って試す」の3つです。1か月ごとにやることと、手元に残るものをまとめました。",
+    "keywords": [
+      "マーケティング 責任者 いない",
+      "中小企業 マーケティング 何から",
+      "マーケティング 始め方 中小企業"
+    ],
+    "image": "images/biz-inhouse.webp",
+    "image_alt": "計画を立てるイメージ",
+    "related": [
+      "external-cmo",
+      "btob-shodan"
+    ],
+    "cta_title": "最初の3か月、何から始める？30分の無料相談で一緒に決めましょう"
+  },
+  {
+    "slug": "inhouse-marketing",
+    "date": "2026-12-31",
+    "updated": "2026-12-31",
+    "cat": "内製化",
+    "publish": false,
+    "title": "マーケティングの内製化の進め方｜外注との分け方と6か月のロードマップ",
+    "description": "マーケティングの内製化は「全部を社内でやる」ことではなく、判断と大事な作業を社内に残し、手間のかかる作業は外に任せる状態をつくることです。社内に残す仕事と任せる仕事の分け方、6か月のロードマップ、引き継ぎで渡すものをまとめました。",
+    "keywords": [
+      "マーケティング 内製化",
+      "内製化 進め方",
+      "マーケティング 外注 内製 分け方"
+    ],
+    "image": "images/biz-inhouse.webp",
+    "image_alt": "チームで作業を進めるイメージ",
+    "body": "content/columns/inhouse-marketing.html",
+    "related": [
+      "external-cmo",
+      "first-3-months"
+    ],
+    "cta_title": "内製化、どこから始める？30分の無料相談で一緒に整理しましょう"
+  },
+  {
+    "slug": "agency-not-working",
+    "date": "2027-01-07",
+    "updated": "2027-01-07",
+    "cat": "外部CMO",
+    "publish": false,
+    "title": "広告代理店に任せても売上が伸びないときに見直す5つのポイント",
+    "description": "広告代理店に任せているのに売上が伸びないとき、原因の多くは広告そのものではなく「広告の外側」にあります。目標、ホームページ、問い合わせ後の対応、全体の責任者、報告の中身の5つを見直す方法をまとめました。",
+    "keywords": [
+      "広告代理店 成果が出ない",
+      "広告代理店 売上 伸びない",
+      "広告運用 見直し"
+    ],
+    "image": "images/biz-promo.webp",
+    "image_alt": "広告の数字を確認するイメージ",
+    "body": "content/columns/agency-not-working.html",
+    "related": [
+      "cmo-vs-agency",
+      "btob-shodan"
+    ],
+    "cta_title": "代理店に任せているのに伸びない…まずは30分、数字を一緒に見てみませんか"
+  },
+  {
+    "slug": "cmo-roi",
+    "date": "2027-01-14",
+    "updated": "2027-01-14",
+    "cat": "外部CMO",
+    "publish": false,
+    "title": "外部CMOの費用対効果の考え方｜投資回収で判断する方法と計算例",
+    "description": "外部CMOの費用対効果は「毎月の費用を、何件の受注で取り戻せるか」で考えると判断しやすくなります。投資回収の4つのステップと計算例、回収までの時間、契約前に確かめたいことをまとめました。",
+    "keywords": [
+      "外部CMO 費用対効果",
+      "マーケティング 投資回収",
+      "CMO代行 費用"
+    ],
+    "image": "images/v2-dx.webp",
+    "image_alt": "費用対効果を計算するイメージ",
+    "body": "content/columns/cmo-roi.html",
+    "related": [
+      "external-cmo",
+      "cmo-vs-agency"
+    ],
+    "cta_title": "自社の数字で、投資回収を一緒に計算しませんか"
+  },
+  {
+    "slug": "referral-partner",
+    "date": "2027-01-21",
+    "updated": "2027-01-21",
+    "cat": "BtoB集客",
+    "publish": false,
+    "title": "紹介だけに頼らないBtoB集客｜税理士・コンサルとの紹介パートナーの作り方",
+    "description": "紹介だけに頼らないBtoB集客をつくるには、紹介を「仕組みで増やすもの」に変え、同時にWebの入口を育てることが大切です。紹介パートナーとの関係のつくり方と、紹介とWebを組み合わせる考え方をまとめました。",
+    "keywords": [
+      "BtoB 紹介 集客",
+      "紹介パートナー",
+      "税理士 紹介 集客"
+    ],
+    "image": "images/about-street.webp",
+    "image_alt": "街並みのイメージ",
+    "body": "content/columns/referral-partner.html",
+    "related": [
+      "btob-shodan",
+      "external-cmo"
+    ],
+    "cta_title": "紹介以外の柱をつくりたい方へ。30分の無料相談で一緒に考えます"
+  },
+  {
+    "slug": "ai-marketing",
+    "date": "2027-01-28",
+    "updated": "2027-01-28",
+    "cat": "AI活用",
+    "publish": false,
+    "title": "中小企業のAI活用｜マーケ担当1人で回すための業務の分け方",
+    "description": "マーケティング担当が1人の中小企業では、AIを「作業を減らして考える時間を増やす道具」として使うのが効果的です。AIに任せる作業と人がやる仕事の分け方、すぐに始められる4つの使い方、注意点をまとめました。",
+    "keywords": [
+      "中小企業 AI活用 マーケティング",
+      "マーケティング AI 業務効率化",
+      "AI 議事録 SNS 投稿"
+    ],
+    "image": "images/biz-dx.webp",
+    "image_alt": "AIを使って作業するイメージ",
+    "body": "content/columns/ai-marketing.html",
+    "related": [
+      "inhouse-marketing",
+      "external-cmo"
+    ],
+    "cta_title": "AIで回せる体制を、30分の無料相談で一緒に考えませんか"
+  },
+  {
+    "slug": "seo-to-ai-search",
+    "date": "2027-02-04",
+    "updated": "2027-02-04",
+    "cat": "Web集客",
+    "publish": false,
+    "title": "SEOからAI検索へ｜中小企業のWeb集客でいまやるべきこと",
+    "description": "AI検索が広がっても、Web集客の土台は「自社にしかない情報を、正しく分かりやすく書くこと」です。AI検索で変わったこと、中小企業がいまやるべき5つのこと、MICHINARIのホームページで実際に行った対応をまとめました。",
+    "keywords": [
+      "AI検索 SEO 対策",
+      "AIO 対策 中小企業",
+      "SEO AI Overview 中小企業"
+    ],
+    "image": "images/column.webp",
+    "image_alt": "ノートPCで検索するイメージ",
+    "body": "content/columns/seo-to-ai-search.html",
+    "related": [
+      "external-cmo",
+      "btob-shodan"
+    ],
+    "cta_title": "自社のホームページ、AI検索に対応できている？30分で一緒に確かめましょう"
+  },
+  {
+    "slug": "line-btob",
+    "date": "2027-02-11",
+    "updated": "2027-02-11",
+    "cat": "Web集客",
+    "publish": false,
+    "title": "公式LINEでBtoBの商談につなげる運用のコツ",
+    "description": "BtoBで公式LINEを商談につなげるコツは、「売り込む場」ではなく「気軽に相談できる場」として使うことです。公式LINEの3つの役割、登録の入口のつくり方、商談につなげる配信と対応の型をまとめました。",
+    "keywords": [
+      "公式LINE BtoB",
+      "LINE 商談",
+      "LINE公式アカウント 運用 BtoB"
+    ],
+    "image": "images/v2-cta.webp",
+    "image_alt": "スマートフォンで相談するイメージ",
+    "body": "content/columns/line-btob.html",
+    "related": [
+      "btob-shodan",
+      "referral-partner"
+    ],
+    "cta_title": "LINEも含めた集客の流れを、30分の無料相談で一緒に設計しませんか"
   }
 ]

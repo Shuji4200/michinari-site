@@ -529,6 +529,8 @@ def sitemap(items_ja, items_en):
         if en_ok: add(news_url(n, 'en'), news_url(n, 'ja'), news_url(n, 'en'), d)
     add('/about/', '/about/', '/en/about/', upd); add('/en/about/', '/about/', '/en/about/', upd)
     add('/privacy/', '/privacy/', None, upd)
+    if SHINDAN:
+        add('/shindan/', '/shindan/', None, upd)
     if COLUMNS:
         add('/column/', '/column/', None, max(c.get('updated') or c['date'] for c in COLUMNS))
         for c in COLUMNS:
@@ -547,8 +549,13 @@ def sitemap(items_ja, items_en):
 
 
 # ---------- コラム（SEO記事） ----------
-COLUMNS = json.loads((ROOT / 'content/columns.json').read_text(encoding='utf-8')) if (ROOT / 'content/columns.json').exists() else []
+COLUMNS_ALL = json.loads((ROOT / 'content/columns.json').read_text(encoding='utf-8')) if (ROOT / 'content/columns.json').exists() else []
+PREVIEW = os.environ.get('PREVIEW') == '1'   # PREVIEW=1 のときだけ下書き（publish:false）も書き出す（確認用・コミットしない）
+COLUMNS = [c for c in COLUMNS_ALL if c.get('publish', True) or PREVIEW]
 COLUMNS.sort(key=lambda c: c['date'], reverse=True)
+PUBLISHED = [c for c in COLUMNS_ALL if c.get('publish', True)]
+SHINDAN_DATA = json.loads((ROOT / 'content/shindan.json').read_text(encoding='utf-8')) if (ROOT / 'content/shindan.json').exists() else None
+SHINDAN = bool(SHINDAN_DATA) and (SHINDAN_DATA.get('publish', True) or PREVIEW)
 COL_CSS = """<style>
 /* コラム記事 */
 .article .hero-img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;display:block}
@@ -612,8 +619,117 @@ COL_CSS = """<style>
 .article .fig .fig-sp{display:none}
 @media (max-width:640px){.article .fig .fig-pc{display:none}.article .fig .fig-sp{display:block;max-width:360px;margin:0 auto}.article .fig{padding:14px 10px 10px}}
 .article .fig figcaption{margin-top:8px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.7}
+.article .mid-link{margin-top:14px!important;font-size:14.5px!important;background:#f4f6f9;border-radius:8px;padding:10px 14px}
+.article .related{margin-top:32px}
+.article .related-t{font-weight:900;font-size:16px!important}
+.article .related ul{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.article .related li{padding:0}.article .related li::before{display:none}
+.article .related a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;height:100%}
+.article .related img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.article .related span{display:block;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.7}
+.article .shindan-bn{margin-top:24px;border-radius:12px;padding:20px 22px;background:linear-gradient(135deg,#0E7C86,#1D2352);color:#fff}
+.article .shindan-bn p{color:#fff;margin-top:4px}
+.article .shindan-bn-e{font:500 12px var(--mono)!important;letter-spacing:.12em;opacity:.8;margin-top:0!important}
+.article .shindan-bn-t{font-weight:900;font-size:18px!important}
+.article .shindan-bn .btn{margin-top:12px;flex:none;background:#fff;color:#1D2352}
+/* 図解の部品（HTMLなのでスマホでも文字が小さくならない） */
+.article .dg{margin-top:20px;border:1px solid var(--line);border-radius:12px;padding:18px 16px;background:#fff}
+.article .dg-cap{margin-top:10px!important;font-size:13.5px!important;color:var(--muted);text-align:center;line-height:1.7!important}
+.article .dg-flow{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.article .dg-flow li{flex:1;position:relative;padding:14px 22px 14px 26px;color:#fff;background:var(--c,#1D2352);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);line-height:1.6}
+.article .dg-flow li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:16px}
+.article .dg-flow li::before{display:none}
+.article .dg-flow b{display:block;font-size:15.5px}
+.article .dg-flow small{display:block;font-size:12.5px;opacity:.9;margin-top:2px;line-height:1.6}
+.article .dgb-wrap{display:grid;gap:12px}
+.article .dgb-row .lbl{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.article .dgb-row .lbl span{white-space:nowrap}.article .dgb-row .lbl em{font-style:normal;color:var(--c,#1D2352);text-align:right}
+.article .dgb-row .track{margin-top:6px;height:22px;background:#eef0f3;border-radius:6px;overflow:hidden}
+.article .dgb-row .fill{height:100%;width:var(--w,50%);background:var(--c,#1D2352);border-radius:6px}
+.article .dg-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.article .dg-vs .side{border-radius:10px;padding:14px 16px;background:#f4f6f9}
+.article .dg-vs .side.hl{background:#eef7f7;border:2px solid #0E7C86}
+.article .dg-vs .side h3{margin-top:0!important;font-size:16px}
+.article .dg-vs .side p{font-size:14px!important;line-height:1.85!important;margin-top:6px!important}
+.article .dg-vs .vs{align-self:center;font:900 15px var(--mono);color:#C2412F}
+.article .dg-stack{display:grid;gap:8px;justify-items:center}
+.article .dg-stack .st{width:var(--w,100%);background:var(--c,#1D2352);color:#fff;border-radius:8px;padding:10px 12px;text-align:center;font-weight:700;font-size:15px;line-height:1.5}
+.article .dg-stack .st small{display:block;font-weight:400;font-size:12.5px;opacity:.9}
+.article .dg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.article .dg-grid .cell{border-radius:10px;padding:12px 14px;background:#f4f6f9;border-top:4px solid var(--c,#1D2352)}
+.article .dg-grid .cell b{display:block;font-size:15px;color:var(--c,#1D2352)}
+.article .dg-grid .cell span{display:block;font-size:13.5px;line-height:1.75;margin-top:4px}
+@media (max-width:640px){
+.article .dg-flow{flex-direction:column;gap:4px}
+.article .dg-flow li,.article .dg-flow li:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px));padding:12px 16px 22px;text-align:center}
+.article .dg-flow li:last-child{clip-path:none;padding-bottom:12px;border-radius:0 0 8px 8px}
+.article .dg-vs{grid-template-columns:1fr}.article .dg-vs .vs{justify-self:center}.article .dg-vs .vs.arr{transform:rotate(90deg)}
+.article .dg-stack .st{width:100%!important}
+}
 @media (max-width:640px){.col-card a{grid-template-columns:1fr}.article .author{flex-direction:column}}
 </style>"""
+
+
+AUTHOR_HTML = """<aside class="author" aria-label="この記事を書いた人">
+<img src="/images/member-kawamoto.webp" alt="河本修司" width="96" height="96">
+<div>
+<p class="author-role">この記事を書いた人</p>
+<p class="author-name">河本修司（Shuji Kawamoto）｜MICHINARI（ミチナリ）代表</p>
+<p class="author-bio">理学療法士として病院に勤めたあと、未経験からWebマーケティングの道へ。広告会社ではアプリの広告運用を担当し、月最大950万円の予算を運用しました。現在は中小企業の外部マーケティング責任者として、戦略づくりから広告・ホームページ・LINEの運用、社内で回せる体制づくりまでを支援しています。</p>
+</div>
+</aside>"""
+
+CTA_HTML = """<div class="col-cta">
+<p class="col-cta-t">{t}</p>
+<p>無料相談（30分・オンライン）では、次の3つをお伝えします。</p>
+<ul class="cta-list">
+<li>今の集客で、どこが止まっているか</li>
+<li>売上の目標に向けて、何から始めるとよいか</li>
+<li>外部に任せる場合の範囲と、おおよその費用</li>
+</ul>
+<p>戦略づくりから実行、内製化まで一気通貫でお引き受けしています。社内に体制がなく、まるごと任せたい場合もご相談ください。無理な営業はしません。</p>
+<div class="col-cta-btns"><a class="btn btn-red" href="/#contact">無料相談を申し込む</a><a class="btn btn-ghost" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで気軽に相談する</a></div>
+</div>"""
+
+
+def finish_body(c, body):
+    """本文の仕上げ：まだ公開していない記事へのリンクは文字だけにする／書き手と相談の枠を足す"""
+    live = set(x['slug'] for x in (COLUMNS if PREVIEW else PUBLISHED))
+    def fix(m):
+        slug = m.group(2)
+        return m.group(0) if slug in live else m.group(3)
+    # 「関連記事への案内」の段落は、リンク先が未公開なら段落ごと消す
+    def drop(m):
+        slugs = re.findall(r'href="/column/([a-z0-9-]+)/', m.group(0))
+        return m.group(0) if all(x in live for x in slugs) else ''
+    body = re.sub(r'<p class="mid-link">.*?</p>\n?', drop, body, flags=re.S)
+    body = re.sub(r'<a href="(/column/([a-z0-9-]+)/)(?:#[^"]*)?"[^>]*>(.*?)</a>', fix, body, flags=re.S)
+    if 'class="author"' not in body:
+        body += '\n' + AUTHOR_HTML
+    if 'class="col-cta"' not in body:
+        body += '\n' + CTA_HTML.format(t=e(c.get('cta_title', 'まずは30分、自社の集客について話してみませんか')))
+    return body
+
+
+def related_html(c):
+    """関連記事：related に書いた記事を優先し、足りない分は同じカテゴリ→新しい順で、公開済みから最大3本"""
+    pool = [x for x in (COLUMNS if PREVIEW else PUBLISHED) if x['slug'] != c['slug']]
+    pick = [x for s_ in c.get('related', []) for x in pool if x['slug'] == s_]
+    for x in sorted(pool, key=lambda x: (x['cat'] != c['cat'], x['date']), reverse=False):
+        if len(pick) >= 3: break
+        if x not in pick: pick.append(x)
+    if not pick:
+        return ''
+    lis = ''.join('<li><a href="%s"><img src="/%s" alt="" loading="lazy" width="1200" height="630"><span>%s</span></a></li>' % (col_url(x), x['image'], e(x['title'])) for x in pick[:3])
+    return '<section class="related" aria-label="関連記事"><p class="related-t">あわせて読みたい</p><ul>%s</ul></section>' % lis
+
+
+def shindan_banner():
+    if not SHINDAN:
+        return ''
+    return ('<aside class="shindan-bn"><p class="shindan-bn-e">FREE CHECK</p><p class="shindan-bn-t">自社のWeb集客、どこで止まっている？</p>'
+            '<p>10問・約3分の無料診断で、戦略・集客・商談化・体制の4つの点数と、次にやるべきことが分かります。</p>'
+            '<a class="btn btn-red btn-sm" href="/shindan/">無料で診断する</a></aside>')
 
 
 def col_url(c):
@@ -650,7 +766,7 @@ def build_columns():
     cards = []
     for c in COLUMNS:
         path = col_url(c); img = col_og(c)
-        body = (ROOT / c['body']).read_text(encoding='utf-8')
+        body = finish_body(c, (ROOT / c['body']).read_text(encoding='utf-8'))
         upd = c.get('updated') or c['date']
         upd_html = '<span class="updated">更新 <time datetime="%s">%s</time></span>' % (upd, jd(upd)) if upd != c['date'] else ''
         art = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <a href="{lp}">コラム</a> / <span>{title}</span></p>
@@ -661,9 +777,10 @@ def build_columns():
 <div class="body">
 {body}
 </div>
+{extra}
 <div class="article-foot"><a class="back" href="{lp}">コラム一覧へ戻る</a><a class="back" href="/news/">お知らせ一覧</a></div>
   </article></section>""".format(lp=lp, title=e(c['title']), img=c['image'], alt=e(c.get('image_alt', '')), d=c['date'], dj=jd(c['date']),
-                                 upd=upd_html, cat=e(c['cat']), body=body)
+                                 upd=upd_html, cat=e(c['cat']), body=body, extra=related_html(c) + shindan_banner())
         objs = [{"@type": "BlogPosting", "@id": O + path + '#article', "mainEntityOfPage": O + path, "headline": c['title'][:110],
                  "description": c['description'], "image": [img], "datePublished": iso(c['date']), "dateModified": iso(upd),
                  "inLanguage": "ja", "keywords": c.get('keywords', []), "articleSection": c['cat'],
@@ -676,7 +793,7 @@ def build_columns():
             objs.append({"@type": "FAQPage", "@id": O + path + '#faq', "mainEntity": faq})
         write(path.lstrip('/') + 'index.html',
               page('ja', c['title'] + '｜MICHINARI（ミチナリ）', c['description'], path, path, None, art, objs, img,
-                   og_type='article', published=c['date']).replace('</head>', COL_CSS + '\n</head>', 1))
+                   og_type='article', published=c['date'], noindex=not c.get('publish', True)).replace('</head>', COL_CSS + '\n</head>', 1))
         cards.append('<li class="col-card"><a href="%s"><img src="/%s" alt="" loading="lazy" width="1200" height="630"><div><div class="article-meta"><time datetime="%s">%s</time><span class="cat">%s</span></div><p class="t">%s</p><p class="d">%s</p></div></a></li>'
                      % (path, c['image'], c['date'], jd(c['date']), e(c['cat']), e(c['title']), e(c['description'])))
     body = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <span>コラム</span></p>
@@ -695,10 +812,150 @@ def build_columns():
     return COLUMNS
 
 
+# ---------- 無料診断（キラーコンテンツ） ----------
+SHINDAN_CSS = """<style>
+.sd{max-width:780px;margin:0 auto;padding:16px 0}
+.sd-hero{border-radius:14px;padding:28px 26px;background:linear-gradient(135deg,#1D2352,#0E7C86);color:#fff}
+.sd-hero .eb{font:500 12px var(--mono);letter-spacing:.14em;opacity:.85}
+.sd-hero h1{margin-top:8px;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.55;color:#fff}
+.sd-hero p{margin-top:10px;line-height:1.9;color:#fff}
+.sd-hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sd-hero .tags span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:13px}
+.sd-prog{margin-top:22px;display:flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--muted);background:#fff;padding:8px 0}
+.sd-prog .bar{flex:1;height:8px;background:#eef0f3;border-radius:99px;overflow:hidden}
+.sd-prog .bar i{display:block;height:100%;width:0;background:#C2412F;transition:width .3s}
+.sd-q{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}
+.sd-q .no{font:500 12px var(--mono);color:#C2412F}
+.sd-q .sd-cn{font-size:12px;color:var(--muted);margin-left:8px;border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.sd-q h2{margin-top:6px;font-size:17px;font-weight:900;line-height:1.7}
+.sd-q .ch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sd-q button{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;color:var(--ink)}
+.sd-q button[aria-pressed="true"]{background:#1D2352;border-color:#1D2352;color:#fff}
+.sd-submit{margin-top:22px;text-align:center}
+.sd-submit .btn{max-width:360px;margin:0 auto}
+.sd-submit .btn[disabled]{opacity:.45;cursor:not-allowed}
+.sd-note{margin-top:8px;font-size:13px;color:var(--muted)}
+.sd-res{margin-top:26px;border-radius:14px;border:2px solid #1D2352;padding:22px;background:#fff}
+.sd-res .eb{font:500 12px var(--mono);letter-spacing:.14em;color:#C2412F}
+.sd-res .score{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.sd-res .score b{font:700 44px var(--mono);color:#1D2352}
+.sd-res .lv{font-weight:900;font-size:19px;margin-top:4px;line-height:1.6}
+.sd-res .lvd{margin-top:6px;line-height:1.9}
+.sd-cats{margin-top:16px;display:grid;gap:12px}
+.sd-cat .lbl{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px}
+.sd-cat .track{margin-top:5px;height:14px;background:#eef0f3;border-radius:99px;overflow:hidden}
+.sd-cat .fill{height:100%;border-radius:99px}
+.sd-adv{margin-top:18px;display:grid;gap:10px}
+.sd-adv .a{border-radius:10px;padding:14px 16px;background:#f4f6f9;border-left:5px solid var(--c)}
+.sd-adv .a h3{font-size:15.5px;font-weight:900}
+.sd-adv .a p{margin-top:6px;font-size:14.5px;line-height:1.9}
+.sd-adv .a a{display:inline-block;margin-top:6px;font-size:14px;font-weight:700}
+.sd-cta{margin-top:20px;border-radius:12px;background:#1D2352;color:#fff;padding:22px}
+.sd-cta p{color:#fff;line-height:1.9;margin-top:4px}
+.sd-cta .t{font-weight:900;font-size:18px}
+.sd-cta ul{margin-top:8px;padding-left:1.2em;list-style:disc}
+.sd-cta li{color:#fff;line-height:1.9;font-size:14.5px}
+.sd-cta .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sd-cta .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+.sd-retry{margin-top:12px;text-align:center}
+.sd-retry button{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;cursor:pointer}
+.sd-faq{margin-top:34px}
+.sd-faq h2{font-size:19px;font-weight:900;padding-left:14px;border-left:4px solid var(--red)}
+.sd-faq details{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:#fff}
+.sd-faq summary{font-weight:700;cursor:pointer}
+.sd-faq details p{margin-top:8px;font-size:15px;line-height:1.9}
+@media (max-width:640px){.sd-q .ch{grid-template-columns:1fr}.sd-hero{padding:22px 18px}}
+</style>"""
+
+SHINDAN_JS = """<script>
+(function(){
+var CATS=__CATS__;
+var N=__N__,ans={},started=false;
+var qs=document.querySelectorAll('.sd-q'),go=document.getElementById('sd-go');
+function upd(){var c=Object.keys(ans).length;document.getElementById('sd-count').textContent=c+' / '+N;document.getElementById('sd-bar').style.width=(c/N*100)+'%';go.disabled=c<N;document.getElementById('sd-left').textContent=c<N?'残り '+(N-c)+' 問です':'すべて回答しました';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+qs.forEach(function(q){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  q.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');
+  ans[q.dataset.i]={cat:q.dataset.cat,v:+b.dataset.v};
+  if(!started&&typeof gtag==='function'){gtag('event','shindan_start');started=true;}
+  upd();
+  var nx=q.nextElementSibling;if(nx&&!ans[nx.dataset.i])nx.scrollIntoView({behavior:'smooth',block:'center'});
+});});});
+go.addEventListener('click',function(){
+  var sc={},mx={},tot=0;
+  qs.forEach(function(q){mx[q.dataset.cat]=(mx[q.dataset.cat]||0)+2;sc[q.dataset.cat]=sc[q.dataset.cat]||0;});
+  Object.keys(ans).forEach(function(i){var a=ans[i];sc[a.cat]+=a.v;tot+=a.v;});
+  var pct=Math.round(tot/(N*2)*100);
+  var lv=pct>=75?['集客の仕組みが回り始めています','土台はできています。数字をもとに、伸びている施策へ予算を寄せる判断を続けることで、さらに成果が安定します。']:
+         pct>=45?['土台はあるものの、つながっていない部分があります','いくつかの施策は動いていますが、戦略・集客・商談化・体制のどこかで流れが止まっています。点数の低いところから手をつけるのが近道です。']:
+                 ['集客の立て直しから始めると、成果が変わりやすい状態です','今は、施策の前に「何を、どの順番でやるか」を決めることがいちばん効きます。ひとつずつ整えれば、問い合わせの流れは変えられます。'];
+  var keys=Object.keys(CATS);
+  var order=keys.map(function(k){return [k,sc[k]/mx[k]];}).sort(function(a,b){return a[1]-b[1];});
+  var bars=keys.map(function(k){var r=sc[k]/mx[k];return '<div class="sd-cat"><div class="lbl"><span>'+CATS[k].name+'</span><span>'+sc[k]+' / '+mx[k]+'</span></div><div class="track"><div class="fill" style="width:'+Math.round(r*100)+'%;background:'+CATS[k].color+'"></div></div></div>';}).join('');
+  var adv=order.slice(0,2).map(function(o,idx){var k=o[0],r=o[1],c=CATS[k],t=r<0.4?c.low:(r<0.75?c.mid:c.high);
+    return '<div class="a" style="--c:'+c.color+'"><h3>'+(idx===0?'まず見直したいところ：':'次に見直したいところ：')+c.name+'</h3><p>'+esc(t)+'</p>'+(c.link?'<a href="'+c.link+'">関連記事：'+esc(c.link_t)+' →</a>':'')+'</div>';}).join('');
+  var r=document.getElementById('sd-result');
+  r.innerHTML='<div class="sd-res"><p class="eb">RESULT</p><div class="score"><b>'+pct+'</b><span>点 / 100点</span></div><p class="lv">'+lv[0]+'</p><p class="lvd">'+lv[1]+'</p>'+
+   '<div class="sd-cats">'+bars+'</div><div class="sd-adv">'+adv+'</div>'+
+   '<div class="sd-cta"><p class="t">この結果をもとに、30分で次の一手を一緒に整理しませんか</p><p>無料相談（オンライン）では、次の3つをお伝えします。</p><ul><li>診断結果の見方と、自社で止まっているところ</li><li>売上の目標に向けて、何から始めるとよいか</li><li>外部に任せる場合の範囲と、おおよその費用</li></ul><p>社内にマーケティングの体制がなく、まるごと任せたい場合もご相談ください。</p>'+
+   '<div class="btns"><a class="btn btn-red" href="/#contact">無料相談を申し込む</a><a class="btn btn-ghost" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで結果を相談する</a></div></div>'+
+   '<div class="sd-retry"><button type="button" id="sd-again">もう一度診断する</button></div></div>';
+  r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'});
+  if(typeof gtag==='function')gtag('event','shindan_complete',{score:pct,weakest:CATS[order[0][0]].name});
+  document.getElementById('sd-again').addEventListener('click',function(){ans={};document.querySelectorAll('.sd-q button').forEach(function(x){x.setAttribute('aria-pressed','false');});r.hidden=true;upd();window.scrollTo({top:0,behavior:'smooth'});});
+});
+})();
+</script>"""
+
+SHINDAN_Q = ('<div class="sd-q" data-i="{i}" data-cat="{cat}"><p><span class="no">Q{no}</span><span class="sd-cn">{cn}</span></p><h2>{q}</h2>'
+             '<div class="ch" role="group" aria-label="Q{n1} の回答"><button type="button" data-v="2" aria-pressed="false">はい</button>'
+             '<button type="button" data-v="1" aria-pressed="false">一部できている</button><button type="button" data-v="0" aria-pressed="false">いいえ</button></div></div>')
+
+SHINDAN_FAQ = [("診断に料金はかかりますか？", "かかりません。登録も不要で、結果はその場で表示されます。回答内容が送信・保存されることもありません。"),
+               ("診断の結果をもとに相談できますか？", "はい。無料相談（30分・オンライン）で、結果の見方と、自社の場合に何から始めるとよいかをお伝えします。"),
+               ("どんな会社向けの診断ですか？", "主に年商数億〜数十億円の中小企業で、Web集客やマーケティングの体制に課題を感じている会社を想定しています。")]
+
+
+def build_shindan():
+    if not SHINDAN:
+        return
+    d = SHINDAN_DATA; path = '/shindan/'
+    pub = set(c['slug'] for c in (COLUMNS if PREVIEW else PUBLISHED))
+    titles = {c['slug']: c['title'] for c in COLUMNS_ALL}
+    cats = {}
+    for k, v in d['categories'].items():
+        ln = next((x for x in v.get('links', []) if x in pub), None)
+        cats[k] = {'name': v['name'], 'color': v['color'], 'low': v['low'], 'mid': v['mid'], 'high': v['high'],
+                   'link': col_url({'slug': ln}) if ln else '', 'link_t': titles.get(ln, '')}
+    qs = ''.join(SHINDAN_Q.format(i=i, cat=q['cat'], no='%02d' % (i + 1), cn=e(d['categories'][q['cat']]['name']), q=e(q['q']), n1=i + 1)
+                 for i, q in enumerate(d['questions']))
+    faq_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in SHINDAN_FAQ)
+    n = len(d['questions'])
+    body = ('  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <span>Web集客 無料診断</span></p>\n'
+            '  <div class="sd">\n'
+            '  <div class="sd-hero"><p class="eb">FREE CHECK</p><h1>Web集客 無料診断<br>10問・3分で、集客がどこで止まっているか分かる</h1>\n'
+            '  <p>「広告やホームページにお金をかけているのに、問い合わせが増えない」。その原因が、戦略・集客・商談化・体制のどこにあるのかを、10問の質問で確かめられます。</p>\n'
+            '  <div class="tags"><span>登録不要</span><span>約3分</span><span>結果はその場で表示</span></div></div>\n'
+            '  <div class="sd-prog" aria-hidden="true"><span id="sd-count">0 / %d</span><span class="bar"><i id="sd-bar"></i></span></div>\n'
+            '  <div id="sd-qs">%s</div>\n'
+            '  <div class="sd-submit"><button type="button" class="btn btn-red" id="sd-go" disabled>結果を見る</button><p class="sd-note" id="sd-left">すべての質問に答えると、結果が表示されます</p></div>\n'
+            '  <div id="sd-result" hidden></div>\n'
+            '  <section class="sd-faq"><h2>よくある質問</h2>%s</section>\n'
+            '  </div></section>\n') % (n, qs, faq_html)
+    body += SHINDAN_JS.replace('__CATS__', json.dumps(cats, ensure_ascii=False)).replace('__N__', str(n))
+    objs = [{"@type": "WebPage", "@id": O + path, "url": O + path, "name": d['title'], "description": d['description'],
+             "inLanguage": "ja", "isPartOf": {"@id": O + '/#website'}, "publisher": {"@id": ORG_ID}},
+            crumbs([('TOP', '/'), ('Web集客 無料診断', path)]),
+            {"@type": "FAQPage", "@id": O + path + '#faq', "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SHINDAN_FAQ]}]
+    write('shindan/index.html', page('ja', d['title'] + '｜MICHINARI（ミチナリ）', d['description'], path, path, None, body, objs,
+                                     O + '/images/ogp.jpg', noindex=not d.get('publish', True)).replace('</head>', SHINDAN_CSS + '\n</head>', 1))
+
+
 if __name__ == '__main__':
     ja = build_news('ja'); en = build_news('en')
     build_about('ja'); build_about('en'); build_privacy()
     update_top('ja', ja); update_top('en', en)
     build_columns()
+    build_shindan()
     sitemap(ja, en)
     print('built: %d ja news, %d en news' % (len(ja), len(en)))
