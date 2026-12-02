@@ -98,8 +98,8 @@
       "内製化 進め方",
       "マーケティング 外注 内製 分け方"
     ],
-    "image": "images/biz-inhouse.webp",
-    "image_alt": "チームで作業を進めるイメージ",
+    "image": "images/v2-inhouse.webp",
+    "image_alt": "研修で学ぶチームのイメージ",
     "body": "content/columns/inhouse-marketing.html",
     "related": [
       "external-cmo",
@@ -164,8 +164,8 @@
       "紹介パートナー",
       "税理士 紹介 集客"
     ],
-    "image": "images/about-street.webp",
-    "image_alt": "街並みのイメージ",
+    "image": "images/head-works.webp",
+    "image_alt": "握手をするビジネスパートナーのイメージ",
     "body": "content/columns/referral-partner.html",
     "related": [
       "btob-shodan",
@@ -208,8 +208,8 @@
       "AIO 対策 中小企業",
       "SEO AI Overview 中小企業"
     ],
-    "image": "images/column.webp",
-    "image_alt": "ノートPCで検索するイメージ",
+    "image": "images/head-news.webp",
+    "image_alt": "窓辺のデスクに置かれたノートPC",
     "body": "content/columns/seo-to-ai-search.html",
     "related": [
       "external-cmo",
@@ -230,8 +230,8 @@
       "LINE 商談",
       "LINE公式アカウント 運用 BtoB"
     ],
-    "image": "images/v2-cta.webp",
-    "image_alt": "スマートフォンで相談するイメージ",
+    "image": "images/v2-web.webp",
+    "image_alt": "Web集客の作業をするデスクのイメージ",
     "body": "content/columns/line-btob.html",
     "related": [
       "btob-shodan",
