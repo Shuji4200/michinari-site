@@ -408,7 +408,7 @@ def build_about(lang):
 def build_privacy():
     org = SITE['org']; path = '/privacy/'
     addr = e(org['address_ja']) if org.get('address_ja') else todo('【所在地を記入】')
-    contact = ('メール：<a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else todo('【窓口のメールアドレスを記入】')
+    contact = ('メール：<a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else '公式LINE：<a href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">https://lin.ee/5DKzvf8P</a>'
     body = """  <div class="ax-top bleed">
     <section class="ax-head">
       <div class="ax-wrap ax-head-in">
