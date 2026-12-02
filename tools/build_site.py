@@ -609,7 +609,8 @@ COL_CSS = """<style>
 .article .fit-col p{font-size:15px;line-height:1.95;margin-top:8px}
 .article .fig{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px 12px}
 .article .fig{overflow-x:auto}.article .fig svg{width:100%;height:auto;display:block}
-@media (max-width:640px){.article .fig{padding:10px 6px 8px;margin-left:-8px;margin-right:-8px}}
+.article .fig .fig-sp{display:none}
+@media (max-width:640px){.article .fig .fig-pc{display:none}.article .fig .fig-sp{display:block;max-width:360px;margin:0 auto}.article .fig{padding:14px 10px 10px}}
 .article .fig figcaption{margin-top:8px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.7}
 @media (max-width:640px){.col-card a{grid-template-columns:1fr}.article .author{flex-direction:column}}
 </style>"""
