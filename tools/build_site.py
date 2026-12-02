@@ -599,6 +599,14 @@ COL_CSS = """<style>
 .col-card img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:8px}
 .col-card .t{font-weight:900;font-size:17px;line-height:1.6}
 .col-card .d{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.8}
+.article .mid-cta{margin-top:28px;border:2px solid var(--red);border-radius:12px;padding:18px 22px;background:#fff}
+.article .mid-cta p{margin-top:4px}
+.article .mid-cta-t{font-weight:900;font-size:16.5px!important;margin-top:0!important}
+.article .mid-cta .btn{margin-top:12px;flex:none}
+.article .col-cta .cta-list{margin-top:10px}
+.article .col-cta .cta-list li{color:#fff}
+.article .col-cta .cta-list li::before{background:#fff}
+.article .fit-col p{font-size:15px;line-height:1.95;margin-top:8px}
 @media (max-width:640px){.col-card a{grid-template-columns:1fr}.article .author{flex-direction:column}}
 </style>"""
 
