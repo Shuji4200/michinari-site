@@ -221,6 +221,10 @@
 .article .col-cta .cta-list li{color:#fff}
 .article .col-cta .cta-list li::before{background:#fff}
 .article .fit-col p{font-size:15px;line-height:1.95;margin-top:8px}
+.article .fig{margin:22px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px 12px}
+.article .fig{overflow-x:auto}.article .fig svg{width:100%;height:auto;display:block}
+@media (max-width:640px){.article .fig{padding:10px 6px 8px;margin-left:-8px;margin-right:-8px}}
+.article .fig figcaption{margin-top:8px;font-size:13.5px;color:var(--muted);text-align:center;line-height:1.7}
 @media (max-width:640px){.col-card a{grid-template-columns:1fr}.article .author{flex-direction:column}}
 </style>
 </head>
@@ -285,6 +289,26 @@
 <li>担当者はいるが、まだ1〜2年目で、何から手をつければいいか決められない</li>
 </ul>
 <p>どれも、やる気や予算が足りないわけではありません。足りていないのは、全体を見て「何を、どの順番でやるか」を決める人です。広告の管理画面の数字は良くなっているのに、問い合わせや売上は変わっていない。この「数字と売上のあいだ」をつなぐ人がいないことが、つまずきの原因になっていることがよくあります。</p>
+<figure class="fig">
+<svg viewBox="0 0 760 230" role="img" aria-label="広告の数字と売上のあいだが、つながっていない状態の図" font-family="Noto Sans JP, sans-serif">
+<rect x="10" y="40" width="190" height="150" rx="12" fill="#f4f6f9" stroke="#d9dde3"/>
+<text x="105" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1D2352">広告・SNS・HPの数字</text>
+<text x="105" y="108" text-anchor="middle" font-size="13" fill="#555">クリック数 ↑</text>
+<text x="105" y="132" text-anchor="middle" font-size="13" fill="#555">表示回数 ↑</text>
+<text x="105" y="156" text-anchor="middle" font-size="13" fill="#555">フォロワー ↑</text>
+<rect x="560" y="40" width="190" height="150" rx="12" fill="#f4f6f9" stroke="#d9dde3"/>
+<text x="655" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1D2352">売上</text>
+<text x="655" y="112" text-anchor="middle" font-size="13" fill="#555">問い合わせ →</text>
+<text x="655" y="136" text-anchor="middle" font-size="13" fill="#555">商談 → 受注</text>
+<text x="655" y="166" text-anchor="middle" font-size="22" font-weight="900" fill="#8f9499">変わらない…</text>
+<line x1="210" y1="115" x2="320" y2="115" stroke="#8f9499" stroke-width="3" stroke-dasharray="7 7"/>
+<line x1="440" y1="115" x2="550" y2="115" stroke="#8f9499" stroke-width="3" stroke-dasharray="7 7"/>
+<circle cx="380" cy="115" r="58" fill="#fff" stroke="#C2412F" stroke-width="3"/>
+<text x="380" y="108" text-anchor="middle" font-size="30" font-weight="900" fill="#C2412F">?</text>
+<text x="380" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C2412F">つなぐ人がいない</text>
+</svg>
+<figcaption>広告やSNSの数字は良くなっても、売上につなげる人がいないと成果は変わらない</figcaption>
+</figure>
 <p>その役割を、社外から担うのが外部CMOです。</p>
 
 <h2 id="what">外部CMOとは</h2>
@@ -293,11 +317,39 @@
 
 <h2 id="roles">外部CMOの3つの役割</h2>
 <p>外部CMOの仕事は、大きく分けると次の3つです。</p>
+<figure class="fig">
+<svg viewBox="0 0 760 300" role="img" aria-label="外部CMOが社長、社内の担当者、広告代理店、制作会社のあいだに立ってまとめる図" font-family="Noto Sans JP, sans-serif">
+<g stroke="#0E7C86" stroke-width="2.5"><line x1="380" y1="150" x2="150" y2="62"/><line x1="380" y1="150" x2="610" y2="62"/><line x1="380" y1="150" x2="150" y2="238"/><line x1="380" y1="150" x2="610" y2="238"/></g>
+<g font-size="15" font-weight="700" fill="#1D2352" text-anchor="middle">
+<rect x="60" y="34" width="180" height="56" rx="28" fill="#fff" stroke="#1D2352" stroke-width="2"/><text x="150" y="68">社長</text>
+<rect x="520" y="34" width="180" height="56" rx="28" fill="#fff" stroke="#1D2352" stroke-width="2"/><text x="610" y="68">社内の担当者</text>
+<rect x="60" y="210" width="180" height="56" rx="28" fill="#fff" stroke="#1D2352" stroke-width="2"/><text x="150" y="244">広告代理店</text>
+<rect x="520" y="210" width="180" height="56" rx="28" fill="#fff" stroke="#1D2352" stroke-width="2"/><text x="610" y="244">制作会社</text>
+</g>
+<circle cx="380" cy="150" r="92" fill="#1D2352"/>
+<text x="380" y="140" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">外部CMO</text>
+<text x="380" y="170" text-anchor="middle" font-size="12.5" fill="#fff">目標・予算・順番を決める</text>
+</svg>
+<figcaption>外部CMOは、社内と外注先のあいだに立って、全員を同じ目標に向かわせる</figcaption>
+</figure>
 <div class="roles">
 <div class="role"><p class="role-n">01</p><h3>戦略をつくる</h3><p>売上の目標から逆算して、必要な問い合わせ数や商談数を出します。そのうえで、どこに予算を配るか、何から始めるかを決めます。</p></div>
 <div class="role"><p class="role-n">02</p><h3>旗を振る</h3><p>社長、社内の担当者、広告代理店、制作会社のあいだに立ち、全員が同じ目標に向かうようにまとめます。</p></div>
 <div class="role"><p class="role-n">03</p><h3>進行を管理する</h3><p>毎週・毎月の数字を見て、うまくいっている施策を伸ばし、止める施策を決めます。</p></div>
 </div>
+<figure class="fig">
+<svg viewBox="0 0 760 250" role="img" aria-label="問い合わせ数から商談数、受注数へのつながりと、それぞれで見直すことの図" font-family="Noto Sans JP, sans-serif">
+<polygon points="40,20 400,20 370,80 70,80" fill="#1D2352"/><text x="220" y="57" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">問い合わせ数</text>
+<polygon points="74,90 366,90 336,150 104,150" fill="#0E7C86"/><text x="220" y="127" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">商談数</text>
+<polygon points="108,160 332,160 302,220 138,220" fill="#C2412F"/><text x="220" y="197" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">受注数</text>
+<g font-size="14" fill="#333">
+<line x1="410" y1="50" x2="440" y2="50" stroke="#bbb" stroke-width="2"/><text x="450" y="55">少ないなら → 広告・HP・SNSを見直す</text>
+<line x1="380" y1="120" x2="440" y2="120" stroke="#bbb" stroke-width="2"/><text x="450" y="125">落ちるなら → 返信の早さ・対応を見直す</text>
+<line x1="345" y1="190" x2="440" y2="190" stroke="#bbb" stroke-width="2"/><text x="450" y="195">落ちるなら → 提案・価格を見直す</text>
+</g>
+</svg>
+<figcaption>どこで数字が落ちているかで、手を打つ場所が決まる</figcaption>
+</figure>
 <p>私たちが定例でまず見るのは、広告のクリック数ではなく「問い合わせ数 → 商談数 → 受注数」のつながりです。どこで数字が落ちているかが分かれば、広告を増やすべきか、ホームページを直すべきか、問い合わせへの返信を早めるべきかが決まります。冒頭の「何が売上につながっているか分からない」という状態は、ここから解けていきます。</p>
 
 <h2 id="cost">費用相場と、費用の決まり方</h2>
@@ -327,6 +379,20 @@
 </tbody>
 </table>
 </div>
+<figure class="fig">
+<svg viewBox="0 0 760 210" role="img" aria-label="1年目の費用の比較。社員を採用する場合は約870万〜900万円、外部CMOは120万円（仮の例）" font-family="Noto Sans JP, sans-serif">
+<text x="20" y="62" font-size="15" font-weight="700" fill="#1D2352">社員を採用</text>
+<rect x="150" y="38" width="420" height="38" rx="6" fill="#8f9499"/>
+<rect x="150" y="38" width="280" height="38" rx="6" fill="#6f747a"/>
+<text x="160" y="63" font-size="12.5" fill="#fff">給与 600万円</text>
+<text x="440" y="63" font-size="12.5" fill="#fff">社保＋採用費</text>
+<text x="582" y="63" font-size="15" font-weight="900" fill="#333">約870万〜900万円</text>
+<text x="20" y="142" font-size="15" font-weight="700" fill="#1D2352">外部CMO</text>
+<rect x="150" y="118" width="56" height="38" rx="6" fill="#C2412F"/>
+<text x="218" y="143" font-size="15" font-weight="900" fill="#C2412F">120万円（月10万円×12か月）</text>
+<text x="20" y="196" font-size="12" fill="#888">※1年目の費用・仮の例。外部CMOの費用は任せる範囲によって上がります</text>
+</svg>
+</figure>
 <p class="note">※社会保険料の割合と採用費は一般的な目安です。人材紹介会社の手数料は会社や契約で変わります。外部CMOの費用は、任せる範囲によって上がります。</p>
 <p>金額に加えて、採用には「入社してみないと、自社に合うか分からない」という難しさもあります。いきなり完璧な責任者を探すより、まず外部CMOで成果が出る型をつくり、その型を社内に引き継いでいくほうが、失敗が少なく、社内にノウハウも残ります。</p>
 
@@ -365,6 +431,16 @@
 
 <h2 id="michinari">MICHINARIの外部CMO：戦略から実行、内製化まで一気通貫</h2>
 <p>MICHINARIでは、戦略づくりから、広告・ホームページ・SNS・LINEの運用といった実行、そして社内で回せる体制をつくる内製化まで、すべてを一気通貫でお引き受けしています。戦略だけを渡して終わり、運用だけを請け負って終わり、ということはしません。</p>
+<figure class="fig">
+<svg viewBox="0 0 760 120" role="img" aria-label="MICHINARIの支援の流れ。戦略設計、実行・運用、内製化までを一気通貫で行う" font-family="Noto Sans JP, sans-serif">
+<g text-anchor="middle" font-weight="900">
+<polygon points="10,20 230,20 260,60 230,100 10,100 40,60" fill="#1D2352"/><text x="140" y="66" font-size="17" fill="#fff">戦略設計</text>
+<polygon points="255,20 475,20 505,60 475,100 255,100 285,60" fill="#0E7C86"/><text x="385" y="66" font-size="17" fill="#fff">実行・運用</text>
+<polygon points="500,20 720,20 750,60 720,100 500,100 530,60" fill="#C2412F"/><text x="630" y="66" font-size="17" fill="#fff">内製化</text>
+</g>
+</svg>
+<figcaption>MICHINARIは、戦略から実行、内製化までを一気通貫でお引き受けします</figcaption>
+</figure>
 <div class="roles">
 <div class="role"><p class="role-n">STEP 1</p><h3>戦略設計</h3><p>売上の目標から逆算して、必要な問い合わせ数と打ち手、予算の配分を決めます。</p></div>
 <div class="role"><p class="role-n">STEP 2</p><h3>実行・運用</h3><p>広告、ホームページ、SNS、LINEの運用まで、私たちのチームで手を動かします。</p></div>
@@ -387,6 +463,21 @@
 <li><b>支援開始・週1回の定例</b>：数字を見ながら、施策を回していきます</li>
 </ol>
 <p>支援が始まってからの最初の3か月は、1か月目で数字を計れる状態をつくり、2か月目で効きそうな施策を小さく試し、3か月目で伸びた施策に予算を寄せる、という順番で進めることが多いです。</p>
+<figure class="fig">
+<svg viewBox="0 0 760 155" role="img" aria-label="支援開始から3か月の進め方。1か月目は計る、2か月目は試す、3か月目は伸ばす" font-family="Noto Sans JP, sans-serif">
+<line x1="60" y1="60" x2="700" y2="60" stroke="#d9dde3" stroke-width="6" stroke-linecap="round"/>
+<g text-anchor="middle">
+<circle cx="140" cy="60" r="26" fill="#1D2352"/><text x="140" y="66" font-size="15" font-weight="900" fill="#fff">1</text>
+<text x="140" y="112" font-size="16" font-weight="900" fill="#1D2352">計る</text><text x="140" y="138" font-size="12.5" fill="#555">数字を計れる状態をつくる</text>
+<circle cx="380" cy="60" r="26" fill="#0E7C86"/><text x="380" y="66" font-size="15" font-weight="900" fill="#fff">2</text>
+<text x="380" y="112" font-size="16" font-weight="900" fill="#0E7C86">試す</text><text x="380" y="138" font-size="12.5" fill="#555">効きそうな施策を小さく試す</text>
+<circle cx="620" cy="60" r="26" fill="#C2412F"/><text x="620" y="66" font-size="15" font-weight="900" fill="#fff">3</text>
+<text x="620" y="112" font-size="16" font-weight="900" fill="#C2412F">伸ばす</text><text x="620" y="138" font-size="12.5" fill="#555">伸びた施策に予算を寄せる</text>
+<text x="140" y="24" font-size="12" fill="#888">1か月目</text><text x="380" y="24" font-size="12" fill="#888">2か月目</text><text x="620" y="24" font-size="12" fill="#888">3か月目</text>
+</g>
+</svg>
+<figcaption>支援開始から最初の3か月の進め方</figcaption>
+</figure>
 <p>最初の一歩は、30分の無料相談です。まだ外部CMOに頼むか決めていない段階でも大丈夫です。「うちの場合、何から始めればいいか」を一緒に整理するところから始めましょう。</p>
 
 <h2 id="faq">よくある質問</h2>
