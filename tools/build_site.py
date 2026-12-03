@@ -535,6 +535,8 @@ def sitemap(items_ja, items_en):
     add('/privacy/', '/privacy/', None, upd)
     if SHINDAN:
         add('/shindan/', '/shindan/', None, upd)
+    if SIM:
+        add('/simulator/', '/simulator/', None, upd)
     if COLUMNS:
         add('/column/', '/column/', None, max(c.get('updated') or c['date'] for c in COLUMNS))
         for c in COLUMNS:
@@ -560,6 +562,8 @@ COLUMNS.sort(key=lambda c: c['date'], reverse=True)
 PUBLISHED = [c for c in COLUMNS_ALL if c.get('publish', True)]
 SHINDAN_DATA = json.loads((ROOT / 'content/shindan.json').read_text(encoding='utf-8')) if (ROOT / 'content/shindan.json').exists() else None
 SHINDAN = bool(SHINDAN_DATA) and (SHINDAN_DATA.get('publish', True) or PREVIEW)
+SIM_DATA = json.loads((ROOT / 'content/simulator.json').read_text(encoding='utf-8')) if (ROOT / 'content/simulator.json').exists() else None
+SIM = bool(SIM_DATA) and (SIM_DATA.get('publish', True) or PREVIEW)
 COL_CSS = """<style>
 /* コラム記事 */
 .article .hero-img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;display:block}
@@ -708,6 +712,9 @@ def finish_body(c, body):
         return m.group(0) if all(x in live for x in slugs) else ''
     body = re.sub(r'<p class="mid-link">.*?</p>\n?', drop, body, flags=re.S)
     body = re.sub(r'<a href="(/column/([a-z0-9-]+)/)(?:#[^"]*)?"[^>]*>(.*?)</a>', fix, body, flags=re.S)
+    if not SIM:  # シミュレーターが未公開なら、そこへの案内を外す
+        body = re.sub(r'<div class="mid-cta">(?:(?!</div>).)*?href="/simulator/".*?</div>\n?', '', body, flags=re.S)
+        body = re.sub(r'<a href="/simulator/">(.*?)</a>', r'\1', body, flags=re.S)
     if 'class="author"' not in body:
         body += '\n' + AUTHOR_HTML
     if 'class="col-cta"' not in body:
@@ -955,11 +962,193 @@ def build_shindan():
                                      O + '/images/ogp.jpg', noindex=not d.get('publish', True)).replace('</head>', SHINDAN_CSS + '\n</head>', 1))
 
 
+# ---------- マーケティング投資シミュレーター（キラーコンテンツ2） ----------
+SIM_CSS = """<style>
+.sm{max-width:820px;margin:0 auto;padding:16px 0}
+.sm-hero{border-radius:14px;padding:28px 26px;background:linear-gradient(135deg,#0E7C86,#1D2352);color:#fff}
+.sm-hero .eb{font:500 12px var(--mono);letter-spacing:.14em;opacity:.85}
+.sm-hero h1{margin-top:8px;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1.55;color:#fff}
+.sm-hero p{margin-top:10px;line-height:1.9;color:#fff}
+.sm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.sm-tabs button{min-height:52px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;color:var(--ink);padding:8px 10px;line-height:1.5}
+.sm-tabs button[aria-selected="true"]{background:#1D2352;border-color:#1D2352;color:#fff}
+.sm-panel{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.sm-panel h2{font-size:18px;font-weight:900;line-height:1.6}
+.sm-panel .lead{margin-top:6px;font-size:14.5px;line-height:1.9;color:var(--muted)}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.sm-f label{display:block;font-weight:700;font-size:14px}
+.sm-f .in{display:flex;align-items:center;gap:6px;margin-top:6px}
+.sm-f input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font-size:17px;font-family:inherit;text-align:right}
+.sm-f input:focus{outline:2px solid #0E7C86;border-color:#0E7C86}
+.sm-f .u{font-size:14px;color:var(--muted);white-space:nowrap}
+.sm-f .h{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.sm-out{margin-top:18px;border-radius:12px;background:#f4f6f9;padding:16px}
+.sm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sm-kpi{background:#fff;border-radius:10px;padding:12px 14px;border-top:4px solid var(--c,#1D2352)}
+.sm-kpi .k{font-size:12.5px;color:var(--muted);line-height:1.5}
+.sm-kpi .v{font:700 26px var(--mono);color:var(--c,#1D2352);margin-top:2px;white-space:nowrap}
+.sm-kpi .v small{font:700 13px inherit;font-family:'Noto Sans JP',sans-serif;margin-left:2px}
+.sm-fun{margin-top:14px;display:grid;gap:8px;justify-items:center}
+.sm-fun div{border-radius:8px;color:#fff;text-align:center;padding:9px 10px;font-weight:700;font-size:14.5px;line-height:1.5}
+.sm-msg{margin-top:14px;line-height:1.9;font-size:15px}
+.sm-msg b{color:#C2412F}
+.sm-bars{margin-top:14px;display:grid;gap:12px}
+.sm-bar .l{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14px}
+.sm-bar .t{margin-top:5px;height:22px;background:#e6e9ee;border-radius:6px;overflow:hidden}
+.sm-bar .f{height:100%;border-radius:6px;transition:width .3s}
+.sm-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.sm-cta{margin-top:20px;border-radius:12px;background:#1D2352;color:#fff;padding:22px}
+.sm-cta p{color:#fff;line-height:1.9;margin-top:4px}
+.sm-cta .t{font-weight:900;font-size:18px}
+.sm-cta .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sm-cta .btn-ghost{background:transparent;color:#fff;border-color:#fff}
+.sm-rel{margin-top:22px}
+.sm-rel h2{font-size:17px;font-weight:900}
+.sm-rel ul{margin-top:8px;display:grid;gap:8px}
+.sm-rel a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;font-weight:700;text-decoration:none;color:var(--ink)}
+.sm-faq{margin-top:30px}
+.sm-faq h2{font-size:19px;font-weight:900;padding-left:14px;border-left:4px solid var(--red)}
+.sm-faq details{margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:#fff}
+.sm-faq summary{font-weight:700;cursor:pointer}
+.sm-faq details p{margin-top:8px;font-size:15px;line-height:1.9}
+@media (max-width:640px){.sm-hero{padding:22px 18px}.sm-panel{padding:16px}.sm-tabs button{font-size:14px}}
+</style>"""
+
+SIM_BODY = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <span>マーケティング投資シミュレーター</span></p>
+  <div class="sm">
+  <div class="sm-hero"><p class="eb">SIMULATOR</p><h1>マーケティング投資シミュレーター<br>売上目標から、必要な問い合わせ数と投資の回収を計算</h1>
+  <p>「月に何件の問い合わせがあれば目標に届くのか」「マーケティングに月いくらまでなら投資できるのか」。自社の数字を入れるだけで、その場で計算できます。社員を採用する場合と外部CMOに任せる場合の、年間コストの比較もできます。</p></div>
+  <div class="sm-tabs" role="tablist">
+   <button type="button" role="tab" id="t-a" aria-selected="true" aria-controls="p-a">① 必要な問い合わせ数と投資回収</button>
+   <button type="button" role="tab" id="t-b" aria-selected="false" aria-controls="p-b">② 社員採用と外部CMOの比較</button>
+  </div>
+  <div class="sm-panel" id="p-a" role="tabpanel" aria-labelledby="t-a">
+   <h2>売上目標から、必要な問い合わせ数と投資の回収を計算</h2>
+   <p class="lead">分かる範囲で入れてください。分からない項目は、最初の数字（例）のままで大丈夫です。</p>
+   <div class="sm-grid">
+    <div class="sm-f"><label for="a-goal">年間で増やしたい売上</label><div class="in"><input id="a-goal" type="number" inputmode="decimal" min="0" value="2400"><span class="u">万円</span></div></div>
+    <div class="sm-f"><label for="a-price">受注1件あたりの売上</label><div class="in"><input id="a-price" type="number" inputmode="decimal" min="0" value="100"><span class="u">万円</span></div><p class="h">継続して取引が続く商品は、続く期間の合計で</p></div>
+    <div class="sm-f"><label for="a-margin">粗利率</label><div class="in"><input id="a-margin" type="number" inputmode="decimal" min="0" max="100" value="40"><span class="u">%</span></div></div>
+    <div class="sm-f"><label for="a-close">成約率（商談 → 受注）</label><div class="in"><input id="a-close" type="number" inputmode="decimal" min="0" max="100" value="25"><span class="u">%</span></div></div>
+    <div class="sm-f"><label for="a-meet">商談化率（問い合わせ → 商談）</label><div class="in"><input id="a-meet" type="number" inputmode="decimal" min="0" max="100" value="50"><span class="u">%</span></div></div>
+    <div class="sm-f"><label for="a-inv">毎月のマーケティング投資</label><div class="in"><input id="a-inv" type="number" inputmode="decimal" min="0" value="40"><span class="u">万円/月</span></div><p class="h">支援費＋広告費など</p></div>
+   </div>
+   <div class="sm-out" aria-live="polite">
+    <div class="sm-kpis">
+     <div class="sm-kpi" style="--c:#1D2352"><p class="k">必要な問い合わせ</p><p class="v" id="o-lead">-</p></div>
+     <div class="sm-kpi" style="--c:#0E7C86"><p class="k">必要な商談</p><p class="v" id="o-meet">-</p></div>
+     <div class="sm-kpi" style="--c:#C2412F"><p class="k">必要な受注</p><p class="v" id="o-win">-</p></div>
+     <div class="sm-kpi" style="--c:#4A4E8C"><p class="k">投資の回収に必要な受注</p><p class="v" id="o-be">-</p></div>
+    </div>
+    <div class="sm-fun" id="o-fun"></div>
+    <p class="sm-msg" id="o-msg"></p>
+    <p class="sm-note">※入力した数字をもとにした目安の計算です。実際の成果を約束するものではありません。入力した内容は送信・保存されません。</p>
+   </div>
+  </div>
+  <div class="sm-panel" id="p-b" role="tabpanel" aria-labelledby="t-b" hidden>
+   <h2>マーケティング責任者を社員で採用する場合と、外部CMOに任せる場合の比較</h2>
+   <p class="lead">採用を考えている年収を入れると、1年目と2年目以降の年間コストを比べられます。</p>
+   <div class="sm-grid">
+    <div class="sm-f"><label for="b-sal">採用する人の年収</label><div class="in"><input id="b-sal" type="number" inputmode="decimal" min="0" value="600"><span class="u">万円</span></div></div>
+    <div class="sm-f"><label for="b-ins">社会保険料（会社負担）</label><div class="in"><input id="b-ins" type="number" inputmode="decimal" min="0" max="100" value="15"><span class="u">%</span></div><p class="h">年収に対する割合の目安</p></div>
+    <div class="sm-f"><label for="b-fee">採用費（人材紹介の手数料など）</label><div class="in"><input id="b-fee" type="number" inputmode="decimal" min="0" max="100" value="35"><span class="u">%</span></div><p class="h">年収に対する割合。自社で採用するなら0</p></div>
+    <div class="sm-f"><label for="b-cmo">外部CMOの月額</label><div class="in"><input id="b-cmo" type="number" inputmode="decimal" min="0" value="30"><span class="u">万円/月</span></div><p class="h">MICHINARIの外部CMOは月30万円〜</p></div>
+   </div>
+   <div class="sm-out" aria-live="polite">
+    <div class="sm-kpis">
+     <div class="sm-kpi" style="--c:#6f747a"><p class="k">社員採用・1年目</p><p class="v" id="o-y1">-</p></div>
+     <div class="sm-kpi" style="--c:#8f9499"><p class="k">社員採用・2年目以降（毎年）</p><p class="v" id="o-y2">-</p></div>
+     <div class="sm-kpi" style="--c:#C2412F"><p class="k">外部CMO（年間）</p><p class="v" id="o-cy">-</p></div>
+    </div>
+    <div class="sm-bars" id="o-bars"></div>
+    <p class="sm-msg" id="o-msg2"></p>
+    <p class="sm-note">※社会保険料の割合と採用費は一般的な目安です。外部CMOの費用は、広告運用などの実行をどこまで任せるかで変わります。入力した内容は送信・保存されません。</p>
+   </div>
+  </div>
+  <div class="sm-cta"><p class="t">この計算を、自社の実際の数字で一緒にやりませんか</p>
+  <p>無料相談（30分・オンライン）では、今の問い合わせ数や受注の数字を伺い、目標に届くための打ち手と、投資をどれくらいで回収できそうかを一緒に整理します。戦略づくりから実行、内製化まで一気通貫でお引き受けしているので、社内にマーケティングの体制がない会社さまもご相談ください。</p>
+  <div class="btns"><a class="btn btn-red" href="/#contact">無料相談を申し込む</a><a class="btn btn-ghost" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで相談する</a></div></div>
+  __REL__
+  <section class="sm-faq"><h2>よくある質問</h2>__FAQ__</section>
+  </div></section>
+"""
+
+SIM_JS = """<script>
+(function(){
+function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>=0?x:0;}
+function f1(x){return (Math.round(x*10)/10).toLocaleString('ja-JP');}
+function f0(x){return Math.round(x).toLocaleString('ja-JP');}
+function man(x){return x>=10000?f1(x/10000)+'<small>億円</small>':f0(x)+'<small>万円</small>';}
+var sent={};
+function track(t){if(sent[t])return;sent[t]=1;if(typeof gtag==='function')gtag('event','simulator_use',{tab:t});}
+function calcA(){
+  var goal=v('a-goal'),price=v('a-price'),mg=v('a-margin')/100,cl=v('a-close')/100,mt=v('a-meet')/100,inv=v('a-inv');
+  var win=price>0?goal/price/12:0, meet=cl>0?win/cl:0, lead=mt>0?meet/mt:0, gp=price*mg, be=gp>0?inv/gp:0;
+  document.getElementById('o-lead').innerHTML=f1(lead)+'<small>件/月</small>';
+  document.getElementById('o-meet').innerHTML=f1(meet)+'<small>件/月</small>';
+  document.getElementById('o-win').innerHTML=f1(win)+'<small>件/月</small>';
+  document.getElementById('o-be').innerHTML=f1(be)+'<small>件/月</small>';
+  var mx=Math.max(lead,0.0001);
+  document.getElementById('o-fun').innerHTML=[['問い合わせ',lead,'#1D2352'],['商談',meet,'#0E7C86'],['受注',win,'#C2412F']].map(function(r){return '<div style="width:'+Math.max(34,Math.min(100,r[1]/mx*100))+'%;background:'+r[2]+'">'+r[0]+' 月'+f1(r[1])+'件</div>';}).join('');
+  var yGp=goal*mg, yInv=inv*12, roi=yInv>0?yGp/yInv:0, msg='';
+  if(price<=0||cl<=0||mt<=0){msg='受注1件あたりの売上・成約率・商談化率を入れると計算できます。';}
+  else{msg='目標を達成するには、月に約<b>'+f1(lead)+'件</b>の問い合わせが必要です。毎月の投資'+f0(inv)+'万円は、月に<b>'+f1(be)+'件</b>の受注で回収できる計算です。';
+    if(yInv>0)msg+=' 目標どおりに売上が増えると、年間の粗利の増加は約'+f0(yGp)+'万円で、年間の投資'+f0(yInv)+'万円の<b>約'+f1(roi)+'倍</b>になります。';}
+  document.getElementById('o-msg').innerHTML=msg;
+}
+function calcB(){
+  var s=v('b-sal'),ins=v('b-ins')/100,fee=v('b-fee')/100,c=v('b-cmo');
+  var y1=s*(1+ins)+s*fee, y2=s*(1+ins), cy=c*12, mx=Math.max(y1,y2,cy,0.0001);
+  document.getElementById('o-y1').innerHTML=man(y1);
+  document.getElementById('o-y2').innerHTML=man(y2);
+  document.getElementById('o-cy').innerHTML=man(cy);
+  document.getElementById('o-bars').innerHTML=[['社員採用・1年目',y1,'#6f747a'],['社員採用・2年目以降',y2,'#8f9499'],['外部CMO（年間）',cy,'#C2412F']].map(function(r){return '<div class="sm-bar"><div class="l"><span>'+r[0]+'</span><span>'+f0(r[1])+'万円</span></div><div class="t"><div class="f" style="width:'+(r[1]/mx*100)+'%;background:'+r[2]+'"></div></div></div>';}).join('');
+  var d=y1-cy, msg;
+  if(d>0)msg='1年目は、外部CMOのほうが約<b>'+f0(d)+'万円</b>おさえられる計算です。まず外部CMOで成果の出る型をつくり、そのあと社内に担当者を置いて引き継ぐ進め方もできます。';
+  else msg='この条件では、社員を採用するほうが費用をおさえられる計算です。社内で判断できる人を育てる前提なら、最初の数か月だけ外部の力を借りる方法もあります。';
+  document.getElementById('o-msg2').innerHTML=msg;
+}
+['a-goal','a-price','a-margin','a-close','a-meet','a-inv'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){calcA();track('roi');});});
+['b-sal','b-ins','b-fee','b-cmo'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){calcB();track('hire');});});
+var tabs=[['t-a','p-a'],['t-b','p-b']];
+tabs.forEach(function(t){document.getElementById(t[0]).addEventListener('click',function(){tabs.forEach(function(u){var on=u[0]===t[0];document.getElementById(u[0]).setAttribute('aria-selected',on?'true':'false');document.getElementById(u[1]).hidden=!on;});});});
+calcA();calcB();
+})();
+</script>"""
+
+SIM_FAQ = [("シミュレーターの結果は正確ですか？", "入力した数字をもとにした目安の計算です。実際の問い合わせ数や受注数は、業種や商品、今の集客の状態によって変わります。自社に合った数字は、無料相談で一緒に確かめることができます。"),
+           ("成約率や商談化率が分からない場合は？", "最初に入っている数字（例）のままで計算できます。正確な数字を知るには、まず問い合わせ・商談・受注の数を毎月記録することから始めるのがおすすめです。"),
+           ("入力した内容は保存されますか？", "保存されません。計算はすべてお使いの画面の中で行われ、どこにも送信されません。")]
+
+
+def build_simulator():
+    if not SIM:
+        return
+    d = SIM_DATA; path = '/simulator/'
+    pub = set(c['slug'] for c in (COLUMNS if PREVIEW else PUBLISHED))
+    titles = {c['slug']: c['title'] for c in COLUMNS_ALL}
+    rel = [s_ for s_ in d.get('related', []) if s_ in pub]
+    rel_html = ('<section class="sm-rel"><h2>あわせて読みたい</h2><ul>%s</ul></section>' % ''.join(
+        '<li><a href="%s">%s →</a></li>' % (col_url({'slug': s_}), e(titles[s_])) for s_ in rel)) if rel else ''
+    faq_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (e(q), e(a)) for q, a in SIM_FAQ)
+    body = SIM_BODY.replace('__REL__', rel_html).replace('__FAQ__', faq_html) + SIM_JS
+    objs = [{"@type": "WebPage", "@id": O + path, "url": O + path, "name": d['title'], "description": d['description'],
+             "inLanguage": "ja", "isPartOf": {"@id": O + '/#website'}, "publisher": {"@id": ORG_ID}},
+            {"@type": "WebApplication", "@id": O + path + '#app', "name": "マーケティング投資シミュレーター", "url": O + path,
+             "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ja",
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "provider": {"@id": ORG_ID}},
+            crumbs([('TOP', '/'), ('マーケティング投資シミュレーター', path)]),
+            {"@type": "FAQPage", "@id": O + path + '#faq', "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SIM_FAQ]}]
+    write('simulator/index.html', page('ja', d['title'] + '｜MICHINARI（ミチナリ）', d['description'], path, path, None, body, objs,
+                                       O + '/images/ogp.jpg', noindex=not d.get('publish', True)).replace('</head>', SIM_CSS + '\n</head>', 1))
+
+
 if __name__ == '__main__':
     ja = build_news('ja'); en = build_news('en')
     build_about('ja'); build_about('en'); build_privacy()
     update_top('ja', ja); update_top('en', en)
     build_columns()
     build_shindan()
+    build_simulator()
     sitemap(ja, en)
     print('built: %d ja news, %d en news' % (len(ja), len(en)))

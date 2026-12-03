@@ -238,5 +238,71 @@
       "referral-partner"
     ],
     "cta_title": "LINEも含めた集客の流れを、30分の無料相談で一緒に設計しませんか"
+  },
+  {
+    "slug": "before-hiring-marketer",
+    "date": "2027-02-18",
+    "updated": "2027-02-18",
+    "cat": "外部CMO",
+    "publish": false,
+    "title": "マーケティング担当を採用する前に確かめたい5つのこと｜採用か外注かの判断の目安",
+    "description": "マーケティングの担当者や責任者を採用する前に確かめたい5つのことと、採用か外注かの判断の目安、失敗しにくい進め方をまとめました。社員採用と外部CMOの年間コストの比較もできます。",
+    "keywords": [
+      "マーケティング 採用 中小企業",
+      "マーケティング担当 採用 外注",
+      "マーケター 採用 失敗"
+    ],
+    "image": "images/head-services.webp",
+    "image_alt": "会議をするチームのイメージ",
+    "body": "content/columns/before-hiring-marketer.html",
+    "related": [
+      "external-cmo",
+      "inhouse-marketing"
+    ],
+    "cta_title": "採用か外注か、30分の無料相談で一緒に整理しませんか"
+  },
+  {
+    "slug": "hp-no-inquiry",
+    "date": "2027-02-25",
+    "updated": "2027-02-25",
+    "cat": "Web集客",
+    "publish": false,
+    "title": "ホームページから問い合わせが来ない7つの原因とチェック方法｜直す順番も解説",
+    "description": "ホームページから問い合わせが来ない原因は「見られていない」「伝わっていない」「問い合わせしにくい」の3つの段階に分かれます。よくある7つの原因と、GA4・Search Consoleで確かめる方法、直す順番をまとめました。",
+    "keywords": [
+      "ホームページ 問い合わせ 来ない",
+      "ホームページ 問い合わせ 増やす",
+      "HP 改善 問い合わせ"
+    ],
+    "image": "images/v2-subsidy.webp",
+    "image_alt": "画面のグラフを見ながら話すイメージ",
+    "body": "content/columns/hp-no-inquiry.html",
+    "related": [
+      "btob-shodan",
+      "seo-to-ai-search"
+    ],
+    "cta_title": "自社のホームページ、どこで止まっている？30分で一緒に確かめましょう"
+  },
+  {
+    "slug": "marketing-budget",
+    "date": "2027-03-04",
+    "updated": "2027-03-04",
+    "cat": "外部CMO",
+    "publish": false,
+    "title": "中小企業のマーケティング予算の決め方｜売上目標からの逆算と配分の考え方",
+    "description": "中小企業のマーケティング予算は「売上の何%」より、目標の受注数と1件の粗利から逆算すると失敗しにくくなります。予算を逆算する3つのステップと、配分・見直しの考え方を計算例つきでまとめました。",
+    "keywords": [
+      "マーケティング 予算 決め方",
+      "中小企業 マーケティング 予算",
+      "広告予算 決め方"
+    ],
+    "image": "images/cta-office.webp",
+    "image_alt": "オフィスのイメージ",
+    "body": "content/columns/marketing-budget.html",
+    "related": [
+      "cmo-roi",
+      "external-cmo"
+    ],
+    "cta_title": "自社のマーケティング予算、30分の無料相談で一緒に計算しませんか"
   }
 ]
