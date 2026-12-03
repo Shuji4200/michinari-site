@@ -712,6 +712,9 @@ def finish_body(c, body):
         return m.group(0) if all(x in live for x in slugs) else ''
     body = re.sub(r'<p class="mid-link">.*?</p>\n?', drop, body, flags=re.S)
     body = re.sub(r'<a href="(/column/([a-z0-9-]+)/)(?:#[^"]*)?"[^>]*>(.*?)</a>', fix, body, flags=re.S)
+    if not SHINDAN:  # 無料診断が非公開なら、そこへの案内を外す
+        body = re.sub(r'<div class="mid-cta">(?:(?!</div>).)*?href="/shindan/".*?</div>\n?', '', body, flags=re.S)
+        body = re.sub(r'<a href="/shindan/">(.*?)</a>', r'\1', body, flags=re.S)
     if not SIM:  # シミュレーターが未公開なら、そこへの案内を外す
         body = re.sub(r'<div class="mid-cta">(?:(?!</div>).)*?href="/simulator/".*?</div>\n?', '', body, flags=re.S)
         body = re.sub(r'<a href="/simulator/">(.*?)</a>', r'\1', body, flags=re.S)
