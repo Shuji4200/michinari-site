@@ -1376,3 +1376,23 @@ html,body{background:var(--page)}
 .nthumb.is-colimg img{object-fit:contain}
 .nthumb.is-colimg em{position:absolute;right:6px;bottom:4px;font:700 11px var(--en);color:#fff;font-style:normal}
 .nc-col .nc-img{display:block;width:100%;height:auto;aspect-ratio:1734/907;object-fit:cover;border-radius:8px;margin-bottom:14px}
+
+/* 2026-12 トップ改修（課題・進め方・事例の枠・料金・申し込み・チーム） */
+.issues{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow-mini.fm4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.flow-mini.fm4 li:nth-child(3)::after{display:block}
+.flow-mini .fm-t{font-size:13.5px;line-height:1.75;color:#4a525a}
+.works-soon{display:grid;gap:14px;justify-items:start;padding:26px 28px;border:1.5px dashed #c3ccd5;border-radius:14px;background:#fff}
+.works-soon p{font-size:15px;line-height:1.9}
+.price-box{display:grid;gap:16px;padding:clamp(20px,3vw,32px);border:1.5px solid var(--ink);border-radius:16px;background:#fff}
+.price-box-sm{margin-top:18px;border-width:1px}
+.price-k{font-size:14px;font-weight:700;color:#4a525a}
+.price-v{margin-top:4px;font:900 clamp(30px,4vw,44px)/1.2 var(--en),sans-serif;color:var(--ink)}
+.price-v small{font-size:15px;font-weight:700;margin-left:6px;color:#4a525a}
+.price-note{font-size:14px;font-weight:700}
+.start-btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn-line{background:#06c755;color:#fff}
+.mb-team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,32px);margin-top:24px}
+@media (max-width:1100px){.issues,.flow-mini.fm4{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-mini.fm4 li:nth-child(2)::after{display:none}.mb-team{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mb-team .mb-card{grid-template-columns:minmax(0,1fr);align-content:start}.mb-team .mb-card .mb-ph{max-width:220px}
+@media (max-width:640px){.issues,.flow-mini.fm4,.mb-team{grid-template-columns:minmax(0,1fr)}.flow-mini.fm4 li::after{display:none}}

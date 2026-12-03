@@ -1059,7 +1059,7 @@ SIM_BODY = """  <section class="panel block"><p class="crumb" style="margin:0 0 
     <div class="sm-f"><label for="b-sal">採用する人の年収</label><div class="in"><input id="b-sal" type="number" inputmode="decimal" min="0" value="600"><span class="u">万円</span></div></div>
     <div class="sm-f"><label for="b-ins">社会保険料（会社負担）</label><div class="in"><input id="b-ins" type="number" inputmode="decimal" min="0" max="100" value="15"><span class="u">%</span></div><p class="h">年収に対する割合の目安</p></div>
     <div class="sm-f"><label for="b-fee">採用費（人材紹介の手数料など）</label><div class="in"><input id="b-fee" type="number" inputmode="decimal" min="0" max="100" value="35"><span class="u">%</span></div><p class="h">年収に対する割合。自社で採用するなら0</p></div>
-    <div class="sm-f"><label for="b-cmo">外部CMOの月額</label><div class="in"><input id="b-cmo" type="number" inputmode="decimal" min="0" value="30"><span class="u">万円/月</span></div><p class="h">MICHINARIの外部CMOは月30万円〜</p></div>
+    <div class="sm-f"><label for="b-cmo">外部CMOの月額</label><div class="in"><input id="b-cmo" type="number" inputmode="decimal" min="0" value="25"><span class="u">万円/月</span></div><p class="h">MICHINARIの外部CMOは月25万円〜（税別）</p></div>
    </div>
    <div class="sm-out" aria-live="polite">
     <div class="sm-kpis">
