@@ -537,6 +537,8 @@ def sitemap(items_ja, items_en):
         add('/shindan/', '/shindan/', None, upd)
     if SIM:
         add('/simulator/', '/simulator/', None, upd)
+    if SVC and SVC_DATA.get('publish', True):
+        add('/service/cmo/', '/service/cmo/', None, SVC_DATA.get('updated', upd))
     if COLUMNS:
         add('/column/', '/column/', None, max(c.get('updated') or c['date'] for c in COLUMNS))
         for c in COLUMNS:
@@ -564,6 +566,8 @@ SHINDAN_DATA = json.loads((ROOT / 'content/shindan.json').read_text(encoding='ut
 SHINDAN = bool(SHINDAN_DATA) and (SHINDAN_DATA.get('publish', True) or PREVIEW)
 SIM_DATA = json.loads((ROOT / 'content/simulator.json').read_text(encoding='utf-8')) if (ROOT / 'content/simulator.json').exists() else None
 SIM = bool(SIM_DATA) and (SIM_DATA.get('publish', True) or PREVIEW)
+SVC_DATA = json.loads((ROOT / 'content/service-cmo.json').read_text(encoding='utf-8')) if (ROOT / 'content/service-cmo.json').exists() else None
+SVC = bool(SVC_DATA) and (SVC_DATA.get('publish', True) or PREVIEW)
 COL_CSS = """<style>
 /* コラム記事 */
 .article .hero-img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;display:block}
@@ -1146,6 +1150,34 @@ def build_simulator():
                                        O + '/images/ogp.jpg', noindex=not d.get('publish', True)).replace('</head>', SIM_CSS + '\n</head>', 1))
 
 
+# ---------- サービスページ（外部CMO） ----------
+def build_service():
+    if not SVC:
+        return
+    d = SVC_DATA; path = '/service/cmo/'
+    body = finish_body(d, (ROOT / d['body']).read_text(encoding='utf-8')).replace('\n' + AUTHOR_HTML, '')  # サービスページには「この記事を書いた人」を出さない
+    art = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <span>外部CMO</span></p>
+  <article class="article">
+<p class="role-n" style="margin-top:4px">SERVICE</p>
+<h1>{h1}</h1>
+<div class="body">
+{body}
+</div>
+<div class="article-foot"><a class="back" href="/column/">コラム一覧</a><a class="back" href="/">TOPへ戻る</a></div>
+  </article></section>""".format(h1=e(d['h1']), body=body)
+    objs = [{"@type": "Service", "@id": O + path + '#service', "name": "外部CMO（社外マーケティング責任者）", "serviceType": "外部CMO・CMO代行",
+             "description": d['description'], "url": O + path, "provider": {"@id": ORG_ID}, "inLanguage": "ja",
+             "areaServed": [{"@type": "Country", "name": "日本"}],
+             "offers": {"@type": "Offer", "priceCurrency": "JPY",
+                        "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 300000, "priceCurrency": "JPY", "unitText": "月額"}}},
+            crumbs([('TOP', '/'), ('外部CMO', path)])]
+    faq = faq_from(body)
+    if faq:
+        objs.append({"@type": "FAQPage", "@id": O + path + '#faq', "mainEntity": faq})
+    write('service/cmo/index.html', page('ja', d['title'] + '｜MICHINARI（ミチナリ）', d['description'], path, path, None, art, objs,
+                                         O + '/images/ogp.jpg', noindex=not d.get('publish', True)).replace('</head>', COL_CSS + '\n</head>', 1))
+
+
 if __name__ == '__main__':
     ja = build_news('ja'); en = build_news('en')
     build_about('ja'); build_about('en'); build_privacy()
@@ -1153,5 +1185,6 @@ if __name__ == '__main__':
     build_columns()
     build_shindan()
     build_simulator()
+    build_service()
     sitemap(ja, en)
     print('built: %d ja news, %d en news' % (len(ja), len(en)))
