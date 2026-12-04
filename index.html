@@ -932,6 +932,7 @@ html,body{background:var(--page)}
 .tm-catch{margin-top:12px;font-weight:900;font-size:15.5px;line-height:1.6;color:#151b1e;padding-left:12px;border-left:3px solid var(--red)}
 .tm-text{margin-top:10px;font-size:14px;line-height:1.9;color:#30373c}
 .tm-partners{display:grid;gap:12px;align-content:center}
+.tm.tm-solo{grid-template-columns:minmax(0,1fr);max-width:880px}
 .tm-partners li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center;background:#f4f5f6;border-radius:12px;padding:12px}
 .tm-partners img{width:76px;height:76px;border-radius:8px;object-fit:cover}
 .tm-partners span{display:block;font-size:12px;font-weight:700;color:#5b646b;line-height:1.6}
@@ -1607,7 +1608,7 @@ html,body{background:var(--page)}
   <section class="panel" aria-labelledby="t-team">
     <div class="sec-head"><h2 id="t-team">支援体制<small>Team</small></h2><p class="sec-desc">代表の河本が全体の進行を担い、各分野の専門メンバーとチームで支援します。</p></div>
     <div class="sec-body">
-      <div class="tm">
+      <div class="tm tm-solo">
         <div class="tm-lead">
           <div class="tm-ph"><img src="images/member-kawamoto.webp" width="600" height="600" alt="セミナーで登壇する代表の河本修司" loading="lazy"></div>
           <div class="tm-body">
@@ -1617,10 +1618,6 @@ html,body{background:var(--page)}
             <p class="tm-text">社外のマーケティング責任者として、戦略から実行、社内への定着まで伴走します。</p>
           </div>
         </div>
-        <ul class="tm-partners">
-          <li><img src="images/member-danno.webp" width="480" height="480" alt="チームメンバーの團野凌" loading="lazy"><div><span>チーム／プロジェクトマネージャー（I-Nexus 所属）</span><b>團野 凌</b></div></li>
-          <li><img src="images/member-kurata.webp" width="600" height="600" alt="チームメンバーの倉田正純" loading="lazy"><div><span>チーム／AI活用（AX）コンサルタント</span><b>倉田 正純</b></div></li>
-        </ul>
       </div>
       <div class="btn-row tm-links"><a class="more" href="#members">メンバー紹介を見る</a><a class="more" href="#message">代表ご挨拶を読む</a></div>
     </div>
