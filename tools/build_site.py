@@ -687,20 +687,19 @@ AUTHOR_HTML = """<aside class="author" aria-label="この記事を書いた人">
 <div>
 <p class="author-role">この記事を書いた人</p>
 <p class="author-name">河本修司（Shuji Kawamoto）｜MICHINARI（ミチナリ）代表</p>
-<p class="author-bio">理学療法士として病院に勤めたあと、未経験からWebマーケティングの道へ。広告会社ではアプリの広告運用を担当し、月最大950万円の予算を運用しました。現在は中小企業の外部マーケティング責任者として、戦略づくりから広告・ホームページ・LINEの運用、社内で回せる体制づくりまでを支援しています。</p>
+<p class="author-bio">理学療法士として病院に勤めたあと、未経験からWebマーケティングの道へ。広告会社ではアプリの広告運用を担当し、月最大950万円の予算を運用したほか、新人研修も担当しました。現在は中小企業の外部マーケティング責任者として、戦略づくりから広告・ホームページ・LINEの運用、社内で回せる体制づくりまでを支援しています。</p>
 </div>
 </aside>"""
 
 CTA_HTML = """<div class="col-cta">
 <p class="col-cta-t">{t}</p>
-<p>無料相談（30分・オンライン）では、次の3つをお伝えします。</p>
+<p>{s}（30分・オンライン）で今の状況を伺い、後日、次の2つを1枚にまとめてお送りします。ここまでは無料です。</p>
 <ul class="cta-list">
-<li>今の集客で、どこが止まっているか</li>
-<li>売上の目標に向けて、何から始めるとよいか</li>
-<li>外部に任せる場合の範囲と、おおよその費用</li>
+<li>今いちばんの課題は何か</li>
+<li>何から、どの順番で手をつけるとよいか</li>
 </ul>
-<p>戦略づくりから実行、内製化まで一気通貫でお引き受けしています。社内に体制がなく、まるごと任せたい場合もご相談ください。無理な営業はしません。</p>
-<div class="col-cta-btns"><a class="btn btn-red" href="/#contact">無料相談を申し込む</a><a class="btn btn-ghost" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで気軽に相談する</a></div>
+<p>その先のご依頼は、内容を見てからで大丈夫です。MICHINARIは、Web支援・新規事業支援・内製化支援・AIによる業務効率化と、社内にマーケティングの責任者がいない会社向けの外部CMOで、戦略から実行、社内への引き継ぎまで一気通貫でご支援します。無理な営業はしません。</p>
+<div class="col-cta-btns"><a class="btn btn-red" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで申し込む</a><a class="btn btn-ghost" href="/#contact">メールフォームで申し込む</a></div>
 </div>"""
 
 
@@ -725,7 +724,7 @@ def finish_body(c, body):
     if 'class="author"' not in body:
         body += '\n' + AUTHOR_HTML
     if 'class="col-cta"' not in body:
-        body += '\n' + CTA_HTML.format(t=e(c.get('cta_title', 'まずは30分、自社の集客について話してみませんか')))
+        body += '\n' + CTA_HTML.format(t=e(c.get('cta_title', 'まずは30分、自社の状況を話してみませんか')), s=e(c.get('shindan', '無料診断・相談')))
     return body
 
 
@@ -1059,7 +1058,7 @@ SIM_BODY = """  <section class="panel block"><p class="crumb" style="margin:0 0 
     <div class="sm-f"><label for="b-sal">採用する人の年収</label><div class="in"><input id="b-sal" type="number" inputmode="decimal" min="0" value="600"><span class="u">万円</span></div></div>
     <div class="sm-f"><label for="b-ins">社会保険料（会社負担）</label><div class="in"><input id="b-ins" type="number" inputmode="decimal" min="0" max="100" value="15"><span class="u">%</span></div><p class="h">年収に対する割合の目安</p></div>
     <div class="sm-f"><label for="b-fee">採用費（人材紹介の手数料など）</label><div class="in"><input id="b-fee" type="number" inputmode="decimal" min="0" max="100" value="35"><span class="u">%</span></div><p class="h">年収に対する割合。自社で採用するなら0</p></div>
-    <div class="sm-f"><label for="b-cmo">外部CMOの月額</label><div class="in"><input id="b-cmo" type="number" inputmode="decimal" min="0" value="30"><span class="u">万円/月</span></div><p class="h">MICHINARIの外部CMOは月30万円〜</p></div>
+    <div class="sm-f"><label for="b-cmo">外部CMOの月額</label><div class="in"><input id="b-cmo" type="number" inputmode="decimal" min="0" value="30"><span class="u">万円/月</span></div><p class="h">相場は月10万円台〜50万円以上。初期値は相場の中ほどの例</p></div>
    </div>
    <div class="sm-out" aria-live="polite">
     <div class="sm-kpis">
@@ -1168,8 +1167,7 @@ def build_service():
     objs = [{"@type": "Service", "@id": O + path + '#service', "name": "外部CMO（社外マーケティング責任者）", "serviceType": "外部CMO・CMO代行",
              "description": d['description'], "url": O + path, "provider": {"@id": ORG_ID}, "inLanguage": "ja",
              "areaServed": [{"@type": "Country", "name": "日本"}],
-             "offers": {"@type": "Offer", "priceCurrency": "JPY",
-                        "priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": 300000, "priceCurrency": "JPY", "unitText": "月額"}}},
+             },
             crumbs([('TOP', '/'), ('外部CMO', path)])]
     faq = faq_from(body)
     if faq:
