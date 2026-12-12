@@ -68,12 +68,12 @@
     "shindan": "無料のWeb集客診断"
   },
   {
-    "updated": "2026-12-24",
+    "updated": "2026-12-12",
     "body": "content/columns/first-3-months.html",
     "slug": "first-3-months",
-    "date": "2026-12-24",
+    "date": "2026-12-12",
     "cat": "外部CMO",
-    "publish": false,
+    "publish": true,
     "title": "マーケティングの担当がいない中小企業が、最初の3か月でやること",
     "description": "マーケティングの担当がいない中小企業が最初の3か月でやるべきことは「目標を数字にする」「今を計る」「ひとつに絞って試す」の3つです。1か月ごとにやることと、手元に残るもの、誰が進めるかの決め方をまとめました。",
     "keywords": [
@@ -93,10 +93,10 @@
   },
   {
     "slug": "inhouse-marketing",
-    "date": "2027-02-04",
-    "updated": "2027-02-04",
+    "date": "2026-12-12",
+    "updated": "2026-12-12",
     "cat": "内製化支援",
-    "publish": false,
+    "publish": true,
     "title": "マーケティング担当を社内で育てる6か月の進め方｜外注との分け方と内製化のロードマップ",
     "description": "マーケティングの内製化は、判断と大事な作業を社内に残し、手間のかかる作業を外に任せる状態をつくることです。社内に残す仕事と任せる仕事の分け方、担当者1人を育てる6か月のロードマップをまとめました。",
     "keywords": [
@@ -117,10 +117,10 @@
   },
   {
     "slug": "agency-not-working",
-    "date": "2027-01-21",
-    "updated": "2027-01-21",
+    "date": "2026-12-12",
+    "updated": "2026-12-12",
     "cat": "外部CMO",
-    "publish": false,
+    "publish": true,
     "title": "広告代理店に任せきりの会社が確かめたい5つの数字｜売上が伸びないときの見直し方",
     "description": "広告代理店に任せているのに売上が伸びないときは、代理店を変える前に「受注数」「問い合わせ率」「商談になった割合」「受注1件の費用」「前月から変えたこと」の5つの数字を確かめましょう。見方と、どこで止まっているかの見分け方をまとめました。",
     "keywords": [
@@ -253,5 +253,101 @@
     ],
     "cta_title": "LINEも含めた集客の流れを、30分の無料診断・相談で一緒に設計しませんか",
     "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "hp-no-inquiry",
+    "date": "2026-12-12",
+    "updated": "2026-12-12",
+    "cat": "Web支援",
+    "publish": true,
+    "title": "ホームページから問い合わせが来ない理由と直す順番｜7つの原因とチェック方法",
+    "description": "ホームページから問い合わせが来ない原因は「見られていない」「伝わっていない」「問い合わせしにくい」の3つの段階に分かれます。よくある7つの原因と、GA4・Search Consoleで確かめる方法、直す順番をまとめました。",
+    "keywords": [
+      "ホームページ 問い合わせ 来ない",
+      "ホームページ 問い合わせ 増やす",
+      "HP 改善 問い合わせ"
+    ],
+    "image": "images/v2-subsidy.webp",
+    "image_alt": "画面のグラフを見ながら話すイメージ",
+    "body": "content/columns/hp-no-inquiry.html",
+    "related": [
+      "btob-shodan",
+      "seo-to-ai-search"
+    ],
+    "cta_title": "自社のホームページ、どこで止まっている？30分で一緒に確かめましょう",
+    "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "ai-gyomu",
+    "cat": "AI業務効率化",
+    "publish": true,
+    "title": "中小企業がAIで減らせる業務｜資料作成・議事録・問い合わせ対応・顧客管理から始める",
+    "description": "中小企業がAIで最初に減らしやすいのは、資料作成、議事録、問い合わせへの返信、顧客情報の整理の4つです。それぞれの減らし方と、始める前に決めておく3つのこと、浮いた時間の使い方をまとめました。",
+    "keywords": [
+      "中小企業 AI 業務効率化",
+      "議事録 AI 自動化",
+      "AI 資料作成",
+      "AI 問い合わせ対応",
+      "顧客管理 AI"
+    ],
+    "image": "images/v2-dx.webp",
+    "image_alt": "AIを使って作業するイメージ",
+    "body": "content/columns/ai-gyomu.html",
+    "related": [
+      "inhouse-marketing",
+      "first-3-months"
+    ],
+    "cta_title": "自社で減らせる業務はどれ？30分で一緒に洗い出しませんか",
+    "shindan": "無料の業務の棚卸し診断",
+    "date": "2026-12-12",
+    "updated": "2026-12-12"
+  },
+  {
+    "slug": "new-service",
+    "cat": "新規事業支援",
+    "publish": true,
+    "title": "今の事業に一本足す｜Web・AIで新しいサービスをつくる5つの手順",
+    "description": "今の事業に新しいサービスを足すときは、今のお客さま・強み・実績を棚卸しし、Web・AIと組み合わせて案を出すのが近道です。案の出し方から、LP1枚と少額の広告で小さく試し、続けるか決めるまでの5つの手順をまとめました。",
+    "keywords": [
+      "既存事業 新サービス 作り方",
+      "新規事業 中小企業 進め方",
+      "新サービス 立ち上げ 手順",
+      "研修 オンライン化"
+    ],
+    "image": "images/v2-promo.webp",
+    "image_alt": "新しいサービスを考える打ち合わせのイメージ",
+    "body": "content/columns/new-service.html",
+    "related": [
+      "ai-gyomu",
+      "first-3-months"
+    ],
+    "cta_title": "自社の強みから、どんなサービスがつくれる？30分で一緒に考えませんか",
+    "shindan": "無料の新サービス発掘診断",
+    "date": "2026-12-12",
+    "updated": "2026-12-12"
+  },
+  {
+    "slug": "before-hiring-marketer",
+    "date": "2026-12-12",
+    "updated": "2026-12-12",
+    "cat": "外部CMO",
+    "publish": true,
+    "title": "マーケティングの担当がいない会社が、採用か外注かを決める前に確かめたい5つのこと",
+    "description": "マーケティングの担当がいない会社が人を採用する前に、「何を任せたいか」「判断の材料が社内にあるか」「採用以外の方法と比べたか」などを確かめておくと、採用の失敗を減らせます。5つの確認ポイントと、採用か外注かの判断の目安をまとめました。",
+    "keywords": [
+      "マーケティング 担当 いない",
+      "マーケティング 採用 外注",
+      "マーケティング担当 採用",
+      "マーケティング 外注 判断"
+    ],
+    "image": "images/head-services.webp",
+    "image_alt": "会議をするチームのイメージ",
+    "body": "content/columns/before-hiring-marketer.html",
+    "related": [
+      "external-cmo",
+      "inhouse-marketing"
+    ],
+    "cta_title": "採用か外注か、30分の無料診断・相談で一緒に整理しませんか",
+    "shindan": "無料の社内マーケ体制チェック"
   }
 ]
