@@ -699,7 +699,7 @@ CTA_HTML = """<div class="col-cta">
 <li>何から、どの順番で手をつけるとよいか</li>
 </ul>
 <p>その先のご依頼は、内容を見てからで大丈夫です。MICHINARIは、Web支援・新規事業支援・内製化支援・AIによる業務効率化と、社内にマーケティングの責任者がいない会社向けの外部CMOで、戦略から実行、社内への引き継ぎまで一気通貫でご支援します。無理な営業はしません。</p>
-<div class="col-cta-btns"><a class="btn btn-red" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで申し込む</a><a class="btn btn-ghost" href="/#contact">メールフォームで申し込む</a></div>
+<div class="col-cta-btns"><a class="btn btn-red" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで申し込む</a><a class="btn btn-ghost" href="/#contact">お問い合わせフォームで申し込む</a></div>
 </div>"""
 
 
