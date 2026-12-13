@@ -792,7 +792,7 @@ def build_columns():
         art = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <a href="{lp}">コラム</a> / <span>{title}</span></p>
   <article class="article">
 <img class="hero-img" src="/{img}" width="1200" height="630" alt="{alt}">
-<div class="article-meta" style="margin-top:16px"><time datetime="{d}">{dj}</time>{upd}<span class="cat">{cat}</span><span>河本修司</span></div>
+<div class="article-meta" style="margin-top:16px"><time datetime="{d}">{dj}</time>{upd}<span class="cat">{cat}</span></div>
 <h1>{title}</h1>
 <div class="body">
 {body}
