@@ -1,0 +1,53 @@
+# サイトポータルから content/ が更新されたら、tools/build_site.py でページを作り直して main に戻す。
+# main への push で GitHub Pages が公開し直す。
+name: ポータルの更新をHPに反映
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/news.json"
+      - "content/site.json"
+      - "images/uploads/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portal-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: ページを作る
+        run: python3 tools/build_site.py
+      - name: content/news.json から消えたお知らせのページを外す
+        run: |
+          python3 - <<'PY'
+          import json, re, shutil
+          from pathlib import Path
+          slugs = {n["slug"] for n in json.load(open("content/news.json", encoding="utf-8"))}
+          for base in (Path("news"), Path("en/news")):
+              if not base.is_dir():
+                  continue
+              for d in base.iterdir():
+                  if d.is_dir() and re.match(r"^\d{4}-\d{2}-\d{2}-", d.name) and d.name not in slugs:
+                      print("remove", d)
+                      shutil.rmtree(d)
+          PY
+      - name: 作ったページを main に戻す
+        run: |
+          git config user.name "MICHINARI Portal"
+          git config user.email "portal@michinari-inc.jp"
+          git add -A
+          if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
+          git commit -m "build: ポータルの更新をHPに反映"
+          git push
