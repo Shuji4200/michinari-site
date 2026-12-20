@@ -368,7 +368,7 @@ def build_about(lang):
     path = home + 'about/'
     if lang == 'ja':
         rows = [('屋号', 'MICHINARI（ミチナリ）'), ('代表者', '河本修司（Shuji Kawamoto）'),
-                ('事業内容', '<ul><li>CMO代行（外部CMO・社外マーケティング責任者）</li><li>ブランディング</li><li>Web集客（広告・ホームページ・SNS・LINEの運用）</li><li>GA4の設定・アクセス解析</li><li>Webマーケティング研修（担当者育成・内製化）</li></ul>'),
+                ('事業内容', '<ul><li>マーケティング支援・内製化支援（担当者の育成を含む）</li><li>Web集客支援（ホームページ・広告・LINEの制作と運用）</li><li>AIによる業務改善</li><li>新規事業支援</li></ul>'),
                 ('所在地', e(org['address_ja']) if org.get('address_ja') else todo('【所在地：公開する範囲を記入】')),
                 ('対応地域', '東京・広島・福岡を中心に、全国に対応（打ち合わせはオンラインでも行います）'),
                 ('開業', fmt_date_ja(org['foundingDate']) if org.get('foundingDate') else todo('【開業年月を記入】')),
@@ -685,12 +685,12 @@ AUTHOR_HTML = """<aside class="author" aria-label="この記事を書いた人">
 
 CTA_HTML = """<div class="col-cta">
 <p class="col-cta-t">{t}</p>
-<p>{s}（30分・オンライン）で今の状況を伺い、後日、次の2つを1枚にまとめてお送りします。ここまでは無料です。</p>
+<p>{s}（オンライン）で今の状況を伺い、後日、次の2つを1枚にまとめてお送りします。ここまでは無料です。</p>
 <ul class="cta-list">
 <li>今いちばんの課題は何か</li>
 <li>何から、どの順番で手をつけるとよいか</li>
 </ul>
-<p>その先のご依頼は、内容を見てからで大丈夫です。MICHINARIは、Web支援・新規事業支援・内製化支援・AIによる業務効率化と、社内にマーケティングの責任者がいない会社向けの外部CMOで、戦略から実行、社内への引き継ぎまで一気通貫でご支援します。無理な営業はしません。</p>
+<p>その先のご依頼は、内容を見てからで大丈夫です。MICHINARIは、マーケティング支援・内製化支援、Web集客支援、AIによる業務改善、新規事業支援で、戦略から実行、社内への引き継ぎまで一気通貫でご支援します。無理な営業はしません。</p>
 <div class="col-cta-btns"><a class="btn btn-red" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで申し込む</a><a class="btn btn-ghost" href="/#contact">お問い合わせフォームで申し込む</a></div>
 </div>"""
 
@@ -716,7 +716,7 @@ def finish_body(c, body):
     if 'class="author"' not in body:
         body += '\n' + AUTHOR_HTML
     if 'class="col-cta"' not in body:
-        body += '\n' + CTA_HTML.format(t=e(c.get('cta_title', 'まずは30分、自社の状況を話してみませんか')), s=e(c.get('shindan', '無料診断・相談')))
+        body += '\n' + CTA_HTML.format(t=e(c.get('cta_title', 'まずは、自社の状況を話してみませんか')), s=e(c.get('shindan', '無料診断・相談')))
     return body
 
 
@@ -807,7 +807,7 @@ def build_columns():
                      % (path, c['image'], c['date'], jd(c['date']), e(c['cat']), e(c['title']), e(c['description'])))
     body = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <span>コラム</span></p>
   <h1 style="font-size:clamp(24px,3vw,32px);font-weight:900">コラム</h1>
-  <p style="margin-top:10px">中小企業のWebマーケティング、外部CMO、内製化、AI活用について、支援の現場で見てきたことをまとめています。</p>
+  <p style="margin-top:10px">中小企業のWebマーケティング、マーケティング支援・内製化、AI活用について、支援の現場で見てきたことをまとめています。</p>
   <ul class="col-list" style="margin-top:24px">
 {cards}
   </ul></section>""".format(cards='\n'.join(cards))
@@ -816,7 +816,7 @@ def build_columns():
              "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": O + col_url(c)} for i, c in enumerate(COLUMNS)]}},
             crumbs([('TOP', '/'), ('コラム', lp)])]
     write('column/index.html', page('ja', 'コラム｜MICHINARI（ミチナリ）',
-          'MICHINARI（ミチナリ）代表・河本修司のコラム。中小企業のWebマーケティング、外部CMO、内製化、AI活用について、支援の現場から解説します。',
+          'MICHINARI（ミチナリ）代表・河本修司のコラム。中小企業のWebマーケティング、マーケティング支援・内製化、AI活用について、支援の現場から解説します。',
           lp, lp, None, body, objs, O + '/images/ogp.jpg').replace('</head>', COL_CSS + '\n</head>', 1))
     return COLUMNS
 
@@ -906,7 +906,7 @@ go.addEventListener('click',function(){
   var r=document.getElementById('sd-result');
   r.innerHTML='<div class="sd-res"><p class="eb">RESULT</p><div class="score"><b>'+pct+'</b><span>点 / 100点</span></div><p class="lv">'+lv[0]+'</p><p class="lvd">'+lv[1]+'</p>'+
    '<div class="sd-cats">'+bars+'</div><div class="sd-adv">'+adv+'</div>'+
-   '<div class="sd-cta"><p class="t">この結果をもとに、30分で次の一手を一緒に整理しませんか</p><p>無料相談（オンライン）では、次の3つをお伝えします。</p><ul><li>診断結果の見方と、自社で止まっているところ</li><li>売上の目標に向けて、何から始めるとよいか</li><li>外部に任せる場合の範囲と、おおよその費用</li></ul><p>社内にマーケティングの体制がなく、まるごと任せたい場合もご相談ください。</p>'+
+   '<div class="sd-cta"><p class="t">この結果をもとに、無料相談で次の一手を一緒に整理しませんか</p><p>無料相談（オンライン）では、次の3つをお伝えします。</p><ul><li>診断結果の見方と、自社で止まっているところ</li><li>売上の目標に向けて、何から始めるとよいか</li><li>外部に任せる場合の範囲と、おおよその費用</li></ul><p>社内にマーケティングの体制がなく、まるごと任せたい場合もご相談ください。</p>'+
    '<div class="btns"><a class="btn btn-red" href="/#contact">無料相談を申し込む</a><a class="btn btn-ghost" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINEで結果を相談する</a></div></div>'+
    '<div class="sd-retry"><button type="button" id="sd-again">もう一度診断する</button></div></div>';
   r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'});
@@ -921,7 +921,7 @@ SHINDAN_Q = ('<div class="sd-q" data-i="{i}" data-cat="{cat}"><p><span class="no
              '<button type="button" data-v="1" aria-pressed="false">一部できている</button><button type="button" data-v="0" aria-pressed="false">いいえ</button></div></div>')
 
 SHINDAN_FAQ = [("診断に料金はかかりますか？", "かかりません。登録も不要で、結果はその場で表示されます。回答内容が送信・保存されることもありません。"),
-               ("診断の結果をもとに相談できますか？", "はい。無料相談（30分・オンライン）で、結果の見方と、自社の場合に何から始めるとよいかをお伝えします。"),
+               ("診断の結果をもとに相談できますか？", "はい。無料相談（オンライン）で、結果の見方と、自社の場合に何から始めるとよいかをお伝えします。"),
                ("どんな会社向けの診断ですか？", "主に年商数億〜数十億円の中小企業で、Web集客やマーケティングの体制に課題を感じている会社を想定しています。")]
 
 
