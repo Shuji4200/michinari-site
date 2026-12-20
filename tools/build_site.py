@@ -97,7 +97,20 @@ def hreflang(ja, en):
 
 # ---------- index.html からの共通部品 ----------
 def read_top(lang):
-    return (ROOT / ('index.html' if lang == 'ja' else 'en/index.html')).read_text(encoding='utf-8')
+    # 日本語のトップは tools/build_v5.py で作る新デザイン。コラム等のヘッダー・フッター・CSSは旧トップ（tools/legacy_top.html）から取る
+    return (ROOT / ('tools/legacy_top.html' if lang == 'ja' else 'en/index.html')).read_text(encoding='utf-8')
+
+
+# 旧トップ（1ページ型）の #リンク → 新しいページ（tools/build_v5.py の OLD_HASH と同じ）
+OLD_HASH = {"services": "/service/", "service-cmo": "/service/marketing/", "service-web": "/service/homepage/",
+            "service-dx": "/service/ai/", "service-newbiz": "/service/newbiz/", "about": "/company/",
+            "members": "/company/", "message": "/company/greeting/", "philosophy": "/company/vision/",
+            "flow": "/service/", "contact": "/contact/"}
+
+
+def relink_ja(s):
+    s = re.sub(r'href="/#top"', 'href="/"', s)
+    return re.sub(r'href="/#([a-z-]+)"', lambda m: 'href="%s"' % OLD_HASH.get(m.group(1), '/#' + m.group(1)), s)
 
 
 def extract(lang):
@@ -166,7 +179,7 @@ def page(lang, title, desc, path, ja_url, en_url, body, ld_objs, og_image, og_ty
     meta_pub = ''
     if published:
         meta_pub = '\n<meta property="article:published_time" content="%s">' % iso(published)
-    return """<!doctype html>
+    out = """<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
@@ -216,6 +229,9 @@ def page(lang, title, desc, path, ja_url, en_url, body, ld_objs, og_image, og_ty
            og_type=og_type, og_image=og_image, locale='ja_JP' if lang == 'ja' else 'en_US', meta_pub=meta_pub,
            css=css, extra=EXTRA_CSS, ld=ld(ld_objs), header=header, body=body, footer=footer, script=SCRIPT,
            robots='\n<meta name="robots" content="noindex">' if noindex else '')
+    if lang == 'ja':
+        out = relink_ja(out)
+    return out
 
 
 # ---------- お知らせ ----------
@@ -533,6 +549,13 @@ def sitemap(items_ja, items_en):
         if en_ok: add(news_url(n, 'en'), news_url(n, 'ja'), news_url(n, 'en'), d)
     add('/about/', '/about/', '/en/about/', upd); add('/en/about/', '/about/', '/en/about/', upd)
     add('/privacy/', '/privacy/', None, upd)
+    # tools/build_v5.py で作るページ（サービス・会社情報・資料・お問い合わせ）
+    v5 = ['/service/'] + ['/service/%s/' % p.parent.name for p in sorted((ROOT / 'service').glob('*/index.html'))] + \
+         ['/company/'] + ['/company/%s/' % p.parent.name for p in sorted((ROOT / 'company').glob('*/index.html'))] + \
+         ['/document/', '/contact/']
+    for u in v5:
+        if (ROOT / u.strip('/') / 'index.html').exists():
+            add(u, u, None, upd)
     if SHINDAN:
         add('/shindan/', '/shindan/', None, upd)
     if COLUMNS:
