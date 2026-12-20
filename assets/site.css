@@ -1377,3 +1377,14 @@ html,body{background:var(--page)}
 .nthumb.is-colimg img{object-fit:contain}
 .nthumb.is-colimg em{position:absolute;right:6px;bottom:4px;font:700 11px var(--en);color:#fff;font-style:normal}
 .nc-col .nc-img{display:block;width:100%;height:auto;aspect-ratio:1734/907;object-fit:cover;border-radius:8px;margin-bottom:14px}
+/* ===== お悩み3つ・サービス3つ ===== */
+.pains3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:24px clamp(20px,4vw,48px) clamp(28px,4vw,44px)}
+.p3{display:flex;flex-direction:column;gap:8px;background:#f4f5f6;border-radius:12px;padding:22px;text-decoration:none;color:#30373c}
+.p3 b{font-size:17px;line-height:1.6;color:#151b1e}
+.p3 p{font-size:14px;line-height:1.8}
+.p3 span{margin-top:auto;padding-top:6px;font-size:13.5px;font-weight:700;color:var(--red-ink)}
+.p3 span::before{content:"→ "}
+.p3:hover b{color:var(--red-ink)}
+.two-ways.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.two-ways.three{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.pains3{grid-template-columns:minmax(0,1fr)}}
