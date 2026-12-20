@@ -1,0 +1,557 @@
+# MICHINARI HP（2026-12 リニューアル）：トップ・サービス・会社情報・お役立ち資料・お問い合わせを書き出す
+# 使い方：リポジトリのルートで  python3 tools/build_v5.py && python3 tools/build_site.py
+# 文章・料金はこのファイル、トップの中身は tools/v5/top_main.html、見た目は assets/v5/ で直す。
+# コラム・お知らせ・事業者情報・プライバシーは今まで通り tools/build_site.py（ヘッダー等は tools/legacy_top.html から）
+import os, re, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+LINE = "https://lin.ee/5DKzvf8P"
+FORM_ACTION = "https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889"
+
+def yen(n):  # 税抜 -> "150,000" と税込
+    return f"{n:,}", f"{round(n*1.1):,}"
+
+# ---------------- サービス一覧（ナビ・フッターにも使う） ----------------
+SERVICES = [
+  # (slug, 名前, 英字, グループ, 一言, 画像, 「〜から」表示)
+  ("marketing",     "マーケティング支援", "MARKETING",     "考える・任せる", "社外のマーケティング責任者として、計画から実行・育成まで", "v2-cmo.webp",     "月5万円〜"),
+  ("homepage",      "ホームページ制作",   "WEBSITE",       "つくる",       "問い合わせにつながる「型」で、企画から公開まで",             "v2-web.webp",     "75万円〜"),
+  ("web-operation", "ホームページ運用",   "OPERATION",     "育てる",       "数字を見て直し続け、問い合わせを増やす",                       "v2-subsidy.webp", "月2万円〜"),
+  ("ads",           "Web広告",            "ADVERTISING",   "集める",       "Google・Yahoo!・Instagramなど。最低出稿額・契約期間なし",       "biz-promo.webp",  "広告費の20%〜"),
+  ("line",          "公式LINE運用",       "LINE",          "つなぐ",       "友だち集めから配信・分析まで、売上につながるLINEに",           "biz-web.webp",    "月1万円〜"),
+  ("ai",            "AIによる業務改善",   "AI",            "減らす",       "資料・議事録・顧客管理の手間をAIで減らす",                     "v2-dx.webp",      "月10万円〜"),
+  ("newbiz",        "新規事業支援",       "NEW BUSINESS",  "ひろげる",     "お客さまへのヒアリングと小さなテストで、売れる形を確かめる",   "v2-promo.webp",   "お見積り"),
+]
+COMPANY = [
+  ("",           "会社案内",               "COMPANY"),
+  ("vision",     "ミッション・ビジョン・バリュー", "VISION"),
+  ("greeting",   "代表ご挨拶",             "MESSAGE"),
+  ("difference", "ほかの会社とのちがい",   "DIFFERENCE"),
+  ("method",     "MICHINARI流 逆算メソッド", "METHOD"),
+  ("target",     "私たちのお客さまは誰か", "OUR CLIENTS"),
+  ("price",      "適正価格でご提供できる理由", "PRICE"),
+  ("online",     "オンラインで進めるメリット", "ONLINE"),
+]
+
+TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
+
+def rel(depth):
+    return "/"  # 本番では絶対パス
+
+def header(d):
+    r = rel(d)
+    sv = "".join(f'<li><a href="{r}service/{s[0]}/index.html">{s[1]}</a></li>' for s in SERVICES)
+    co = "".join(f'<li><a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a></li>' for c in COMPANY)
+    sv_sm = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
+    co_sm = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
+    return f'''<header class="hd" id="hd">
+  <a class="hd__logo" href="{r}index.html" aria-label="MICHINARI トップ"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></a>
+  <nav class="gnav" aria-label="メインメニュー">
+    <ul>
+      <li class="has"><a href="{r}service/index.html">サービス</a><div class="dd"><ul><li><a href="{r}service/index.html">サービス一覧・料金</a></li>{sv}</ul></div></li>
+      <li class="has"><a href="{r}company/index.html">会社案内</a><div class="dd"><ul>{co}</ul></div></li>
+      <li><a href="https://michinari-inc.jp/column/">コラム</a></li>
+      <li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>
+      <li><a href="{r}document/index.html">お役立ち資料</a></li>
+    </ul>
+    <a class="pb pb--r" href="{r}contact/index.html">CONTACT<i></i></a>
+    <button class="burger" id="burger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="drawer" id="drawer">
+  <ul>
+    <li><a href="{r}index.html">ホーム<span class="en">HOME</span></a></li>
+  </ul>
+  <h5>SERVICE</h5><div class="sm"><a href="{r}service/index.html">サービス一覧・料金</a>{sv_sm}</div>
+  <h5>COMPANY</h5><div class="sm">{co_sm}</div>
+  <h5>CONTENTS</h5><div class="sm"><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a></div>
+  <a class="pb pb--r pb--ja" style="margin-top:24px" href="{r}contact/index.html">無料相談を申し込む<i></i></a>
+  <a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a>
+</div>'''
+
+def footer(d):
+    r = rel(d)
+    sv = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
+    co = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
+    return f'''<footer class="ft">
+  <div class="wrap ft__g">
+    <div>
+      <div class="ft__logo"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></div>
+      <p class="ft__addr">人、企業、社会と。ともに道を歩む。<br>MICHINARI（ミチナリ）｜東京都渋谷区<br>オンラインで全国対応</p>
+      <a class="pb" href="{r}contact/index.html">CONTACT<i></i></a>
+    </div>
+    <nav class="ft__nav" aria-label="フッターメニュー">
+      <div><h4>サービス<span class="en">SERVICE</span></h4><a href="{r}service/index.html">サービス一覧・料金</a>{sv}</div>
+      <div><h4>会社案内<span class="en">COMPANY</span></h4>{co}</div>
+      <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a></div>
+    </nav>
+  </div>
+  <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">事業者情報</a></span><span class="en">©2026 MICHINARI</span></div>
+</footer>
+<div class="fx" id="fx"><a class="l" href="{LINE}" target="_blank" rel="noopener">LINEで相談</a><a class="r" href="{r}contact/index.html">無料相談</a></div>'''
+
+def page(d, title, desc, body, top=False):
+    r = rel(d)
+    return f'''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/base.css">
+<link rel="stylesheet" href="{r}assets/sub.css">
+</head>
+<body>
+{header(d)}
+<main id="top">
+{body}
+</main>
+{footer(d)}
+<script src="{r}assets/main.js"></script>
+</body>
+</html>
+'''
+
+def ph_hero(d, crumbs, en, ja, catch="", lead="", btns=True):
+    r = rel(d)
+    cr = '<a href="' + r + 'index.html">TOP</a>' + "".join(f' / <a href="{u}">{t}</a>' if u else f' / {t}' for t, u in crumbs)
+    first, rest = en[0], en[1:]
+    b = f'<div class="ph-btns"><a class="pb pb--r pb--ja" href="{r}contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>' if btns else ""
+    return f'''<section class="ph-hero">
+  <div class="hero__line" aria-hidden="true"><svg id="sky1" viewBox="0 0 1400 360" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <div class="pl bob" style="right:6%;top:120px;width:clamp(80px,12vw,180px);height:clamp(80px,12vw,180px);--rot:-16deg" aria-hidden="true">{TRI}</div>
+  <div class="pl spin" style="right:22%;bottom:30px;width:clamp(40px,5vw,70px);height:clamp(40px,5vw,70px);--c:#a8271e" aria-hidden="true">{TRI}</div>
+  <div class="wrap">
+    <p class="crumb">{cr}</p>
+    <h1 class="hh"><b>{first}</b>{rest}<span class="hh-ja">{ja}</span></h1>
+    {f'<p class="ph-catch">{catch}</p>' if catch else ''}
+    {f'<p class="ph-lead">{lead}</p>' if lead else ''}
+    {b}
+  </div>
+</section>'''
+
+def sec(inner, cls="bg-w", en=None, ja=None, sub=None, white=False, id=""):
+    head = ""
+    if en:
+        head = f'<div class="sec-t rv"><h2 class="hh{" hh--w" if white else ""}"><b>{en[0]}</b>{en[1:]}<span class="hh-ja">{ja}</span></h2>{f"<p>{sub}</p>" if sub else ""}</div>'
+    return f'<section class="sec {cls}"{f" id={chr(34)}{id}{chr(34)}" if id else ""}><div class="wrap">{head}{inner}</div></section>'
+
+def worries(items, ans):
+    li = "".join(f'<li class="rv">{t}{f"<small>{s}</small>" if s else ""}</li>' for t, s in items)
+    return f'<ul class="wr">{li}</ul><p class="wr-ans rv">{ans}</p>'
+
+def feats(items, n=3):
+    out = []
+    for i, it in enumerate(items):
+        t, p = it[0], it[1]
+        ul = "".join(f"<li>{x}</li>" for x in (it[2] if len(it) > 2 else []))
+        out.append(f'<article class="rv d{i%3}"><span class="no">{i+1:02d}.</span><h3>{t}</h3><p>{p}</p>{f"<ul>{ul}</ul>" if ul else ""}</article>')
+    return f'<div class="fc" style="--n:{n}">{"".join(out)}</div>'
+
+def compare(cols, rows):
+    th = "".join(f'<th class="{"me" if i==0 else ""}">{c}</th>' for i, c in enumerate(cols))
+    tr = "".join("<tr><th>" + r[0] + "</th>" + "".join(f'<td class="{"me" if i==0 else ""}">{v}</td>' for i, v in enumerate(r[1:])) + "</tr>" for r in rows)
+    return f'<div class="cmp-wrap rv"><table class="cmp"><thead><tr><th></th>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+
+def flow(items):
+    li = "".join(f"<li class=\"rv\"><b>{t}</b><p>{p}</p></li>" for t, p in items)
+    return f'<ol class="flow" style="--n:{min(len(items),5)}">{li}</ol>'
+
+def prices(plans, notes=(), n=None):
+    out = []
+    for p in plans:
+        ex, inc = yen(p["yen"]) if isinstance(p.get("yen"), int) else (None, None)
+        price = f'<p class="yen">{ex}<small>円{p.get("per","")}</small></p><p class="tax">（税込 {inc}円{p.get("per","")}）</p>' if ex else f'<p class="yen" style="font-size:24px">{p.get("label","お見積り")}</p><p class="tax">{p.get("taxnote","")}</p>'
+        meta = "".join(f"<span>{m}</span>" for m in p.get("meta", []))
+        ul = "".join(f'<li class="{"no" if x.startswith("-") else ""}">{x.lstrip("-")}</li>' for x in p.get("items", []))
+        out.append(f'<div class="pc rv{" pop" if p.get("pop") else ""}">{"<span class=badge>人気</span>" if p.get("pop") else ""}<p class="nm">{p["name"]}</p><p class="tg">{p.get("tag","")}</p>{price}{f"<div class=meta>{meta}</div>" if meta else ""}<ul>{ul}</ul></div>')
+    nt = "".join(f"<li>{x}</li>" for x in notes)
+    return f'<div class="price" style="--n:{n or len(plans)}">{"".join(out)}</div>{f"<ul class=p-note>{nt}</ul>" if nt else ""}'
+
+def ptable(title, rows):
+    tr = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
+    return f'<div class="price-sub rv"><h3>{title}</h3><table class="ptable">{tr}</table></div>'
+
+def faq(items):
+    return '<div class="faq">' + "".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + "</div>"
+
+def cta(d, title="まずは、無料相談から。", text="今の状況を伺い、何から始めるとよいかをお伝えします。<br>ご提案とお見積りまでは無料です。"):
+    r = rel(d)
+    return f'''<section class="cta">
+  <div class="pl bob" style="left:-60px;top:-40px;width:260px;height:260px;--c:#fff;--rot:20deg" aria-hidden="true">{TRI}</div>
+  <div class="wrap rv"><p class="en" style="letter-spacing:.14em;font-weight:600">CONTACT</p><h2>{title}</h2><p>{text}</p>
+  <div class="btns"><a class="pb pb--ja" href="{r}contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div></div>
+</section>'''
+
+GA4 = """<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S1H3SGD2XF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-S1H3SGD2XF');
+</script>"""
+ORIGIN = "https://michinari-inc.jp"
+# 旧トップ（1ページ型）の #リンク → 新しいページ
+OLD_HASH = {"services": "/service/", "service-cmo": "/service/marketing/", "service-web": "/service/homepage/",
+            "service-dx": "/service/ai/", "service-newbiz": "/service/newbiz/", "about": "/company/",
+            "members": "/company/", "message": "/company/greeting/", "philosophy": "/company/vision/",
+            "flow": "/service/", "contact": "/contact/"}
+REDIRECT = "<script>(function(){var m=%s,h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>"
+
+
+def write(path, content):
+    import json
+    url = "/" + path[:-len("index.html")] if path.endswith("index.html") else "/" + path
+    # 画像・CSS・リンクを本番の置き場所に合わせる
+    content = re.sub(r'(?:\.\./)+img/', '/images/', content)
+    content = content.replace('"/img/', '"/images/')
+    content = content.replace('"img/', '"/images/')
+    content = content.replace('/assets/base.css', '/assets/v5/base.css').replace('/assets/sub.css', '/assets/v5/sub.css').replace('/assets/main.js', '/assets/v5/main.js')
+    content = content.replace('https://michinari-inc.jp/', '/')
+    content = re.sub(r'href="((?:/|[a-z][\w/-]*/)?)index\.html"', lambda m: 'href="%s"' % (m.group(1) or '/'), content)
+    m = re.search(r'<title>(.*?)</title>', content); title = m.group(1) if m else 'MICHINARI'
+    m = re.search(r'<meta name="description" content="([^"]*)">', content); desc = m.group(1) if m else ''
+    head = [GA4,
+            '<link rel="icon" href="/favicon.ico" sizes="any">',
+            '<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">',
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+            '<link rel="manifest" href="/site.webmanifest">',
+            '<link rel="canonical" href="%s%s">' % (ORIGIN, url),
+            '<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="MICHINARI">',
+            '<meta property="og:title" content="%s">' % title,
+            '<meta property="og:description" content="%s">' % desc,
+            '<meta property="og:url" content="%s%s">' % (ORIGIN, url),
+            '<meta property="og:image" content="%s/images/ogp.jpg">' % ORIGIN,
+            '<meta property="og:locale" content="ja_JP">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            '<meta name="twitter:site" content="@shuji2000_jp">']
+    if url == "/":
+        # tools/build_site.py が hreflang・構造化データをこの間に書き込む
+        head.append('<!-- SEO:HEAD:BEGIN（tools/build_site.py が生成：hreflang・構造化データ・所有権確認タグ） -->\n<!-- SEO:HEAD:END -->')
+        head.append(REDIRECT % json.dumps(OLD_HASH))
+    content = content.replace('<link rel="preconnect"', "\n".join(head) + '\n<link rel="preconnect"', 1)
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, "w", encoding="utf-8").write(content)
+
+# ======================================================================
+#  サービス詳細
+# ======================================================================
+SV = {}
+
+SV["marketing"] = dict(
+  catch="社外の<em>マーケティング責任者</em>として、<br>計画から実行・育成まで。",
+  lead="制作会社でも広告代理店でもない、中立な立場の「右腕」です。代理店や制作会社の提案を見きわめ、やることの順番を決め、社内外のメンバーへの指示まで整えます。最後は社内で回せる状態を目指します。",
+  worries=[("代理店や制作会社の提案が、妥当なのか判断できない", "見積りや施策の良し悪しを相談できる人がいない"),
+           ("広告・HP・SNSを別々に頼んでいて、全体を見る人がいない", "それぞれが自分の担当だけを見ている"),
+           ("社内にマーケティングが分かる人がいない", "担当が替わるたびに、やり方が引き継がれない")],
+  ans="その悩み、<em>社外の責任者</em>が一緒に整理します。",
+  feats=[("提案・見積りの見きわめ", "代理店や制作会社からの提案・見積り・レポートを、中立な立場で確認し、聞くべきことをお伝えします。"),
+         ("やることの順番を決める", "売上の目標から逆算し、毎月追う数字と、いちばん効く打ち手から順番を決めます。"),
+         ("社内外への指示を整える", "社内の担当者や外注先への依頼内容を、ずれが出ない形にまとめます。"),
+         ("社内の勉強会", "会議の時間を使って、数字の見方や考え方を担当の方にお伝えします。")],
+  cmp=(["MICHINARI", "制作会社", "広告代理店"],
+       [["立場", "中立（売るものがない）", "制作を受注したい", "広告費を増やしたい"],
+        ["提案・見積りの確認", "◯", "△", "△"],
+        ["社内の育成", "◯", "×", "×"],
+        ["外注先への指示づくり", "◯", "△", "△"],
+        ["実行（制作・配信）", "別プランで対応", "◯", "◯"]]),
+  flow=[("無料相談", "オンラインで今の状況とお悩みを伺います。"), ("現状の確認", "数字や提案書を拝見し、課題を整理します。"), ("ご提案", "やることと役割分担、プランをご提案します。"), ("1か月お試し", "最初の1か月は無料。合わなければ費用はかかりません。"), ("本契約・伴走", "毎月の振り返りで、改善と育成を進めます。")],
+  plans=[dict(name="ライトプラン", tag="まずは相談できる相手がほしい", yen=50000, per="/月",
+              items=["チャット・メールで相談し放題", "やることの優先順位づけ", "提案・見積りの確認", "外注先への指示づくり（簡易）", "-毎月の定例会", "-社内勉強会", "-実行（制作・配信）"]),
+         dict(name="スタンダードプラン", tag="毎月一緒に決めて進めたい", yen=150000, per="/月", pop=True,
+              items=["チャット相談（優先対応）", "毎月の定例会（オンライン）", "やることの優先順位づけ", "外注先への指示づくり（ヒアリング込み）", "提案の確認と打ち合わせ同席", "社内勉強会（資料つき）", "-実行（制作・配信）"]),
+         dict(name="マーケ統括プラン", tag="責任者として全体を任せたい", yen=250000, per="/月",
+              items=["スタンダードの内容すべて", "外注先・社内メンバーの進行管理", "社内のマーケティング会議に参加", "KPIのダッシュボードづくり", "担当者の育成計画"])],
+  notes=["表示はすべて税抜価格です。", "どのプランも最初の1か月は無料で、契約期間のしばりはありません。", "実行（制作・広告運用・LINE配信など）は各サービスのプランを組み合わせます。"],
+  faq=[("社内にWebが分かる人がいなくても大丈夫ですか？", "はい。いない会社ほどお役に立てます。専門用語を使わずに、決めることと順番をお伝えします。"),
+       ("今の代理店との契約はそのままでいいですか？", "そのままで大丈夫です。提案やレポートを一緒に確認し、必要なときだけ見直しをご提案します。"),
+       ("お試しの1か月で解約できますか？", "はい。1か月目で終了される場合、費用はかかりません。"),
+       ("訪問してもらえますか？", "基本はオンラインで進めます。移動の時間と費用がかからない分、価格を抑えています。")])
+
+SV["homepage"] = dict(
+  catch="センスではなく<em>データと戦略</em>で、<br>問い合わせにつながるホームページを。",
+  lead="問い合わせが来るホームページには「型」があります。見た目のよさだけでなく、5秒で伝わる言葉、迷わない導線、計測の設定まで、成果から逆算してつくります。",
+  worries=[("ホームページはあるのに、問い合わせがほとんど来ない", "見た目は悪くないのに、反応がない"),
+           ("どこを直せばいいのか分からない", "作った会社に聞いても、はっきりした答えがない"),
+           ("作って終わりで、更新も計測もできていない", "アクセス数や問い合わせ数を見ていない")],
+  ans="成果が出るホームページには<em>「型」</em>があります。",
+  feats=[("見える「型」", "5秒で伝わる最初の一言、ヘッダーの問い合わせボタン、サービスごとの説明、入力しやすいフォームなど、見て分かる部分を整えます。",
+          ["最初の一言（キャッチ）", "問い合わせボタンの位置", "入力しやすいフォーム"]),
+         ("見えない「型」", "ページ同士のつながり、検索されやすい作り、スマホでの表示速度、セキュリティ、計測の設定など、見えない部分も整えます。",
+          ["検索されやすい作り", "表示速度とSSL", "Googleアナリティクスの設定"]),
+         ("公開してからの「型」", "公開して終わりにせず、数字を見て直していく仕組みまでつくります。運用プランとセットにできます。",
+          ["毎月の数字のレポート", "改善の提案", "更新しやすい仕組み"])],
+  flow=[("無料相談", "目的・ターゲット・今の課題を伺います。"), ("ご提案・お見積り", "ページ構成と費用、スケジュールをご提案します。"), ("設計", "伝える内容と導線、ページ構成を決めます。"), ("デザイン・制作", "デザインを確認いただきながら制作します。"), ("公開・運用", "公開後は数字を見て改善を続けます。")],
+  plans=[dict(name="ミニ", tag="名刺代わりに最低限のページを", yen=750000, meta=["約5ページ", "約16週"],
+              items=["会社・事業の紹介", "お問い合わせフォーム", "スマホ対応", "計測の設定", "補助金の活用もご相談可"]),
+         dict(name="スタンダード", tag="問い合わせを増やしたい・広告を出したい", yen=1500000, pop=True, meta=["約10ページ", "約20週"],
+              items=["ミニの内容すべて", "サービスごとのページ", "一部ページの更新機能", "問い合わせまでの導線設計", "広告用ページとしても使える作り"]),
+         dict(name="プロ", tag="採用ページや検索対策もまとめて", yen=2500000, meta=["約20ページ", "約26週"],
+              items=["スタンダードの内容すべて", "採用ページ", "検索対策を意識した設計", "コラム（ブログ）機能", "お客さまの声・事例ページ"]),
+         dict(name="エキスパート", tag="大きなサイト・公開後の運用重視", yen=3500000, meta=["約30ページ", "約32週"],
+              items=["プロの内容すべて", "大規模サイトの設計", "専門性の高いページ設計", "公開後の運用設計", "社内向けの更新マニュアル"])],
+  notes=["表示は税抜価格のお見積り例です。ページ数や機能により変わります。", "サーバー・ドメイン・SSLの費用は別途です。", "公開後の運用は「ホームページ運用」の月額プランをご用意しています。"],
+  faq=[("費用はどれくらいかかりますか？", "上のお見積り例が目安です。ページ数や機能をお伺いし、無料でお見積りします。"),
+       ("文章や写真がなくても頼めますか？", "はい。ヒアリングをもとに文章をつくり、写真の撮り方や素材選びもご相談に乗ります。"),
+       ("今のホームページの一部だけ直すこともできますか？", "できます。「ホームページ運用」のプランで、数字を見ながら少しずつ直す進め方もあります。"),
+       ("公開後に自分たちで更新できますか？", "スタンダード以上は、お知らせなどを社内で更新できる仕組みにします。"),
+       ("遠方でも頼めますか？", "はい。打ち合わせはオンラインで行い、全国からご依頼いただけます。")])
+
+SV["web-operation"] = dict(
+  catch="作ったホームページを、<br><em>問い合わせが増える</em>ホームページへ。",
+  lead="ホームページは「管理」と「運用」がちがいます。止まらないように守る管理に加えて、数字を見て直し続ける運用で、問い合わせを増やします。",
+  worries=[("問い合わせが少ない・質が低い", "来ても売り込みばかり"),
+           ("アクセス数が増えない", "検索で見つけてもらえていない"),
+           ("何をすれば良くなるのか分からない", "効果を測る方法がない")],
+  ans="まずは<em>無料の現状分析</em>から始めます。",
+  feats=[("アクセスを増やす", "検索やGoogleマップで見つけてもらうための見直しをします。"),
+         ("サイト内の流れを整える", "見てほしいページへ、迷わず進める流れに直します。"),
+         ("問い合わせ率を上げる", "ボタンの位置や言葉、フォームの項目を見直し、問い合わせまでの取りこぼしを減らします。")],
+  flow=[("無料相談", "今のホームページの状況を伺います。"), ("無料の現状分析", "アクセス解析などの数字から課題を洗い出します。"), ("ご提案", "直す順番とプランをご提案します。"), ("運用開始", "毎月の数字をもとに改善します。"), ("振り返り", "成果を確認し、次の打ち手を決めます。")],
+  plans=[dict(name="安心メンテ", tag="止まらないように守る", yen=20000, per="/月",
+              items=["セキュリティ更新の見守り", "不具合時の優先対応", "簡単な文章修正（月1回）", "毎月のアクセスレポート"]),
+         dict(name="PDCAサポート", tag="数字を見て改善を提案", yen=50000, per="/月",
+              items=["安心メンテの内容すべて", "数字の分析", "改善のご提案"]),
+         dict(name="問い合わせ改善", tag="一緒に問い合わせを増やす", yen=150000, per="/月", pop=True,
+              items=["PDCAサポートの内容すべて", "ヒートマップ分析", "改善の実行サポート", "毎月の振り返り会"]),
+         dict(name="マーケ統括", tag="Web全体をまとめて任せる", yen=250000, per="/月",
+              items=["問い合わせ改善の内容すべて", "外注先の管理", "社内のマーケティング会議に参加"])],
+  notes=["表示は税抜価格です。サイトの状態や目的により変わります。", "無料の現状分析のあと、小さな範囲から始めることもできます。", "契約は月単位です。成果を見るには3か月以上をおすすめしています。"],
+  faq=[("ほかの会社が作ったホームページでも大丈夫ですか？", "はい。WordPressなど一般的な仕組みであれば対応できます。"),
+       ("成果が出るまでどれくらいかかりますか？", "内容によりますが、3〜6か月を目安にしてください。"),
+       ("無料の現状分析だけでもいいですか？", "はい。分析だけで終わっても費用はかかりません。")])
+
+SV["ads"] = dict(
+  catch="広告運用とクリエイティブを<em>まとめて</em>。<br>最低出稿額・契約期間のしばりなし。",
+  lead="広告の配信だけでなく、バナーや広告用ページ（LP）づくり、数字の分析までまとめて担当します。まずは無料で効果のシミュレーションをお出しします。",
+  worries=[("広告費をかけているのに、問い合わせが増えない", ""), ("代理店のレポートを見ても、良いのか悪いのか分からない", ""), ("バナーやLPを作る人と、運用する人がバラバラ", "")],
+  ans="広告の前に、<em>売れる流れ</em>ができているかを確かめます。",
+  feats=[("広告の設計", "目標の数字から逆算し、どの媒体にいくら使うかを決めます。"), ("データにもとづくクリエイティブ", "反応をくらべながら、バナーや広告文を改善します。"), ("LPまでまとめて改善", "広告のあとに見るページまで見直し、問い合わせ率を上げます。")],
+  cmp=(["MICHINARI", "一般的な広告代理店", "一般的な制作会社"],
+       [["広告の運用", "◯", "◯", "×"], ["バナー・LPの制作", "◯", "△", "◯"], ["数字にもとづく改善提案", "◯", "△", "×"], ["レポートの頻度", "毎週", "毎月", "なし"], ["最低出稿額・契約期間", "なし", "あることが多い", "—"]]),
+  flow=[("無料相談", "目標とご予算を伺います。"), ("効果シミュレーション", "無料で見込みの数字をお出しします。"), ("準備", "計測設定とバナー・広告文を用意します。"), ("配信開始", "配信しながら毎週数字を確認します。"), ("改善", "反応を見て、広告とLPを改善します。")],
+  plans=[dict(name="運用プラン", tag="広告の配信と週次レポート", label="広告費の20%", taxnote="または月4万円の高い方（税抜）",
+              items=["素材の確認と配信設定", "週次の進捗レポート", "バナーの比較データ", "-ヒートマップ分析", "-毎月の振り返り会"]),
+         dict(name="運用＋改善", tag="LPの改善レポートつき", yen=50000, per="/月＋運用費",
+              items=["運用プランの内容すべて", "ヒートマップ分析", "LP改善レポート（メール）", "-毎月の振り返り会"]),
+         dict(name="運用＋コンサル", tag="毎月の振り返りで一緒に改善", yen=150000, per="/月＋運用費", pop=True,
+              items=["運用＋改善の内容すべて", "LP改善の資料（社内共有用）", "毎月の振り返り会"])],
+  table=("制作費（目安）", [("広告文（検索広告）", "<b>12,000</b>円〜（税込13,200円〜）"), ("バナー（静止画セット）", "<b>18,000</b>円〜（税込19,800円〜）"), ("ショート動画広告", "<b>18,000</b>円〜（税込19,800円〜）"), ("広告用ページ（LP）制作", "<b>250,000</b>円〜（税込275,000円〜）")]),
+  notes=["表示は税抜価格です。広告費は別途、媒体へのお支払いです。", "最低出稿額・最低契約期間はありません。"],
+  faq=[("広告費はいくらから始められますか？", "最低出稿額はありません。目標の数字から、無理のない金額をご提案します。"),
+       ("今の代理店から乗り換えられますか？", "はい。アカウントをそのまま引き継いで運用することもできます。"),
+       ("解約はいつでもできますか？", "はい。最低契約期間はありません。")])
+
+SV["line"] = dict(
+  catch="友だちを集めて、配信して、<br><em>売上につながる</em>公式LINEに。",
+  lead="メールより読まれやすい公式LINEを、友だち集めから配信・分析まで運用します。予約・来店・問い合わせにつながる使い方をご提案します。",
+  worries=[("公式LINEを作ったけれど、友だちが増えない", ""), ("何を配信すればいいか分からない", ""), ("配信しても、売上につながっているか分からない", "")],
+  ans="配信の前に、<em>友だち集めと目標</em>から決めます。",
+  feats=[("初期設定", "アカウントの設定、リッチメニュー、プロフィール、あいさつ文を整えます。"), ("配信の設計と制作", "目標から逆算して、毎月の配信内容と画像をつくります。"), ("分析と改善", "友だちの増え方と配信の反応を毎月まとめ、次の月の計画を立てます。")],
+  flow=[("無料相談", "今の使い方と目標を伺います。"), ("初期設定", "アカウントとメニューを整えます。"), ("友だち集め", "店頭・HP・SNSからの集め方をつくります。"), ("配信", "毎月の計画に沿って配信します。"), ("レポート", "反応を見て、次の月の計画を立てます。")],
+  plans=[dict(name="おまかせプラン", tag="設定から配信・分析まで任せたい", yen=50000, per="/月", pop=True,
+              items=["アカウント・初期設定", "目標と配信の計画づくり", "画像制作と配信（月4回まで）", "友だち・配信の分析", "毎月のレポートと改善提案", "社内担当者へのレクチャー"]),
+         dict(name="画像制作プラン", tag="配信は自社で、画像だけ任せたい", yen=10000, per="/月",
+              items=["配信用画像の制作（月1枚）", "-配信の計画づくり", "-分析・レポート"])],
+  notes=["表示は税抜価格です。", "すでに公式LINEをお持ちの場合は、無料で今の状態を分析します。", "LINEの月額利用料は別途です。"],
+  faq=[("まだ公式LINEを作っていません。", "アカウントの作成から対応します。"), ("どんな業種に向いていますか？", "店舗・サロン・飲食・住宅・スクールなど、お客さまとくり返しやりとりする業種に特に向いています。"), ("解約はいつでもできますか？", "はい。月単位でご契約いただけます。")])
+
+SV["ai"] = dict(
+  catch="毎日くり返す作業を<em>AIで減らし</em>、<br>営業・提案に時間を使う。",
+  lead="資料作成、議事録、問い合わせへの返信、顧客情報の整理など、毎日の作業をAIとクラウドツールで減らします。MICHINARI自身も経営・営業・マーケティングの管理にAIを使っています。",
+  worries=[("提案書や報告書をつくるのに、毎回時間がかかる", ""), ("顧客情報や案件の状況が、人やExcelごとにバラバラ", ""), ("AIを使いたいが、どの業務から始めればいいか分からない", "")],
+  ans="まずは<em>業務の書き出し</em>から一緒に始めます。",
+  feats=[("業務の棚卸し", "今の業務を書き出し、AIやツールに任せられるところと順番を決めます。"), ("作業を減らす仕組み", "ひな形とAIで、資料や議事録の下書きまで自動でつくれるようにします。"), ("社内への定着", "情報の扱い方などのルールと手順をつくり、社内で使い続けられるようにします。")],
+  flow=[("無料相談", "困っている作業を伺います。"), ("業務の棚卸し", "業務を書き出し、効果の大きい順に並べます。"), ("仕組みづくり", "AIとツールで作業を減らす仕組みをつくります。"), ("社内に定着", "使い方の説明とルールづくりをします。"), ("見直し", "使われ方を見て改善します。")],
+  plans=[dict(name="内製化支援", tag="3か月で社内に仕組みをつくる", yen=150000, per="/月", pop=True, meta=["3か月"],
+              items=["業務の棚卸しと優先順位づけ", "AI・ツールの仕組みづくり", "社内向けの使い方説明会", "利用ルール・手順書の作成"]),
+         dict(name="運用・保守", tag="つくった仕組みを守り、育てる", yen=100000, per="/月",
+              items=["ダッシュボード・仕組みの保守", "不具合時の対応", "毎月の利用状況の確認", "小さな改善の実施"])],
+  notes=["表示は税抜価格です。", "対象の業務や人数により変わります。無料相談のあとにお見積りします。"],
+  faq=[("社内にITに詳しい人がいなくても大丈夫ですか？", "はい。専門用語を使わずに説明し、使い方の手順書もお渡しします。"), ("情報の扱いが心配です。", "社外に出してよい情報・いけない情報のルールづくりから一緒に行います。")])
+
+SV["newbiz"] = dict(
+  catch="今の事業に<em>一本足す</em>。<br>小さく試して、売れる形を確かめる。",
+  lead="いきなり大きく投資するのではなく、お客さまへのヒアリングと小さなテストで、売れるかどうかを確かめてから広げます。採用広報のご相談もお受けしています。",
+  worries=[("新しい商品・サービスを考えているが、売れるか不安", ""), ("アイデアはあるが、何から手をつければいいか分からない", ""), ("作ってみたものの、思ったより反応がない", "")],
+  ans="作る前に、<em>お客さまに聞く</em>ことから始めます。",
+  feats=[("お客さまへのヒアリング", "想定するお客さまに話を聞き、本当に困っていることを確かめます。"), ("小さなテスト", "簡単なページや広告で反応を見て、売れる形を探ります。"), ("続けるかの判断", "数字をもとに、続ける・直す・やめるを一緒に判断します。")],
+  flow=[("無料相談", "事業のアイデアと状況を伺います。"), ("ヒアリング設計", "誰に何を聞くかを決めます。"), ("小さなテスト", "ページや広告で反応を確かめます。"), ("判断", "続ける・直す・やめるを決めます。"), ("本格展開", "集客と仕組みづくりに進みます。")],
+  plans=[dict(name="新規事業支援", tag="内容に合わせてご提案", label="お見積り", taxnote="無料相談のあとにご提案します",
+              items=["ヒアリングの設計と実施", "テスト用ページ・広告の用意", "数字の確認と判断のサポート"])],
+  notes=["期間や範囲に合わせて、マーケティング支援の月額プランと組み合わせることもできます。"],
+  faq=[("アイデアの段階でも相談できますか？", "はい。むしろ早い段階でのご相談をおすすめしています。")])
+
+for slug, name, en, grp, one, img, frm in SERVICES:
+    d = SV[slug]
+    body = ph_hero(2, [("サービス", "../index.html"), (name, None)], en, name, d["catch"], d["lead"])
+    body += sec(worries(d["worries"], d["ans"]), "bg-c", "WORRIES", "こんなお悩みはありませんか")
+    body += sec(feats(d["feats"], n=min(len(d["feats"]), 4) if len(d["feats"]) != 4 else 2), "bg-n", "SERVICE", f"{name}でできること", white=True)
+    if d.get("cmp"):
+        body += sec(compare(*d["cmp"]), "bg-c", "COMPARISON", "ほかの会社とのちがい")
+    body += sec(flow(d["flow"]), "bg-w", "FLOW", "ご依頼の流れ")
+    pr = prices(d["plans"], d.get("notes", ()))
+    if d.get("table"):
+        pr += ptable(*d["table"])
+    body += sec(pr, "bg-r", "PRICE", "料金プラン", white=True, id="price")
+    body += sec(faq(d["faq"]), "bg-c", "FAQ", "よくあるご質問")
+    body += cta(2)
+    write(f"service/{slug}/index.html", page(2, f"{name}｜MICHINARI", one, body))
+
+# サービス一覧
+groups = {}
+cards = ""
+for slug, name, en, grp, one, img, frm in SERVICES:
+    cards += f'<a class="rv" href="{slug}/index.html"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}｜{grp}</small><h3>{name}</h3><p>{one}</p><span class="from">{frm}</span></div></a>'
+body = ph_hero(1, [("サービス一覧・料金", None)], "SERVICE", "サービス一覧・料金", "考える・つくる・集める・<em>育てる</em>を、<br>一つの窓口で。", "必要なものだけでも、まとめてでもご依頼いただけます。料金はすべてのサービスページに載せています。")
+body += sec(f'<div class="svl">{cards}</div>', "bg-c", "LINEUP", "サービス一覧")
+body += sec(compare(["マーケティング支援", "ホームページ運用", "Web広告"], [
+    ["向いている会社", "全体を見る人がいない", "HPから問い合わせを増やしたい", "すぐに問い合わせを増やしたい"],
+    ["月額の目安", "5万円〜", "2万円〜", "広告費の20%〜"],
+    ["実行まで", "別プランで", "◯", "◯"]]), "bg-w", "WHICH", "どれを選べばいい？", "迷ったら、まずは無料相談で今の状況をお聞かせください。いちばん効くところからご提案します。")
+body += cta(1)
+write("service/index.html", page(1, "サービス一覧・料金｜MICHINARI", "MICHINARIのサービスと料金の一覧", body))
+
+# ======================================================================
+#  会社案内
+# ======================================================================
+def clinks(d, skip=None):
+    r = rel(d)
+    out = ""
+    for c in COMPANY:
+        if c[0] == skip: continue
+        out += f'<a class="rv" href="{r}company/{c[0] + "/" if c[0] else ""}index.html"><div><span class="en">{c[2]}</span><b>{c[1]}</b></div><i></i></a>'
+    return f'<div class="clinks">{out}</div>'
+
+def cpage(slug, en, ja, catch, inner, lead=""):
+    d = 2 if slug else 1
+    body = ph_hero(d, ([("会社案内", "../index.html")] if slug else []) + [(ja, None)], en, ja, catch, lead, btns=False)
+    body += inner
+    body += sec(clinks(d, skip=slug), "bg-c", "COMPANY", "会社案内")
+    body += cta(d)
+    write(f"company/{slug + '/' if slug else ''}index.html", page(d, f"{ja}｜MICHINARI", ja, body))
+
+cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>ともに道を歩む。</em>",
+  sec('''<table class="ctbl rv">
+<tr><th>名称</th><td>MICHINARI（ミチナリ）<br><small>※2026年12月25日に株式会社として設立予定。設立後に「株式会社MICHINARI」へ表記を変えます。</small></td></tr>
+<tr><th>代表</th><td>河本 修司</td></tr>
+<tr><th>所在地</th><td>東京都渋谷区<br><small>※打ち合わせはオンラインで全国対応</small></td></tr>
+<tr><th>事業内容</th><td>マーケティング支援・内製化支援／Web集客支援（ホームページ制作・運用、Web広告、公式LINE運用）／AIによる業務改善／新規事業支援</td></tr>
+<tr><th>お問い合わせ</th><td>お問い合わせフォーム、または公式LINEから</td></tr>
+</table>''', "bg-w", "PROFILE", "会社概要") +
+  sec('''<ul class="hist rv">
+<li><time>2026.11</time><p>MICHINARIとして活動を開始。ブランドロゴを公開</p></li>
+<li><time>2026.12</time><p>コラムを開始。マーケティング支援・Web集客・AI業務改善のサービスを整備</p></li>
+<li><time>2026.12.25</time><p>株式会社MICHINARIを設立（予定）</p></li>
+</ul>''', "bg-c", "HISTORY", "沿革"))
+
+cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "企業の価値を、<em>選ばれる理由</em>へ。",
+  sec('''<div class="mvv">
+<article class="rv"><p class="lb"><b>M</b>ISSION<small>使命</small></p><div><h3>価値ある商品やサービスを、<br>必要としている人へ届ける。</h3><p>磨いてきた商品やサービスがあっても、伝え方や届け方が整っていないために知られていない。そんな会社を一社でも減らします。</p></div></article>
+<article class="rv"><p class="lb"><b>V</b>ISION<small>目指す未来</small></p><div><h3>人、企業、社会と。<br>ともに道を歩む。</h3><p>一社一社の成長が、日本を明るくしていく。「Be the Light of Japan.」を合言葉に、お客さまと同じ道を歩みます。</p></div></article>
+<article class="rv"><p class="lb"><b>V</b>ALUE<small>大切にしていること</small></p><div><h3>5つの約束</h3>
+<ul class="vals2"><li><b>逆算</b>売上の目標から、やることを決める</li><li><b>数字</b>感覚ではなく、数字で判断する</li><li><b>伴走</b>提案だけでなく、実行まで一緒に動く</li><li><b>手渡す</b>ノウハウを社内に残す</li><li><b>効率</b>AIで手間を減らし、価値ある仕事に時間を使う</li></ul></div></article>
+</div>''', "bg-w"))
+
+cpage("greeting", "MESSAGE", "代表ご挨拶", "",
+  sec('''<div class="two"><figure class="ph rv"><img src="../../img/member-kawamoto.webp" alt="代表 河本修司"></figure>
+<div class="prose rv d1"><p class="lead">企業の価値を、選ばれる理由へ。</p>
+<p>長年かけて磨いてきた商品。お客さまに支持されてきたサービス。中小企業には、まだ十分に伝わっていない価値があります。</p>
+<p>その価値を必要とする人へ届けるには、広告やホームページ、SNSをそれぞれの取り組みで終わらせず、事業の目標に向けてつなぐことが大切です。</p>
+<p>MICHINARIは、経営者の方とともに課題を整理し、WebマーケティングとAIを活用して、戦略から実行・改善まで取り組みます。さらに、その過程で得た知識やノウハウを社内に残し、自社で成長を続けられる体制を育てます。</p>
+<p>中小企業の商品・サービスが選ばれ続けること。その積み重ねで、事業のさらなる成長と存続を支え、日本を元気にしていきます。</p>
+<p class="sign">MICHINARI 代表<br>河本 修司</p></div></div>''', "bg-w"))
+
+cpage("difference", "DIFFERENCE", "ほかの会社とのちがい", "作る会社でも、売る会社でもなく、<br><em>成果に責任を持つ</em>チーム。",
+  sec(compare(["MICHINARI", "制作会社", "広告代理店", "コンサル会社"], [
+      ["得意なこと", "戦略から実行・育成まで", "ホームページを作る", "広告を配信する", "戦略を考える"],
+      ["売上の目標から逆算", "◯", "△", "△", "◯"],
+      ["実行（制作・広告・LINE）", "◯", "制作のみ", "広告のみ", "×"],
+      ["数字での振り返り", "毎月", "なし", "毎月", "◯"],
+      ["社内への引き継ぎ・育成", "◯", "×", "×", "△"],
+      ["料金", "月2万円〜で必要な分だけ", "制作ごと", "広告費の割合", "高額になりやすい"]]) +
+      '<div class="prose" style="margin-top:50px"><h3 class="rv">考える人と、手を動かす人が同じチーム</h3><p class="rv">戦略だけで終わらず、制作・広告・LINEまで同じチームで動くので、指示のずれや待ち時間が生まれません。</p><h3 class="rv">売るものがないから、中立に判断できる</h3><p class="rv">特定の広告や制作を売ることが目的ではないので、今のお客さまに本当に必要なことだけをご提案します。</p><h3 class="rv">最後は社内で回せるように</h3><p class="rv">ずっと外注し続ける前提ではなく、手順と考え方を社内に残すことをゴールにしています。</p></div>', "bg-w"))
+
+cpage("method", "METHOD", "MICHINARI流 逆算メソッド", "売上の目標から逆算して、<br><em>いちばん効く一手</em>から。",
+  sec(flow([("最終の目標", "年間の売上・利益など、達成したい数字を決めます。"), ("毎月の数字", "問い合わせ数・商談数・受注率に分けます。"), ("止まっている所", "数字をくらべ、どこで止まっているかを見つけます。"), ("効く一手", "影響が大きく、すぐできることから手をつけます。"), ("振り返り", "毎月数字を見て、続ける・直す・広げるを決めます。")]) +
+      '<div class="prose" style="margin-top:56px"><h3 class="rv">なぜ「逆算」なのか</h3><p class="rv">広告・ホームページ・SNS・LINE。やれることはたくさんありますが、全部に手を出すと予算も時間も足りません。売上の目標から逆算すると、今やるべきことが自然と絞られます。</p><h3 class="rv">広告費を増やす前に、流れを整える</h3><p class="rv">問い合わせのあとに取りこぼしがあるまま広告を増やしても、成果は伸びません。まずは問い合わせから受注までの流れを整え、そのあとで集客を広げます。</p></div>', "bg-w"))
+
+cpage("target", "OUR CLIENTS", "私たちのお客さまは誰か", "<em>マーケティングの担当がいない</em>、<br>成長したい会社のために。",
+  sec('''<div class="tgt"><div class="ok rv"><h3>こんな会社に向いています</h3><ul><li>良い商品・サービスはあるのに、知られていない</li><li>マーケティングの担当者がいない、または1人で抱えている</li><li>広告やHPを外注しているが、全体を見る人がいない</li><li>数字にもとづいて、着実に売上を伸ばしたい</li><li>いずれは社内で回せるようにしたい</li></ul></div>
+<div class="ng rv d1"><h3>向いていないかもしれません</h3><ul><li>とにかく安く、作業だけをお願いしたい</li><li>1か月で大きな成果を求めている</li><li>数字を共有するのが難しい</li></ul></div></div>
+<div class="prose" style="margin-top:50px"><p class="rv">業種は問いません。BtoBの会社、店舗ビジネス、住宅・不動産、医療・美容、人材、スクールなど、さまざまな業種のご相談をお受けしています。</p></div>''', "bg-w"))
+
+cpage("price", "PRICE", "適正価格でご提供できる理由", "品質は下げずに、<br><em>ムダなコスト</em>を下げる。",
+  sec(feats([("オンラインで進める", "打ち合わせはオンライン。移動の時間と交通費がかからない分を、価格に反映しています。"),
+             ("大きな事務所を持たない", "家賃などの固定費を抑え、必要なところにお金を使います。"),
+             ("経験のあるメンバーが担当", "実務経験のあるメンバーが直接担当するので、育成のコストがかかりません。"),
+             ("AIで作業を減らす", "資料づくりや集計など、AIでできる作業は自動化しています。")], n=2) +
+      '<div class="prose" style="margin-top:50px"><h3 class="rv">必要な分だけ、選べる料金</h3><p class="rv">月2万円の保守から、責任者として全体を任せていただくプランまで、段階を分けて料金を公開しています。小さく始めて、成果に合わせて広げていただけます。</p><p class="rv"><a class="pb" href="../../service/index.html">サービス一覧・料金を見る<i></i></a></p></div>', "bg-w"))
+
+cpage("online", "ONLINE", "オンラインで進めるメリット", "全国どこからでも、<br><em>早く・安く・しっかり</em>。",
+  sec(feats([("全国どこからでも", "地域を問わず、ご依頼いただけます。"), ("すぐに集まれる", "移動がない分、相談したいときにすぐ打ち合わせできます。"), ("記録が残る", "画面共有と録画で、決めたことをあとから確認できます。"), ("費用を抑えられる", "交通費や移動の時間がかかりません。")], n=2) +
+      '<div class="prose" style="margin-top:50px"><h3 class="rv">使うツール</h3><p class="rv">Google Meet・Zoom・チャット（Chatwork・Slack・LINEなど）、お客さまの使い慣れたものに合わせます。</p></div>', "bg-w"))
+
+# ======================================================================
+#  お役立ち資料・お問い合わせ
+# ======================================================================
+docs = [("CHECKLIST", "問い合わせが来るホームページ<br>チェックリスト", "今のホームページを見直すときに使える確認項目をまとめました。"),
+        ("GUIDE", "マーケ担当がいない会社の<br>最初の3か月ガイド", "何から始めるか、順番と進め方をまとめました。"),
+        ("AI", "AIで減らせる業務<br>書き出しシート", "社内の業務を書き出して、AIに任せられるところを見つけるためのシートです。")]
+dh = "".join(f'<div class="doc rv"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></div>' for a, b, c in docs)
+body = ph_hero(1, [("お役立ち資料", None)], "DOCUMENT", "お役立ち資料", "<em>無料</em>で使える資料をご用意しています。", "個人情報の入力なしでご覧いただける資料を、順次公開していきます。", btns=False)
+body += sec(f'<div class="docs">{dh}</div>', "bg-c", "FREE", "無料のお役立ち資料")
+body += cta(1)
+write("document/index.html", page(1, "お役立ち資料｜MICHINARI", "無料のお役立ち資料", body))
+
+opts = "".join(f'<label><input type="checkbox" name="相談内容" value="{s[1]}"> {s[1]}</label>' for s in SERVICES) + '<label><input type="checkbox" name="相談内容" value="まだ決まっていない"> まだ決まっていない</label>'
+form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="noopener"><span>LINEで気軽に相談<small>友だち追加してメッセージを送るだけ</small></span><span class="en">LINE</span></a><a class="f" href="#form"><span>フォームで相談<small>2営業日以内にご返信します</small></span><span class="en">FORM</span></a></div>
+<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
+<input type="hidden" name="_subject" value="【MICHINARI】無料相談のお申し込み">
+<input type="text" name="_honey" style="display:none">
+<div class="row"><label class="l">会社名</label><input type="text" name="会社名"></div>
+<div class="row"><label class="l">お名前<span class="req">必須</span></label><input type="text" name="お名前" required></div>
+<div class="row"><label class="l">メールアドレス<span class="req">必須</span></label><input type="email" name="email" required></div>
+<div class="row"><label class="l">電話番号</label><input type="tel" name="電話番号"></div>
+<div class="row"><label class="l">ホームページURL</label><input type="text" name="URL"></div>
+<div class="row"><label class="l">ご相談内容</label><div class="chk">{opts}</div></div>
+<div class="row"><label class="l">ご相談の詳細</label><textarea name="詳細" placeholder="今の状況や、お困りのことをお書きください"></textarea></div>
+<p class="agree"><a href="https://michinari-inc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意のうえ送信してください。</p>
+<p class="sbm"><button class="pb pb--r pb--ja" type="submit">同意して送信する<i></i></button></p>
+<p class="msg-ok" id="formok">送信しました。2営業日以内にご返信します。</p>
+</form>
+<script>
+document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const b=f.querySelector('button');b.disabled=true;
+try{{await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});document.getElementById('formok').style.display='block';f.reset()}}catch(_){{alert('送信できませんでした。時間をおいてお試しください。')}}b.disabled=false}});
+</script>'''
+body = ph_hero(1, [("お問い合わせ", None)], "CONTACT", "お問い合わせ・無料相談", "まずは、<em>無料相談</em>から。", "今の状況を伺い、何から始めるとよいかをお伝えします。ご提案とお見積りまでは無料です。", btns=False)
+body += sec(form, "bg-c")
+write("contact/index.html", page(1, "お問い合わせ・無料相談｜MICHINARI", "無料相談のお申し込み", body))
+
+# ======================================================================
+#  トップ（鈴木建設型。v3のトップをもとに、リンク先と料金の目安だけ差し替え）
+# ======================================================================
+top = open(os.path.join(HERE, "v5", "top_main.html"), encoding="utf-8").read()
+rep = {
+  "https://michinari-inc.jp/#service-cmo": "service/marketing/index.html",
+  "https://michinari-inc.jp/#service-web": "service/homepage/index.html",
+  "https://michinari-inc.jp/#service-dx": "service/ai/index.html",
+  "https://michinari-inc.jp/#message": "company/greeting/index.html",
+  "https://michinari-inc.jp/#about": "company/index.html",
+  "https://michinari-inc.jp/#philosophy": "company/vision/index.html",
+  "https://michinari-inc.jp/#contact": "contact/index.html",
+  'href="#contact"': 'href="contact/index.html"',
+}
+for a, b in rep.items():
+    top = top.replace(a, b)
+write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
+print("built")
