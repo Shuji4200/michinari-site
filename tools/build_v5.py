@@ -712,21 +712,22 @@ opts = "".join(f'<label><input type="checkbox" name="相談内容" value="{s[1]}
 form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="noopener"><span>LINEで気軽に相談<small>友だち追加してメッセージを送るだけ</small></span><span class="en">LINE</span></a><a class="f" href="#form"><span>フォームで相談<small>2営業日以内にご返信します</small></span><span class="en">FORM</span></a></div>
 <form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <input type="hidden" name="_subject" value="【MICHINARI】無料相談のお申し込み">
-<input type="hidden" name="_cc" value="info@michinari-inc.jp">
-<input type="text" name="_honey" style="display:none">
-<div class="row"><label class="l">会社名</label><input type="text" name="会社名"></div>
-<div class="row"><label class="l">お名前<span class="req">必須</span></label><input type="text" name="お名前" required></div>
-<div class="row"><label class="l">メールアドレス<span class="req">必須</span></label><input type="email" name="email" required></div>
-<div class="row"><label class="l">電話番号</label><input type="tel" name="電話番号"></div>
-<div class="row"><label class="l">ホームページURL</label><input type="text" name="URL"></div>
+<input type="hidden" name="_cc" value="info@michinari-inc.jp,kawamoto@michinari-inc.jp">
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="row"><label class="l">会社名</label><input type="text" name="会社名" maxlength="100"></div>
+<div class="row"><label class="l">お名前<span class="req">必須</span></label><input type="text" name="お名前" maxlength="100" required></div>
+<div class="row"><label class="l">メールアドレス<span class="req">必須</span></label><input type="email" name="email" maxlength="254" required></div>
+<div class="row"><label class="l">電話番号</label><input type="tel" name="電話番号" maxlength="30"></div>
+<div class="row"><label class="l">ホームページURL</label><input type="text" name="URL" maxlength="300"></div>
 <div class="row"><label class="l">ご相談内容</label><div class="chk">{opts}</div></div>
-<div class="row"><label class="l">ご相談の詳細</label><textarea name="詳細" placeholder="今の状況や、お困りのことをお書きください"></textarea></div>
+<div class="row"><label class="l">ご相談の詳細</label><textarea name="詳細" maxlength="3000" placeholder="今の状況や、お困りのことをお書きください"></textarea></div>
 <p class="agree"><a href="https://michinari-inc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意のうえ送信してください。</p>
 <p class="sbm"><button class="pb pb--r pb--ja" type="submit">同意して送信する<i></i></button></p>
 <p class="msg-ok" id="formok">送信しました。2営業日以内にご返信します。</p>
 </form>
 <script>
-document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const b=f.querySelector('button');b.disabled=true;
+const t0=Date.now();
+document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;if(f.elements._honey.value||Date.now()-t0<3000){{location.href='/thanks/';return}}const b=f.querySelector('button');b.disabled=true;
 try{{const r=await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;try{{sessionStorage.setItem('mn_lead','1')}}catch(_){{}}location.href='/thanks/?sent=1';return}}catch(_){{alert('送信できませんでした。時間をおいて、もう一度お試しいただくか、公式LINEからご連絡ください。')}}b.disabled=false}});
 </script>'''
 body = ph_hero(1, [("お問い合わせ", None)], "CONTACT", "お問い合わせ・無料相談", "まずは、<em>無料相談</em>から。", "今の状況を伺い、何から始めるとよいかをお伝えします。ご提案とお見積りまでは無料です。", btns=False)

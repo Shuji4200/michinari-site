@@ -4,5 +4,8 @@ Disallow: /thanks/
 Disallow: /content/
 Disallow: /tools/
 Disallow: /en/thanks/
+Disallow: /app-src/
+Disallow: /dashboard/
+Disallow: /academy/
 
 Sitemap: https://michinari-inc.jp/sitemap.xml

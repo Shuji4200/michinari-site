@@ -1034,6 +1034,44 @@ def build_shindan():
                                      O + '/images/ogp.jpg', noindex=not d.get('publish', True)).replace('</head>', SHINDAN_CSS + '\n</head>', 1))
 
 
+# ---------- セキュリティ：全ページの<head>に、読み込み先の制限・リファラー・他サイトへの埋め込み防止を入れる ----------
+# GitHub Pages はレスポンスヘッダーを設定できないので、<meta> と小さなスクリプトで代わりにする。
+# 新しく外部のサービス（動画・地図など）を使うときは CSP に追加すること。
+CSP = ("default-src 'self'; "
+       "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; "
+       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src 'self' https://fonts.gstatic.com data:; "
+       "img-src 'self' data: https:; "
+       "connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
+       "frame-src 'none'; object-src 'none'; base-uri 'self'; "
+       "form-action 'self' https://formsubmit.co; upgrade-insecure-requests")
+SEC_HEAD = ('<meta http-equiv="Content-Security-Policy" content="%s">\n'
+            '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
+            '<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location}catch(e){}}</script>') % CSP
+SEC_SKIP = ('tools', 'app-src', 'dashboard', 'academy', 'preview', '.git', '.github', 'node_modules')
+
+
+def harden():
+    n = 0
+    for dp, dns, fns in os.walk(ROOT):
+        rel = os.path.relpath(dp, ROOT)
+        if rel.split(os.sep)[0] in SEC_SKIP:
+            dns[:] = []
+            continue
+        for fn in fns:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(dp, fn)
+            s = open(p, encoding='utf-8').read()
+            if '<meta charset="utf-8">' not in s or 'http-equiv="refresh"' in s:
+                continue
+            s = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n<meta name="referrer"[^>]*>\n<script>if\(window\.top!==window\.self\).*?</script>\n', '', s, flags=re.S)
+            s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + SEC_HEAD, 1)
+            open(p, 'w', encoding='utf-8').write(s)
+            n += 1
+    return n
+
+
 if __name__ == '__main__':
     ja = build_news('ja'); en = build_news('en')
     build_about('ja'); build_about('en'); build_privacy()
@@ -1041,4 +1079,4 @@ if __name__ == '__main__':
     build_columns()
     build_shindan()
     sitemap(ja, en)
-    print('built: %d ja news, %d en news' % (len(ja), len(en)))
+    print('built: %d ja news, %d en news, hardened %d pages' % (len(ja), len(en), harden()))
