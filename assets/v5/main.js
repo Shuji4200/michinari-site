@@ -17,3 +17,19 @@
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});els.forEach(e=>io.observe(e))}
   else els.forEach(e=>e.classList.add('on'));
 })();
+
+/* オープニング：1文字目の「m」を大きく出し、縮みながら残りの文字と図形が組み上がって、ロゴが完成したら幕が開く */
+(()=>{
+  const sp=document.getElementById('splash'),root=document.documentElement;if(!sp)return;
+  const end=()=>{if(sp.classList.contains('done'))return;sp.classList.add('done');root.classList.remove('splash-on');try{sessionStorage.setItem('mc_splash','1')}catch(_){}};
+  if(!root.classList.contains('splash-on')){end();return}
+  sp.addEventListener('click',end);
+  const imgs=[...sp.querySelectorAll('.sp-logo img')],dots=[...sp.querySelectorAll('.sp-dot')];
+  const at=(t,f)=>setTimeout(f,t);
+  at(60,()=>sp.classList.add('s1'));
+  at(750,()=>sp.classList.add('s2'));
+  imgs.slice(1).forEach((im,i)=>{at(1000+i*85,()=>im.classList.add('on'))});
+  dots.forEach((d,i)=>{at(950+i*85,()=>d.classList.add('on'));at(1300+i*85,()=>d.classList.add('out'))});
+  at(1950,()=>sp.classList.add('s3'));
+  at(2900,end);
+})();
