@@ -119,6 +119,7 @@ def page(d, title, desc, body, top=False):
 {body}
 </main>
 {footer(d)}
+{'' if 'お問い合わせ' in title else f'<div class="sbar" aria-label="ご相談の窓口"><a class="sbar__f" href="{r}contact/index.html">無料相談を申し込む</a><a class="sbar__l" href="{LINE}" target="_blank" rel="noopener">LINEで相談</a></div>'}
 <script src="{r}assets/main.js"></script>
 </body>
 </html>
@@ -660,10 +661,10 @@ cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "企�
 cpage("greeting", "MESSAGE", "代表ご挨拶", "",
   sec('''<div class="two"><figure class="ph rv"><img src="../../img/member-kawamoto.webp" alt="代表 河本修司"></figure>
 <div class="prose rv d1"><p class="lead">企業の価値を、選ばれる理由へ。</p>
-<p>長年かけて磨いてきた商品。お客さまに支持されてきたサービス。中小企業には、まだ十分に伝わっていない価値があります。</p>
+<p>長年かけて磨いてきた商品。お客さまに支持されてきたサービス。多くの会社には、まだ十分に伝わっていない価値があります。</p>
 <p>その価値を必要とする人へ届けるには、広告やホームページ、SNSをそれぞれの取り組みで終わらせず、事業の目標に向けてつなぐことが大切です。</p>
 <p>MICHINARIは、経営者の方とともに課題を整理し、WebマーケティングとAIを活用して、戦略から実行・改善まで取り組みます。さらに、その過程で得た知識やノウハウを社内に残し、自社で成長を続けられる体制を育てます。</p>
-<p>中小企業の商品・サービスが選ばれ続けること。その積み重ねで、事業のさらなる成長と存続を支え、日本を元気にしていきます。</p>
+<p>企業の商品・サービスが選ばれ続けること。その積み重ねで、事業のさらなる成長と存続を支え、日本を元気にしていきます。</p>
 <p class="sign">MICHINARI 代表<br>河本 修司</p></div></div>''', "bg-w"))
 
 cpage("difference", "DIFFERENCE", "ほかの会社とのちがい", "作る会社でも、売る会社でもなく、<br><em>成果に責任を持つ</em>チーム。",
@@ -771,7 +772,8 @@ rep = {
 }
 for a, b in rep.items():
     top = top.replace(a, b)
-top = re.sub(r'<p class="biz__other rv"><b>ALL SERVICES</b>.*?</p>', '<p class="biz__other rv"><b>ALL SERVICES</b>ホームページ制作（75万円〜）・ホームページ運用（月2万円〜）・Web広告・公式LINE運用・SEO記事・ショート動画（月5万円〜）・LP制作（15万円〜）・採用支援・新規事業支援もご用意しています。</p>', top)
+ALLSVC = '<div class="alls rv"><p class="alls__h"><b>ALL SERVICES</b>すべてのサービスと料金の目安</p><ul>' + "".join(f'<li><a href="service/{s[0]}/index.html"><small>{s[3]}</small><b>{s[1]}</b><span>{s[6]}</span></a></li>' for s in SERVICES) + '</ul></div>'
+top = re.sub(r'<p class="biz__other rv"><b>ALL SERVICES</b>.*?</p>', lambda m: ALLSVC, top)
 # ---- オープニング（ロゴの文字ごとの位置：images/logo-wordmark.webp 720px幅での左右端）----
 SEG = [(13, 152), (157, 190), (194, 273), (281, 368), (375, 408), (415, 501), (506, 600), (609, 667), (672, 705)]
 SHAPES = [("c", "#DC3F32", -18), ("s", "#2B323D", 22), ("t", "", -6), ("c", "#F2B8B0", 26), ("s", "#DC3F32", -24), ("c", "#2B323D", 14), ("t", "", -20), ("s", "#F2B8B0", 20)]
@@ -795,6 +797,8 @@ promise = sec(feats([("目標を数字で決めてから始めます", "「何�
                      ("毎月、数字でご報告します", "何をして、何が変わったかを毎月お伝えします。"),
                      ("長い契約でしばりません", "成果が出ていないのに続けていただく必要はありません。"),
                      ("社内にノウハウを残します", "手順と考え方を手渡し、いずれ社内で回せる形にします。")], n=4), "bg-c", "PROMISE", "MICHINARIのお約束")
+METHOD_STEPS = [("GOAL", "売上の目標", "いくら売りたいか"), ("LEADS", "必要な問い合わせ数", "何件あれば届くか"), ("TRAFFIC", "必要な接点の数", "何人に知ってもらうか"), ("ACTION", "やること", "どの手段で、どれだけ")]
+method = sec('<div class="mt rv"><ol class="mt__st">' + "".join(f'<li style="--i:{i}"><small>{e}</small><b>{t}</b><span>{d}</span></li>' for i, (e, t, d) in enumerate(METHOD_STEPS)) + '</ol><div class="mt__tx"><p class="mt__lead">ゴールから、<em>さかのぼって</em>決める。</p><p>思いつきで施策を始めると、何が効いたのか分からなくなります。MICHINARIは売上の目標から逆算して、必要な数字とやることを先に決めます。だから、迷わず最短で進めます。</p><a class="pb pb--ja" href="company/method/index.html">逆算メソッドを詳しく見る<i></i></a></div></div>', "bg-w", "METHOD", "MICHINARI流 逆算メソッド")
 docs_top = sec('<div class="docs">' + "".join(f'<a class="doc rv" href="document/index.html"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></a>' for a, b, c in docs) + '</div>', "bg-w", "DOCUMENT", "お役立ち資料", "Webマーケティングに役立つ資料を、無料で公開していきます。")
 # ---- ファーストビュー（鈴木建設と同じ組み立て：透視図の街の線画 → 縦に流れる英字 → コピー → 写真が流れて現れる → 大きな三角と回る三角）----
 CITY = open(os.path.join(HERE, "v5", "city_paths.svg"), encoding="utf-8").read()
@@ -822,7 +826,7 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
   <div class="wrap fv__in">
     <p class="fv__tag"><span><i>Be the Light of Japan.</i></span></p>
     <h1 class="hero__ttl"><span><i>人、企業、社会と。</i></span><span><i>ともに<em>道</em>を<em>歩む</em>。</i></span></h1>
-    <p class="hero__lead"><span><i>中小企業のWeb集客と、<br class="only-sp">社内で運用できる体制づくりを支援。</i></span></p>
+    <p class="hero__lead"><span><i>売上から逆算するWeb集客と、<br class="only-sp">社内で回せる体制づくりを支援。</i></span></p>
     <p class="hero__entxt"><span><i>We help companies turn their value into the reason customers choose them, from strategy to execution, and into a team that keeps it going.</i></span></p>
     <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
   </div>
@@ -830,7 +834,7 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
 </section>"""
 secs["hero"] = hero
 entry = sec('<div class="ent">' + "".join(f'<a class="ent__c rv d{i}" href="{u}"{' target="_blank" rel="noopener"' if u.startswith("http") else ''}><small>{e}</small><b>{t}</b><p>{d}</p><span class="ent__go">{g}<i></i></span></a>' for i, (e, t, d, u, g) in enumerate(ENTRY)) + "</div>", "bg-n", "FREE START", "まずは、無料で試す", "実績の数字より、まずは一緒に仕事をして確かめてください。どのサービスも1か月単位でご契約いただけます。", white=True)
-top = secs["hero"] + "\n" + about + "\n" + secs["str"] + "\n" + promise + "\n" + secs["biz"] + "\n" + entry + "\n" + secs["col"] + "\n" + docs_top + "\n" + secs["topics"] + "\n" + secs["msg"] + "\n" + secs["ct"]
+top = secs["hero"] + "\n" + about + "\n" + secs["str"] + "\n" + promise + "\n" + method + "\n" + secs["biz"] + "\n" + entry + "\n" + secs["col"] + "\n" + secs["topics"] + "\n" + secs["msg"] + "\n" + secs["ct"]
 top = splash() + top
 write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
 print("built")
