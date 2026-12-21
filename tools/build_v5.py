@@ -250,6 +250,10 @@ META = {
                 "MICHINARIのご契約の条件です。どのサービスも1か月単位で、最低契約期間や解約金はありません。マーケティング支援は初月無料。解約の連絡期限、お支払い、料金に含まないものをまとめています。"),
   "/document/": ("お役立ち資料（無料）｜MICHINARI",
                 "マーケティングやWeb集客、AIによる業務改善に役立つ資料を無料でご用意しています。社内での検討にお使いください。"),
+  "/document/marketing-3months/": ("マーケ担当がいない会社の 最初の3か月ガイド（無料PDF）｜MICHINARI",
+                "マーケティングの担当がいない会社が、最初の3か月でやることと、やらないことをまとめた無料ガイドです。目標の立て方、5つの数字、週30分の定例まで。入力フォームなしでダウンロードできます。"),
+  "/document/ai-task-sheet/": ("AIで減らせる業務 書き出しシート（無料PDF）｜MICHINARI",
+                "社内の業務を書き出して仕分けるだけで、AIに任せられる業務が見つかる無料のワークシートです。記入例・よく減らせる業務10・2週間で試す計画シートつき。入力フォームなしでダウンロードできます。"),
   "/document/hp-checklist/": ("問い合わせが来るホームページ チェックリスト（無料PDF）｜MICHINARI",
                 "30の質問に答えるだけで、ホームページのどこを直せば問い合わせが増えるかが分かる無料のチェックリストです。入力フォームなしで、PDFをそのままダウンロードできます。"),
   "/contact/": ("お問い合わせ・無料相談｜MICHINARI",
@@ -709,39 +713,65 @@ cpage("online", "ONLINE", "オンラインで進めるメリット", "全国ど�
 #  お役立ち資料・お問い合わせ
 # ======================================================================
 # 資料（ベイスの資料ページの型：入力フォームなしでPDFをそのまま渡す → 詳細ページに大きなダウンロードボタン＋無料解析への誘導）
-# PDFと見本画像は tools/docs/（build_hp_checklist.py → render_doc.js）で作る。
-DOC_HP = {"slug": "hp-checklist", "pdf": "michinari-hp-checklist.pdf", "pages": 12,
-          "title": "問い合わせが来るホームページ チェックリスト", "title_br": "問い合わせが来る<br>ホームページ チェックリスト", "en": "CHECKLIST",
-          "lead": "30の質問に「はい・いいえ」で答えるだけで、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
-          "points": ["問い合わせが来るホームページの「6つの段」", "30項目のチェックと、合計点の見方", "直す順番（ゴールを決めて、出口から）"]}
-docs = [("CHECKLIST", "問い合わせが来るホームページ<br>チェックリスト", "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。", DOC_HP),
-        ("GUIDE", "マーケ担当がいない会社の<br>最初の3か月ガイド", "何から始めるか、順番と進め方をまとめました。", None),
-        ("AI", "AIで減らせる業務<br>書き出しシート", "社内の業務を書き出して、AIに任せられるところを見つけるためのシートです。", None)]
-DL_JS = "window.gtag&&gtag('event','doc_download',{doc_name:'" + DOC_HP["slug"] + "'})"
-def doc_card(a, b, c, d, r="/"):
-    if d:
-        u = f'{r}document/{d["slug"]}/index.html'
-        return f'<a class="doc doc--on rv" href="{u}"><div class="cv cv--img"><img src="{r}document/{d["slug"]}/p01.jpg" alt="{_txt(b)}の表紙" width="1280" height="720" loading="lazy"></div><div class="bd"><small class="en dk">{a}</small><b class="dt">{b}</b><p>{c}</p><span class="dl">無料でダウンロード<i></i></span></div></a>'
-    return f'<div class="doc rv"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></div>'
-dh = "".join(doc_card(*x) for x in docs)
+# PDFと見本画像は tools/docs/（build_*.py → render_doc.js）で作る。資料を足すときは DOCS に1件足す。
+DOCS = [
+    {"slug": "hp-checklist", "pdf": "michinari-hp-checklist.pdf", "pages": 12, "cat": "web", "tag": "HP改善", "en": "CHECKLIST",
+     "title": "問い合わせが来るホームページ チェックリスト", "title_br": "問い合わせが来る<br>ホームページ チェックリスト",
+     "card": "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
+     "lead": "30の質問に「はい・いいえ」で答えるだけで、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
+     "points": ["問い合わせが来るホームページの「6つの段」", "30項目のチェックと、合計点の見方", "直す順番（ゴールを決めて、出口から）"],
+     "shots": [("p03", "全体の地図"), ("p04", "ゴールのチェック"), ("p05", "最初の画面のチェック"), ("p07", "問い合わせの入口のチェック"), ("p10", "合計点の見方"), ("p11", "直す順番")],
+     "cta": ("チェックして迷ったら、ご相談ください。", "売上の目標から逆算して、何を・どの順番で直すかを一緒に決めます。<br>無料初期解析では、直す場所と費用の見積もりを3営業日でお出しします。")},
+    {"slug": "marketing-3months", "pdf": "michinari-marketing-3months-guide.pdf", "pages": 12, "cat": "mkt", "tag": "進め方", "en": "GUIDE",
+     "title": "マーケ担当がいない会社の 最初の3か月ガイド", "title_br": "マーケ担当がいない会社の<br>最初の3か月ガイド",
+     "card": "専任がいなくても週2時間で回る形に。何から始めて何をやらないか、3か月の順番をまとめました。",
+     "lead": "マーケティングの担当がいない会社が、最初の3か月で「決める・計る → 1つ試す → 仕組みにする」まで進めるための手順書です。",
+     "points": ["売上の目標を、毎月の問い合わせ数に直す計算", "今を計る5つの数字と、試す方法の選び方", "週30分の定例と、社内・外注・AIの役割分担"],
+     "shots": [("p03", "3か月の全体の地図"), ("p04", "目標を問い合わせ数に直す"), ("p06", "試す方法の選び方"), ("p08", "週30分の定例"), ("p09", "役割の分け方"), ("p11", "3か月後のチェック")],
+     "cta": ("3か月の計画づくりから、ご一緒します。", "マーケティングの担当がいなくても、何を・どの順番で進めるかを一緒に決めます。<br>マーケティング支援は初月無料でお試しいただけます。")},
+    {"slug": "ai-task-sheet", "pdf": "michinari-ai-task-sheet.pdf", "pages": 10, "cat": "ai", "tag": "AI活用", "en": "WORKSHEET",
+     "title": "AIで減らせる業務 書き出しシート", "title_br": "AIで減らせる業務<br>書き出しシート",
+     "card": "社内の業務を書き出して仕分けるだけで、AIに任せられる業務と減らせる時間が見えてきます。",
+     "lead": "1週間の業務を書き出し、2つの軸で仕分けて、AIに任せる業務を1つ選んで試すためのワークシートです。記入例つき。",
+     "points": ["AIが得意なこと・苦手なこと", "業務の書き出しシートと記入例（月に約50時間の候補）", "仕分けの4つの箱と、2週間で試す計画シート"],
+     "shots": [("p03", "得意なこと・苦手なこと"), ("p04", "書き出しシート"), ("p05", "記入例"), ("p06", "仕分けの4つの箱"), ("p07", "よく減らせる業務10"), ("p09", "2週間で試す計画")],
+     "cta": ("AIで減らした時間を、売上につながる仕事へ。", "どの業務から任せるか、どの道具を使うかを一緒に決め、社内で使いこなせる形にします。")},
+]
+DOC_HP = DOCS[0]  # トップの資料バナー
+DOC_CATS = [("web", "Webサイト・集客", "ホームページの見直しや、問い合わせを増やすための資料"),
+            ("mkt", "マーケティングの進め方", "担当がいなくても、社内でマーケティングを回すための資料"),
+            ("ai", "AI・業務改善", "AIで社内の手間を減らすための資料")]
+def dl_js(slug):
+    return "window.gtag&&gtag('event','doc_download',{doc_name:'" + slug + "'})"
+def doc_card(d, r="/"):
+    return f'<a class="doc doc--on rv" href="{r}document/{d["slug"]}/index.html"><div class="cv cv--img"><img src="{r}document/{d["slug"]}/p01.jpg" alt="{d["title"]}の表紙" width="1280" height="720" loading="lazy"><span class="doc__tag">{d["tag"]}</span></div><div class="bd"><small class="en dk">{d["en"]}</small><b class="dt">{d["title_br"]}</b><p>{d["card"]}</p><span class="dl">無料でダウンロード<i></i></span></div></a>'
+def doc_row(d):
+    return f'<a class="drow rv" href="/document/{d["slug"]}/index.html"><img src="/document/{d["slug"]}/p01.jpg" alt="" width="1280" height="720" loading="lazy"><div><b>{d["title"]}</b><p>{d["card"]}</p></div><span class="drow__go">詳しく見る<i></i></span></a>'
 body = ph_hero(1, [("お役立ち資料", None)], "DOCUMENT", "お役立ち資料", "面倒なフォーム入力<em>なし</em>で、<br class=\"only-sp\">ダウンロードできます。", "社内での検討や、今のホームページの見直しにお使いください。お名前やメールアドレスの入力は要りません。", btns=False)
-body += sec(f'<div class="docs">{dh}</div>', "bg-c", "FREE", "無料のお役立ち資料")
+body += sec('<div class="docs">' + "".join(doc_card(d) for d in DOCS) + '</div>', "bg-c", "POPULAR", "今すぐチェックしたい人気資料")
+cats = '<nav class="dcat rv">' + "".join(f'<a href="#cat-{k}">{t}</a>' for k, t, _ in DOC_CATS) + '</nav>'
+for k, t, s in DOC_CATS:
+    rows = "".join(doc_row(d) for d in DOCS if d["cat"] == k)
+    cats += f'<div class="dgrp" id="cat-{k}"><h3 class="rv">{t}<small>{s}</small></h3>{rows}</div>'
+body += sec(cats, "bg-w", "CATEGORY", "種類から探す")
 body += cta(1, "資料を見て、迷ったらご相談ください。", "今のホームページと数字を拝見し、直す場所と費用の見積もりをお出しします。<br>無料初期解析・無料相談は、どちらも費用はかかりません。")
 write("document/index.html", page(1, "お役立ち資料｜MICHINARI", "無料のお役立ち資料", body))
 
-# 資料の詳細ページ
-d = DOC_HP
-pdf = f'/document/{d["slug"]}/{d["pdf"]}'
-dlbtn = f'<a class="dlb" href="{pdf}" download onclick="{DL_JS}"><span>資料をダウンロード<small>PDF・{d["pages"]}ページ</small></span><i></i></a>'
-pts = "".join(f"<li>{x}</li>" for x in d["points"])
-shots = "".join(f'<figure class="rv d{i%3}"><img src="/document/{d["slug"]}/{n}.jpg" alt="資料の中身（{cap}）" width="1280" height="720" loading="lazy"><figcaption>{cap}</figcaption></figure>' for i, (n, cap) in enumerate([("p03", "全体の地図"), ("p04", "ゴールのチェック"), ("p05", "最初の画面のチェック"), ("p07", "問い合わせの入口のチェック"), ("p10", "合計点の見方"), ("p11", "直す順番")]))
-body = ph_hero(2, [("お役立ち資料", "/document/index.html"), (d["title"], None)], d["en"], d["title"], "", d["lead"], btns=False)
-body += sec(f'''<div class="dd1 rv"><figure class="dd1__cv"><img src="/document/{d["slug"]}/p01.jpg" alt="{d["title"]}の表紙" width="1280" height="720"></figure>
+# 資料の詳細ページ（1資料1ページ）
+for d in DOCS:
+    pdf = f'/document/{d["slug"]}/{d["pdf"]}'
+    dlbtn = f'<a class="dlb" href="{pdf}" download onclick="{dl_js(d["slug"])}"><span>資料をダウンロード<small>PDF・{d["pages"]}ページ</small></span><i></i></a>'
+    pts = "".join(f"<li>{x}</li>" for x in d["points"])
+    shots = "".join(f'<figure class="rv d{i%3}"><img src="/document/{d["slug"]}/{n}.jpg" alt="資料の中身（{cap}）" width="1280" height="720" loading="lazy"><figcaption>{cap}</figcaption></figure>' for i, (n, cap) in enumerate(d["shots"]))
+    others = "".join(doc_card(o) for o in DOCS if o is not d)
+    body = ph_hero(2, [("お役立ち資料", "/document/index.html"), (d["title"], None)], d["en"], d["title"], "", d["lead"], btns=False)
+    body += sec(f'''<div class="dd1 rv"><figure class="dd1__cv"><img src="/document/{d["slug"]}/p01.jpg" alt="{d["title"]}の表紙" width="1280" height="720"></figure>
 <div class="dd1__tx"><span class="free">無料・入力なし</span><h2>{d["title_br"]}</h2><p class="dd1__sub">この資料でわかること</p><ul class="chk">{pts}</ul>{dlbtn}
 <p class="dd1__nt">無料初期解析で、課題解決の第一歩を踏み出しませんか？<br><a href="/contact/index.html">お気軽にお問い合わせください。</a></p></div></div>''', "bg-w")
-body += sec(f'<div class="dshots">{shots}</div><p class="dshots__dl rv">{dlbtn}</p>', "bg-c", "PREVIEW", "資料の中身")
-body += cta(2, "チェックして迷ったら、ご相談ください。", "売上の目標から逆算して、何を・どの順番で直すかを一緒に決めます。<br>無料初期解析では、直す場所と費用の見積もりを3営業日でお出しします。")
-write(f'document/{d["slug"]}/index.html', page(2, f'{d["title"]}（無料ダウンロード）｜MICHINARI', d["title"], body))
+    body += sec(f'<div class="dshots">{shots}</div><p class="dshots__dl rv">{dlbtn}</p>', "bg-c", "PREVIEW", "資料の中身")
+    body += sec(f'<div class="docs docs--2">{others}</div><p class="rv" style="text-align:center;margin-top:2.5rem"><a class="pb pb--ja" href="/document/index.html">資料の一覧を見る<i></i></a></p>', "bg-w", "OTHER", "ほかの無料資料")
+    body += cta(2, *d["cta"])
+    write(f'document/{d["slug"]}/index.html', page(2, f'{d["title"]}（無料ダウンロード）｜MICHINARI', d["title"], body))
 
 opts = "".join(f'<label><input type="checkbox" name="相談内容" value="{s[1]}"> {s[1]}</label>' for s in SERVICES) + '<label><input type="checkbox" name="相談内容" value="まだ決まっていない"> まだ決まっていない</label>'
 form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="noopener"><span>LINEで気軽に相談<small>友だち追加してメッセージを送るだけ</small></span><span class="en">LINE</span></a><a class="f" href="#form"><span>フォームで相談<small>2営業日以内にご返信します</small></span><span class="en">FORM</span></a></div>
