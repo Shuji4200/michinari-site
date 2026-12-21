@@ -25,3 +25,6 @@ body.v5::before{display:none}
 .lg img{border-radius:0.875rem}
 .lg .author img{border-radius:50%}
 @media(max-width:768px){.ph-hero--s{padding:6.25rem 0 1.625rem}.sec.lg{padding:1rem 0 5rem}}
+/* スマホ：記事内のよくある質問は横幅を広く使う */
+@media(max-width:768px){.static-main .faq details{padding:0 1rem}.static-main .faq details p{padding-left:0;line-height:1.9}}
+.ph-hero--s h1.hh{margin:0}

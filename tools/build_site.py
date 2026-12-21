@@ -98,7 +98,7 @@ def hreflang(ja, en):
 # ---------- index.html からの共通部品 ----------
 def read_top(lang):
     # 日本語のトップは tools/build_v5.py で作る新デザイン。コラム等のヘッダー・フッター・CSSは旧トップ（tools/legacy_top.html）から取る
-    return (ROOT / ('tools/legacy_top.html' if lang == 'ja' else 'en/index.html')).read_text(encoding='utf-8')
+    return (ROOT / ('tools/legacy_top.html' if lang == 'ja' else 'tools/legacy_top_en.html')).read_text(encoding='utf-8')
 
 
 # 旧トップ（1ページ型）の #リンク → 新しいページ（tools/build_v5.py の OLD_HASH と同じ）
@@ -231,6 +231,8 @@ def page(lang, title, desc, path, ja_url, en_url, body, ld_objs, og_image, og_ty
            robots='\n<meta name="robots" content="noindex">' if noindex else '')
     if lang == 'ja':
         out = relink_ja(v5_skin(out, path))
+    else:
+        out = relink_en(v5_skin(out, path, 'en'))
     return out
 
 
@@ -240,26 +242,44 @@ SECTION_EN = [('/column/', 'COLUMN', 'コラム'), ('/news/', 'NEWS', 'お知ら
 TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
 
 
-def v5_chrome():
-    s = (ROOT / 'index.html').read_text(encoding='utf-8')
-    head = s[s.index('<body>') + len('<body>'):s.index('<main id="top">')]
+SECTION_EN_EN = [('/en/news/', 'NEWS', 'News'), ('/en/about/', 'COMPANY', 'Business information')]
+# 旧英語トップ（1ページ型）の #リンク → 新しい英語ページ（tools/build_v5_en.py の EN_OLD_HASH と同じ考え方）
+EN_HASH = {"top": "/en/", "services": "/en/services/", "contact": "/en/contact/", "contact-form": "/en/contact/",
+           "about": "/en/company/", "sec-company": "/en/company/", "sec-message": "/en/company/#message", "all-news": "/en/news/"}
+
+
+def relink_en(s):
+    return re.sub(r'href="/en/#([a-z-]+)"', lambda m: 'href="%s"' % EN_HASH.get(m.group(1), '/en/'), s)
+
+
+def v5_chrome(lang='ja'):
+    s = (ROOT / ('index.html' if lang == 'ja' else 'en/index.html')).read_text(encoding='utf-8')
+    b = re.search(r'<body[^>]*>', s)
+    head = s[b.end():s.index('<main id="top">')]
     foot = s[s.index('</main>') + len('</main>'):s.index('<script src="/assets/v5/main.js">')]
     return head.strip(), foot.strip()
 
 
-def v5_skin(out, path):
-    if not (ROOT / 'index.html').exists() or 'class="hd"' not in (ROOT / 'index.html').read_text(encoding='utf-8'):
+def v5_skin(out, path, lang='ja'):
+    top = ROOT / ('index.html' if lang == 'ja' else 'en/index.html')
+    if not top.exists() or 'class="hd"' not in top.read_text(encoding='utf-8'):
         return out
-    head, foot = v5_chrome()
-    en, ja = next(((e2, j) for pre, e2, j in SECTION_EN if path.startswith(pre)), ('MICHINARI', ''))
+    head, foot = v5_chrome(lang)
+    en, ja = next(((e2, j) for pre, e2, j in (SECTION_EN if lang == 'ja' else SECTION_EN_EN) if path.startswith(pre)), ('MICHINARI', ''))
+    # 一覧ページ（お知らせ・コラム・事業者情報など）は帯の見出しと本文の見出しが同じになるので、本文側を消して帯を h1 にする
+    lst = path in [pre for pre, _, _ in (SECTION_EN if lang == 'ja' else SECTION_EN_EN)]
+    if lst:
+        out = re.sub(r'<h1[^>]*>.*?</h1>', '', out, count=1, flags=re.S)
+    tag = 'h1' if lst else 'p'
     hero = ('<section class="ph-hero ph-hero--s">\n'
             '  <div class="hero__line" aria-hidden="true"><svg id="sky1" viewBox="0 0 1400 360" preserveAspectRatio="xMidYMax slice"></svg></div>\n'
             '  <div class="pl bob" style="right:6%%;top:110px;width:clamp(70px,10vw,150px);height:clamp(70px,10vw,150px);--rot:-16deg" aria-hidden="true">%s</div>\n'
-            '  <div class="wrap"><p class="hh"><b>%s</b>%s<span class="hh-ja">%s</span></p></div>\n</section>') % (TRI, en[0], en[1:], ja)
-    out = re.sub(r'<body>.*?<main class="shell static-main">', lambda m: '<body class="v5">\n' + head + '\n<main id="top">\n' + hero + '\n<section class="sec bg-c lg"><div class="wrap"><div class="shell static-main">', out, count=1, flags=re.S)
+            '  <div class="wrap"><%s class="hh"><b>%s</b>%s<span class="hh-ja">%s</span></%s></div>\n</section>') % (TRI, tag, en[0], en[1:], ja, tag)
+    out = re.sub(r'<body>.*?<main class="shell static-main">', lambda m: '<body class="v5%s">\n' % ('' if lang == 'ja' else ' en-site') + head + '\n<main id="top">\n' + hero + '\n<section class="sec bg-c lg"><div class="wrap"><div class="shell static-main">', out, count=1, flags=re.S)
     out = re.sub(r'</main>.*?(<script>)', lambda m: '</div></div></section>\n</main>\n' + foot + '\n<script src="/assets/v5/main.js"></script>\n' + m.group(1), out, count=1, flags=re.S)
-    out = out.replace('<link rel="stylesheet" href="/assets/site.css">',
-                      '<link rel="stylesheet" href="/assets/site.css">\n'
+    css = '/assets/site.css' if lang == 'ja' else '/assets/site-en.css'
+    out = out.replace('<link rel="stylesheet" href="%s">' % css,
+                      '<link rel="stylesheet" href="%s">\n' % css +
                       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">\n'
                       '<link rel="stylesheet" href="/assets/v5/base.css">\n<link rel="stylesheet" href="/assets/v5/sub.css">\n<link rel="stylesheet" href="/assets/v5/legacy.css">', 1)
     return out
@@ -325,7 +345,7 @@ T = {
     'en': dict(top='TOP', news='News', list_lead='News, practical reports and columns by our founder, Shuji Kawamoto (河本修司).',
                back='Back to all news', cta='Talk to us about this', list_title='News | MICHINARI (ミチナリ)',
                list_desc='News from MICHINARI (ミチナリ), led by founder Shuji Kawamoto (河本修司): updates on our services and activities, plus reports and columns on digital marketing.',
-               head_alt='A laptop and coffee on a desk by the window', suffix=' | MICHINARI (ミチナリ)', contact='/en/#contact'),
+               head_alt='A laptop and coffee on a desk by the window', suffix=' | MICHINARI (ミチナリ)', contact='/en/contact/'),
 }
 
 
@@ -426,14 +446,14 @@ def build_about(lang):
         h1, sm, lead, crumb = '事業者情報', 'Company', 'MICHINARI（ミチナリ）代表・河本修司（Shuji Kawamoto）', 'TOP'
     else:
         rows = [('Business name', 'MICHINARI (ミチナリ)'), ('Representative', 'Shuji Kawamoto (河本修司), Founder &amp; Representative'),
-                ('Services', '<ul><li>Outside CMO (fractional marketing lead)</li><li>Branding</li><li>Digital marketing (ads, websites, social media and LINE)</li><li>GA4 setup and analytics</li><li>Digital marketing training (in-house team building)</li></ul>'),
+                ('Services', '<ul><li>Marketing support and in-house team building</li><li>Web marketing (website production and operation, web advertising, LINE official account)</li><li>AI for operations</li><li>New business support</li></ul>'),
                 ('Location', e(org['address_en']) if org.get('address_en') else todo('[Location: enter what you want to publish]')),
                 ('Service area', 'Tokyo, Hiroshima and Fukuoka, and anywhere in Japan (meetings online as well)'),
                 ('Founded', fmt_date_en(org['foundingDate']) if org.get('foundingDate') else todo('[Enter month and year]')),
-                ('Contact', '<a href="/en/#contact">Contact form</a> / <a href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">LINE ↗</a>' + ((' / <a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else ''))]
+                ('Contact', '<a href="/en/contact/">Contact form</a>' + ((' / <a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else ''))]
         title = 'Company | MICHINARI (ミチナリ)'
-        desc = 'Company information for MICHINARI (ミチナリ), led by founder Shuji Kawamoto (河本修司): outside CMO, branding, digital marketing, GA4 setup and marketing training.'
-        h1, sm, lead, crumb = 'Company', 'About', 'MICHINARI (ミチナリ) — Founder &amp; Representative: Shuji Kawamoto (河本修司)', 'TOP'
+        desc = 'Business information for MICHINARI (ミチナリ), led by founder Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
+        h1, sm, lead, crumb = 'Business information', 'About', 'MICHINARI (ミチナリ) — Founder &amp; Representative: Shuji Kawamoto (河本修司)', 'TOP'
     dl = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
     body = """  <div class="ax-top bleed">
     <section class="ax-head">
