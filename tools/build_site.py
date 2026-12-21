@@ -266,10 +266,15 @@ def v5_skin(out, path, lang='ja'):
         return out
     head, foot = v5_chrome(lang)
     en, ja = next(((e2, j) for pre, e2, j in (SECTION_EN if lang == 'ja' else SECTION_EN_EN) if path.startswith(pre)), ('MICHINARI', ''))
+    # 一覧ページ（お知らせ・コラム・事業者情報など）は帯の見出しと本文の見出しが同じになるので、本文側を消して帯を h1 にする
+    lst = path in [pre for pre, _, _ in (SECTION_EN if lang == 'ja' else SECTION_EN_EN)]
+    if lst:
+        out = re.sub(r'<h1[^>]*>.*?</h1>', '', out, count=1, flags=re.S)
+    tag = 'h1' if lst else 'p'
     hero = ('<section class="ph-hero ph-hero--s">\n'
             '  <div class="hero__line" aria-hidden="true"><svg id="sky1" viewBox="0 0 1400 360" preserveAspectRatio="xMidYMax slice"></svg></div>\n'
             '  <div class="pl bob" style="right:6%%;top:110px;width:clamp(70px,10vw,150px);height:clamp(70px,10vw,150px);--rot:-16deg" aria-hidden="true">%s</div>\n'
-            '  <div class="wrap"><p class="hh"><b>%s</b>%s<span class="hh-ja">%s</span></p></div>\n</section>') % (TRI, en[0], en[1:], ja)
+            '  <div class="wrap"><%s class="hh"><b>%s</b>%s<span class="hh-ja">%s</span></%s></div>\n</section>') % (TRI, tag, en[0], en[1:], ja, tag)
     out = re.sub(r'<body>.*?<main class="shell static-main">', lambda m: '<body class="v5%s">\n' % ('' if lang == 'ja' else ' en-site') + head + '\n<main id="top">\n' + hero + '\n<section class="sec bg-c lg"><div class="wrap"><div class="shell static-main">', out, count=1, flags=re.S)
     out = re.sub(r'</main>.*?(<script>)', lambda m: '</div></div></section>\n</main>\n' + foot + '\n<script src="/assets/v5/main.js"></script>\n' + m.group(1), out, count=1, flags=re.S)
     css = '/assets/site.css' if lang == 'ja' else '/assets/site-en.css'

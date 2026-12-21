@@ -439,7 +439,7 @@ def cpage(slug, en, ja, catch, inner, lead=""):
     d = 2 if slug else 1
     body = ph_hero(d, ([("会社案内", "../index.html")] if slug else []) + [(ja, None)], en, ja, catch, lead, btns=False)
     body += inner
-    body += sec(clinks(d, skip=slug), "bg-c", "COMPANY", "会社案内")
+    body += sec(clinks(d, skip=slug), "bg-c", *(("COMPANY", "会社案内") if slug else ("ABOUT US", "MICHINARIをもっと知る")))
     body += cta(d)
     write(f"company/{slug + '/' if slug else ''}index.html", page(d, f"{ja}｜MICHINARI", ja, body))
 
