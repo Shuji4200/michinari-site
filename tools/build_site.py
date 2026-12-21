@@ -230,7 +230,38 @@ def page(lang, title, desc, path, ja_url, en_url, body, ld_objs, og_image, og_ty
            css=css, extra=EXTRA_CSS, ld=ld(ld_objs), header=header, body=body, footer=footer, script=SCRIPT,
            robots='\n<meta name="robots" content="noindex">' if noindex else '')
     if lang == 'ja':
-        out = relink_ja(out)
+        out = relink_ja(v5_skin(out, path))
+    return out
+
+
+# ---------- 日本語ページを新デザイン（tools/build_v5.py のトップと同じヘッダー・フッター・色）にそろえる ----------
+SECTION_EN = [('/column/', 'COLUMN', 'コラム'), ('/news/', 'NEWS', 'お知らせ'), ('/about/', 'COMPANY', '事業者情報'),
+              ('/privacy/', 'PRIVACY', 'プライバシーポリシー'), ('/shindan/', 'CHECK', '無料診断')]
+TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
+
+
+def v5_chrome():
+    s = (ROOT / 'index.html').read_text(encoding='utf-8')
+    head = s[s.index('<body>') + len('<body>'):s.index('<main id="top">')]
+    foot = s[s.index('</main>') + len('</main>'):s.index('<script src="/assets/v5/main.js">')]
+    return head.strip(), foot.strip()
+
+
+def v5_skin(out, path):
+    if not (ROOT / 'index.html').exists() or 'class="hd"' not in (ROOT / 'index.html').read_text(encoding='utf-8'):
+        return out
+    head, foot = v5_chrome()
+    en, ja = next(((e2, j) for pre, e2, j in SECTION_EN if path.startswith(pre)), ('MICHINARI', ''))
+    hero = ('<section class="ph-hero ph-hero--s">\n'
+            '  <div class="hero__line" aria-hidden="true"><svg id="sky1" viewBox="0 0 1400 360" preserveAspectRatio="xMidYMax slice"></svg></div>\n'
+            '  <div class="pl bob" style="right:6%%;top:110px;width:clamp(70px,10vw,150px);height:clamp(70px,10vw,150px);--rot:-16deg" aria-hidden="true">%s</div>\n'
+            '  <div class="wrap"><p class="hh"><b>%s</b>%s<span class="hh-ja">%s</span></p></div>\n</section>') % (TRI, en[0], en[1:], ja)
+    out = re.sub(r'<body>.*?<main class="shell static-main">', lambda m: '<body class="v5">\n' + head + '\n<main id="top">\n' + hero + '\n<section class="sec bg-c lg"><div class="wrap"><div class="shell static-main">', out, count=1, flags=re.S)
+    out = re.sub(r'</main>.*?(<script>)', lambda m: '</div></div></section>\n</main>\n' + foot + '\n<script src="/assets/v5/main.js"></script>\n' + m.group(1), out, count=1, flags=re.S)
+    out = out.replace('<link rel="stylesheet" href="/assets/site.css">',
+                      '<link rel="stylesheet" href="/assets/site.css">\n'
+                      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">\n'
+                      '<link rel="stylesheet" href="/assets/v5/base.css">\n<link rel="stylesheet" href="/assets/v5/sub.css">\n<link rel="stylesheet" href="/assets/v5/legacy.css">', 1)
     return out
 
 
