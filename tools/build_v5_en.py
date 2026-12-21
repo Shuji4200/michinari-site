@@ -378,6 +378,7 @@ en_page("/en/services/", "Services & pricing | MICHINARI", "Marketing support, w
 profile = '''<table class="ctbl rv">
 <tr><th>Name</th><td>MICHINARI<br><small>To be incorporated as MICHINARI Inc. (株式会社MICHINARI) on December 25, 2026.</small></td></tr>
 <tr><th>Founder</th><td>Shuji Kawamoto (河本 修司)</td></tr>
+<tr><th>Capital</th><td>¥1,000,000</td></tr>
 <tr><th>Location</th><td>Shibuya, Tokyo, Japan<br><small>Meetings are held online, so we work with clients anywhere.</small></td></tr>
 <tr><th>Business</th><td>Marketing support and in-house team building / Web marketing (website production and operation, web advertising, LINE official account) / AI for operations / New business support</td></tr>
 <tr><th>Contact</th><td><a href="/en/contact/">Contact form</a></td></tr>

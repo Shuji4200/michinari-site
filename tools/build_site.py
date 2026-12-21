@@ -434,7 +434,7 @@ def build_about(lang):
     org = SITE['org']; home = '/' if lang == 'ja' else '/en/'
     path = home + 'about/'
     if lang == 'ja':
-        rows = [('屋号', 'MICHINARI（ミチナリ）'), ('代表者', '河本修司（Shuji Kawamoto）'),
+        rows = [('屋号', 'MICHINARI（ミチナリ）'), ('代表者', '河本修司（Shuji Kawamoto）'), ('資本金', '100万円'),
                 ('事業内容', '<ul><li>マーケティング支援・内製化支援（担当者の育成を含む）</li><li>Web集客支援（ホームページ・広告・LINEの制作と運用）</li><li>AIによる業務改善</li><li>新規事業支援</li></ul>'),
                 ('所在地', e(org['address_ja']) if org.get('address_ja') else todo('【所在地：公開する範囲を記入】')),
                 ('対応地域', '東京・広島・福岡を中心に、全国に対応（打ち合わせはオンラインでも行います）'),
@@ -445,7 +445,7 @@ def build_about(lang):
         desc = 'MICHINARI（ミチナリ）の事業者情報。代表・河本修司（Shuji Kawamoto）。中小企業向けのCMO代行、ブランディング、Web集客、GA4設定、Webマーケティング研修を行っています。'
         h1, sm, lead, crumb = '事業者情報', 'Company', 'MICHINARI（ミチナリ）代表・河本修司（Shuji Kawamoto）', 'TOP'
     else:
-        rows = [('Business name', 'MICHINARI (ミチナリ)'), ('Representative', 'Shuji Kawamoto (河本修司), Founder &amp; Representative'),
+        rows = [('Business name', 'MICHINARI (ミチナリ)'), ('Representative', 'Shuji Kawamoto (河本修司), Founder &amp; Representative'), ('Capital', '¥1,000,000'),
                 ('Services', '<ul><li>Marketing support and in-house team building</li><li>Web marketing (website production and operation, web advertising, LINE official account)</li><li>AI for operations</li><li>New business support</li></ul>'),
                 ('Location', e(org['address_en']) if org.get('address_en') else todo('[Location: enter what you want to publish]')),
                 ('Service area', 'Tokyo, Hiroshima and Fukuoka, and anywhere in Japan (meetings online as well)'),
