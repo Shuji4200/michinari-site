@@ -451,7 +451,7 @@ def build_about(lang):
                 ('Service area', 'Tokyo, Hiroshima and Fukuoka, and anywhere in Japan (meetings online as well)'),
                 ('Founded', fmt_date_en(org['foundingDate']) if org.get('foundingDate') else todo('[Enter month and year]')),
                 ('Contact', '<a href="/en/contact/">Contact form</a>' + ((' / <a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else ''))]
-        title = 'Company | MICHINARI (ミチナリ)'
+        title = 'Business information | MICHINARI (ミチナリ)'
         desc = 'Business information for MICHINARI (ミチナリ), led by founder Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
         h1, sm, lead, crumb = 'Business information', 'About', 'MICHINARI (ミチナリ) — Founder &amp; Representative: Shuji Kawamoto (河本修司)', 'TOP'
     dl = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
