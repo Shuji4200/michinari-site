@@ -832,7 +832,7 @@ promise = sec(feats([("目標を数字で決めてから始めます", "「何�
                      ("長い契約でしばりません", "成果が出ていないのに続けていただく必要はありません。"),
                      ("社内にノウハウを残します", "手順と考え方を手渡し、いずれ社内で回せる形にします。")], n=4), "bg-c", "PROMISE", "MICHINARIのお約束")
 METHOD_STEPS = [("GOAL", "売上の目標", "いくら売りたいか"), ("LEADS", "必要な問い合わせ数", "何件あれば届くか"), ("TRAFFIC", "必要な接点の数", "何人に知ってもらうか"), ("ACTION", "やること", "どの手段で、どれだけ")]
-method = sec('<div class="mt rv"><ol class="mt__st">' + "".join(f'<li style="--i:{i}"><small>{e}</small><b>{t}</b><span>{d}</span></li>' for i, (e, t, d) in enumerate(METHOD_STEPS)) + '</ol><div class="mt__tx"><p class="mt__lead">ゴールから、<em>さかのぼって</em>決める。</p><p>思いつきで施策を始めると、何が効いたのか分からなくなります。MICHINARIは売上の目標から逆算して、必要な数字とやることを先に決めます。だから、迷わず最短で進めます。</p><a class="pb pb--ja" href="company/method/index.html">逆算メソッドを詳しく見る<i></i></a></div></div>', "bg-w", "METHOD", "MICHINARI流 逆算メソッド")
+method = sec('<div class="mt rv"><ol class="mt__st">' + "".join(f'<li style="--i:{i}"><small>{e}</small><b>{t}</b><span>{d}</span></li>' for i, (e, t, d) in enumerate(METHOD_STEPS)) + '</ol><div class="mt__tx"><p class="mt__lead">ゴールから、<br class="only-sp"><em>さかのぼって</em>決める。</p><p>思いつきで施策を始めると、何が効いたのか分からなくなります。MICHINARIは売上の目標から逆算して、必要な数字とやることを先に決めます。だから、迷わず最短で進めます。</p><a class="pb pb--ja" href="company/method/index.html">逆算メソッドを詳しく見る<i></i></a></div></div>', "bg-w", "METHOD", "MICHINARI流 逆算メソッド")
 # ---- ファーストビュー（鈴木建設と同じ組み立て：透視図の街の線画 → 縦に流れる英字 → コピー → 写真が流れて現れる → 大きな三角と回る三角）----
 CITY = open(os.path.join(HERE, "v5", "city_paths.svg"), encoding="utf-8").read()
 FV_PHOTOS = [  # (画像, 左%, 上%, 幅%, 縦横比)
