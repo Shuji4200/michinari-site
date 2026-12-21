@@ -15,8 +15,9 @@
     svg.classList.add('draw');svg.getBoundingClientRect();
     els.forEach((el,i)=>{el.style.transition=`stroke-dashoffset .5s linear ${(i*step).toFixed(3)}s`})};
   const go=svg=>{if(!svg)return;svg.getBoundingClientRect();setTimeout(()=>requestAnimationFrame(()=>svg.classList.add('drawn')),150)};
-  const s1=document.getElementById('sky1'),s2=document.getElementById('sky2');prep(s1);prep(s2);
-  if(document.documentElement.classList.contains('splash-on'))document.addEventListener('splashend',()=>go(s1),{once:true});else go(s1);
+  const s1=document.getElementById('city')||document.getElementById('sky1'),s2=document.getElementById('sky2'),fv=document.getElementById('fv');prep(s1);prep(s2);
+  const start=()=>{go(s1);if(fv)setTimeout(()=>fv.classList.add('go'),150)};
+  if(document.documentElement.classList.contains('splash-on'))document.addEventListener('splashend',start,{once:true});else start();
   if(s2){if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){go(s2);o.disconnect()}},{rootMargin:'0px 0px -15% 0px'});o.observe(s2)}else go(s2)}
   const hd=document.getElementById('hd'),fx=document.getElementById('fx');let ly=0;
   addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('hide',y>ly&&y>400&&!document.body.classList.contains('open'));ly=y;fx.classList.toggle('on',y>500)},{passive:true});

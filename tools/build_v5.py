@@ -578,6 +578,39 @@ promise = sec(feats([("目標を数字で決めてから始めます", "「何�
                      ("長い契約でしばりません", "成果が出ていないのに続けていただく必要はありません。"),
                      ("社内にノウハウを残します", "手順と考え方を手渡し、いずれ社内で回せる形にします。")], n=4), "bg-c", "PROMISE", "MICHINARIのお約束")
 docs_top = sec('<div class="docs">' + "".join(f'<a class="doc rv" href="document/index.html"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></a>' for a, b, c in docs) + '</div>', "bg-w", "DOCUMENT", "お役立ち資料", "Webマーケティングに役立つ資料を、無料で公開していきます。")
+# ---- ファーストビュー（鈴木建設と同じ組み立て：透視図の街の線画 → 縦に流れる英字 → コピー → 写真が流れて現れる → 大きな三角と回る三角）----
+CITY = open(os.path.join(HERE, "v5", "city_paths.svg"), encoding="utf-8").read()
+FV_PHOTOS = [  # (画像, 左%, 上%, 幅%, 縦横比)
+    ("v2-cmo.webp", 8, 2, 36, "16/11"), ("hero-tokyo.webp", 62, 0, 36, "4/3"), ("biz-inhouse.webp", 0, 17, 30, "1/1"),
+    ("message-portrait.webp", 46, 14, 40, "5/4"), ("v2-web.webp", 4, 33, 58, "16/10"), ("about-street.webp", 66, 34, 32, "3/4"),
+    ("v2-dx.webp", 0, 55, 40, "4/3"), ("cta-office.webp", 46, 57, 40, "3/2"), ("member-kawamoto.webp", 10, 75, 34, "1/1"),
+    ("v2-inhouse.webp", 52, 78, 46, "3/2")]
+def fv_set():
+    return "".join(f'<figure class="fp__it" style="left:{l}%;top:{t}%;width:{w}%;aspect-ratio:{a}"><img src="img/{im}" alt="" loading="eager"></figure>' for im, l, t, w, a in FV_PHOTOS)
+TRI_COLS = [(22, 6, 24, 36, "#F08A7E"), (31, 5, 32, 32, "#a8271e"), (47, 8, 24, 20, "#DC3F32"), (60, 7, 38, 28, "#F08A7E"), (76, 6, 20, 20, "#DC3F32"), (88, 8, 46, 30, "#a8271e")]
+def tri_cols():
+    out = ""
+    for i, (x, w, mv, rot, col) in enumerate(TRI_COLS):
+        it = f'<div class="tc__it"><span style="animation-duration:{rot}s;--c:{col}">{TRI}</span></div>'
+        out += f'<div class="tc" style="left:{x}%;width:{w}vw;animation-duration:{mv}s;--o:{(i * 37) % 100}%">{it}{it}</div>'
+    return out
+WORD = "WALK WITH YOU! BE THE LIGHT OF JAPAN! "
+hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル">
+  <div class="fv__city" aria-hidden="true"><svg id="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">{CITY}</svg></div>
+  <div class="fv__back" aria-hidden="true"><i class="b1">{TRI}</i><i class="b2">{TRI}</i><i class="b3">{TRI}</i><i class="b4">{TRI}</i></div>
+  <div class="fv__photos" aria-hidden="true"><div class="fp"><div class="fp__set">{fv_set()}</div><div class="fp__set">{fv_set()}</div></div></div>
+  <div class="fv__tri" aria-hidden="true">{tri_cols()}</div>
+  <div class="fv__word" aria-hidden="true"><div class="fw"><span>{WORD}</span><span>{WORD}</span></div></div>
+  <div class="wrap fv__in">
+    <p class="fv__tag"><span><i>Be the Light of Japan.</i></span></p>
+    <h1 class="hero__ttl"><span><i>人、企業、社会と。</i></span><span><i>ともに<em>道</em>を<em>歩む</em>。</i></span></h1>
+    <p class="hero__lead"><span><i>中小企業のWeb集客と、<br class="only-sp">社内で運用できる体制づくりを支援。</i></span></p>
+    <p class="hero__entxt"><span><i>We help companies turn their value into the reason customers choose them, from strategy to execution, and into a team that keeps it going.</i></span></p>
+    <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
+  </div>
+  <p class="fv__scroll en" aria-hidden="true">SCROLL</p>
+</section>"""
+secs["hero"] = hero
 top = secs["hero"] + "\n" + about + "\n" + secs["str"] + "\n" + promise + "\n" + secs["biz"] + "\n" + secs["col"] + "\n" + docs_top + "\n" + secs["topics"] + "\n" + secs["msg"] + "\n" + secs["ct"]
 top = splash() + top
 write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
