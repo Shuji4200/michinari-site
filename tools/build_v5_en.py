@@ -406,6 +406,7 @@ en_page("/en/company/", "Company | MICHINARI", "Company profile, mission, vision
 opts = "".join(f'<label><input type="checkbox" name="Topic" value="{s[1]}"> {s[1]}</label>' for s in EN_SERVICES) + '<label><input type="checkbox" name="Topic" value="Not sure yet"> Not sure yet</label>'
 form = f'''<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <input type="hidden" name="_subject" value="[MICHINARI] Free consultation request (English site)">
+<input type="hidden" name="_cc" value="info@michinari-inc.jp">
 <input type="hidden" name="Language" value="English">
 <input type="text" name="_honey" style="display:none">
 <div class="row"><label class="l" for="f-company">Company</label><input id="f-company" type="text" name="Company"></div>
