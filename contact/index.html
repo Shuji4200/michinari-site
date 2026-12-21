@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>お問い合わせ・無料相談｜MICHINARI</title>
-<meta name="description" content="無料相談のお申し込み">
+<meta name="description" content="MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1H3SGD2XF"></script>
 <script>
@@ -22,12 +22,13 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MICHINARI">
 <meta property="og:title" content="お問い合わせ・無料相談｜MICHINARI">
-<meta property="og:description" content="無料相談のお申し込み">
+<meta property="og:description" content="MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。">
 <meta property="og:url" content="https://michinari-inc.jp/contact/">
 <meta property="og:image" content="https://michinari-inc.jp/images/ogp.jpg">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@shuji2000_jp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://michinari-inc.jp/contact/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://michinari-inc.jp/"}, {"@type": "ListItem", "position": 2, "name": "お問い合わせ", "item": "https://michinari-inc.jp/contact/"}]}, {"@type": "ContactPage", "@id": "https://michinari-inc.jp/contact/#webpage", "url": "https://michinari-inc.jp/contact/", "name": "お問い合わせ・無料相談", "description": "MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。", "inLanguage": "ja", "isPartOf": {"@id": "https://michinari-inc.jp/#website"}, "about": {"@id": "https://michinari-inc.jp/#organization"}, "publisher": {"@id": "https://michinari-inc.jp/#organization"}, "breadcrumb": {"@id": "https://michinari-inc.jp/contact/#breadcrumb"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -90,7 +91,7 @@
 </form>
 <script>
 document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const b=f.querySelector('button');b.disabled=true;
-try{await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});document.getElementById('formok').style.display='block';f.reset()}catch(_){alert('送信できませんでした。時間をおいてお試しください。')}b.disabled=false});
+try{const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;try{sessionStorage.setItem('mn_lead','1')}catch(_){}location.href='/thanks/?sent=1';return}catch(_){alert('送信できませんでした。時間をおいて、もう一度お試しいただくか、公式LINEからご連絡ください。')}b.disabled=false});
 </script></div></section>
 </main>
 <footer class="ft">

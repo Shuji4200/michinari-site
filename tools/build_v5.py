@@ -3,6 +3,7 @@
 # 文章・料金はこのファイル、トップの中身は tools/v5/top_main.html、見た目は assets/v5/ で直す。
 # コラム・お知らせ・事業者情報・プライバシーは今まで通り tools/build_site.py（ヘッダー等は tools/legacy_top.html から）
 import os, re, html
+from urllib.parse import urljoin
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -208,6 +209,83 @@ OLD_HASH = {"services": "/service/", "service-cmo": "/service/marketing/", "serv
 REDIRECT = "<script>(function(){var m=%s,h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>"
 
 
+# ---------- 検索結果に出る説明文（title・description）を上書き ----------
+def _svc_meta():
+    out = {}
+    for slug, name, en, grp, one, img, frm in SERVICES:
+        price = "内容に合わせてお見積り" if frm == "お見積り" else f"{frm}（税抜）"
+        out[f"/service/{slug}/"] = (f"{name}の内容と料金｜MICHINARI", f"{one}。料金は{price}。オンラインで全国対応しています。まずは無料相談からお気軽にどうぞ。")
+    return out
+META = {
+  "/service/": ("サービス一覧・料金｜マーケティング支援・HP制作・Web広告・AI｜MICHINARI",
+                "MICHINARIのサービスと料金の一覧です。マーケティング支援（月5万円〜）、ホームページ制作（75万円〜）・運用、Web広告、公式LINE運用、AIによる業務改善、新規事業支援を一つの窓口でご依頼いただけます。"),
+  "/company/": ("会社案内｜MICHINARI（ミチナリ）",
+                "MICHINARI（ミチナリ）の会社案内です。会社概要・沿革のほか、ミッション・ビジョン、代表あいさつ、ほかの会社とのちがい、売上から逆算する進め方をご紹介します。"),
+  "/company/vision/": ("ミッション・ビジョン・バリュー｜MICHINARI",
+                "MICHINARIのミッションは、価値ある商品やサービスを必要としている人へ届けること。「人、企業、社会と。ともに道を歩む。」を掲げ、逆算・数字・伴走・手渡す・効率の5つを大切にしています。"),
+  "/company/greeting/": ("代表ご挨拶｜MICHINARI",
+                "MICHINARI代表 河本修司のごあいさつです。企業の価値を選ばれる理由に変えるために、なぜマーケティング支援を始めたのか、どんな会社と一緒に歩みたいのかをお伝えします。"),
+  "/company/difference/": ("ほかの会社とのちがい｜MICHINARI",
+                "制作会社や広告代理店とMICHINARIのちがいをご紹介します。作る・売るだけでなく、売上の目標から逆算して成果に責任を持ち、ノウハウを社内に残すところまで伴走します。"),
+  "/company/method/": ("MICHINARI流 逆算メソッド｜売上目標から施策を決める進め方",
+                "売上の目標から、必要な商談数・問い合わせ数・アクセス数を逆算し、いちばん効く一手から始めるMICHINARIの進め方をご紹介します。"),
+  "/company/target/": ("私たちのお客さまは誰か｜MICHINARI",
+                "MICHINARIがお手伝いしているのは、マーケティングの担当がいない、これから成長したい会社です。どんな状況の会社に向いているかをご紹介します。"),
+  "/company/price/": ("適正価格でご提供できる理由｜MICHINARI",
+                "品質は下げずにムダなコストを下げる。オンラインでの進行やAIの活用など、MICHINARIが適正な価格でサービスをご提供できる理由をご紹介します。"),
+  "/company/online/": ("オンラインで進めるメリット｜全国対応｜MICHINARI",
+                "打ち合わせはオンラインで全国対応。移動の時間とコストをなくし、早く・安く・しっかり進められるオンライン支援のメリットをご紹介します。"),
+  "/document/": ("お役立ち資料（無料）｜MICHINARI",
+                "マーケティングやWeb集客、AIによる業務改善に役立つ資料を無料でご用意しています。社内での検討にお使いください。"),
+  "/contact/": ("お問い合わせ・無料相談｜MICHINARI",
+                "MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。"),
+}
+META.update(_svc_meta())
+NOINDEX = {"/thanks/", "/404.html"}
+
+def _txt(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+def page_ld(url, content, desc):
+    """下層ページの構造化データ（パンくず・ページの種類・サービス・FAQ）"""
+    if url == "/" or url in NOINDEX:
+        return None
+    org = {"@id": ORIGIN + "/#organization"}
+    g = []
+    m = re.search(r'<p class="crumb">(.*?)</p>', content, re.S)
+    if m:
+        items, pos = [], 1
+        for href, t in re.findall(r'<a href="([^"]+)">(.*?)</a>', m.group(1)):
+            items.append({"@type": "ListItem", "position": pos, "name": "ホーム" if t == "TOP" else _txt(t), "item": re.sub(r"index\.html$", "", urljoin(ORIGIN + url, href))}); pos += 1
+        last = _txt(m.group(1).split("/")[-1])
+        if last and not last.startswith("<"):
+            items.append({"@type": "ListItem", "position": pos, "name": last, "item": ORIGIN + url})
+        g.append({"@type": "BreadcrumbList", "@id": ORIGIN + url + "#breadcrumb", "itemListElement": items})
+    h1 = re.search(r'<span class="hh-ja">(.*?)</span>', content)
+    name = _txt(h1.group(1)) if h1 else ""
+    kind = "ContactPage" if url == "/contact/" else "AboutPage" if url.startswith("/company/") else "CollectionPage" if url == "/service/" else "WebPage"
+    wp = {"@type": kind, "@id": ORIGIN + url + "#webpage", "url": ORIGIN + url, "name": name, "description": desc,
+          "inLanguage": "ja", "isPartOf": {"@id": ORIGIN + "/#website"}, "about": org, "publisher": org}
+    if m: wp["breadcrumb"] = {"@id": ORIGIN + url + "#breadcrumb"}
+    g.append(wp)
+    if url.startswith("/service/") and url != "/service/":
+        offers = []
+        for nm, yn, per in re.findall(r'<p class="nm">(.*?)</p>.*?<p class="yen">([\d,]+)<small>円([^<]*)</small>', content, re.S):
+            offers.append({"@type": "Offer", "name": _txt(nm), "price": yn.replace(",", ""), "priceCurrency": "JPY",
+                           "priceSpecification": {"@type": "UnitPriceSpecification", "price": yn.replace(",", ""), "priceCurrency": "JPY", "valueAddedTaxIncluded": False,
+                                                  **({"unitText": "月"} if "月" in per else {})}})
+        sv = {"@type": "Service", "@id": ORIGIN + url + "#service", "name": name, "serviceType": name, "description": desc, "url": ORIGIN + url,
+              "provider": org, "areaServed": {"@type": "Country", "name": "日本"}, "availableChannel": {"@type": "ServiceChannel", "serviceUrl": ORIGIN + "/contact/"}}
+        if offers: sv["offers"] = offers
+        g.append(sv)
+    if url == "/service/":
+        g.append({"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s[1], "url": f"{ORIGIN}/service/{s[0]}/"} for i, s in enumerate(SERVICES)]})
+    qa = re.findall(r'<details class="rv"><summary>(.*?)</summary><p>(.*?)</p></details>', content, re.S)
+    if qa:
+        g.append({"@type": "FAQPage", "@id": ORIGIN + url + "#faq", "mainEntity": [{"@type": "Question", "name": _txt(q), "acceptedAnswer": {"@type": "Answer", "text": _txt(a)}} for q, a in qa]})
+    return {"@context": "https://schema.org", "@graph": g}
+
+
 def write(path, content):
     import json
     url = "/" + path[:-len("index.html")] if path.endswith("index.html") else "/" + path
@@ -218,8 +296,11 @@ def write(path, content):
     content = content.replace('/assets/base.css', '/assets/v5/base.css').replace('/assets/sub.css', '/assets/v5/sub.css').replace('/assets/main.js', '/assets/v5/main.js')
     content = content.replace('https://michinari-inc.jp/', '/')
     content = re.sub(r'href="(/?(?:[a-z][\w/-]*/)?)index\.html"', lambda m: 'href="%s"' % (m.group(1) or '/'), content)
+    if url in META:
+        content = re.sub(r'<title>.*?</title>', lambda _: '<title>%s</title>' % html.escape(META[url][0]), content, count=1)
+        content = re.sub(r'<meta name="description" content="[^"]*">', lambda _: '<meta name="description" content="%s">' % html.escape(META[url][1]), content, count=1)
     m = re.search(r'<title>(.*?)</title>', content); title = m.group(1) if m else 'MICHINARI'
-    m = re.search(r'<meta name="description" content="([^"]*)">', content); desc = m.group(1) if m else ''
+    m = re.search(r'<meta name="description" content="([^"]*)">', content); desc = html.unescape(m.group(1)) if m else ''
     head = [GA4,
             '<link rel="icon" href="/favicon.ico" sizes="any">',
             '<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">',
@@ -229,12 +310,17 @@ def write(path, content):
             '<meta property="og:type" content="website">',
             '<meta property="og:site_name" content="MICHINARI">',
             '<meta property="og:title" content="%s">' % title,
-            '<meta property="og:description" content="%s">' % desc,
+            '<meta property="og:description" content="%s">' % html.escape(desc),
             '<meta property="og:url" content="%s%s">' % (ORIGIN, url),
             '<meta property="og:image" content="%s/images/ogp.jpg">' % ORIGIN,
             '<meta property="og:locale" content="ja_JP">',
             '<meta name="twitter:card" content="summary_large_image">',
             '<meta name="twitter:site" content="@shuji2000_jp">']
+    if url in NOINDEX:
+        head.insert(1, '<meta name="robots" content="noindex">')
+    ld = page_ld(url, content, desc)
+    if ld:
+        head.append('<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
     if url == "/":
         # tools/build_site.py が hreflang・構造化データをこの間に書き込む
         head.append('<!-- SEO:HEAD:BEGIN（tools/build_site.py が生成：hreflang・構造化データ・所有権確認タグ） -->\n<!-- SEO:HEAD:END -->')
@@ -534,11 +620,32 @@ form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="
 </form>
 <script>
 document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const b=f.querySelector('button');b.disabled=true;
-try{{await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});document.getElementById('formok').style.display='block';f.reset()}}catch(_){{alert('送信できませんでした。時間をおいてお試しください。')}}b.disabled=false}});
+try{{const r=await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;try{{sessionStorage.setItem('mn_lead','1')}}catch(_){{}}location.href='/thanks/?sent=1';return}}catch(_){{alert('送信できませんでした。時間をおいて、もう一度お試しいただくか、公式LINEからご連絡ください。')}}b.disabled=false}});
 </script>'''
 body = ph_hero(1, [("お問い合わせ", None)], "CONTACT", "お問い合わせ・無料相談", "まずは、<em>無料相談</em>から。", "今の状況を伺い、何から始めるとよいかをお伝えします。ご提案とお見積りまでは無料です。", btns=False)
 body += sec(form, "bg-c")
 write("contact/index.html", page(1, "お問い合わせ・無料相談｜MICHINARI", "無料相談のお申し込み", body))
+
+# ---------- 送信完了（サンクス）ページ：フォームから来たときだけ成果（generate_lead）を記録 ----------
+LEAD_JS = """<script>(function(){var f=0;try{if(sessionStorage.getItem('mn_lead')){f=1;sessionStorage.removeItem('mn_lead')}}catch(e){}
+if(/[?&]sent=1/.test(location.search)){f=1;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+if(f&&window.gtag)gtag('event','generate_lead',{method:'contact_form',form_language:'%s'});})();</script>"""
+body = ph_hero(1, [("お問い合わせ", "../contact/index.html"), ("送信完了", None)], "THANK YOU", "お問い合わせを受け付けました",
+               "お問い合わせ、<br><em>ありがとうございます。</em>", "いただいた内容を確認のうえ、2営業日以内にメールでご連絡します。今しばらくお待ちください。", btns=False)
+body += sec(flow([("メールでご連絡", "2営業日以内に、担当からメールでご連絡します。"), ("無料相談", "オンラインで、今の状況と目指したい姿を伺います。"), ("ご提案・お見積り", "いちばん効くところから、進め方と料金をご提案します。")])
+            + f'<p class="rv" style="text-align:center;margin-top:48px">メールより気軽にやりとりしたい方は、公式LINEもご利用ください。</p><div class="ph-btns rv" style="justify-content:center"><a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">公式LINEを登録する<i></i></a><a class="pb pb--ja" href="/index.html">トップへ戻る<i></i></a></div>',
+            "bg-c", "NEXT", "このあとの流れ")
+write("thanks/index.html", page(1, "お問い合わせありがとうございます｜MICHINARI", "お問い合わせを受け付けました。", body).replace("</main>", "</main>\n" + LEAD_JS % "ja"))
+
+# ---------- 404（見つからないページ）：GitHub Pages が自動で使う ----------
+body = ph_hero(0, [("ページが見つかりません", None)], "NOT FOUND", "ページが見つかりません",
+               "お探しのページは、<br><em>移動したか、なくなりました。</em>", "URLが変わった可能性があります。下のリンクから、お探しの情報をたどってください。", btns=False)
+links = [("/index.html", "トップページ", "HOME"), ("/service/index.html", "サービス一覧・料金", "SERVICE"), ("/company/index.html", "会社案内", "COMPANY"),
+         ("https://michinari-inc.jp/column/", "コラム", "COLUMN"), ("https://michinari-inc.jp/news/", "お知らせ", "NEWS"), ("/contact/index.html", "お問い合わせ・無料相談", "CONTACT"),
+         ("/en/", "English site", "ENGLISH")]
+body += sec('<div class="clinks">' + "".join(f'<a class="rv" href="{u}"><div><span class="en">{e}</span><b>{t}</b></div><i></i></a>' for u, t, e in links) + '</div>', "bg-c")
+body += cta(0)
+write("404.html", page(0, "ページが見つかりません｜MICHINARI", "お探しのページは見つかりませんでした。", body))
 
 # ======================================================================
 #  トップ（鈴木建設型。v3のトップをもとに、リンク先と料金の目安だけ差し替え）

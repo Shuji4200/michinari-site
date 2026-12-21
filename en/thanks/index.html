@@ -1,6 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank you | MICHINARI</title>
+<meta name="description" content="Your message has been sent.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S1H3SGD2XF"></script>
 <script>
@@ -9,81 +14,84 @@
   gtag('js', new Date());
 
   gtag('config', 'G-S1H3SGD2XF');
-
-  /* フォーム送信を経てサンクスページに来たときだけ、成果（generate_lead）を記録する。直接アクセスや再読み込みでは数えない */
-  (function(){
-    var fromForm=false;
-    try{if(sessionStorage.getItem('mn_lead')){fromForm=true;sessionStorage.removeItem('mn_lead');}}catch(e){}
-    if(/[?&]sent=1/.test(location.search)){fromForm=true;try{history.replaceState(null,'',location.pathname);}catch(e){}}
-    if(fromForm)gtag('event','generate_lead',{method:'contact_form'});
-  })();
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Thank you | MICHINARI</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://michinari-inc.jp/en/thanks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MICHINARI">
+<meta property="og:title" content="Thank you | MICHINARI">
+<meta property="og:description" content="Your message has been sent.">
+<meta property="og:url" content="https://michinari-inc.jp/en/thanks/">
+<meta property="og:image" content="https://michinari-inc.jp/images/ogp.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@shuji2000_jp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
-<style>
-:root{color-scheme:light;--ink:#151b1e;--body:#30373c;--muted:#6b747b;--red:#d74133;--red-ink:#b8342a;--line:#e6e8eb;--en:"Lexend","Helvetica Neue",Arial,sans-serif;--jp:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans JP",sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#f4f5f6}
-body{font-family:var(--jp);color:var(--body);line-height:1.9;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
-header{background:#fff;border-bottom:1px solid var(--line)}
-header .in{width:min(100% - 32px,1180px);margin:0 auto;min-height:72px;display:flex;align-items:center}
-header img{height:30px;width:auto;display:block}
-main{flex:1;display:grid;place-items:center;padding:clamp(40px,8vw,96px) 16px}
-.card{width:min(100%,720px);background:#fff;border-radius:24px;padding:clamp(36px,6vw,64px) clamp(22px,6vw,64px);text-align:center;box-shadow:0 2px 6px rgba(15,23,42,.05),0 26px 60px rgba(15,23,42,.10)}
-.check{width:72px;height:72px;margin:0 auto;border-radius:50%;background:var(--red-ink);display:grid;place-items:center;box-shadow:0 12px 26px rgba(184,52,42,.28)}
-.label{margin-top:22px;font:700 13px var(--en);letter-spacing:.18em;color:var(--red-ink)}
-h1{margin-top:6px;font-size:clamp(23px,3.4vw,32px);font-weight:900;line-height:1.5;color:var(--ink);letter-spacing:0}
-.lead{margin-top:16px;font-size:15px}
-.lead strong{color:var(--ink);font-weight:700;background:linear-gradient(transparent 62%,#fde3df 62%)}
-.box{margin-top:28px;text-align:left;background:#f4f5f6;border-radius:14px;padding:20px 24px}
-.box b{display:block;font-size:14.5px;color:var(--ink)}
-.box ol{margin-top:10px;padding-left:1.4em;font-size:14px;line-height:1.95}
-.box li::marker{color:var(--red-ink);font-weight:700}
-.line{margin-top:30px}
-.line p{font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 32px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-line{margin-top:12px;background:#06c755;color:#fff;box-shadow:0 12px 28px rgba(6,199,85,.28)}
-.btn-line i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#06c755}
-.back{display:inline-block;margin-top:26px;font-size:14px;font-weight:700;color:var(--ink);text-underline-offset:4px}
-footer{padding:22px 16px;text-align:center;font:400 11.5px var(--en);color:var(--muted)}
-@media (max-width:520px){.btn{width:100%;padding:0 20px}}
-</style>
-<header><div class="in"><a href="../" aria-label="MICHINARI home"><img src="../../images/logo-wordmark.webp" width="720" height="141" alt="MICHINARI"></a></div></header>
-<main>
-  <section class="card">
-    <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
-    <p class="label">THANK YOU</p>
-    <h1>We’ve received your inquiry</h1>
-    <p class="lead">Thank you for contacting MICHINARI.<br>We’ll review your message and our team will reply by email <strong>within 2–3 business days</strong>.</p>
-    <div class="box">
-      <b>What happens next</b>
-      <ol>
-        <li>Our team will reply by email within 2–3 business days</li>
-        <li>A free 30-minute online meeting to hear about your challenges and goals</li>
-        <li>After a closer look at your business, we propose initiatives and an action plan tailored to your challenges</li>
-      </ol>
-    </div>
-    <div class="line">
-      <p>Prefer something more casual than email? Add us on LINE, Japan’s most popular messaging app.</p>
-      <a class="btn btn-line" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 .9l-.1.9c0 .3-.2 1 .9.5 1.1-.5 5.9-3.5 8-5.9C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></i>Add us on LINE</a>
-    </div>
-    <a class="back" href="../">← Back to top</a>
-  </section>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v5/base.css">
+<link rel="stylesheet" href="/assets/v5/sub.css">
+</head>
+<body class="en-site">
+<header class="hd" id="hd">
+  <a class="hd__logo" href="/en/" aria-label="MICHINARI home"><img src="/images/logo-wordmark.webp" alt="michinari" width="720" height="141"></a>
+  <nav class="gnav" aria-label="Main menu">
+    <ul>
+      <li class="has"><a href="/en/services/">Services</a><div class="dd"><ul><li><a href="/en/services/">All services &amp; pricing</a></li><li><a href="/en/services/#marketing">Marketing Support</a></li><li><a href="/en/services/#homepage">Website Production</a></li><li><a href="/en/services/#web-operation">Website Operation</a></li><li><a href="/en/services/#ads">Web Advertising</a></li><li><a href="/en/services/#line">LINE Official Account</a></li><li><a href="/en/services/#ai">AI for Operations</a></li><li><a href="/en/services/#newbiz">New Business Support</a></li></ul></div></li>
+      <li><a href="/en/company/">Company</a></li>
+      <li><a href="/en/company/#message">Message</a></li>
+      <li><a href="/en/news/">News</a></li>
+    </ul>
+    <a class="lng" href="/" lang="ja" hreflang="ja" aria-label="日本語のページへ">JP</a>
+    <a class="pb pb--r" href="/en/contact/">CONTACT<i></i></a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<div class="drawer" id="drawer">
+  <ul>
+    <li><a href="/en/">Home<span class="en">HOME</span></a></li>
+    <li><a href="/" lang="ja" hreflang="ja">日本語サイト<span class="en">JAPANESE</span></a></li>
+  </ul>
+  <h5>SERVICES</h5><div class="sm"><a href="/en/services/">All services &amp; pricing</a><a href="/en/services/#marketing">Marketing Support</a><a href="/en/services/#homepage">Website Production</a><a href="/en/services/#web-operation">Website Operation</a><a href="/en/services/#ads">Web Advertising</a><a href="/en/services/#line">LINE Official Account</a><a href="/en/services/#ai">AI for Operations</a><a href="/en/services/#newbiz">New Business Support</a></div>
+  <h5>COMPANY</h5><div class="sm"><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/news/">News</a></div>
+  <a class="pb pb--r pb--ja" style="margin-top:1.5rem" href="/en/contact/">Book a free consultation<i></i></a>
+</div>
+<main id="top">
+<section class="ph-hero">
+  <div class="hero__line" aria-hidden="true"><svg id="sky1" viewBox="0 0 1400 360" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <div class="pl bob" style="right:6%;top:120px;width:clamp(80px,12vw,180px);height:clamp(80px,12vw,180px);--rot:-16deg" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+  <div class="pl spin" style="right:22%;bottom:30px;width:clamp(40px,5vw,70px);height:clamp(40px,5vw,70px);--c:#a8271e" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+  <div class="wrap">
+    <p class="crumb"><a href="/en/">TOP</a> / <a href="/en/contact/">Contact</a> / Thank you</p>
+    <h1 class="hh"><b>T</b>HANK YOU<span class="hh-ja">Your message has been sent</span></h1>
+    <p class="ph-catch">Thank you for <em>contacting us.</em></p>
+    <p class="ph-lead">We will read your message and reply by email within two business days.</p>
+    
+  </div>
+</section><section class="sec bg-c"><div class="wrap"><div class="sec-t rv"><h2 class="hh"><b>N</b>EXT<span class="hh-ja">What happens next</span></h2></div><ol class="flow" style="--n:3"><li class="rv"><b>Reply by email</b><p>We reply within two business days.</p></li><li class="rv"><b>Free consultation</b><p>An online meeting to hear where you are and where you want to go.</p></li><li class="rv"><b>Proposal and quote</b><p>We suggest where to start, with a clear price.</p></li></ol><div class="ph-btns rv" style="justify-content:center;margin-top:48px"><a class="pb pb--ja" href="/en/">Back to home<i></i></a></div></div></section>
 </main>
-<footer><a href="/en/about/">Company</a>　<a href="/privacy/" lang="ja">Privacy Policy (Japanese)</a><br>© MICHINARI All rights reserved.</footer>
-<script>
-/* サンクスページのLINEボタンのクリックを計測 */
-document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href*="lin.ee"]');
-  if(a&&typeof gtag==='function')gtag('event','line_click',{link_location:'thanks'});
-});
-</script>
+<script>(function(){var f=0;try{if(sessionStorage.getItem('mn_lead')){f=1;sessionStorage.removeItem('mn_lead')}}catch(e){}
+if(/[?&]sent=1/.test(location.search)){f=1;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+if(f&&window.gtag)gtag('event','generate_lead',{method:'contact_form',form_language:'en'});})();</script>
+<footer class="ft">
+  <div class="wrap ft__g">
+    <div>
+      <div class="ft__logo"><img src="/images/logo-wordmark.webp" alt="michinari" width="720" height="141"></div>
+      <p class="ft__addr">Walking the road together with people, companies and society.<br>MICHINARI | Shibuya, Tokyo, Japan<br>Online meetings, anywhere</p>
+      <a class="pb" href="/en/contact/">CONTACT<i></i></a>
+    </div>
+    <nav class="ft__nav" aria-label="Footer menu">
+      <div><h4>Services<span class="en">SERVICES</span></h4><a href="/en/services/">All services &amp; pricing</a><a href="/en/services/#marketing">Marketing Support</a><a href="/en/services/#homepage">Website Production</a><a href="/en/services/#web-operation">Website Operation</a><a href="/en/services/#ads">Web Advertising</a><a href="/en/services/#line">LINE Official Account</a><a href="/en/services/#ai">AI for Operations</a><a href="/en/services/#newbiz">New Business Support</a></div>
+      <div><h4>Company<span class="en">COMPANY</span></h4><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/about/">Business information</a></div>
+      <div><h4>More<span class="en">CONTENTS</span></h4><a href="/en/news/">News</a><a href="/en/contact/">Contact</a><a href="/column/" lang="ja">Column (Japanese)</a><a href="/" lang="ja">日本語サイト</a></div>
+    </nav>
+  </div>
+  <div class="wrap ft__btm"><span><a href="/privacy/" lang="ja">Privacy policy (Japanese)</a>　<a href="/en/about/">Business information</a></span><span class="en">©2026 MICHINARI</span></div>
+</footer>
+<div class="fx fx--en" id="fx"><a class="r" href="/en/contact/">Free consultation</a></div>
+<script src="/assets/v5/main.js"></script>
+</body>
+</html>

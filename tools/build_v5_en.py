@@ -421,10 +421,21 @@ form = f'''<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 </form>
 <script>
 document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const b=f.querySelector('button');b.disabled=true;
-try{{const r=await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});if(!r.ok)throw 0;document.getElementById('formok').style.display='block';f.reset();if(window.gtag)gtag('event','generate_lead',{{form_language:'en'}})}}catch(_){{alert('Sorry, the message could not be sent. Please try again later.')}}b.disabled=false}});
+try{{const r=await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;try{{sessionStorage.setItem('mn_lead','1')}}catch(_){{}}location.href='/en/thanks/?sent=1';return}}catch(_){{alert('Sorry, the message could not be sent. Please try again later.')}}b.disabled=false}});
 </script>'''
 body = en_hero([("Contact", None)], "CONTACT", "Contact &amp; free consultation", "Start with a <em>free consultation</em>.",
                "Tell us where you are now, and we will suggest where to start. Proposals and quotes are free of charge.", btns=False)
 body += sec(form, "bg-c")
 en_page("/en/contact/", "Contact & free consultation | MICHINARI", "Book a free consultation with MICHINARI.", body)
+
+# ---------- Thank-you page ----------
+body = en_hero([("Contact", "/en/contact/"), ("Thank you", None)], "THANK YOU", "Your message has been sent",
+               "Thank you for <em>contacting us.</em>", "We will read your message and reply by email within two business days.", btns=False)
+body += sec(flow([("Reply by email", "We reply within two business days."), ("Free consultation", "An online meeting to hear where you are and where you want to go."), ("Proposal and quote", "We suggest where to start, with a clear price.")])
+            + '<div class="ph-btns rv" style="justify-content:center;margin-top:48px"><a class="pb pb--ja" href="/en/">Back to home<i></i></a></div>', "bg-c", "NEXT", "What happens next")
+en_page("/en/thanks/", "Thank you | MICHINARI", "Your message has been sent.", body)
+_t = os.path.join(ROOT, "en/thanks/index.html")
+_h = open(_t, encoding="utf-8").read()
+_h = _h.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1).replace("</main>", "</main>\n" + LEAD_JS % "en", 1)
+open(_t, "w", encoding="utf-8").write(_h)
 print("built en")

@@ -46,3 +46,11 @@
   at(1950,()=>sp.classList.add('s3'));
   at(2900,end);
 })();
+
+/* 計測：公式LINEボタンのクリックをGA4に送る（どこで押されたかも記録） */
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href*="lin.ee"]');
+  if(!a||typeof window.gtag!=='function')return;
+  const loc=a.closest('.fx')?'fixed_bar':a.closest('.drawer')?'drawer':a.closest('.cta')?'cta':a.closest('.ph-hero,.hero,.fv')?'hero':a.closest('.ways')?'contact':a.closest('footer')?'footer':(location.pathname.indexOf('/thanks')>=0?'thanks':'body');
+  gtag('event','line_click',{link_location:loc,page_path:location.pathname});
+});

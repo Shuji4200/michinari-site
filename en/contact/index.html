@@ -90,7 +90,7 @@
 </form>
 <script>
 document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const b=f.querySelector('button');b.disabled=true;
-try{const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});if(!r.ok)throw 0;document.getElementById('formok').style.display='block';f.reset();if(window.gtag)gtag('event','generate_lead',{form_language:'en'})}catch(_){alert('Sorry, the message could not be sent. Please try again later.')}b.disabled=false});
+try{const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;try{sessionStorage.setItem('mn_lead','1')}catch(_){}location.href='/en/thanks/?sent=1';return}catch(_){alert('Sorry, the message could not be sent. Please try again later.')}b.disabled=false});
 </script></div></section>
 </main>
 <footer class="ft">
