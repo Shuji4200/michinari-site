@@ -293,3 +293,8 @@ ul{list-style:none}
 .sp-dot.c{border-radius:50%}
 .sp-dot.t{background:none!important;width:10%;margin:-5% 0 0 -5%}
 .sp-dot.t svg{width:100%;height:100%;fill:var(--red)}
+
+/* 背景の街の線を描く */
+svg.draw rect,svg.draw line,svg.draw path{vector-effect:none!important;stroke-width:.8}
+svg.drawn rect,svg.drawn line,svg.drawn path{stroke-dashoffset:0!important}
+@media(prefers-reduced-motion:reduce){svg.draw rect,svg.draw line,svg.draw path{stroke-dashoffset:0!important;transition:none!important}}
