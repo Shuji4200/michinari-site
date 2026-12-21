@@ -2,26 +2,26 @@
 html{background:var(--cream)!important}
 body.v5{background:var(--cream);font-family:var(--ja);color:var(--ink)}
 body.v5::before{display:none}
-.ph-hero--s{padding:140px 0 40px}
-.ph-hero--s .hh{font-size:clamp(40px,6.4vw,88px)}
-.sec.lg{padding:30px 0 110px}
+.ph-hero--s{padding:8.75rem 0 2.5rem}
+.ph-hero--s .hh{font-size:clamp(2.5rem,6.4vw,5.5rem)}
+.sec.lg{padding:1.875rem 0 6.875rem}
 .sec.lg .shell{width:auto;max-width:none;padding:0;margin:0}
 .sec.lg .static-main{padding-top:0}
-.lg .panel{border-radius:var(--r);border:0;box-shadow:0 10px 40px rgba(43,50,61,.06)}
+.lg .panel{border-radius:var(--r);border:0;box-shadow:0 0.625rem 2.5rem rgba(43,50,61,.06)}
 .lg .crumb{font-family:var(--en);font-weight:600;letter-spacing:.1em;color:var(--gray)}
 .lg .crumb a{color:var(--red)}
 .lg h1,.lg h2,.lg h3{font-family:var(--ja);color:var(--pill)}
 .lg .article h1{font-weight:900;letter-spacing:.04em}
 .lg .article-meta,.lg .d,.lg time{font-family:var(--en);font-weight:600;letter-spacing:.08em}
-.lg .cat,.lg .article-meta .cat,.lg .cat.c-col,.lg .cat.c-report,.lg .cat.c-works{background:var(--red);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700}
-.lg .btn{border-radius:999px;font-family:var(--ja);letter-spacing:.06em}
+.lg .cat,.lg .article-meta .cat,.lg .cat.c-col,.lg .cat.c-report,.lg .cat.c-works{background:var(--red);color:#fff;border-radius:62.4375rem;padding:2px 0.75rem;font-weight:700}
+.lg .btn{border-radius:62.4375rem;font-family:var(--ja);letter-spacing:.06em}
 .lg .btn-red{background:var(--red)}
 .lg .btn-ghost{background:var(--pill);border-color:var(--pill);color:#fff}
 .lg .btn-orange{background:#06C755;border-color:#06C755;color:#fff}
-.lg .col-lead,.lg .toc,.lg .nlink,.lg .col-cta,.lg .mid-cta,.lg .author{background:var(--cream2)!important;border-color:var(--line)!important;border-radius:16px}
+.lg .col-lead,.lg .toc,.lg .nlink,.lg .col-cta,.lg .mid-cta,.lg .author{background:var(--cream2)!important;border-color:var(--line)!important;border-radius:1rem}
 .lg .toc a,.lg .body a:not(.btn){color:var(--red)}
 .lg .article h2,.lg .body h2,.lg .legal h2{border-left-color:var(--red)}
-.lg .col-card,.lg .news-list li{border-radius:16px}
-.lg img{border-radius:14px}
+.lg .col-card,.lg .news-list li{border-radius:1rem}
+.lg img{border-radius:0.875rem}
 .lg .author img{border-radius:50%}
-@media(max-width:768px){.ph-hero--s{padding:100px 0 26px}.sec.lg{padding:16px 0 80px}}
+@media(max-width:768px){.ph-hero--s{padding:6.25rem 0 1.625rem}.sec.lg{padding:1rem 0 5rem}}
