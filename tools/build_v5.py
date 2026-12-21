@@ -215,7 +215,7 @@ def write(path, content):
     content = content.replace('"img/', '"/images/')
     content = content.replace('/assets/base.css', '/assets/v5/base.css').replace('/assets/sub.css', '/assets/v5/sub.css').replace('/assets/main.js', '/assets/v5/main.js')
     content = content.replace('https://michinari-inc.jp/', '/')
-    content = re.sub(r'href="((?:/|[a-z][\w/-]*/)?)index\.html"', lambda m: 'href="%s"' % (m.group(1) or '/'), content)
+    content = re.sub(r'href="(/?(?:[a-z][\w/-]*/)?)index\.html"', lambda m: 'href="%s"' % (m.group(1) or '/'), content)
     m = re.search(r'<title>(.*?)</title>', content); title = m.group(1) if m else 'MICHINARI'
     m = re.search(r'<meta name="description" content="([^"]*)">', content); desc = m.group(1) if m else ''
     head = [GA4,
