@@ -41,6 +41,12 @@ COMPANY = [
 
 TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
 
+# 5つのバリュー（ベイスと同じく、線のアイコン＋ひとこと）
+VAL_ICON = {'逆算': '<path d="M6 34h8V24h8V14h8V6h8"/><path d="M34 6h4v4"/><circle cx="8" cy="9" r="3"/><path d="M11 9h10"/><path d="M18 6l3 3-3 3"/>', '数字': '<path d="M6 36h32"/><rect x="9" y="22" width="5" height="12" rx="1"/><rect x="19.5" y="15" width="5" height="19" rx="1"/><rect x="30" y="8" width="5" height="26" rx="1"/>', '伴走': '<circle cx="14" cy="9" r="4"/><circle cx="29" cy="9" r="4"/><path d="M8 36l3-12 4 3 3 9"/><path d="M14 18v6"/><path d="M23 36l3-12 4 3 3 9"/><path d="M29 18v6"/><path d="M18 22h7"/>', '手渡す': '<path d="M4 28h8l6 4h10a3 3 0 0 0 0-6h-8"/><path d="M12 24l6-3h6"/><rect x="20" y="6" width="14" height="12" rx="2"/><path d="M24 10h6M24 14h4"/>', '効率': '<path d="M22 4l-10 18h9l-3 14 12-20h-9z"/>'}
+VALS = [('逆算', '売上の目標から、やることを決める'), ('数字', '感覚ではなく、数字で判断する'), ('伴走', '提案だけでなく、実行まで一緒に動く'), ('手渡す', 'ノウハウを社内に残す'), ('効率', 'AIで手間を減らし、価値ある仕事に時間を使う')]
+def val_ic(k):
+    return f'<svg class="vic" viewBox="0 0 40 40" aria-hidden="true">{VAL_ICON[k]}</svg>'
+
 def rel(depth):
     return "/"  # 本番では絶対パス
 
@@ -244,6 +250,8 @@ META = {
                 "MICHINARIのご契約の条件です。どのサービスも1か月単位で、最低契約期間や解約金はありません。マーケティング支援は初月無料。解約の連絡期限、お支払い、料金に含まないものをまとめています。"),
   "/document/": ("お役立ち資料（無料）｜MICHINARI",
                 "マーケティングやWeb集客、AIによる業務改善に役立つ資料を無料でご用意しています。社内での検討にお使いください。"),
+  "/document/hp-checklist/": ("問い合わせが来るホームページ チェックリスト（無料PDF）｜MICHINARI",
+                "30の質問に答えるだけで、ホームページのどこを直せば問い合わせが増えるかが分かる無料のチェックリストです。入力フォームなしで、PDFをそのままダウンロードできます。"),
   "/contact/": ("お問い合わせ・無料相談｜MICHINARI",
                 "MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。"),
 }
@@ -655,7 +663,7 @@ cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "企�
 <article class="rv"><p class="lb"><b>M</b>ISSION<small>使命</small></p><div><h3>価値ある商品やサービスを、<br>必要としている人へ届ける。</h3><p>磨いてきた商品やサービスがあっても、伝え方や届け方が整っていないために知られていない。そんな会社を一社でも減らします。</p></div></article>
 <article class="rv"><p class="lb"><b>V</b>ISION<small>目指す未来</small></p><div><h3>人、企業、社会と。<br>ともに道を歩む。</h3><p>一社一社の成長が、日本を明るくしていく。「Be the Light of Japan.」を合言葉に、お客さまと同じ道を歩みます。</p></div></article>
 <article class="rv"><p class="lb"><b>V</b>ALUE<small>大切にしていること</small></p><div><h3>5つの約束</h3>
-<ul class="vals2"><li><b>逆算</b>売上の目標から、やることを決める</li><li><b>数字</b>感覚ではなく、数字で判断する</li><li><b>伴走</b>提案だけでなく、実行まで一緒に動く</li><li><b>手渡す</b>ノウハウを社内に残す</li><li><b>効率</b>AIで手間を減らし、価値ある仕事に時間を使う</li></ul></div></article>
+''' + '<ul class="vals2">' + "".join(f'<li>{val_ic(k)}<b>{k}</b>{t}</li>' for k, t in VALS) + '</ul>' + '''</div></article>
 </div>''', "bg-w"))
 
 cpage("greeting", "MESSAGE", "代表ご挨拶", "",
@@ -700,14 +708,40 @@ cpage("online", "ONLINE", "オンラインで進めるメリット", "全国ど�
 # ======================================================================
 #  お役立ち資料・お問い合わせ
 # ======================================================================
-docs = [("CHECKLIST", "問い合わせが来るホームページ<br>チェックリスト", "今のホームページを見直すときに使える確認項目をまとめました。"),
-        ("GUIDE", "マーケ担当がいない会社の<br>最初の3か月ガイド", "何から始めるか、順番と進め方をまとめました。"),
-        ("AI", "AIで減らせる業務<br>書き出しシート", "社内の業務を書き出して、AIに任せられるところを見つけるためのシートです。")]
-dh = "".join(f'<div class="doc rv"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></div>' for a, b, c in docs)
-body = ph_hero(1, [("お役立ち資料", None)], "DOCUMENT", "お役立ち資料", "<em>無料</em>で使える資料をご用意しています。", "個人情報の入力なしでご覧いただける資料を、順次公開していきます。", btns=False)
+# 資料（ベイスの資料ページの型：入力フォームなしでPDFをそのまま渡す → 詳細ページに大きなダウンロードボタン＋無料解析への誘導）
+# PDFと見本画像は tools/docs/（build_hp_checklist.py → render_doc.js）で作る。
+DOC_HP = {"slug": "hp-checklist", "pdf": "michinari-hp-checklist.pdf", "pages": 12,
+          "title": "問い合わせが来るホームページ チェックリスト", "title_br": "問い合わせが来る<br>ホームページ チェックリスト", "en": "CHECKLIST",
+          "lead": "30の質問に「はい・いいえ」で答えるだけで、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
+          "points": ["問い合わせが来るホームページの「6つの段」", "30項目のチェックと、合計点の見方", "直す順番（ゴールを決めて、出口から）"]}
+docs = [("CHECKLIST", "問い合わせが来るホームページ<br>チェックリスト", "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。", DOC_HP),
+        ("GUIDE", "マーケ担当がいない会社の<br>最初の3か月ガイド", "何から始めるか、順番と進め方をまとめました。", None),
+        ("AI", "AIで減らせる業務<br>書き出しシート", "社内の業務を書き出して、AIに任せられるところを見つけるためのシートです。", None)]
+DL_JS = "window.gtag&&gtag('event','doc_download',{doc_name:'" + DOC_HP["slug"] + "'})"
+def doc_card(a, b, c, d, r="/"):
+    if d:
+        u = f'{r}document/{d["slug"]}/index.html'
+        return f'<a class="doc doc--on rv" href="{u}"><div class="cv cv--img"><img src="{r}document/{d["slug"]}/p01.jpg" alt="{_txt(b)}の表紙" width="1280" height="720" loading="lazy"></div><div class="bd"><small class="en dk">{a}</small><b class="dt">{b}</b><p>{c}</p><span class="dl">無料でダウンロード<i></i></span></div></a>'
+    return f'<div class="doc rv"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></div>'
+dh = "".join(doc_card(*x) for x in docs)
+body = ph_hero(1, [("お役立ち資料", None)], "DOCUMENT", "お役立ち資料", "面倒なフォーム入力<em>なし</em>で、<br class=\"only-sp\">ダウンロードできます。", "社内での検討や、今のホームページの見直しにお使いください。お名前やメールアドレスの入力は要りません。", btns=False)
 body += sec(f'<div class="docs">{dh}</div>', "bg-c", "FREE", "無料のお役立ち資料")
-body += cta(1)
+body += cta(1, "資料を見て、迷ったらご相談ください。", "今のホームページと数字を拝見し、直す場所と費用の見積もりをお出しします。<br>無料初期解析・無料相談は、どちらも費用はかかりません。")
 write("document/index.html", page(1, "お役立ち資料｜MICHINARI", "無料のお役立ち資料", body))
+
+# 資料の詳細ページ
+d = DOC_HP
+pdf = f'/document/{d["slug"]}/{d["pdf"]}'
+dlbtn = f'<a class="dlb" href="{pdf}" download onclick="{DL_JS}"><span>資料をダウンロード<small>PDF・{d["pages"]}ページ</small></span><i></i></a>'
+pts = "".join(f"<li>{x}</li>" for x in d["points"])
+shots = "".join(f'<figure class="rv d{i%3}"><img src="/document/{d["slug"]}/{n}.jpg" alt="資料の中身（{cap}）" width="1280" height="720" loading="lazy"><figcaption>{cap}</figcaption></figure>' for i, (n, cap) in enumerate([("p03", "全体の地図"), ("p04", "ゴールのチェック"), ("p05", "最初の画面のチェック"), ("p07", "問い合わせの入口のチェック"), ("p10", "合計点の見方"), ("p11", "直す順番")]))
+body = ph_hero(2, [("お役立ち資料", "/document/index.html"), (d["title"], None)], d["en"], d["title"], "", d["lead"], btns=False)
+body += sec(f'''<div class="dd1 rv"><figure class="dd1__cv"><img src="/document/{d["slug"]}/p01.jpg" alt="{d["title"]}の表紙" width="1280" height="720"></figure>
+<div class="dd1__tx"><span class="free">無料・入力なし</span><h2>{d["title_br"]}</h2><p class="dd1__sub">この資料でわかること</p><ul class="chk">{pts}</ul>{dlbtn}
+<p class="dd1__nt">無料初期解析で、課題解決の第一歩を踏み出しませんか？<br><a href="/contact/index.html">お気軽にお問い合わせください。</a></p></div></div>''', "bg-w")
+body += sec(f'<div class="dshots">{shots}</div><p class="dshots__dl rv">{dlbtn}</p>', "bg-c", "PREVIEW", "資料の中身")
+body += cta(2, "チェックして迷ったら、ご相談ください。", "売上の目標から逆算して、何を・どの順番で直すかを一緒に決めます。<br>無料初期解析では、直す場所と費用の見積もりを3営業日でお出しします。")
+write(f'document/{d["slug"]}/index.html', page(2, f'{d["title"]}（無料ダウンロード）｜MICHINARI', d["title"], body))
 
 opts = "".join(f'<label><input type="checkbox" name="相談内容" value="{s[1]}"> {s[1]}</label>' for s in SERVICES) + '<label><input type="checkbox" name="相談内容" value="まだ決まっていない"> まだ決まっていない</label>'
 form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="noopener"><span>LINEで気軽に相談<small>友だち追加してメッセージを送るだけ</small></span><span class="en">LINE</span></a><a class="f" href="#form"><span>フォームで相談<small>2営業日以内にご返信します</small></span><span class="en">FORM</span></a></div>
@@ -789,7 +823,7 @@ def splash():
 
 # ---- トップの並び：ベイスのトップと同じ順（ビジョンと価値観 → 特徴（強み・お約束）→ サービス → 事例の代わりにコラム → 資料 → お知らせ）----
 secs = {m.group(2): m.group(1) for m in re.finditer(r'(<section class="(\w+)"[\s\S]*?</section>)', top)}
-values = '<ul class="vals"><li><b>逆算</b>売上の目標から、やることを決める</li><li><b>数字</b>感覚ではなく、数字で判断する</li><li><b>伴走</b>提案だけでなく、実行まで一緒に動く</li><li><b>手渡す</b>ノウハウを社内に残す</li><li><b>効率</b>AIで手間を減らし、価値ある仕事に時間を使う</li></ul>'
+values = '<ul class="vals">' + "".join(f'<li>{val_ic(k)}<b>{k}</b>{t}</li>' for k, t in VALS) + '</ul>'
 about = secs["about"].replace('<b>A</b>BOUT US<span class="hh-ja">MICHINARIについて</span>', '<b>V</b>ISION<span class="hh-ja">ビジョンと価値観</span>')
 about = about.replace('<p class="about__ttl"><small>MISSION</small>', '<p class="about__ttl"><small>MISSION 使命</small>')
 about = about.replace('<p>一社一社の成長が、日本を明るくしていく。お客さまと同じ道を歩みます。</p>', '<p><b class="vis">VISION 目指す未来</b>人、企業、社会と。ともに道を歩む。一社一社の成長が、日本を明るくしていきます。</p></div><div class="about__val"><b class="vis">VALUE 5つのバリュー</b>' + values)
@@ -799,7 +833,6 @@ promise = sec(feats([("目標を数字で決めてから始めます", "「何�
                      ("社内にノウハウを残します", "手順と考え方を手渡し、いずれ社内で回せる形にします。")], n=4), "bg-c", "PROMISE", "MICHINARIのお約束")
 METHOD_STEPS = [("GOAL", "売上の目標", "いくら売りたいか"), ("LEADS", "必要な問い合わせ数", "何件あれば届くか"), ("TRAFFIC", "必要な接点の数", "何人に知ってもらうか"), ("ACTION", "やること", "どの手段で、どれだけ")]
 method = sec('<div class="mt rv"><ol class="mt__st">' + "".join(f'<li style="--i:{i}"><small>{e}</small><b>{t}</b><span>{d}</span></li>' for i, (e, t, d) in enumerate(METHOD_STEPS)) + '</ol><div class="mt__tx"><p class="mt__lead">ゴールから、<em>さかのぼって</em>決める。</p><p>思いつきで施策を始めると、何が効いたのか分からなくなります。MICHINARIは売上の目標から逆算して、必要な数字とやることを先に決めます。だから、迷わず最短で進めます。</p><a class="pb pb--ja" href="company/method/index.html">逆算メソッドを詳しく見る<i></i></a></div></div>', "bg-w", "METHOD", "MICHINARI流 逆算メソッド")
-docs_top = sec('<div class="docs">' + "".join(f'<a class="doc rv" href="document/index.html"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></a>' for a, b, c in docs) + '</div>', "bg-w", "DOCUMENT", "お役立ち資料", "Webマーケティングに役立つ資料を、無料で公開していきます。")
 # ---- ファーストビュー（鈴木建設と同じ組み立て：透視図の街の線画 → 縦に流れる英字 → コピー → 写真が流れて現れる → 大きな三角と回る三角）----
 CITY = open(os.path.join(HERE, "v5", "city_paths.svg"), encoding="utf-8").read()
 FV_PHOTOS = [  # (画像, 左%, 上%, 幅%, 縦横比)
@@ -829,6 +862,7 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
     <p class="hero__lead"><span><i>売上から逆算するWeb集客と、<br class="only-sp">社内で回せる体制づくりを支援。</i></span></p>
     <p class="hero__entxt"><span><i>We help companies turn their value into the reason customers choose them, from strategy to execution, and into a team that keeps it going.</i></span></p>
     <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
+    <a class="fvdl" href="document/{DOC_HP["slug"]}/index.html"><div class="fvdl__tx"><b>「問い合わせが来るホームページ チェックリスト」<br class="only-pc">無料ダウンロード</b><ul class="fvdl__ck"><li>30の質問で今を見直す</li><li>直す順番がわかる</li><li>入力フォームなし</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_HP["slug"]}/p04.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_HP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
   </div>
   <p class="fv__scroll en" aria-hidden="true">SCROLL</p>
 </section>"""
