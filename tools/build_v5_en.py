@@ -415,22 +415,23 @@ en_page("/en/company/", "Company | MICHINARI", "Company profile, mission, vision
 opts = "".join(f'<label><input type="checkbox" name="Topic" value="{s[1]}"> {s[1]}</label>' for s in EN_SERVICES) + '<label><input type="checkbox" name="Topic" value="Not sure yet"> Not sure yet</label>'
 form = f'''<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <input type="hidden" name="_subject" value="[MICHINARI] Free consultation request (English site)">
-<input type="hidden" name="_cc" value="info@michinari-inc.jp">
+<input type="hidden" name="_cc" value="info@michinari-inc.jp,kawamoto@michinari-inc.jp">
 <input type="hidden" name="Language" value="English">
-<input type="text" name="_honey" style="display:none">
-<div class="row"><label class="l" for="f-company">Company</label><input id="f-company" type="text" name="Company"></div>
-<div class="row"><label class="l" for="f-name">Name<span class="req">Required</span></label><input id="f-name" type="text" name="Name" required></div>
-<div class="row"><label class="l" for="f-email">Email<span class="req">Required</span></label><input id="f-email" type="email" name="email" required></div>
-<div class="row"><label class="l" for="f-tel">Phone</label><input id="f-tel" type="tel" name="Phone"></div>
-<div class="row"><label class="l" for="f-url">Website</label><input id="f-url" type="text" name="Website"></div>
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="row"><label class="l" for="f-company">Company</label><input id="f-company" type="text" name="Company" maxlength="100"></div>
+<div class="row"><label class="l" for="f-name">Name<span class="req">Required</span></label><input id="f-name" type="text" name="Name" maxlength="100" required></div>
+<div class="row"><label class="l" for="f-email">Email<span class="req">Required</span></label><input id="f-email" type="email" name="email" maxlength="254" required></div>
+<div class="row"><label class="l" for="f-tel">Phone</label><input id="f-tel" type="tel" name="Phone" maxlength="30"></div>
+<div class="row"><label class="l" for="f-url">Website</label><input id="f-url" type="text" name="Website" maxlength="300"></div>
 <div class="row"><span class="l">What would you like to discuss?</span><div class="chk">{opts}</div></div>
-<div class="row"><label class="l" for="f-msg">Details</label><textarea id="f-msg" name="Details" placeholder="Tell us about your situation and what you would like help with"></textarea></div>
+<div class="row"><label class="l" for="f-msg">Details</label><textarea id="f-msg" name="Details" maxlength="3000" placeholder="Tell us about your situation and what you would like help with"></textarea></div>
 <p class="agree">By sending, you agree to our <a href="/privacy/" target="_blank" rel="noopener" lang="ja">privacy policy (Japanese)</a>.</p>
 <p class="sbm"><button class="pb pb--r pb--ja" type="submit">Agree and send<i></i></button></p>
 <p class="msg-ok" id="formok">Thank you. We will reply within two business days.</p>
 </form>
 <script>
-document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;const b=f.querySelector('button');b.disabled=true;
+const t0=Date.now();
+document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;if(f.elements._honey.value||Date.now()-t0<3000){{location.href='/en/thanks/';return}}const b=f.querySelector('button');b.disabled=true;
 try{{const r=await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;try{{sessionStorage.setItem('mn_lead','1')}}catch(_){{}}location.href='/en/thanks/?sent=1';return}}catch(_){{alert('Sorry, the message could not be sent. Please try again later.')}}b.disabled=false}});
 </script>'''
 body = en_hero([("Contact", None)], "CONTACT", "Contact &amp; free consultation", "Start with a <em>free consultation</em>.",
