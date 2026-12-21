@@ -82,12 +82,12 @@
 <input type="hidden" name="_subject" value="【MICHINARI】無料相談のお申し込み">
 <input type="hidden" name="_cc" value="info@michinari-inc.jp,kawamoto@michinari-inc.jp">
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-<div class="row"><label class="l">会社名</label><input type="text" name="会社名" maxlength="100"></div>
+<div class="row"><label class="l">会社名<span class="req">必須</span></label><input type="text" name="会社名" maxlength="100" required placeholder="個人の方は「個人」とご記入ください"></div>
 <div class="row"><label class="l">お名前<span class="req">必須</span></label><input type="text" name="お名前" maxlength="100" required></div>
 <div class="row"><label class="l">メールアドレス<span class="req">必須</span></label><input type="email" name="email" maxlength="254" required></div>
 <div class="row"><label class="l">電話番号</label><input type="tel" name="電話番号" maxlength="30"></div>
-<div class="row"><label class="l">ホームページURL</label><input type="text" name="URL" maxlength="300"></div>
-<div class="row"><label class="l">ご相談内容</label><div class="chk"><label><input type="checkbox" name="相談内容" value="マーケティング支援"> マーケティング支援</label><label><input type="checkbox" name="相談内容" value="ホームページ制作"> ホームページ制作</label><label><input type="checkbox" name="相談内容" value="ホームページ運用"> ホームページ運用</label><label><input type="checkbox" name="相談内容" value="Web広告"> Web広告</label><label><input type="checkbox" name="相談内容" value="公式LINE運用"> 公式LINE運用</label><label><input type="checkbox" name="相談内容" value="SEO記事"> SEO記事</label><label><input type="checkbox" name="相談内容" value="ショート動画"> ショート動画</label><label><input type="checkbox" name="相談内容" value="LP制作"> LP制作</label><label><input type="checkbox" name="相談内容" value="AIによる業務改善"> AIによる業務改善</label><label><input type="checkbox" name="相談内容" value="採用支援"> 採用支援</label><label><input type="checkbox" name="相談内容" value="新規事業支援"> 新規事業支援</label><label><input type="checkbox" name="相談内容" value="まだ決まっていない"> まだ決まっていない</label></div></div>
+<div class="row"><label class="l">ホームページURL<span class="req">必須</span></label><input type="text" name="URL" maxlength="300" required placeholder="https://（ない場合は「なし」とご記入ください）"></div>
+<div class="row"><label class="l">興味のあるサービス<span class="req">必須</span><small class="l__s">1つ以上お選びください</small></label><div class="chk"><label><input type="checkbox" name="相談内容" value="マーケティング支援"> マーケティング支援</label><label><input type="checkbox" name="相談内容" value="ホームページ制作"> ホームページ制作</label><label><input type="checkbox" name="相談内容" value="ホームページ運用"> ホームページ運用</label><label><input type="checkbox" name="相談内容" value="Web広告"> Web広告</label><label><input type="checkbox" name="相談内容" value="公式LINE運用"> 公式LINE運用</label><label><input type="checkbox" name="相談内容" value="SEO記事"> SEO記事</label><label><input type="checkbox" name="相談内容" value="ショート動画"> ショート動画</label><label><input type="checkbox" name="相談内容" value="LP制作"> LP制作</label><label><input type="checkbox" name="相談内容" value="AIによる業務改善"> AIによる業務改善</label><label><input type="checkbox" name="相談内容" value="採用支援"> 採用支援</label><label><input type="checkbox" name="相談内容" value="新規事業支援"> 新規事業支援</label><label><input type="checkbox" name="相談内容" value="まだ決まっていない"> まだ決まっていない</label></div></div>
 <div class="row"><label class="l">ご相談の詳細</label><textarea name="詳細" maxlength="3000" placeholder="今の状況や、お困りのことをお書きください"></textarea></div>
 <p class="agree"><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意のうえ送信してください。</p>
 <p class="sbm"><button class="pb pb--r pb--ja" type="submit">同意して送信する<i></i></button></p>
@@ -95,6 +95,7 @@
 </form>
 <script>
 const t0=Date.now();
+(()=>{const cb=[...document.querySelectorAll('#form input[name="相談内容"]')];const v=()=>cb[0].setCustomValidity(cb.some(c=>c.checked)?'':'興味のあるサービスを1つ以上お選びください');cb.forEach(c=>c.addEventListener('change',v));v()})();
 document.getElementById('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.elements._honey.value||Date.now()-t0<3000){location.href='/thanks/';return}const b=f.querySelector('button');b.disabled=true;
 try{const r=await fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;try{sessionStorage.setItem('mn_lead','1')}catch(_){}location.href='/thanks/?sent=1';return}catch(_){alert('送信できませんでした。時間をおいて、もう一度お試しいただくか、公式LINEからご連絡ください。')}b.disabled=false});
 </script></div></section>
