@@ -603,7 +603,7 @@ def sitemap(items_ja, items_en):
     # tools/build_v5.py で作るページ（サービス・会社情報・資料・お問い合わせ）
     v5 = ['/service/'] + ['/service/%s/' % p.parent.name for p in sorted((ROOT / 'service').glob('*/index.html'))] + \
          ['/company/'] + ['/company/%s/' % p.parent.name for p in sorted((ROOT / 'company').glob('*/index.html'))] + \
-         ['/document/', '/contact/']
+         ['/document/'] + ['/document/%s/' % p.parent.name for p in sorted((ROOT / 'document').glob('*/index.html'))] + ['/contact/']
     for u in v5:
         if (ROOT / u.strip('/') / 'index.html').exists():
             add(u, u, None, upd)
