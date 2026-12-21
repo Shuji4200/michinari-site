@@ -267,3 +267,29 @@ ul{list-style:none}
   .fx a::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
   .fx .l{background:#06C755}.fx .r{background:var(--red)}
 }
+
+/* ===== オープニング（ページを開いたときのロゴの動き） ===== */
+.splash{position:fixed;inset:0;z-index:1000;background:#fff;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .7s var(--ease),visibility .7s}
+.no-splash .splash,.splash.done{opacity:0;visibility:hidden;pointer-events:none}
+.no-splash .splash{display:none}
+.splash-on .hero__ttl span i{animation-play-state:paused}
+.splash-on body{overflow:hidden}
+.sp-grid{position:absolute;inset:0}
+.sp-grid i{position:absolute;background:#cfd3d8;opacity:0;transition:opacity .4s}
+.sp-grid .h{left:0;right:0;height:1px;transform:scaleX(0);transform-origin:left}
+.sp-grid .v{top:0;bottom:0;width:1px;transform:scaleY(0);transform-origin:top}
+.splash.s2 .sp-grid i{opacity:.9;transform:none;transition:opacity .3s,transform .7s var(--ease)}
+.splash.s3 .sp-grid i{opacity:0;transition:opacity .5s}
+.sp-logo{position:relative;width:min(72vw,560px);aspect-ratio:720/141;transform:scale(3.2) translate(38.5%,-14.5%);transition:transform .75s cubic-bezier(.7,0,.2,1)}
+.splash.s2 .sp-logo{transform:none}
+.sp-logo img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(14%);transition:opacity .25s,transform .45s var(--ease)}
+.sp-logo img.m{opacity:0;transform:none;transition:opacity .2s}
+.splash.s1 .sp-logo img.m{opacity:1}
+.sp-logo img.on{opacity:.22;transform:none}
+.splash.s3 .sp-logo img{opacity:1;transform:none;transition:opacity .3s}
+.sp-dot{position:absolute;top:50%;width:9%;aspect-ratio:1;margin:-4.5% 0 0 -4.5%;transform:scale(0);transition:transform .22s var(--ease)}
+.sp-dot.on{transform:scale(1)}
+.sp-dot.out{transform:scale(0);transition:transform .25s}
+.sp-dot.c{border-radius:50%}
+.sp-dot.t{background:none!important;width:10%;margin:-5% 0 0 -5%}
+.sp-dot.t svg{width:100%;height:100%;fill:var(--red)}

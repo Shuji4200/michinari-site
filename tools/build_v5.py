@@ -237,6 +237,7 @@ def write(path, content):
         # tools/build_site.py が hreflang・構造化データをこの間に書き込む
         head.append('<!-- SEO:HEAD:BEGIN（tools/build_site.py が生成：hreflang・構造化データ・所有権確認タグ） -->\n<!-- SEO:HEAD:END -->')
         head.append(REDIRECT % json.dumps(OLD_HASH))
+        head.append("<script>(function(){var d=document.documentElement,s=0;try{s=sessionStorage.getItem('mc_splash')}catch(_){}d.classList.add(s||matchMedia('(prefers-reduced-motion: reduce)').matches?'no-splash':'splash-on')})();</script>")
     content = content.replace('<link rel="preconnect"', "\n".join(head) + '\n<link rel="preconnect"', 1)
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -553,5 +554,31 @@ rep = {
 }
 for a, b in rep.items():
     top = top.replace(a, b)
+# ---- オープニング（ロゴの文字ごとの位置：images/logo-wordmark.webp 720px幅での左右端）----
+SEG = [(13, 152), (157, 190), (194, 273), (281, 368), (375, 408), (415, 501), (506, 600), (609, 667), (672, 705)]
+SHAPES = [("c", "#DC3F32", -18), ("s", "#2B323D", 22), ("t", "", -6), ("c", "#F2B8B0", 26), ("s", "#DC3F32", -24), ("c", "#2B323D", 14), ("t", "", -20), ("s", "#F2B8B0", 20)]
+def splash():
+    imgs = "".join(f'<img class="{"m" if i == 0 else ""}" src="img/logo-splash.webp" alt="" style="clip-path:inset(0 {(720-b+2)/7.2:.2f}% 0 {max(a-2,0)/7.2:.2f}%)">' for i, (a, b) in enumerate(SEG))
+    dots = ""
+    for (a, b), (k, col, dy) in zip(SEG[1:], SHAPES):
+        x = (a + b) / 2 / 7.2
+        inner = TRI if k == "t" else ""
+        dots += f'<span class="sp-dot {k}" style="left:{x:.2f}%;top:calc(50% + {dy}%);background:{col or "none"}">{inner}</span>'
+    grid = '<div class="sp-grid"><i class="h" style="top:38%"></i><i class="h" style="top:62%;transition-delay:.08s"></i><i class="v" style="left:30%"></i><i class="v" style="left:70%;transition-delay:.08s"></i><i class="v" style="left:50%;transition-delay:.15s"></i></div>'
+    return f'<div class="splash" id="splash" aria-hidden="true">{grid}<div class="sp-logo">{imgs}{dots}</div></div>\n'
+
+# ---- トップの並び：ベイスのトップと同じ順（ビジョンと価値観 → 特徴（強み・お約束）→ サービス → 事例の代わりにコラム → 資料 → お知らせ）----
+secs = {m.group(2): m.group(1) for m in re.finditer(r'(<section class="(\w+)"[\s\S]*?</section>)', top)}
+values = '<ul class="vals"><li><b>逆算</b>売上の目標から、やることを決める</li><li><b>数字</b>感覚ではなく、数字で判断する</li><li><b>伴走</b>提案だけでなく、実行まで一緒に動く</li><li><b>手渡す</b>ノウハウを社内に残す</li><li><b>効率</b>AIで手間を減らし、価値ある仕事に時間を使う</li></ul>'
+about = secs["about"].replace('<b>A</b>BOUT US<span class="hh-ja">MICHINARIについて</span>', '<b>V</b>ISION<span class="hh-ja">ビジョンと価値観</span>')
+about = about.replace('<p class="about__ttl"><small>MISSION</small>', '<p class="about__ttl"><small>MISSION 使命</small>')
+about = about.replace('<p>一社一社の成長が、日本を明るくしていく。お客さまと同じ道を歩みます。</p>', '<p><b class="vis">VISION 目指す未来</b>人、企業、社会と。ともに道を歩む。一社一社の成長が、日本を明るくしていきます。</p></div><div class="about__val"><b class="vis">VALUE 5つのバリュー</b>' + values)
+promise = sec(feats([("目標を数字で決めてから始めます", "「何件の問い合わせが必要か」を先に決め、そこから逆算して進めます。"),
+                     ("毎月、数字でご報告します", "何をして、何が変わったかを毎月お伝えします。"),
+                     ("長い契約でしばりません", "成果が出ていないのに続けていただく必要はありません。"),
+                     ("社内にノウハウを残します", "手順と考え方を手渡し、いずれ社内で回せる形にします。")], n=4), "bg-c", "PROMISE", "MICHINARIのお約束")
+docs_top = sec('<div class="docs">' + "".join(f'<a class="doc rv" href="document/index.html"><div class="cv"><small>{a}</small><b>{b}</b></div><div class="bd"><p>{c}</p><span class="soon">準備中</span></div></a>' for a, b, c in docs) + '</div>', "bg-w", "DOCUMENT", "お役立ち資料", "Webマーケティングに役立つ資料を、無料で公開していきます。")
+top = secs["hero"] + "\n" + about + "\n" + secs["str"] + "\n" + promise + "\n" + secs["biz"] + "\n" + secs["col"] + "\n" + docs_top + "\n" + secs["topics"] + "\n" + secs["msg"] + "\n" + secs["ct"]
+top = splash() + top
 write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
 print("built")
