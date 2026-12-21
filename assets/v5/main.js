@@ -54,3 +54,5 @@ document.addEventListener('click',e=>{
   const loc=a.closest('.fx')?'fixed_bar':a.closest('.drawer')?'drawer':a.closest('.cta')?'cta':a.closest('.ph-hero,.hero,.fv')?'hero':a.closest('.ways')?'contact':a.closest('footer')?'footer':(location.pathname.indexOf('/thanks')>=0?'thanks':'body');
   gtag('event','line_click',{link_location:loc,page_path:location.pathname});
 });
+/* スマホ下の固定ボタン：最初の画面を過ぎたら出す */
+(function(){var b=document.querySelector('.sbar');if(!b)return;var f=function(){b.classList.toggle('on',window.scrollY>window.innerHeight*0.6)};window.addEventListener('scroll',f,{passive:true});f()})();
