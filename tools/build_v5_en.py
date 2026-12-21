@@ -14,11 +14,19 @@ EN_SERVICES = [
   ("ads", "Web Advertising", "ADVERTISING", "Google, Yahoo! JAPAN, Instagram and more. No minimum spend, no lock-in.", "biz-promo.webp",
    "From 20% of ad spend", ["Campaign design based on your target cost per inquiry", "Ad copy, banners and landing pages", "Weekly tuning and monthly reports", "No minimum contract period"]),
   ("line", "LINE Official Account", "LINE", "Japan's most used messaging app, set up to grow sales.", "biz-web.webp",
-   "From ¥10,000 / month", ["Account setup and rich menu design", "Ways to gain friends online and in store", "Message plans and segment delivery", "Reporting on clicks and conversions"]),
+   "Setup ¥50,000, then from ¥50,000 / month", ["Account setup and rich menu design", "Ways to gain friends online and in store", "Message plans and segment delivery", "Reporting on clicks and conversions"]),
+  ("seo", "SEO Articles", "SEO", "Articles planned from what your customers search for, so they find you without paying for ads.", "head-news.webp",
+   "From ¥50,000 / month", ["Keyword plan based on search intent", "Article outlines, or full writing (about ¥20,000 per article)", "Monthly fixes based on Search Console", "Links from articles to your services"]),
+  ("video", "Short Video", "SHORT VIDEO", "Instagram Reels, TikTok and YouTube Shorts, from planning to editing and posting.", "v2-inhouse.webp",
+   "From ¥50,000 / month", ["Content formats that work in your industry", "Scripts, editing and posting (4 or 10 a month)", "Faceless formats available", "Monthly review of views and saves"]),
+  ("lp", "Landing Pages", "LANDING PAGE", "A single page built to turn ad clicks into sign-ups.", "biz-cmo.webp",
+   "From ¥150,000", ["Structure and copy based on who arrives and why", "Mobile-first design and fast loading", "Forms and tracking set up", "One month of follow-up on the numbers"]),
   ("ai", "AI for Operations", "AI", "Cut the time spent on documents, minutes and customer management with AI.", "v2-dx.webp",
-   "From ¥100,000 / month", ["Map your daily tasks and find what AI can take over", "Build simple tools and dashboards", "Train your team to use them", "Ongoing maintenance plan"]),
+   "From ¥50,000 / month", ["Map your daily tasks and find what AI can take over", "Build simple tools and dashboards", "Train your team to use them", "Ongoing maintenance plan"]),
+  ("recruit", "Recruiting Support", "RECRUITING", "Job ads and recruiting pages that lead from applications to interviews and hires.", "head-works.webp",
+   "From ¥150,000 / month", ["Job postings written for the people you want", "Job board setup and ongoing tuning (Indeed and others)", "Scheduling interviews and following up to the start date", "Recruiting landing pages and sites"]),
   ("newbiz", "New Business Support", "NEW BUSINESS", "Talk to customers and run small tests to find a model that sells.", "v2-promo.webp",
-   "Quote on request", ["Customer interviews and market research", "Offer design and pricing", "Small online tests before you invest", "Launch plan and first sales channels"]),
+   "From ¥250,000", ["Customer interviews and market research", "Offer design and pricing", "Small online tests before you invest", "Launch plan and first sales channels"]),
 ]
 JA_TO_EN = {"/": "/en/", "/service/": "/en/services/", "/company/": "/en/company/", "/contact/": "/en/contact/"}
 EN_OLD_HASH = {"services": "/en/services/", "svc-core": "/en/services/", "svc-after": "/en/services/", "sec-flow": "/en/services/#flow",
@@ -406,6 +414,7 @@ en_page("/en/company/", "Company | MICHINARI", "Company profile, mission, vision
 opts = "".join(f'<label><input type="checkbox" name="Topic" value="{s[1]}"> {s[1]}</label>' for s in EN_SERVICES) + '<label><input type="checkbox" name="Topic" value="Not sure yet"> Not sure yet</label>'
 form = f'''<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <input type="hidden" name="_subject" value="[MICHINARI] Free consultation request (English site)">
+<input type="hidden" name="_cc" value="info@michinari-inc.jp">
 <input type="hidden" name="Language" value="English">
 <input type="text" name="_honey" style="display:none">
 <div class="row"><label class="l" for="f-company">Company</label><input id="f-company" type="text" name="Company"></div>
