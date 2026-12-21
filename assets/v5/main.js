@@ -6,6 +6,18 @@
     d+=`<path d="M0 ${h-30} C 400 ${h-90}, 900 ${h-10}, 1400 ${h-70}"/><path d="M0 ${h-14} C 500 ${h-60}, 1000 ${h}, 1400 ${h-40}"/>`;
     s.innerHTML=d};
   sky('sky1',360,7);sky('sky2',260,21);
+  /* 背景の街を線で描く：線を1本ずつ順番に引いていく（各0.5秒、少しずつずらして左から右へ） */
+  const prep=svg=>{if(!svg)return;const els=[...svg.querySelectorAll('rect,line,path')],step=Math.min(.012,2.6/els.length);
+    els.forEach((el,i)=>{let L;try{L=el.getTotalLength()}catch(_){L=0}
+      if(!L&&el.tagName==='rect')L=2*(+el.getAttribute('width')+ +el.getAttribute('height'));
+      if(!L&&el.tagName==='line')L=Math.hypot(el.getAttribute('x2')-el.getAttribute('x1'),el.getAttribute('y2')-el.getAttribute('y1'));
+      L=Math.ceil(L)+1;el.style.transition='none';el.style.strokeDasharray=L;el.style.strokeDashoffset=L});
+    svg.classList.add('draw');svg.getBoundingClientRect();
+    els.forEach((el,i)=>{el.style.transition=`stroke-dashoffset .5s linear ${(i*step).toFixed(3)}s`})};
+  const go=svg=>{if(!svg)return;svg.getBoundingClientRect();setTimeout(()=>requestAnimationFrame(()=>svg.classList.add('drawn')),150)};
+  const s1=document.getElementById('sky1'),s2=document.getElementById('sky2');prep(s1);prep(s2);
+  if(document.documentElement.classList.contains('splash-on'))document.addEventListener('splashend',()=>go(s1),{once:true});else go(s1);
+  if(s2){if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){go(s2);o.disconnect()}},{rootMargin:'0px 0px -15% 0px'});o.observe(s2)}else go(s2)}
   const hd=document.getElementById('hd'),fx=document.getElementById('fx');let ly=0;
   addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('hide',y>ly&&y>400&&!document.body.classList.contains('open'));ly=y;fx.classList.toggle('on',y>500)},{passive:true});
   document.getElementById('burger').addEventListener('click',()=>document.body.classList.toggle('open'));
@@ -21,7 +33,7 @@
 /* オープニング：1文字目の「m」を大きく出し、縮みながら残りの文字と図形が組み上がって、ロゴが完成したら幕が開く */
 (()=>{
   const sp=document.getElementById('splash'),root=document.documentElement;if(!sp)return;
-  const end=()=>{if(sp.classList.contains('done'))return;sp.classList.add('done');root.classList.remove('splash-on');try{sessionStorage.setItem('mc_splash','1')}catch(_){}};
+  const end=()=>{if(sp.classList.contains('done'))return;sp.classList.add('done');root.classList.remove('splash-on');document.dispatchEvent(new Event('splashend'));try{sessionStorage.setItem('mc_splash','1')}catch(_){}};
   if(!root.classList.contains('splash-on')){end();return}
   sp.addEventListener('click',end);
   const imgs=[...sp.querySelectorAll('.sp-logo img')],dots=[...sp.querySelectorAll('.sp-dot')];
