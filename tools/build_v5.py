@@ -55,6 +55,7 @@ def header(d):
       <li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>
       <li><a href="{r}document/index.html">お役立ち資料</a></li>
     </ul>
+    <a class="lng" href="/en/" lang="en" hreflang="en" aria-label="English site">EN</a>
     <a class="pb pb--r" href="{r}contact/index.html">CONTACT<i></i></a>
     <button class="burger" id="burger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   </nav>
@@ -62,6 +63,7 @@ def header(d):
 <div class="drawer" id="drawer">
   <ul>
     <li><a href="{r}index.html">ホーム<span class="en">HOME</span></a></li>
+    <li><a href="/en/" lang="en" hreflang="en">English<span class="en">ENGLISH</span></a></li>
   </ul>
   <h5>SERVICE</h5><div class="sm"><a href="{r}service/index.html">サービス一覧・料金</a>{sv_sm}</div>
   <h5>COMPANY</h5><div class="sm">{co_sm}</div>
@@ -84,7 +86,7 @@ def footer(d):
     <nav class="ft__nav" aria-label="フッターメニュー">
       <div><h4>サービス<span class="en">SERVICE</span></h4><a href="{r}service/index.html">サービス一覧・料金</a>{sv}</div>
       <div><h4>会社案内<span class="en">COMPANY</span></h4>{co}</div>
-      <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a></div>
+      <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a></div>
     </nav>
   </div>
   <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">事業者情報</a></span><span class="en">©2026 MICHINARI</span></div>
@@ -615,3 +617,7 @@ top = secs["hero"] + "\n" + about + "\n" + secs["str"] + "\n" + promise + "\n" +
 top = splash() + top
 write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
 print("built")
+
+# 英語版（/en/）
+import runpy
+runpy.run_path(os.path.join(HERE, "build_v5_en.py"), init_globals=globals())

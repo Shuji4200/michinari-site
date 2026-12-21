@@ -297,7 +297,7 @@ svg.drawn rect,svg.drawn line,svg.drawn path{stroke-dashoffset:0!important}
 .fp__it img{width:100%;height:100%;object-fit:cover}
 .fp__it::after{content:"";position:absolute;inset:0;background:var(--red)}
 .fv__tri{z-index:3;opacity:0;overflow:hidden}
-.tc{position:absolute;top:0;height:100%;animation:loopv 30s linear infinite;animation-play-state:paused;translate:0 calc(var(--o) * -1)}
+.fv__tri .tc{position:absolute;top:0;height:100%;animation:loopv 30s linear infinite;animation-play-state:paused;translate:0 calc(var(--o) * -1)}
 .tc__it{height:100%;display:flex;align-items:center;justify-content:center}
 .tc__it span{display:block;width:100%;aspect-ratio:1;animation:spin 30s linear infinite}
 .tc__it svg{width:100%;height:100%;overflow:visible}
@@ -324,7 +324,7 @@ svg.drawn rect,svg.drawn line,svg.drawn path{stroke-dashoffset:0!important}
 @keyframes maskon{to{clip-path:inset(0 0 0 0 round var(--r))}}
 @keyframes maskoff{to{clip-path:inset(0 0 0 100%)}}
 /* 再生（main.js が .go を付ける） */
-.fv.go .fw,.fv.go .fp,.fv.go .tc{animation-play-state:running}
+.fv.go .fw,.fv.go .fp,.fv.go .fv__tri .tc{animation-play-state:running}
 .fv.go .fv__word{animation:fadein 1s var(--ease) 1.4s both}
 .fv.go .fv__in span i{animation:slideup .8s cubic-bezier(0,0,0,1) 1.8s both}
 .fv.go .hero__ttl span:nth-child(2) i{animation-delay:1.9s}
@@ -348,8 +348,18 @@ svg.drawn rect,svg.drawn line,svg.drawn path{stroke-dashoffset:0!important}
   .fv__photos{position:relative;inset:auto;right:0;left:0;width:100%;height:118vw;margin-top:-6vw}
   .fp__set{height:220vw;min-height:0}
   .fv__tri{top:auto;bottom:0;height:150vw}
-  .tc{width:22vw!important}
+  .fv__tri .tc{width:22vw!important}
   .fv__scroll{display:none}
 }
 @keyframes looph{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.fv__back,.fv__tri,.fv__word,.hero__btns,.fv__scroll{opacity:1!important}.fv__in span i{translate:none!important}.fp__it{clip-path:none!important}.fp__it::after{display:none}}
+/* 言語の切り替え（JP / EN） */
+.gnav .lng{font-family:var(--en);font-weight:700;font-size:0.8125rem;letter-spacing:.1em;padding:0.375rem 0.75rem;border:1.5px solid var(--line,#ddd);border-radius:999px;color:var(--pill);transition:border-color .3s,color .3s}
+.gnav .lng:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:1024px){.gnav .lng{margin-right:-0.5rem}}
+/* 英語版：英文は日本語より横に長いので、大きな見出しの字間と大きさを調整 */
+.en-site .hero__ttl{letter-spacing:.01em;line-height:1.18;font-size:clamp(2.125rem,3.9vw,4.5rem)}
+.en-site .hero__lead{letter-spacing:.02em;max-width:28em;line-height:1.6;font-size:clamp(1rem,1.35vw,1.5rem)}
+.en-site .hero__entxt{font-family:inherit;letter-spacing:.08em}
+.en-site .pb--ja{letter-spacing:.02em}
+@media(max-width:768px){.en-site .hero__ttl{font-size:9.4vw}.fx--en{grid-template-columns:1fr!important}}
