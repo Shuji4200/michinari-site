@@ -6,15 +6,15 @@ import os, re, json, html
 EN_SERVICES = [
   # (日本語版のslug, 英語名, 英字見出し, 一言, 画像, 料金の目安, 中身)
   ("fdm", "FDM (Forward Deployed Marketer)", "FDM", "A marketer who works inside your company, builds marketing and AI workflows with your team, and hands them over.", "biz-inhouse.webp",
-   "From ¥50,000 / month", ["Start with a monthly review of your numbers and a 60-minute meeting", "Step up to hands-on work and one AI workflow (¥150,000 / month)", "More hours, more workflows and a full handover (¥250,000 / month)", "Month-to-month contract, no minimum term"]),
+   "From ¥50,000 / month", ["Start with a monthly review of your numbers and a 60-minute meeting", "Step up to hands-on work and one AI workflow (¥150,000 / month)", "More hours, more workflows and a full handover (¥250,000 / month)", "Minimum contract term of 3 months, then month to month"]),
   ("marketing", "Marketing Support", "MARKETING", "A marketing lead from outside your company, from planning to execution and training.", "v2-cmo.webp",
    "From ¥50,000 / month", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
   ("homepage", "Website Production", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries.", "v2-web.webp",
    "From ¥550,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Recruitment pages and blogs available"]),
   ("web-operation", "Website Operation", "OPERATION", "We watch the numbers every month and keep improving your site.", "v2-subsidy.webp",
    "From ¥20,000 / month", ["Updates, maintenance and security", "Monthly report on visits and inquiries", "Improvement proposals and A/B tests", "Content and SEO articles on larger plans"]),
-  ("ads", "Web Advertising", "ADVERTISING", "Google, Yahoo! JAPAN, Instagram and more. No minimum spend, no lock-in.", "biz-promo.webp",
-   "From 20% of ad spend", ["Campaign design based on your target cost per inquiry", "Ad copy, banners and landing pages", "Weekly tuning and monthly reports", "No minimum contract period"]),
+  ("ads", "Web Advertising", "ADVERTISING", "Google, Yahoo! JAPAN, Instagram and more. No minimum spend.", "biz-promo.webp",
+   "From 20% of ad spend", ["Campaign design based on your target cost per inquiry", "Ad copy, banners and landing pages", "Weekly tuning and monthly reports", "Minimum contract term of 3 months"]),
   ("line", "LINE Official Account", "LINE", "Japan's most used messaging app, set up to grow sales.", "biz-web.webp",
    "Setup ¥50,000, then from ¥50,000 / month", ["Account setup and rich menu design", "Ways to gain friends online and in store", "Message plans and segment delivery", "Reporting on clicks and conversions"]),
   ("seo", "SEO Articles", "SEO", "Articles planned from what your customers search for, so they find you without paying for ads.", "head-news.webp",
@@ -262,7 +262,7 @@ str_en = """<section class="str" id="strength">
 
 promise_en = sec(feats([("We set goals in numbers first", "We agree on how many inquiries you need, then work backward from there."),
                         ("We report in numbers every month", "What we did, and what changed, every single month."),
-                        ("No long lock-in contracts", "You should never have to keep paying for something that is not working."),
+                        ("We decide together every 3 months", "We check the results in numbers and decide with you whether to continue."),
                         ("We leave the know-how with you", "We hand over the steps and the thinking, so your team can run it.")], n=4),
                  "bg-c", "PROMISE", "Our promises")
 
@@ -381,7 +381,7 @@ body += sec(flow([("Free consultation", "An online meeting to hear about your si
                   ("Monthly review", "We review the numbers each month and decide the next move.")]), "bg-c", "FLOW", "How we work", id="flow")
 body += sec(faq([("Can I contact you in English?", "Yes. Send your inquiry in English and we will reply in English."),
                  ("Do you work with companies outside Tokyo or outside Japan?", "Yes. Meetings are held online, so location is not a problem. We focus on reaching customers in Japan."),
-                 ("Is there a minimum contract period?", "No. Contracts are month to month, and there is no lock-in."),
+                 ("Is there a minimum contract period?", "Yes. Monthly services have a minimum term of 3 months, then continue month to month. One-off projects such as website production run until delivery."),
                  ("Are prices fixed?", "The prices shown are starting points. We confirm the exact scope and quote before you decide.")]), "bg-w", "FAQ", "Frequently asked questions")
 body += en_cta()
 en_page("/en/services/", "Services & pricing | MICHINARI", "Marketing support, website production and operation, web advertising, LINE official account, AI for operations and new business support, with prices.", body)
