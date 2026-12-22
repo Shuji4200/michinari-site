@@ -371,9 +371,9 @@ for i, (slug, name, v, one, img, frm, items) in enumerate(EN_SERVICES):
   <div class="esv__tx"><p class="esv__no"><span class="en">{v}</span><b>{i + 1:02d}.</b></p><h3>{name}</h3><p class="esv__one">{one}</p><ul>{ul}</ul>
   <p class="esv__from"><small>PRICE</small>{frm}</p><a class="pb pb--ja esv__ja" href="/service/{slug}/" lang="ja">Plans in detail (Japanese)<i></i></a></div>
 </article>'''
-cards = "".join(f'<a class="rv" href="#{s[0]}"><div class="im"><img src="/images/{s[4]}" alt=""></div><div class="tx"><small>{s[2]}</small><h3>{s[1]}</h3><span class="from">{s[5]}</span></div></a>' for s in EN_SERVICES)
+cards = "".join(f'<a class="rv" href="#{s[0]}"><div class="im"><img src="/images/{s[4]}" alt=""></div><div class="tx"><small>{s[2]}</small><h3>{s[1]}</h3></div></a>' for s in EN_SERVICES)
 body = en_hero([("Services", None)], "SERVICES", "Services &amp; pricing", "Plan, build, attract and <em>grow</em>,<br>through one point of contact.",
-               "Order just what you need, or combine services. Every price is listed here. Prices exclude 10% consumption tax.")
+               "Order just what you need, or combine services. Prices are shown in the details of each service below, excluding 10% consumption tax.")
 body += sec(f'<div class="svl">{cards}</div>', "bg-c", "LINEUP", "All services")
 body += sec(f'<div class="esvs">{blocks}</div>', "bg-w", "DETAILS", "What is included")
 body += sec(flow([("Free consultation", "An online meeting to hear about your situation and goals."), ("Review", "We look at your numbers, website and current proposals."),
