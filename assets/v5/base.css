@@ -434,3 +434,12 @@ svg.drawn rect,svg.drawn line,svg.drawn path{stroke-dashoffset:0!important}
 @media(prefers-reduced-motion:reduce){.fvdl{opacity:1!important}}
 /* スマホ下の固定ボタンが2本重なっていたので、新しい .sbar があるページでは古い .fx を出さない */
 body:has(.sbar) .fx{display:none!important}
+/* トップのコラム：人気・新着タブ */
+.ctab{display:flex;gap:0.5rem;margin:-1.25rem 0 1.75rem}
+.ctab button{font:inherit;font-size:0.875rem;font-weight:700;padding:0.625rem 1.375rem;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.ctab button.on{background:var(--ink);color:#fff}
+.cc__th{position:relative}
+.cc__rk{position:absolute;left:0;top:0;z-index:1;width:2.75rem;height:2.75rem;display:grid;place-items:center;background:var(--red,#DC3F32);color:#fff;font-family:var(--en,inherit);font-size:1.25rem;font-weight:700}
+.cc__m{display:flex;gap:0.625rem;align-items:center;font-size:0.75rem;color:#7a808a}
+.cc__new{color:var(--red,#DC3F32);font-weight:700}
+[hidden]{display:none!important}

@@ -1,0 +1,6 @@
+{
+  "_note": "トップの「人気の記事」の並び順に使うコラムごとの閲覧数（GA4 screen_page_views）。取り直したら pv を上書きして再ビルドする。",
+  "period": "2026-11-03〜2026-12-21",
+  "updated": "2026-12-22",
+  "pv": {"external-cmo": 13, "hp-no-inquiry": 4, "cmo-vs-agency": 3, "first-3-months": 3, "before-hiring-marketer": 2, "agency-not-working": 1, "ai-gyomu": 1}
+}
