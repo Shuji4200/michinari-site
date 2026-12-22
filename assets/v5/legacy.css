@@ -39,6 +39,8 @@ body.v5::before{display:none}
 @media(max-width:600px){.lg .col-cta-btns{flex-direction:column}.lg .col-cta-btns .btn{width:100%}}
 .lg .tbl-wrap{position:relative}
 @media(max-width:768px){.lg .tbl-wrap::after{content:"← 横にスクロールできます →";display:block;text-align:center;font-size:0.6875rem;color:var(--gray);margin-top:0.375rem}}
+/* 2列までの表は、スマホでも横スクロールなしで全部見せる */
+@media(max-width:768px){.lg .tbl-wrap:not(:has(thead th:nth-child(3))) .col-table{min-width:0}.lg .tbl-wrap:not(:has(thead th:nth-child(3))) .col-table tbody th{white-space:normal;word-break:auto-phrase;width:46%}.lg .tbl-wrap:not(:has(thead th:nth-child(3)))::after{content:none}}
 @media(max-width:600px){.lg .col-cta-btns .btn{font-size:0.875rem;padding-left:1rem;padding-right:1rem}}
 
 /* コピーして使うひな形 */

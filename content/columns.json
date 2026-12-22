@@ -620,5 +620,101 @@
     ],
     "cta_title": "納品のあとの提案づくりを、無料相談で一緒に整理しませんか",
     "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "factory-inquiry",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "Web集客支援",
+    "publish": true,
+    "title": "町工場・部品加工の会社が新しい取引先からの問い合わせを増やす4つの手順｜加工事例のひな形つき",
+    "description": "町工場が新しい取引先を増やすには、得意な加工を1文で伝え、加工事例を5件載せ、図面が届いた日に返事をすることが大切です。発注担当者への調査をもとに、ひな形と3か月の進め方をまとめました。",
+    "keywords": [
+      "町工場 集客",
+      "製造業 新規開拓",
+      "製造業 ホームページ 問い合わせ",
+      "加工事例 書き方"
+    ],
+    "image": "images/biz-web.webp",
+    "image_alt": "ノートパソコンでホームページの数字を見ている様子",
+    "body": "content/columns/factory-inquiry.html",
+    "related": [
+      "inquiry-response",
+      "hp-no-inquiry"
+    ],
+    "cta_title": "加工事例と問い合わせの整え方を、無料相談で一緒に整理しませんか",
+    "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "ryokan-direct-booking",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "Web集客支援",
+    "publish": true,
+    "title": "旅館・ホテルが公式サイトの直接予約を増やす4つの手順｜予約の入り方の平均つき",
+    "description": "旅館や小さなホテルが直接予約を増やすには、公式で予約する理由を1つ決め、公式サイトの迷う所をなくし、泊まった方に次の理由を届けます。予約経路の全国平均と、お礼のひな形をまとめました。",
+    "keywords": [
+      "旅館 直接予約",
+      "ホテル 公式サイト 予約 増やす",
+      "旅館 集客",
+      "予約サイト 手数料"
+    ],
+    "image": "images/head-philosophy.webp",
+    "image_alt": "朝日が差す、山と川に囲まれた地方の町並み",
+    "body": "content/columns/ryokan-direct-booking.html",
+    "related": [
+      "hp-no-inquiry",
+      "inquiry-response"
+    ],
+    "cta_title": "公式サイトからの予約の増やし方を、無料相談で一緒に整理しませんか",
+    "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "vacant-house-consultation",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "Web集客支援",
+    "publish": true,
+    "title": "不動産会社が空き家の売却相談を増やす方法｜返信と査定説明書のひな形つき",
+    "description": "空き家の持ち主の約4割は「空き家のまま持つ」と考えています。売ると決める前の相談の入り口をつくり、査定の理由を伝え、半年ごとに連絡する進め方を、国の調査とひな形つきでまとめました。",
+    "keywords": [
+      "不動産会社 集客",
+      "空き家 売却 相談",
+      "売却 反響 増やす",
+      "査定 説明"
+    ],
+    "image": "images/head-works.webp",
+    "image_alt": "商談のあとに握手をする2人",
+    "body": "content/columns/vacant-house-consultation.html",
+    "related": [
+      "reform-followup",
+      "inquiry-response"
+    ],
+    "cta_title": "売却相談の増やし方を、無料相談で一緒に整理しませんか",
+    "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "car-inspection-repeat",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "Web集客支援",
+    "publish": true,
+    "title": "自動車整備工場が車検の入庫を増やす方法｜案内の時期とはがき・LINEの文面つき",
+    "description": "自動車整備工場が車検を増やすには、新しいお客さまを値引きで集める前に、一度来た方へ3か月前・2か月前・1か月前に案内を届けます。2か月前から受けられる新しい決まりに合わせた文面をまとめました。",
+    "keywords": [
+      "自動車整備 集客",
+      "車検 入庫 増やす",
+      "車検 案内 はがき",
+      "整備工場 リピート"
+    ],
+    "image": "images/about-street.webp",
+    "image_alt": "晴れた日の地方の商店街",
+    "body": "content/columns/car-inspection-repeat.html",
+    "related": [
+      "inquiry-response",
+      "reform-followup"
+    ],
+    "cta_title": "車検のご案内の仕組みづくりを、無料相談で一緒に整理しませんか",
+    "shindan": "無料のWeb集客診断"
   }
 ]

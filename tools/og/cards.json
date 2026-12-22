@@ -451,5 +451,41 @@
   "img": "images/v2-promo.webp",
   "col": true,
   "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-factory-inquiry.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "町工場・部品加工の会社が新しい取引先からの問い合わせを増やす4つの手順｜加工事例のひな形つき",
+  "sub": "",
+  "img": "images/biz-web.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-ryokan-direct-booking.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "旅館・ホテルが公式サイトの直接予約を増やす4つの手順｜予約の入り方の平均つき",
+  "sub": "",
+  "img": "images/head-philosophy.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-vacant-house-consultation.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "不動産会社が空き家の売却相談を増やす方法｜返信と査定説明書のひな形つき",
+  "sub": "",
+  "img": "images/head-works.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-car-inspection-repeat.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "自動車整備工場が車検の入庫を増やす方法｜案内の時期とはがき・LINEの文面つき",
+  "sub": "",
+  "img": "images/about-street.webp",
+  "col": true,
+  "lang": "ja"
  }
 ]

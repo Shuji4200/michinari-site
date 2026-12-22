@@ -33,6 +33,7 @@ h1{font-size:44px;font-weight:900;line-height:1.4}h1 em{font-style:normal;color:
 .b .tr{position:relative;height:44px}
 .b .z{position:absolute;top:0;bottom:0;left:0;border-radius:0 10px 10px 0;background:#b9bcc4}
 .hd{margin-top:36px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.hd[style]{grid-template-columns:repeat(var(--n),1fr)}.hd strong{font-weight:800;color:#DC3F32}.hd .on strong{color:#F08A7E}
 .hd>div{background:#fff;border-radius:22px;padding:30px 24px}.hd i{font-style:normal;font-family:Barlow;font-weight:700;font-size:46px;color:#DC3F32;line-height:1;display:block}
 .hd b{display:block;font-size:27px;font-weight:900;line-height:1.45;margin:14px 0 10px;word-break:auto-phrase}.hd p{font-size:21px;line-height:1.6;color:#4a5160;font-weight:500}
 .hd>div:last-child{background:#0B1423;color:#fff}.hd>div:last-child p{color:#c8ccd5}
@@ -50,7 +51,7 @@ body{width:760px;padding:44px 36px}h1{font-size:46px;word-break:auto-phrase}.sub
 .c h2{font-size:40px}.c small{font-size:28px}.fl div{font-size:30px}.rs{font-size:28px}.rs b{font-size:36px}
 .s .n{font-size:32px}.s .p{font-size:62px}.s .p small{font-size:34px}.s .h{font-size:28px}.s li{font-size:30px}
 .nt{font-size:25px}.day>div{grid-template-columns:140px 1fr;gap:4px 22px}.day .t{font-size:33px;white-space:nowrap;grid-row:1/3}.day p,.hd p,.nt,.sub{word-break:auto-phrase}.day b{font-size:33px}.day p{font-size:28px}
-.hd{grid-template-columns:1fr}.hd>div{display:grid;grid-template-columns:70px 1fr;gap:2px 14px;padding:28px 30px}.hd i{grid-row:1/3;font-size:56px}.hd b{font-size:33px;margin:0}.hd p{font-size:27px}
+.hd,.hd[style]{grid-template-columns:1fr}.hd>div{display:grid;grid-template-columns:70px 1fr;gap:2px 14px;padding:28px 30px}.hd i{grid-row:1/3;font-size:56px}.hd b{font-size:33px;margin:0}.hd p{font-size:27px}
 .cl>div{grid-template-columns:1fr 34px 1fr 34px 1fr;padding:28px 22px;gap:14px 4px}.cl h2{grid-column:1/-1;font-size:33px}.cl p{font-size:25px}.cl p b{font-size:50px}.cl u{border-left-width:16px}
 .b{grid-template-columns:1fr;gap:4px;font-size:29px}.b .v{font-size:27px}.bars{gap:18px}
 `;
@@ -125,6 +126,32 @@ const pages = {
 <div><span class="t">2か月後</span><b>一緒に数字を見る</b><p>見られた数と、使った場面での反応を確かめる</p></div>
 <div><span class="t">半年後</span><b>次を提案する</b><p>短い版への切り分けや、別の場面の動画を案として出す</p></div>
 </div>`,
+'fdm-factory-path': `<h1>担当者が知りたいことは、<em>場面ごとに違う</em>。</h1><p class="sub">発注する担当者が、検索してから見積もりを頼むまで</p>
+<div class="hd hd-e" style="--n:4">
+<div><i>1</i><b>探す</b><p>この材料と加工をできる会社はあるか。<br><br><strong>用意するもの</strong><br>得意な加工の1文</p></div>
+<div class="on"><i>2</i><b>確かめる</b><p>自分の部品に近いものをつくったことがあるか。<br><br><strong>用意するもの</strong><br>加工事例5件</p></div>
+<div><i>3</i><b>図面を送る</b><p>届いたのか。いつ返事が来るのか。<br><br><strong>用意するもの</strong><br>その日の返信</p></div>
+<div><i>4</i><b>比べる</b><p>金額の理由は何か。別の方法はないか。<br><br><strong>用意するもの</strong><br>別案つきの見積もり</p></div>
+</div>`,
+'fdm-ryokan-calc': `<h1>予約サイトの割合が1割変わると、<em>年に60万円</em>変わる。</h1><p class="sub">予約サイト経由の予約。月の宿泊売上500万円、手数料10%とした計算例</p>
+<div class="cl">
+<div><h2>今</h2><p>予約の割合<b>60%</b></p><u></u><p>その売上<b>300万円</b></p><u></u><p>月の手数料<b>30万円</b></p></div>
+<div class="me"><h2>公式の予約が<br>1割増えたとき</h2><p>予約の割合<b class="r">50%</b></p><u></u><p>その売上<b>250万円</b></p><u></u><p>月の手数料<b class="r">25万円</b></p></div>
+</div><p class="nt">考え方を示すための計算例です。公式サイトの予約システムの費用は含めていません。手数料の割合は契約によって違います。</p>`,
+'fdm-vacant-stage': `<h1>「査定」の前に、<em>3つの段階</em>がある。</h1><p class="sub">空き家の持ち主の気持ちと、不動産会社が用意するもの</p>
+<div class="hd hd-e" style="--n:4">
+<div><i>1</i><b>まだ何もしていない</b><p>このまま置いておいて大丈夫か。<br><br><strong>用意するもの</strong><br>毎年の費用と手間の説明</p></div>
+<div><i>2</i><b>困りごとが出た</b><p>草木、傷み、荷物をどうするか。<br><br><strong>用意するもの</strong><br>片づけの順番と紹介先</p></div>
+<div><i>3</i><b>売るか貸すか迷う</b><p>家族とどう話せばよいか。<br><br><strong>用意するもの</strong><br>選べる方法の比較</p></div>
+<div class="on"><i>4</i><b>売ると決めた</b><p>いくらで、いつ売れるのか。<br><br><strong>用意するもの</strong><br>理由の分かる査定</p></div>
+</div>`,
+'fdm-car-timing': `<h1>車検の案内は、<em>3回</em>に分けて届ける。</h1><p class="sub">車検の終わる日から数えた、案内の時期と内容</p>
+<div class="day">
+<div><span class="t">3か月前</span><b>時期のお知らせ</b><p>車検が近いことと、前回お伝えした所を知らせる</p></div>
+<div><span class="t">2か月前</span><b>予約のご案内</b><p>この日から受けられる。代車の空いている日を伝える</p></div>
+<div><span class="t">1か月前</span><b>最後の確認</b><p>電話で伺い、ほかで決めた方には案内を止める</p></div>
+<div><span class="t">終了後</span><b>次の約束</b><p>「次でよい」とした所を名簿に残し、点検の時期を決める</p></div>
+</div><p class="nt">予約をいただいた方には、そのあとの案内を送りません。</p>`,
 };
 (async () => {
   const b = await chromium.launch();
