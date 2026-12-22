@@ -325,3 +325,11 @@ a.doc{color:inherit;text-decoration:none}
 @media(max-width:900px){.docs--2{grid-template-columns:1fr}}
 @media(max-width:600px){.drow{grid-template-columns:7rem 1fr;gap:.875rem;padding:.75rem}.drow__go{display:none}.drow b{font-size:0.9375rem}.drow p{font-size:0.8125rem;line-height:1.7}}
 .form .l__s{display:block;font-size:0.75rem;font-weight:500;color:var(--gray);margin-top:.25rem}
+/* 12/22 トップの5つのバリュー：PCでも右の細い列に5列だと1行4文字で詰まるので、アイコン左の2列リストに */
+@media(min-width:901px){
+  .vals{grid-template-columns:1fr 1fr;gap:0.5rem}
+  .vals li{display:grid;grid-template-columns:2.5rem 1fr;grid-template-rows:auto auto;column-gap:0.875rem;align-items:center;text-align:left;padding:0.875rem 1rem;line-height:1.6}
+  .vals li:last-child{grid-column:1 / -1}
+  .vals .vic{grid-row:1 / 3;width:2.25rem;height:2.25rem;margin:0}
+  .vals b{margin:0;line-height:1.4}
+}

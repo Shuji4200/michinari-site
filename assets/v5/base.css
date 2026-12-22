@@ -443,3 +443,18 @@ body:has(.sbar) .fx{display:none!important}
 .cc__m{display:flex;gap:0.625rem;align-items:center;font-size:0.75rem;color:#7a808a}
 .cc__new{color:var(--red,#DC3F32);font-weight:700}
 [hidden]{display:none!important}
+/* ---------- 12/22 全体見直し ---------- */
+/* 見出しの改行を文節で（「て、」「う」だけが次の行に落ちるのを防ぐ。対応ブラウザのみ） */
+h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-cta-t,.lg .mid-cta-t,.lg .btn{word-break:auto-phrase}
+/* FV：キャッチ下の文が写真に重ならないよう、PCでも2行に。生成り色のふちで読みやすく */
+@media(min-width:769px){
+  .hero__lead br.only-sp{display:inline!important}
+  .hero__entxt{max-width:34em}
+  .hero__lead,.hero__entxt{text-shadow:0 0 .35em var(--cream),0 0 .35em var(--cream),0 0 .6em var(--cream)}
+}
+/* お問い合わせの白いタイル：矢印が薄くて見えないので紺に */
+.tile:not(.t-red):not(.t-green):not(.t-navy) i{background:var(--pill)}
+/* フッター：2行になるリンクの赤い線を1行目にそろえる */
+.ft__nav a{align-items:flex-start}.ft__nav a::before{margin-top:0.6em}
+/* すべてのサービス：スマホで名前が1文字だけ折り返すのを防ぐ */
+@media(max-width:768px){.alls b{font-size:0.9375rem;letter-spacing:0}}

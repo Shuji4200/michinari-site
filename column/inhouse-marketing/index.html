@@ -464,13 +464,7 @@
   btn.addEventListener('click',function(){var o=!nav.classList.contains('open');nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));btn.textContent=o?L[1]:L[0];});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){close();btn.focus();}});
 })();
-/* アクセス解析（GA4）：LINEボタンのクリックを計測 */
-document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href*="lin.ee"]');
-  if(!a||typeof gtag!=='function')return;
-  var s=a.closest('section[id],footer,header');
-  gtag('event','line_click',{link_location:s?(s.id||s.tagName.toLowerCase()):'other'});
-});
+/* アクセス解析（GA4）は assets/v5/main.js にまとめた（二重計測を防ぐ） */
 </script>
 </body>
 </html>
