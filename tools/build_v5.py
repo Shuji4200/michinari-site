@@ -9,6 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LINE = "https://lin.ee/5DKzvf8P"
 FORM_ACTION = "https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889"
+# 資料ダウンロードの記録先（スプレッドシート「MICHINARI_資料ダウンロード管理」の Apps Script ウェブアプリのURL）。
+# 空のあいだはメール通知だけ。作り方は tools/doc_download_apps_script.gs の先頭。
+DOC_SHEET_URL = ""
 
 def yen(n):  # 税抜 -> "150,000" と税込
     return f"{n:,}", f"{round(n*1.1):,}"
@@ -252,7 +255,7 @@ OG_PAGES = {
   "/company/price/": ("PRICE", "適正価格で<br>ご提供できる理由", "品質は下げずに、ムダなコストを下げる。", "v2-promo.webp"),
   "/company/online/": ("ONLINE", "オンラインで<br>進めるメリット", "打ち合わせはオンラインで、全国対応。", "v2-web.webp"),
   "/contact/": ("CONTACT", "まずは、<br>無料相談から。", "今の状況を伺い、何から始めるとよいかをお伝えします。", "v2-cta.webp"),
-  "/document/": ("DOCUMENT", "お役立ち資料<em>（無料）</em>", "フォーム入力なしで、すぐにダウンロードできます。", "head-news.webp"),
+  "/document/": ("DOCUMENT", "お役立ち資料<em>（無料）</em>", "かんたんな入力だけで、すぐにダウンロードできます。", "head-news.webp"),
   "/en/": ("Be the Light of Japan.", "Walk the path<br>with <em>people</em>, <em>companies</em><br>and society.", "Marketing support, web marketing and AI for growing companies in Japan.", "v2-cmo.webp"),
   "/en/services/": ("SERVICES", "Services &amp; Pricing", "Marketing support, websites, ads, LINE and AI — month by month.", "biz-web.webp"),
   "/en/company/": ("COMPANY", "About MICHINARI", "Walk the path with people, companies and society.", "head-philosophy.webp"),
@@ -304,15 +307,15 @@ META = {
   "/document/": ("お役立ち資料（無料）｜MICHINARI",
                 "マーケティングやWeb集客、AIによる業務改善に役立つ資料を無料でご用意しています。社内での検討にお使いください。"),
   "/document/marketing-3months/": ("マーケ担当がいない会社の 最初の3か月ガイド（無料PDF）｜MICHINARI",
-                "マーケティングの担当がいない会社が、最初の3か月でやることと、やらないことをまとめた無料ガイドです。目標の立て方、5つの数字、週30分の定例まで。入力フォームなしでダウンロードできます。"),
+                "マーケティングの担当がいない会社が、最初の3か月でやることと、やらないことをまとめた無料ガイドです。目標の立て方、5つの数字、週30分の定例まで。かんたんな入力のあと、すぐにダウンロードできます。"),
   "/document/ai-task-sheet/": ("AIで減らせる業務 書き出しシート（無料PDF）｜MICHINARI",
-                "社内の業務を書き出して仕分けるだけで、AIに任せられる業務が見つかる無料のワークシートです。記入例・よく減らせる業務10・2週間で試す計画シートつき。入力フォームなしでダウンロードできます。"),
+                "社内の業務を書き出して仕分けるだけで、AIに任せられる業務が見つかる無料のワークシートです。記入例・よく減らせる業務10・2週間で試す計画シートつき。かんたんな入力のあと、すぐにダウンロードできます。"),
   "/document/fdm-guide/": ("FDM（現場に入るマーケター）サービス資料（無料PDF）｜MICHINARI",
-                "FDM（Forward Deployed Marketer）とは何か、代理店や顧問とのちがい、最初の3か月の進め方、向いている会社のチェック、料金（月5万円〜）をまとめた無料のサービス資料です。入力フォームなしでダウンロードできます。"),
+                "FDM（Forward Deployed Marketer）とは何か、代理店や顧問とのちがい、最初の3か月の進め方、向いている会社のチェック、料金（月5万円〜）をまとめた無料のサービス資料です。かんたんな入力のあと、すぐにダウンロードできます。"),
   "/document/growth-checklist/": ("売上につながる 集客・AI活用 チェックリスト（無料PDF）｜MICHINARI",
-                "30の質問に答えるだけで、集客・ホームページ・問い合わせ対応・AI活用のどこから手をつけるとよいかが分かる無料のチェックリストです。入力フォームなしで、PDFをそのままダウンロードできます。"),
+                "30の質問に答えるだけで、集客・ホームページ・問い合わせ対応・AI活用のどこから手をつけるとよいかが分かる無料のチェックリストです。かんたんな入力のあと、PDFをすぐにダウンロードできます。"),
   "/document/hp-checklist/": ("問い合わせが来るホームページ チェックリスト（無料PDF）｜MICHINARI",
-                "30の質問に答えるだけで、ホームページのどこを直せば問い合わせが増えるかが分かる無料のチェックリストです。入力フォームなしで、PDFをそのままダウンロードできます。"),
+                "30の質問に答えるだけで、ホームページのどこを直せば問い合わせが増えるかが分かる無料のチェックリストです。かんたんな入力のあと、PDFをすぐにダウンロードできます。"),
   "/contact/": ("お問い合わせ・無料相談｜MICHINARI",
                 "MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。"),
 }
@@ -743,7 +746,7 @@ body += cta(1)
 write("service/index.html", page(1, "サービス一覧・料金｜MICHINARI", "MICHINARIのサービスと料金の一覧", body))
 
 # ---------- 無料の入口（トップ・サービス一覧で共通） ----------
-ENTRY = [("FREE DOCUMENT", "FDMの<br>サービス資料", "現場に入るマーケター「FDM」の進め方と料金、向いている会社のチェックをまとめました。入力フォームはありません。", "/document/fdm-guide/", "資料を見る"),
+ENTRY = [("FREE DOCUMENT", "FDMの<br>サービス資料", "現場に入るマーケター「FDM」の進め方と料金、向いている会社のチェックをまとめました。かんたんな入力ですぐに受け取れます。", "/document/fdm-guide/", "資料を見る"),
          ("FREE ANALYSIS", "無料の<br>初期解析", "アクセス解析とサーチコンソールの閲覧権限をいただき、課題と見積りを3営業日以内にお出しします。", "/contact/", "解析を申し込む"),
          ("FREE CONSULTATION", "無料相談<br>（LINEでも）", "何を頼めばいいか決まっていなくても大丈夫です。今の状況を伺い、何から始めるとよいかをお伝えします。", LINE, "LINEで相談する")]
 
@@ -844,7 +847,8 @@ cpage("online", "ONLINE", "オンラインで進めるメリット", "全国ど�
 # ======================================================================
 #  お役立ち資料・お問い合わせ
 # ======================================================================
-# 資料（ベイスの資料ページの型：入力フォームなしでPDFをそのまま渡す → 詳細ページに大きなダウンロードボタン＋無料解析への誘導）
+# 資料（ベイスの資料ページの型 → 2026-12-23 本人の依頼で、会社名・HP・担当者名・役職・メール・きっかけ（必須）の入力後にダウンロード。
+#   入力内容はメール通知（FormSubmit）と管理シート（DOC_SHEET_URL）へ。動きは assets/v5/doc-form.js）
 # PDFと見本画像は tools/docs/（build_*.py → render_doc.js）で作る。資料を足すときは DOCS に1件足す。
 DOCS = [
     {"slug": "growth-checklist", "pdf": "michinari-growth-checklist.pdf", "pages": 12, "cat": "mkt", "tag": "集客・AI", "en": "CHECKLIST",
@@ -903,7 +907,7 @@ def doc_card(d, r="/"):
     return f'<a class="doc doc--on rv" href="{r}document/{d["slug"]}/index.html"><div class="cv cv--img"><img src="{r}document/{d["slug"]}/p01.jpg" alt="{d["title"]}の表紙" width="1280" height="720" loading="lazy"><span class="doc__tag">{d["tag"]}</span></div><div class="bd"><small class="en dk">{d["en"]}</small><b class="dt">{d["title_br"]}</b><p>{d["card"]}</p><span class="dl">無料でダウンロード<i></i></span></div></a>'
 def doc_row(d):
     return f'<a class="drow rv" href="/document/{d["slug"]}/index.html"><img src="/document/{d["slug"]}/p01.jpg" alt="" width="1280" height="720" loading="lazy"><div><b>{d["title"]}</b><p>{d["card"]}</p></div><span class="drow__go">詳しく見る<i></i></span></a>'
-body = ph_hero(1, [("お役立ち資料", None)], "DOCUMENT", "お役立ち資料", "面倒なフォーム入力<em>なし</em>で、<br class=\"only-sp\">ダウンロードできます。", "社内での検討や、今のホームページの見直しにお使いください。お名前やメールアドレスの入力は要りません。", btns=False)
+body = ph_hero(1, [("お役立ち資料", None)], "DOCUMENT", "お役立ち資料", "かんたんな入力だけで、<br class=\"only-sp\"><em>すぐに</em>ダウンロードできます。", "社内での検討や、今のホームページの見直しにお使いください。会社名とご連絡先を入力すると、その場でPDFを受け取れます。", btns=False)
 body += sec('<div class="docs">' + "".join(doc_card(d) for d in DOCS) + '</div>', "bg-c", "POPULAR", "今すぐチェックしたい人気資料")
 cats = '<nav class="dcat rv">' + "".join(f'<a href="#cat-{k}">{t}</a>' for k, t, _ in DOC_CATS) + '</nav>'
 for k, t, s in DOC_CATS:
@@ -914,16 +918,41 @@ body += cta(1, "資料を見て、迷ったらご相談ください。", "今の
 write("document/index.html", page(1, "お役立ち資料｜MICHINARI", "無料のお役立ち資料", body))
 
 # 資料の詳細ページ（1資料1ページ）
+SOURCES = ["検索（Google・Yahoo!など）", "AIの回答（ChatGPTなど）", "SNS（X・Instagram・LinkedInなど）", "MICHINARIのコラム", "ご紹介", "セミナー・イベント", "広告", "その他"]
+def doc_form(d, pdf):
+    src = '<option value="">選んでください</option>' + "".join(f'<option>{x}</option>' for x in SOURCES)
+    req = '<span class="req">必須</span>'
+    return f'''<form class="form dlf rv" id="dlform" data-mail="{FORM_ACTION}" data-sheet="{DOC_SHEET_URL}" data-doc="{d["slug"]}">
+<input type="hidden" name="_subject" value="【MICHINARI】資料ダウンロード：{d["title"]}">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="資料名" value="{d["title"]}">
+<input type="hidden" name="ページ" value="https://michinari-inc.jp/document/{d["slug"]}/">
+<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<p class="dlf__lead">入力は1分ほどです。送信すると、その場でPDFをダウンロードできます。</p>
+<div class="row"><label class="l" for="df1">会社名{req}</label><input id="df1" type="text" name="会社名" maxlength="100" required autocomplete="organization" placeholder="個人の方は「個人」とご記入ください"></div>
+<div class="row"><label class="l" for="df2">ホームページURL{req}</label><input id="df2" type="text" name="ホームページURL" maxlength="300" required autocomplete="url" placeholder="https://（ない場合は「なし」とご記入ください）"></div>
+<div class="row"><label class="l" for="df3">担当者名{req}</label><input id="df3" type="text" name="担当者名" maxlength="100" required autocomplete="name"></div>
+<div class="row"><label class="l" for="df4">役職{req}</label><input id="df4" type="text" name="役職" maxlength="100" required autocomplete="organization-title" placeholder="例：代表取締役、マーケティング担当（役職がない場合は「なし」）"></div>
+<div class="row"><label class="l" for="df5">メールアドレス{req}</label><input id="df5" type="email" name="email" maxlength="254" required autocomplete="email"></div>
+<div class="row"><label class="l" for="df6">興味を持ったきっかけ{req}</label><select id="df6" name="興味を持ったきっかけ" required>{src}</select></div>
+<div class="row"><label class="l" for="df7">知りたいこと<small class="l__s">任意</small></label><textarea id="df7" name="知りたいこと" maxlength="1000" placeholder="今お困りのことや、資料で特に知りたいことがあればお書きください"></textarea></div>
+<p class="agree"><a href="https://michinari-inc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意のうえ、ダウンロードしてください。</p>
+<p class="sbm"><button class="pb pb--r pb--ja" type="submit">同意してダウンロードする<i></i></button></p>
+</form>
+<div class="dlok rv" id="dlok" hidden><b>ありがとうございます。ダウンロードを始めました。</b><p>始まらない場合は、下のボタンからお受け取りください。</p><a class="dlb" id="dlget" href="{pdf}" download><span>資料をダウンロード<small>PDF・{d["pages"]}ページ</small></span><i></i></a><p class="dlok__nt">資料を見て気になることがあれば、<a href="/contact/index.html">無料相談</a>や<a href="{LINE}" target="_blank" rel="noopener">公式LINE</a>からお気軽にどうぞ。</p></div>
+<script src="/assets/v5/doc-form.js" defer></script>'''
 for d in DOCS:
     pdf = f'/document/{d["slug"]}/{d["pdf"]}'
-    dlbtn = f'<a class="dlb" href="{pdf}" download onclick="{dl_js(d["slug"])}"><span>資料をダウンロード<small>PDF・{d["pages"]}ページ</small></span><i></i></a>'
+    dlbtn = f'<a class="dlb" href="#dl"><span>入力してダウンロード<small>PDF・{d["pages"]}ページ</small></span><i></i></a>'
+    dlform = doc_form(d, pdf)
     pts = "".join(f"<li>{x}</li>" for x in d["points"])
     shots = "".join(f'<figure class="rv d{i%3}"><img src="/document/{d["slug"]}/{n}.jpg" alt="資料の中身（{cap}）" width="1280" height="720" loading="lazy"><figcaption>{cap}</figcaption></figure>' for i, (n, cap) in enumerate(d["shots"]))
     others = "".join(doc_card(o) for o in DOCS if o is not d)
     body = ph_hero(2, [("お役立ち資料", "/document/index.html"), (d["title"], None)], d["en"], d["title"], "", d["lead"], btns=False)
     body += sec(f'''<div class="dd1 rv"><figure class="dd1__cv"><img src="/document/{d["slug"]}/p01.jpg" alt="{d["title"]}の表紙" width="1280" height="720"></figure>
-<div class="dd1__tx"><span class="free">無料・入力なし</span><h2>{d["title_br"]}</h2><p class="dd1__sub">この資料でわかること</p><ul class="chk">{pts}</ul>{dlbtn}
+<div class="dd1__tx"><span class="free">無料・入力1分</span><h2>{d["title_br"]}</h2><p class="dd1__sub">この資料でわかること</p><ul class="chk">{pts}</ul>{dlbtn}
 <p class="dd1__nt">無料初期解析で、課題解決の第一歩を踏み出しませんか？<br><a href="/contact/index.html">お気軽にお問い合わせください。</a></p></div></div>''', "bg-w")
+    body += sec(dlform, "bg-r", "DOWNLOAD", "資料を受け取る", white=True, id="dl")
     body += sec(f'<div class="dshots">{shots}</div><p class="dshots__dl rv">{dlbtn}</p>', "bg-c", "PREVIEW", "資料の中身")
     body += sec(f'<div class="docs docs--2">{others}</div><p class="rv" style="text-align:center;margin-top:2.5rem"><a class="pb pb--ja" href="/document/index.html">資料の一覧を見る<i></i></a></p>', "bg-w", "OTHER", "ほかの無料資料")
     body += cta(2, *d["cta"])
@@ -1079,7 +1108,7 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
     <p class="hero__lead"><span><i>売上から逆算するWeb集客と、<br class="only-sp">社内で回せる体制づくりを支援。</i></span></p>
     <p class="hero__entxt"><span><i>We help companies turn their value into the reason customers choose them, from strategy to execution, and into a team that keeps it going.</i></span></p>
     <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
-    <a class="fvdl" href="document/{DOC_TOP["slug"]}/index.html"><div class="fvdl__tx"><b>「売上につながる 集客・AI活用 チェックリスト」<br>無料ダウンロード</b><ul class="fvdl__ck"><li>集客もAIも30問で確認</li><li>始める順番がわかる</li><li>入力フォームなし</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_TOP["slug"]}/p05.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_TOP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
+    <a class="fvdl" href="document/{DOC_TOP["slug"]}/index.html"><div class="fvdl__tx"><b>「売上につながる 集客・AI活用 チェックリスト」<br>無料ダウンロード</b><ul class="fvdl__ck"><li>集客もAIも30問で確認</li><li>始める順番がわかる</li><li>入力1分ですぐ受け取れる</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_TOP["slug"]}/p05.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_TOP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
   </div>
   <p class="fv__scroll en" aria-hidden="true">SCROLL</p>
 </section>"""

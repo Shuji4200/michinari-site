@@ -54,6 +54,7 @@
    column_tab   トップのコラムの人気／新着タブ  tab
    lang_switch  日本語／英語の切り替え  language
    form_start_contact お問い合わせフォームの入力開始  form_language
+   doc_form_start     資料フォームの入力開始  doc_name（assets/v5/doc-form.js）
    read_progress コラムを読んだ深さ    percent（25/50/75/100）, item_id
 */
 (function(){
@@ -73,7 +74,7 @@
       const box=a.closest('.col-card')?a.closest('.col-card').parentElement:a.parentElement,it=a.closest('.col-card')||a;send('select_content',{content_type:s[0],item_id:s[1],list_name:list,index:box?[...box.children].indexOf(it)+1:0});
     }
   });
-  const f=document.querySelector('form#form,form.form');
+  const f=document.querySelector('form#form,form.form:not(#dlform)');
   if(f){let st=false;f.addEventListener('focusin',e=>{if(st||(e.target.name||'').charAt(0)==='_')return;st=true;send('form_start_contact',{form_language:document.documentElement.lang||'ja'})})}
   const cm=location.pathname.match(/^\/column\/([^\/]+)\/?/);
   if(cm){const done={};const chk=()=>{const h=document.documentElement;const p=(scrollY+innerHeight)/h.scrollHeight*100;[25,50,75,100].forEach(v=>{if(!done[v]&&p>=v-(v===100?3:0)){done[v]=1;send('read_progress',{percent:v,item_id:cm[1]})}})};addEventListener('scroll',chk,{passive:true})}

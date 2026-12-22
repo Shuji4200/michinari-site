@@ -495,6 +495,7 @@ def build_privacy():
 <p>当方は、次の個人情報を取得します。</p>
 <ul>
 <li>お問い合わせフォームでご入力いただく情報：会社名・屋号、お名前、メールアドレス、電話番号、ホームページURL、ご相談の種類、ご相談内容、当方を知ったきっかけ</li>
+<li>お役立ち資料のダウンロード時にご入力いただく情報：会社名、ホームページURL、担当者名、役職、メールアドレス、興味を持ったきっかけ、知りたいこと、ダウンロードした資料</li>
 <li>公式LINEアカウントでのやりとりで取得する情報：LINEの表示名、メッセージの内容</li>
 <li>打ち合わせやメールなど、ご相談・お取引の中でご提供いただく情報</li>
 <li>当サイトの閲覧時に自動で送信される情報：Cookie、閲覧したページ、ブラウザや端末の種類、おおよその地域など（詳しくは「5. Cookieとアクセス解析」をご覧ください）</li>
@@ -506,6 +507,7 @@ def build_privacy():
 <li>お問い合わせ・ご相談への回答、打ち合わせ日程のご連絡</li>
 <li>ご提案資料・お見積もりの作成と、ご契約に関するご連絡</li>
 <li>ご契約いただいたサービスの提供と、それに伴うご連絡</li>
+<li>ダウンロードいただいた資料に関するご連絡</li>
 <li>当方のサービスやセミナー・相談会などのご案内（ご希望されない場合は停止します）</li>
 <li>当サイトとサービスの改善、利用状況の分析</li>
 <li>法令にもとづく対応</li>
@@ -515,6 +517,7 @@ def build_privacy():
 <p>当方は、上記の利用目的のために、次の外部サービスを利用しています。各サービスの提供者に対しては、個人情報の安全な管理が行われるよう、必要な確認を行います。</p>
 <ul>
 <li>お問い合わせフォームの送信：FormSubmit（formsubmit.co）。フォームに入力された内容は、このサービスを経由して当方にメールで届きます。{fs}</li>
+<li>お役立ち資料のダウンロードの記録：Googleスプレッドシート（Google LLC）。資料のダウンロード時に入力された内容（会社名・ホームページURL・担当者名・役職・メールアドレス・興味を持ったきっかけ等）を、当方が管理するスプレッドシートに記録します。</li>
 <li>公式LINEアカウント：LINEヤフー株式会社が提供するLINE公式アカウント</li>
 <li>メールの受信・保管：{mail}</li>
 </ul>
@@ -1047,7 +1050,7 @@ CSP = ("default-src 'self'; "
        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src 'self' https://fonts.gstatic.com data:; "
        "img-src 'self' data: https:; "
-       "connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
+       "connect-src 'self' https://formsubmit.co https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; "
        "frame-src 'none'; object-src 'none'; base-uri 'self'; "
        "form-action 'self' https://formsubmit.co; upgrade-insecure-requests")
 SEC_HEAD = ('<meta http-equiv="Content-Security-Policy" content="%s">\n'
