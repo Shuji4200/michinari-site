@@ -29,7 +29,14 @@ body.v5::before{display:none}
 @media(max-width:768px){.static-main .faq details{padding:0 1rem}.static-main .faq details p{padding-left:0;line-height:1.9}}
 .ph-hero--s h1.hh{margin:0}
 
-/* 記事末の申込み枠：白文字が読めるよう紺地に（12/22） */
-.lg .col-cta{background:var(--navy,#0B1423)!important;border:0!important;border-radius:1rem;color:#fff}
-.lg .col-cta .col-cta-t,.lg .col-cta p,.lg .col-cta li{color:#fff!important}
-.lg .col-cta .btn-ghost{color:#fff!important;border-color:rgba(255,255,255,.7)!important;background:transparent!important}
+/* 記事末の申込み枠：生成り地に黒文字（12/22 本人「文字を黒く」） */
+.lg .col-cta{background:var(--cream2)!important;border:1px solid var(--line)!important;border-radius:1rem;color:var(--ink,#1B2230)}
+.lg .col-cta .col-cta-t,.lg .col-cta p,.lg .col-cta li{color:var(--ink,#1B2230)!important}
+.lg .col-cta .cta-list li::before{background:var(--red,#DC3F32)!important}
+.lg .col-cta .btn-ghost{color:var(--ink,#1B2230)!important;border-color:var(--ink,#1B2230)!important;background:#fff!important}
+/* 記事中のボタン：スマホで枠からはみ出さないように（12/22 見直し） */
+.lg .col-cta-btns .btn{white-space:normal;text-align:center;line-height:1.5;max-width:100%}
+@media(max-width:600px){.lg .col-cta-btns{flex-direction:column}.lg .col-cta-btns .btn{width:100%}}
+.lg .tbl-wrap{position:relative}
+@media(max-width:768px){.lg .tbl-wrap::after{content:"← 横にスクロールできます →";display:block;text-align:center;font-size:0.6875rem;color:var(--gray);margin-top:0.375rem}}
+@media(max-width:600px){.lg .col-cta-btns .btn{font-size:0.875rem;padding-left:1rem;padding-right:1rem}}

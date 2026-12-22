@@ -47,12 +47,36 @@
   at(2900,end);
 })();
 
-/* 計測：公式LINEボタンのクリックをGA4に送る（どこで押されたかも記録） */
-document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('a[href*="lin.ee"]');
-  if(!a||typeof window.gtag!=='function')return;
-  const loc=a.closest('.fx')?'fixed_bar':a.closest('.drawer')?'drawer':a.closest('.cta')?'cta':a.closest('.ph-hero,.hero,.fv')?'hero':a.closest('.ways')?'contact':a.closest('footer')?'footer':(location.pathname.indexOf('/thanks')>=0?'thanks':'body');
-  gtag('event','line_click',{link_location:loc,page_path:location.pathname});
-});
+/* ---------- 計測（GA4）：どこで・何が押されたか ----------
+   line_click   公式LINEボタン        link_location
+   cta_click    無料相談・問い合わせへのボタン  link_location, link_text
+   select_content コラム・資料・サービスのカード  content_type, item_id, list_name, index
+   column_tab   トップのコラムの人気／新着タブ  tab
+   lang_switch  日本語／英語の切り替え  language
+   form_start_contact お問い合わせフォームの入力開始  form_language
+   read_progress コラムを読んだ深さ    percent（25/50/75/100）, item_id
+*/
+(function(){
+  const send=(n,p)=>{if(typeof window.gtag==='function')gtag('event',n,p||{})};
+  const where=a=>a.closest('.sbar,.fx')?'fixed_bar':a.closest('.drawer')?'drawer':a.closest('header,.hd')?'header':a.closest('.col-cta')?'column_end':a.closest('.mid-cta')?'column_mid':a.closest('.cta,#contact')?'cta':a.closest('.ph-hero,.hero,.fv')?'hero':a.closest('.free,.fs')?'free_start':a.closest('.ways')?'contact':a.closest('footer')?'footer':(location.pathname.indexOf('/thanks')>=0?'thanks':'body');
+  const slug=h=>{const m=(h||'').match(/(?:^|\/)(column|document|service)\/([^\/#?]+)/);return m?[m[1],m[2]]:null};
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a,button');if(!a)return;
+    const h=a.getAttribute('href')||'';
+    if(/lin\.ee/.test(h)){send('line_click',{link_location:where(a)});return}
+    if(/(?:^|\/)contact\/(index\.html)?(#.*)?$/.test(h)&&!a.closest('nav .gnav,.gnav')){send('cta_click',{link_location:where(a),link_text:(a.textContent||'').trim().slice(0,40)});return}
+    if(a.matches('.ctab button')){send('column_tab',{tab:a.dataset.t==='hsColP'?'popular':'new'});return}
+    if(a.matches('.lang a,a[hreflang],.hd__lang a')){send('lang_switch',{language:a.getAttribute('hreflang')||(/\/en\//.test(h)?'en':'ja')});return}
+    const s=slug(h);
+    if(s&&a.closest('.cc,.hs,.docs,.doc,.svl,.alls,.related,.col-card,.drow,.dgrp,.tc')){
+      const list=a.closest('#hsColP')?'top_popular':a.closest('#hsColN')?'top_new':a.closest('.related')?'related':a.closest('.alls')?'top_all_services':(a.closest('section')&&a.closest('section').id)||location.pathname;
+      const box=a.closest('.col-card')?a.closest('.col-card').parentElement:a.parentElement,it=a.closest('.col-card')||a;send('select_content',{content_type:s[0],item_id:s[1],list_name:list,index:box?[...box.children].indexOf(it)+1:0});
+    }
+  });
+  const f=document.querySelector('form#form,form.form');
+  if(f){let st=false;f.addEventListener('focusin',e=>{if(st||(e.target.name||'').charAt(0)==='_')return;st=true;send('form_start_contact',{form_language:document.documentElement.lang||'ja'})})}
+  const cm=location.pathname.match(/^\/column\/([^\/]+)\/?/);
+  if(cm){const done={};const chk=()=>{const h=document.documentElement;const p=(scrollY+innerHeight)/h.scrollHeight*100;[25,50,75,100].forEach(v=>{if(!done[v]&&p>=v-(v===100?3:0)){done[v]=1;send('read_progress',{percent:v,item_id:cm[1]})}})};addEventListener('scroll',chk,{passive:true})}
+})();
 /* スマホ下の固定ボタン：最初の画面を過ぎたら出す */
 (function(){var b=document.querySelector('.sbar');if(!b)return;var f=function(){b.classList.toggle('on',window.scrollY>window.innerHeight*0.6)};window.addEventListener('scroll',f,{passive:true});f()})();
