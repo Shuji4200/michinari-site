@@ -12,6 +12,8 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
+  // 自分（社内）のアクセス、自動操作のブラウザ、本番以外（github.ioのプレビュー）は数えない。?mn_internal=1 で開くとその端末は以後数えない（?mn_internal=0 で戻す）
+  (function(){try{var k='mn_internal',q=location.search;if(/[?&]mn_internal=1/.test(q))localStorage.setItem(k,'1');if(/[?&]mn_internal=0/.test(q))localStorage.removeItem(k);if(localStorage.getItem(k)==='1'||navigator.webdriver||location.hostname!=='michinari-inc.jp')window['ga-disable-G-S1H3SGD2XF']=true;}catch(e){}})();
   gtag('config', 'G-S1H3SGD2XF');
 </script>
 <title>コラムを始めました｜外部CMOの役割・費用と、マーケ顧問・広告代理店との違いを解説｜MICHINARI（ミチナリ）</title>
