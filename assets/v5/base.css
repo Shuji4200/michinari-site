@@ -458,3 +458,5 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .ft__nav a{align-items:flex-start}.ft__nav a::before{margin-top:0.6em}
 /* すべてのサービス：スマホで名前が1文字だけ折り返すのを防ぐ */
 @media(max-width:768px){.alls b{font-size:0.9375rem;letter-spacing:0}}
+/* コラムの図解サムネイル（images/column/）は切らずに全体を見せる */
+.cc__th--fig{background:#f1efe9}.cc__th--fig img{object-fit:contain}
