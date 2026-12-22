@@ -2,7 +2,7 @@
 # 使い方：リポジトリのルートで  python3 tools/build_v5.py && python3 tools/build_site.py
 # 文章・料金はこのファイル、トップの中身は tools/v5/top_main.html、見た目は assets/v5/ で直す。
 # コラム・お知らせ・事業者情報・プライバシーは今まで通り tools/build_site.py（ヘッダー等は tools/legacy_top.html から）
-import os, re, html
+import os, re, html, json
 from urllib.parse import urljoin
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -851,6 +851,33 @@ rep = {
 }
 for a, b in rep.items():
     top = top.replace(a, b)
+
+# ---------- トップのコラム：人気順（GA4の閲覧数）と新着順のタブ ----------
+# 閲覧数は content/column_pv.json（GA4から取り直して上書き）。無い記事は0扱い。
+def _top_columns():
+    cols = [c for c in json.load(open(os.path.join(ROOT, "content", "columns.json"), encoding="utf-8")) if c.get("publish", True)]
+    pvf = os.path.join(ROOT, "content", "column_pv.json")
+    pvd = json.load(open(pvf, encoding="utf-8")) if os.path.exists(pvf) else {"pv": {}}
+    pv = pvd.get("pv", {})
+    def card(c, i, mode):
+        img = "img/" + os.path.basename(c["image"])
+        title = re.sub(r"【[^】]*】", "", c["title"])
+        d = c["date"].replace("-", ".")
+        badge = f'<span class="cc__rk">{i + 1}</span>' if mode == "p" else ""
+        meta = f'<span class="cc__d">{d}</span>' + ('<span class="cc__new">NEW</span>' if mode == "n" and i < 3 else "")
+        dl = f" d{i % 4}" if i % 4 else ""
+        return (f'<a class="cc rv{dl}" href="https://michinari-inc.jp/column/{c["slug"]}/"><div class="cc__th">{badge}<img src="{img}" alt="" loading="lazy"></div>'
+                f'<div class="cc__b"><span class="cc__cat">{c["cat"]}</span><h3>{title}</h3><p class="cc__m">{meta}</p></div></a>')
+    pop = sorted(cols, key=lambda c: (-pv.get(c["slug"], 0), c["date"]), reverse=False)[:6]
+    new = sorted(cols, key=lambda c: (c["date"], c.get("updated", "")), reverse=True)[:6]
+    tabs = ('<div class="ctab rv" role="tablist"><button type="button" role="tab" class="on" aria-selected="true" data-t="hsColP">人気の記事</button>'
+            '<button type="button" role="tab" aria-selected="false" data-t="hsColN">新着の記事</button></div>')
+    js = ("<script>(()=>{const t=document.querySelectorAll('.ctab button');t.forEach(b=>b.addEventListener('click',()=>{t.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);"
+          "const l=document.getElementById(x.dataset.t);l.hidden=!on;document.querySelector('.bar[data-for=\"'+x.dataset.t+'\"]').hidden=!on;if(on)l.querySelectorAll('.rv').forEach(e=>e.classList.add('on'))});dispatchEvent(new Event('resize'))}))})();</script>")
+    return (tabs + '<div class="hs" id="hsColP">' + "".join(card(c, i, "p") for i, c in enumerate(pop)) + '</div><div class="bar" data-for="hsColP"><span></span></div>'
+            + '<div class="hs" id="hsColN" hidden>' + "".join(card(c, i, "n") for i, c in enumerate(new)) + '</div><div class="bar" data-for="hsColN" hidden><span></span></div>' + js)
+top, _n = re.subn(r'<div class="hs" id="hsCol">.*?</div>\s*<div class="bar" data-for="hsCol"><span></span></div>', lambda m: _top_columns(), top, flags=re.S)
+assert _n == 1
 ALLSVC = '<div class="alls rv"><p class="alls__h"><b>ALL SERVICES</b>すべてのサービスと料金の目安</p><ul>' + "".join(f'<li><a href="service/{s[0]}/index.html"><small>{s[3]}</small><b>{s[1]}</b><span>{s[6]}</span></a></li>' for s in SERVICES) + '</ul></div>'
 top = re.sub(r'<p class="biz__other rv"><b>ALL SERVICES</b>.*?</p>', lambda m: ALLSVC, top)
 # ---- オープニング（ロゴの文字ごとの位置：images/logo-wordmark.webp 720px幅での左右端）----
