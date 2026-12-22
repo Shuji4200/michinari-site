@@ -46,7 +46,7 @@ jobs:
       - name: 作ったページを main に戻す
         run: |
           git config user.name "MICHINARI Portal"
-          git config user.email "portal@michinari-inc.jp"
+          git config user.email "noreply@github.com"
           git add -A
           if git diff --cached --quiet; then echo "変更なし"; exit 0; fi
           git commit -m "build: ポータルの更新をHPに反映"
