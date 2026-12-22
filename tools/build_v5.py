@@ -28,6 +28,12 @@ SERVICES = [
   ("recruit",       "採用支援",           "RECRUITING",    "採る",         "求人媒体の運用と採用サイトで、応募から面接・着座まで",         "head-works.webp", "月15万円〜"),
   ("newbiz",        "新規事業支援",       "NEW BUSINESS",  "ひろげる",     "お客さまへのヒアリングと小さなテストで、売れる形を確かめる",   "v2-promo.webp",   "25万円〜"),
 ]
+
+# 一時的に表に出さないサービス（2026-12-22 本人依頼で採用支援を非表示）。
+# 一覧・メニュー・フォーム・料金一覧から外し、ページは残すが検索に出さない（noindex・サイトマップ外）。戻すときはここから消す。
+HIDDEN_SERVICES = {"recruit"}
+SERVICES_ALL = SERVICES
+SERVICES = [s for s in SERVICES_ALL if s[0] not in HIDDEN_SERVICES]
 COMPANY = [
   ("",           "会社案内",               "COMPANY"),
   ("vision",     "ミッション・ビジョン・バリュー", "VISION"),
@@ -223,13 +229,13 @@ REDIRECT = "<script>(function(){var m=%s,h=location.hash.slice(1);if(m[h])locati
 # ---------- 検索結果に出る説明文（title・description）を上書き ----------
 def _svc_meta():
     out = {}
-    for slug, name, en, grp, one, img, frm in SERVICES:
+    for slug, name, en, grp, one, img, frm in SERVICES_ALL:
         price = "内容に合わせてお見積り" if frm == "お見積り" else f"{frm}（税抜）"
         out[f"/service/{slug}/"] = (f"{name}の内容と料金｜MICHINARI", f"{one}。料金は{price}。オンラインで全国対応しています。まずは無料相談からお気軽にどうぞ。")
     return out
 META = {
   "/service/": ("サービス一覧・料金｜マーケティング支援・HP制作・Web広告・AI｜MICHINARI",
-                "MICHINARIのサービスと料金の一覧です。マーケティング支援（月5万円〜・初月無料）、ホームページ制作（75万円〜）・運用、Web広告、公式LINE、SEO記事、ショート動画、LP制作、AIによる業務改善、採用支援、新規事業支援を1か月単位でご依頼いただけます。"),
+                "MICHINARIのサービスと料金の一覧です。マーケティング支援（月5万円〜・初月無料）、ホームページ制作（75万円〜）・運用、Web広告、公式LINE、SEO記事、ショート動画、LP制作、AIによる業務改善、新規事業支援を1か月単位でご依頼いただけます。"),
   "/company/": ("会社案内｜MICHINARI（ミチナリ）",
                 "MICHINARI（ミチナリ）の会社案内です。会社概要・沿革のほか、ミッション・ビジョン、代表あいさつ、ほかの会社とのちがい、売上から逆算する進め方をご紹介します。"),
   "/company/vision/": ("ミッション・ビジョン・バリュー｜MICHINARI",
@@ -260,7 +266,7 @@ META = {
                 "MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。"),
 }
 META.update(_svc_meta())
-NOINDEX = {"/thanks/", "/404.html"}
+NOINDEX = {"/thanks/", "/404.html"} | {f"/service/{k}/" for k in HIDDEN_SERVICES}
 
 def _txt(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
@@ -579,7 +585,7 @@ SV["recruit"] = dict(
   faq=[("どの求人媒体に対応していますか？", "Indeedをはじめ、主な求人媒体に対応します。採りたい職種に合わせてご提案します。"),
        ("職業紹介はしていますか？", "人材の紹介ではなく、御社が直接採用するためのお手伝いです。")])
 
-for slug, name, en, grp, one, img, frm in SERVICES:
+for slug, name, en, grp, one, img, frm in SERVICES_ALL:
     d = SV[slug]
     body = ph_hero(2, [("サービス", "../index.html"), (name, None)], en, name, d["catch"], d["lead"])
     body += sec(worries(d["worries"], d["ans"]), "bg-c", "WORRIES", "こんなお悩みはありませんか")

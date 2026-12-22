@@ -28,6 +28,7 @@ EN_SERVICES = [
   ("newbiz", "New Business Support", "NEW BUSINESS", "Talk to customers and run small tests to find a model that sells.", "v2-promo.webp",
    "From ¥250,000", ["Customer interviews and market research", "Offer design and pricing", "Small online tests before you invest", "Launch plan and first sales channels"]),
 ]
+EN_SERVICES = [s for s in EN_SERVICES if s[0] not in HIDDEN_SERVICES]  # 非表示のサービスは英語版でも出さない
 JA_TO_EN = {"/": "/en/", "/service/": "/en/services/", "/company/": "/en/company/", "/contact/": "/en/contact/"}
 EN_OLD_HASH = {"services": "/en/services/", "svc-core": "/en/services/", "svc-after": "/en/services/", "sec-flow": "/en/services/#flow",
                "mega-services": "/en/services/", "about": "/en/company/", "sec-company": "/en/company/", "sec-members": "/en/company/",
