@@ -70,7 +70,7 @@ def header(d):
   <a class="hd__logo" href="{r}index.html" aria-label="MICHINARI トップ"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></a>
   <nav class="gnav" aria-label="メインメニュー">
     <ul>
-      <li class="has"><a href="{r}service/index.html">サービス</a><div class="dd"><ul><li><a href="{r}service/index.html">サービス一覧・料金</a></li>{sv}</ul></div></li>
+      <li class="has"><a href="{r}service/index.html">サービス</a><div class="dd"><ul><li><a href="{r}service/index.html">サービス一覧</a></li>{sv}</ul></div></li>
       <li class="has"><a href="{r}company/index.html">会社案内</a><div class="dd"><ul>{co}</ul></div></li>
       <li><a href="https://michinari-inc.jp/column/">コラム</a></li>
       <li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>
@@ -86,7 +86,7 @@ def header(d):
     <li><a href="{r}index.html">ホーム<span class="en">HOME</span></a></li>
     <li><a href="/en/" lang="en" hreflang="en">English<span class="en">ENGLISH</span></a></li>
   </ul>
-  <h5>SERVICE</h5><div class="sm"><a href="{r}service/index.html">サービス一覧・料金</a>{sv_sm}</div>
+  <h5>SERVICE</h5><div class="sm"><a href="{r}service/index.html">サービス一覧</a>{sv_sm}</div>
   <h5>COMPANY</h5><div class="sm">{co_sm}</div>
   <h5>CONTENTS</h5><div class="sm"><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a></div>
   <a class="pb pb--r pb--ja" style="margin-top:24px" href="{r}contact/index.html">無料相談を申し込む<i></i></a>
@@ -105,7 +105,7 @@ def footer(d):
       <a class="pb" href="{r}contact/index.html">CONTACT<i></i></a>
     </div>
     <nav class="ft__nav" aria-label="フッターメニュー">
-      <div><h4>サービス<span class="en">SERVICE</span></h4><a href="{r}service/index.html">サービス一覧・料金</a>{sv}</div>
+      <div><h4>サービス<span class="en">SERVICE</span></h4><a href="{r}service/index.html">サービス一覧</a>{sv}</div>
       <div><h4>会社案内<span class="en">COMPANY</span></h4>{co}</div>
       <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}service/terms/index.html">ご契約の条件</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a></div>
     </nav>
@@ -244,7 +244,7 @@ def og_image_for(url):
     return f + "?v=" + hashlib.md5(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
 OG_PAGES = {
   "/": ("Be the Light of Japan.", "人、企業、社会と。<br>ともに<em>道</em>を<em>歩む</em>。", "売上から逆算するWeb集客と、社内で回せる体制づくりを支援。", "v2-cmo.webp"),
-  "/service/": ("SERVICE", "サービス一覧・料金", "マーケティング支援・ホームページ制作・Web広告・AIなどを、必要な分だけ。", "biz-web.webp"),
+  "/service/": ("SERVICE", "サービス一覧", "マーケティング支援・ホームページ制作・Web広告・AIなどを、必要な分だけ。", "biz-web.webp"),
   "/service/terms/": ("TERMS", "ご契約の条件", "月額のサービスは、最低契約期間3か月から。", "v2-subsidy.webp"),
   "/company/": ("COMPANY", "会社案内", "人、企業、社会と。ともに道を歩む。", "head-philosophy.webp"),
   "/company/vision/": ("PHILOSOPHY", "ミッション・ビジョン・<br>バリュー", "価値ある商品やサービスを、必要としている人へ届ける。", "head-philosophy.webp"),
@@ -284,8 +284,8 @@ def _svc_meta():
         out[f"/service/{slug}/"] = (f"{name}の内容と料金｜MICHINARI", f"{one}。料金は{price}。オンラインで全国対応しています。まずは無料相談からお気軽にどうぞ。")
     return out
 META = {
-  "/service/": ("サービス一覧・料金｜FDM・マーケティング支援・HP制作・Web広告・AI｜MICHINARI",
-                "MICHINARIのサービスと料金の一覧です。FDM（現場に入るマーケター・月5万円〜）、マーケティング支援、ホームページ制作（50万円〜）・運用、Web広告、公式LINE、SEO記事、ショート動画、LP制作、AIによる業務改善、新規事業支援を、必要な分だけご依頼いただけます。"),
+  "/service/": ("サービス一覧｜FDM・マーケティング支援・HP制作・Web広告・AI｜MICHINARI",
+                "MICHINARIのサービスの一覧です。FDM（現場に入るマーケター）、マーケティング支援、ホームページ制作・運用、Web広告、公式LINE、SEO記事、ショート動画、LP制作、AIによる業務改善、新規事業支援を、必要な分だけご依頼いただけます。"),
   "/company/": ("会社案内｜MICHINARI（ミチナリ）",
                 "MICHINARI（ミチナリ）の会社案内です。会社概要・沿革のほか、ミッション・ビジョン、代表あいさつ、ほかの会社とのちがい、売上から逆算する進め方をご紹介します。"),
   "/company/vision/": ("ミッション・ビジョン・バリュー｜MICHINARI",
@@ -746,15 +746,14 @@ for slug, name, en, grp, one, img, frm in SERVICES_ALL:
 groups = {}
 cards = ""
 for slug, name, en, grp, one, img, frm in SERVICES:
-    cards += f'<a class="rv" href="{slug}/index.html"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}｜{grp}</small><h3>{name}</h3><p>{one}</p><span class="from">{frm}</span></div></a>'
-body = ph_hero(1, [("サービス一覧・料金", None)], "SERVICE", "サービス一覧・料金", "考える・つくる・集める・<em>育てる</em>を、<br>一つの窓口で。", "必要なものだけでも、まとめてでもご依頼いただけます。料金はすべてのサービスページに載せています。")
-body += sec(f'<div class="svl">{cards}</div><p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="terms/index.html">ご契約の条件を見る<i></i></a></p>', "bg-c", "LINEUP", "サービス一覧", "月額のサービスは最低3か月から。表示は税抜です。")
+    cards += f'<a class="rv" href="{slug}/index.html"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}｜{grp}</small><h3>{name}</h3><p>{one}</p></div></a>'
+body = ph_hero(1, [("サービス一覧", None)], "SERVICE", "サービス一覧", "考える・つくる・集める・<em>育てる</em>を、<br>一つの窓口で。", "必要なものだけでも、まとめてでもご依頼いただけます。料金は、それぞれのサービスのページでご案内しています。")
+body += sec(f'<div class="svl">{cards}</div><p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="terms/index.html">ご契約の条件を見る<i></i></a></p>', "bg-c", "LINEUP", "サービス一覧", "月額のサービスは最低3か月からです。")
 body += sec(compare(["FDM・マーケティング支援", "ホームページ運用", "Web広告"], [
     ["向いている会社", "全体を見る人・進める人がいない", "HPから問い合わせを増やしたい", "すぐに問い合わせを増やしたい"],
-    ["月額の目安", "5万円〜", "2万円〜", "広告費の20%〜"],
-    ["実行まで", "月15万円から一緒に", "◯", "◯"]]), "bg-w", "WHICH", "どれを選べばいい？", "迷ったら、まずは無料相談で今の状況をお聞かせください。いちばん効くところからご提案します。")
+    ["実行まで", "プランにより一緒に", "◯", "◯"]]), "bg-w", "WHICH", "どれを選べばいい？", "迷ったら、まずは無料相談で今の状況をお聞かせください。いちばん効くところからご提案します。")
 body += cta(1)
-write("service/index.html", page(1, "サービス一覧・料金｜MICHINARI", "MICHINARIのサービスと料金の一覧", body))
+write("service/index.html", page(1, "サービス一覧｜MICHINARI", "MICHINARIのサービスの一覧", body))
 
 # ---------- 無料の入口（トップ・サービス一覧で共通） ----------
 ENTRY = [("FREE DOCUMENT", "FDMの<br>サービス資料", "現場に入るマーケター「FDM」の進め方と料金、向いている会社のチェックをまとめました。かんたんな入力ですぐに受け取れます。", "/document/fdm-guide/", "資料を見る"),
@@ -849,7 +848,7 @@ cpage("price", "PRICE", "適正価格でご提供できる理由", "品質は下
              ("大きな事務所を持たない", "家賃などの固定費を抑え、必要なところにお金を使います。"),
              ("経験のあるメンバーが担当", "実務経験のあるメンバーが直接担当するので、育成のコストがかかりません。"),
              ("AIで作業を減らす", "資料づくりや集計など、AIでできる作業は自動化しています。")], n=2) +
-      '<div class="prose" style="margin-top:50px"><h3 class="rv">必要な分だけ、選べる料金</h3><p class="rv">月2万円の保守から、責任者として全体を任せていただくプランまで、段階を分けて料金を公開しています。小さく始めて、成果に合わせて広げていただけます。</p><p class="rv"><a class="pb" href="../../service/index.html">サービス一覧・料金を見る<i></i></a></p></div>', "bg-w"))
+      '<div class="prose" style="margin-top:50px"><h3 class="rv">必要な分だけ、選べる料金</h3><p class="rv">月2万円の保守から、責任者として全体を任せていただくプランまで、段階を分けて料金を公開しています。小さく始めて、成果に合わせて広げていただけます。</p><p class="rv"><a class="pb" href="../../service/index.html">サービス一覧を見る<i></i></a></p></div>', "bg-w"))
 
 cpage("online", "ONLINE", "オンラインで進めるメリット", "全国どこからでも、<br><em>早く・安く・しっかり</em>。",
   sec(feats([("全国どこからでも", "地域を問わず、ご依頼いただけます。"), ("すぐに集まれる", "移動がない分、相談したいときにすぐ打ち合わせできます。"), ("記録が残る", "画面共有と録画で、決めたことをあとから確認できます。"), ("費用を抑えられる", "交通費や移動の時間がかかりません。")], n=2) +
@@ -1021,7 +1020,7 @@ write("thanks/index.html", page(1, "お問い合わせありがとうござい�
 # ---------- 404（見つからないページ）：GitHub Pages が自動で使う ----------
 body = ph_hero(0, [("ページが見つかりません", None)], "NOT FOUND", "ページが見つかりません",
                "お探しのページは、<br><em>移動したか、なくなりました。</em>", "URLが変わった可能性があります。下のリンクから、お探しの情報をたどってください。", btns=False)
-links = [("/index.html", "トップページ", "HOME"), ("/service/index.html", "サービス一覧・料金", "SERVICE"), ("/company/index.html", "会社案内", "COMPANY"),
+links = [("/index.html", "トップページ", "HOME"), ("/service/index.html", "サービス一覧", "SERVICE"), ("/company/index.html", "会社案内", "COMPANY"),
          ("https://michinari-inc.jp/column/", "コラム", "COLUMN"), ("https://michinari-inc.jp/news/", "お知らせ", "NEWS"), ("/contact/index.html", "お問い合わせ・無料相談", "CONTACT"),
          ("/en/", "English site", "ENGLISH")]
 body += sec('<div class="clinks">' + "".join(f'<a class="rv" href="{u}"><div><span class="en">{e}</span><b>{t}</b></div><i></i></a>' for u, t, e in links) + '</div>', "bg-c")
