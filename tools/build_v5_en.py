@@ -416,7 +416,6 @@ en_page("/en/company/", "Company | MICHINARI", "Company profile, mission, vision
 opts = "".join(f'<label><input type="checkbox" name="Topic" value="{s[1]}"> {s[1]}</label>' for s in EN_SERVICES) + '<label><input type="checkbox" name="Topic" value="Not sure yet"> Not sure yet</label>'
 form = f'''<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <input type="hidden" name="_subject" value="[MICHINARI] Free consultation request (English site)">
-<input type="hidden" name="_cc" value="info@michinari-inc.jp,kawamoto@michinari-inc.jp">
 <input type="hidden" name="Language" value="English">
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <div class="row"><label class="l" for="f-company">Company<span class="req">Required</span></label><input id="f-company" type="text" name="Company" maxlength="100" required placeholder="If you are an individual, write &quot;Individual&quot;"></div>
@@ -426,14 +425,17 @@ form = f'''<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <div class="row"><label class="l" for="f-url">Website<span class="req">Required</span></label><input id="f-url" type="text" name="Website" maxlength="300" required placeholder="https:// (write &quot;None&quot; if you have no website)"></div>
 <div class="row"><span class="l">Services you are interested in<span class="req">Required</span><small class="l__s">Choose at least one</small></span><div class="chk">{opts}</div></div>
 <div class="row"><label class="l" for="f-msg">Details</label><textarea id="f-msg" name="Details" maxlength="3000" placeholder="Tell us about your situation and what you would like help with"></textarea></div>
+<div class="row"><span class="l">Confirmation<span class="req">Required</span></span><div class="chk"><label><input type="checkbox" id="nosales" required> This is not a sales pitch or a staffing offer</label></div></div>
 <p class="agree">By sending, you agree to our <a href="/privacy/" target="_blank" rel="noopener" lang="ja">privacy policy (Japanese)</a>.</p>
 <p class="sbm"><button class="pb pb--r pb--ja" type="submit">Agree and send<i></i></button></p>
 <p class="msg-ok" id="formok">Thank you. We will reply within two business days.</p>
+<p class="msg-ng" id="formng" role="alert" hidden>This looks like a sales message, so it was not sent. This form is for clients who want to consult with us. If that is you, please rephrase your message or contact us on <a href="{LINE}" target="_blank" rel="noopener">LINE</a>.</p>
 </form>
+<script src="/assets/v5/form-guard.js"></script>
 <script>
 const t0=Date.now();
 (()=>{{const cb=[...document.querySelectorAll('#form input[name="Topic"]')];const v=()=>cb[0].setCustomValidity(cb.some(c=>c.checked)?'':'Please choose at least one service.');cb.forEach(c=>c.addEventListener('change',v));v()}})();
-document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;if(f.elements._honey.value||Date.now()-t0<3000){{location.href='/en/thanks/';return}}const b=f.querySelector('button');b.disabled=true;
+document.getElementById('form').addEventListener('submit',async e=>{{e.preventDefault();const f=e.target;if(f.elements._honey.value||Date.now()-t0<3000){{location.href='/en/thanks/';return}}const why=window.mnFormCheck?mnFormCheck(f.elements.Details.value,'en'):'';document.getElementById('formng').hidden=!why;if(why){{if(window.gtag)gtag('event','form_blocked',{{reason:why,form_language:'en'}});return}}const b=f.querySelector('button');b.disabled=true;
 try{{const r=await fetch(f.action,{{method:'POST',headers:{{'Accept':'application/json'}},body:new FormData(f)}});const j=await r.json().catch(()=>({{}}));if(!r.ok||String(j.success)==='false')throw 0;try{{sessionStorage.setItem('mn_lead','1')}}catch(_){{}}location.href='/en/thanks/?sent=1';return}}catch(_){{alert('Sorry, the message could not be sent. Please try again later.')}}b.disabled=false}});
 </script>'''
 body = en_hero([("Contact", None)], "CONTACT", "Contact &amp; free consultation", "Start with a <em>free consultation</em>.",
