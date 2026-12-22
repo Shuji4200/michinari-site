@@ -818,6 +818,9 @@ def col_url(c):
 
 
 def col_og(c):
+    # タイトル入りの画像（tools/og/render_og.js が作る）があればそれを使う
+    if (ROOT / ('images/og/c/column-%s.jpg' % c['slug'])).exists():
+        return O + '/images/og/c/column-%s.jpg' % c['slug']
     src = ROOT / c['image']; out = 'images/og/column-%s.jpg' % c['slug']
     try:
         from PIL import Image

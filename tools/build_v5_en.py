@@ -86,6 +86,13 @@ def en_footer():
 <div class="fx fx--en" id="fx"><a class="r" href="/en/contact/">Free consultation</a></div>'''
 
 
+def _og(path):
+    # ページごとのリンクプレビュー画像（tools/og/render_og.js が作る）。無ければ共通の画像
+    k = path.strip("/").replace("/", "-") or "top"
+    f = f"images/og/p-{k}.jpg"
+    return f if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f)) else "images/ogp.jpg"
+
+
 def en_page(path, title, desc, body, top=False):
     ja = next((j for j, e2 in JA_TO_EN.items() if e2 == path), None)
     url = ORIGIN + path
@@ -100,9 +107,10 @@ def en_page(path, title, desc, body, top=False):
             f'<meta property="og:title" content="{html.escape(title)}">',
             f'<meta property="og:description" content="{html.escape(desc)}">',
             f'<meta property="og:url" content="{url}">',
-            f'<meta property="og:image" content="{ORIGIN}/images/ogp.jpg">',
+            f'<meta property="og:image" content="{ORIGIN}/{_og(path)}">',
             '<meta property="og:locale" content="en_US">',
             '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:image" content="{ORIGIN}/{_og(path)}">',
             '<meta name="twitter:site" content="@shuji2000_jp">']
     if top:
         head.append('<!-- SEO:HEAD:BEGIN（tools/build_site.py が生成：hreflang・構造化データ・所有権確認タグ） -->\n<!-- SEO:HEAD:END -->')
