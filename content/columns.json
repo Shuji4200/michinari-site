@@ -524,5 +524,101 @@
     ],
     "cta_title": "今の外注を社内に渡す進め方を、無料相談で一緒に整理しませんか",
     "shindan": "無料の業務の棚卸し診断"
+  },
+  {
+    "slug": "reform-followup",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "Web集客支援",
+    "publish": true,
+    "title": "リフォーム会社・工務店の集客は「見積もりのあと」から直す｜返信・見積もり・連絡のひな形つき",
+    "description": "リフォームで会社を選んだ理由の1位は「担当者の対応・人柄」でした。問い合わせから現地調査、見積もり、その後の連絡まで、止まりやすい所の見つけ方と直し方を、ひな形3つと一緒にまとめました。",
+    "keywords": [
+      "リフォーム会社 集客",
+      "工務店 集客",
+      "リフォーム 見積もり 追客",
+      "リフォーム 成約率"
+    ],
+    "image": "images/v2-cta.webp",
+    "image_alt": "明るい外壁と植栽のある建物",
+    "body": "content/columns/reform-followup.html",
+    "related": [
+      "inquiry-response",
+      "construction-direct-orders"
+    ],
+    "cta_title": "問い合わせから契約まで、どこで止まっているかを一緒に確かめませんか",
+    "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "construction-direct-orders",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "Web集客支援",
+    "publish": true,
+    "title": "建設会社が紹介・元請け以外の受注を増やす4つの手順｜施工実績のひな形つき",
+    "description": "建設会社が直接の受注を増やすには、受けたい工事を1つ決め、施工実績を発注する側の言葉で見せ、見積もり依頼に早く答えることが大切です。担当者がいない会社でも進められる3か月の手順をまとめました。",
+    "keywords": [
+      "建設会社 集客",
+      "建設業 受注 増やす",
+      "建設業 直接受注",
+      "施工実績 書き方"
+    ],
+    "image": "images/hero-city.webp",
+    "image_alt": "川と山に囲まれた地方の街並み",
+    "body": "content/columns/construction-direct-orders.html",
+    "related": [
+      "reform-followup",
+      "hp-no-inquiry"
+    ],
+    "cta_title": "受けたい工事を増やす進め方を、無料相談で一緒に整理しませんか",
+    "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "staffing-application-response",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "AIによる業務改善",
+    "publish": true,
+    "title": "人材派遣会社の応募対応｜応募から3日間の動き方と連絡文のひな形で登録を増やす",
+    "description": "派遣で働く人の74%は複数の派遣会社に登録しています。求人広告を増やす前に、応募が届いてから登録が終わるまでを見直す手順、連絡文のひな形、毎週見る数字をまとめました。",
+    "keywords": [
+      "人材派遣 集客",
+      "派遣会社 登録者 増やす",
+      "応募対応 早さ",
+      "派遣会社 応募 連絡"
+    ],
+    "image": "images/biz-dx.webp",
+    "image_alt": "画面を見ながら連絡の進め方を相談する様子",
+    "body": "content/columns/staffing-application-response.html",
+    "related": [
+      "inquiry-response",
+      "ai-gyomu"
+    ],
+    "cta_title": "応募のあと、どこで減っているかを一緒に確かめませんか",
+    "shindan": "無料の業務の棚卸し診断"
+  },
+  {
+    "slug": "video-production-orders",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "Web集客支援",
+    "publish": true,
+    "title": "動画制作会社が直接の受注を増やす方法｜納品のあとの提案と、提案書のひな形",
+    "description": "動画制作会社が直接の受注を増やすには、納品したお客さまへの次の提案と、動画の使い方まで入れた見積もりが近道です。納品のあとの動き方、提案書や返信のひな形、組む相手との決めごとをまとめました。",
+    "keywords": [
+      "動画制作会社 集客",
+      "動画制作 営業",
+      "映像制作会社 直接受注",
+      "動画制作 提案書"
+    ],
+    "image": "images/v2-promo.webp",
+    "image_alt": "撮影用のカメラと、動画の画面が映ったタブレット",
+    "body": "content/columns/video-production-orders.html",
+    "related": [
+      "inquiry-response",
+      "cmo-vs-agency"
+    ],
+    "cta_title": "納品のあとの提案づくりを、無料相談で一緒に整理しませんか",
+    "shindan": "無料のWeb集客診断"
   }
 ]
