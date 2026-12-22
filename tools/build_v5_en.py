@@ -10,7 +10,7 @@ EN_SERVICES = [
   ("marketing", "Marketing Support", "MARKETING", "A marketing lead from outside your company, from planning to execution and training.", "v2-cmo.webp",
    "From ¥50,000 / month", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
   ("homepage", "Website Production", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries.", "v2-web.webp",
-   "From ¥550,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Recruitment pages and blogs available"]),
+   "From ¥300,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Recruitment pages and blogs available"]),
   ("web-operation", "Website Operation", "OPERATION", "We watch the numbers every month and keep improving your site.", "v2-subsidy.webp",
    "From ¥20,000 / month", ["Updates, maintenance and security", "Monthly report on visits and inquiries", "Improvement proposals and A/B tests", "Content and SEO articles on larger plans"]),
   ("ads", "Web Advertising", "ADVERTISING", "Google, Yahoo! JAPAN, Instagram and more. No minimum spend.", "biz-promo.webp",
