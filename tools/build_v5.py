@@ -315,8 +315,8 @@ META = {
                 "MICHINARIへのお問い合わせ・無料相談のお申し込みはこちら。フォームまたは公式LINEから受け付けています。今の状況を伺い、何から始めるとよいかをお伝えします。"),
 }
 META.update(_svc_meta())
-META["/service/fdm/"] = ("FDM（現場に入るマーケター）｜月5万円から始める中小企業の集客とAI活用｜MICHINARI",
-                "FDM（Forward Deployed Marketer）は、会社の現場に入り、集客とAIの仕組みを一緒につくって社内に渡すマーケターです。MICHINARIでは月5万円のオンライン支援から始め、月15万円、週1日訪問の月25万円（税抜）へ、必要に応じて広げられます。契約は1か月単位です。")
+META["/service/fdm/"] = ("FDM（現場に入るマーケター）｜マーケの担当がいない会社に月5万円から｜MICHINARI",
+                "マーケティングの担当がいない会社の現場に入るFDM（Forward Deployed Marketer）。届いた問い合わせの返信や見積もりから直し、集客とAIの仕組みを一緒につくって社内に渡します。月5万円（税抜）のオンライン支援から、1か月単位で始められます。")
 NOINDEX = {"/thanks/", "/404.html"} | {f"/service/{k}/" for k in HIDDEN_SERVICES}
 
 def _txt(s):
