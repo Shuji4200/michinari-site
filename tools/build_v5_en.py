@@ -6,7 +6,7 @@ import os, re, json, html
 EN_SERVICES = [
   # (日本語版のslug, 英語名, 英字見出し, 一言, 画像, 料金の目安, 中身)
   ("fdm", "FDM (Forward Deployed Marketer)", "FDM", "A marketer who works inside your company, builds marketing and AI workflows with your team, and hands them over.", "biz-inhouse.webp",
-   "From ¥50,000 / month", ["Start online: monthly review of your numbers and a 60-minute meeting", "Step up to monthly visits and one AI workflow (¥150,000 / month)", "Weekly on-site day and full handover (¥250,000 / month)", "Month-to-month contract, no minimum term"]),
+   "From ¥50,000 / month", ["Start with a monthly review of your numbers and a 60-minute meeting", "Step up to hands-on work and one AI workflow (¥150,000 / month)", "More hours, more workflows and a full handover (¥250,000 / month)", "Month-to-month contract, no minimum term"]),
   ("marketing", "Marketing Support", "MARKETING", "A marketing lead from outside your company, from planning to execution and training.", "v2-cmo.webp",
    "From ¥50,000 / month", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
   ("homepage", "Website Production", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries.", "v2-web.webp",
@@ -294,7 +294,7 @@ biz_en = ('''<section class="biz" id="business">
          "We combine your website, ads, LINE official account and Google Maps into one flow, from being found to inquiry and purchase, and improve it with data.", "/en/services/#homepage")
    + bz(3, "AI", "v2-dx.webp", "Working with AI tools", "AI for Operations", "Reduce | less busywork, more selling",
          "Documents, meeting minutes, replies to inquiries, customer management: we use AI to cut repetitive work so your people can spend the time on sales and proposals.", "/en/services/#ai")
-   + '''    <p class="biz__other rv"><b>ALL SERVICES</b>Website production (from ¥550,000), website operation (from ¥20,000/month), web advertising (from 20% of ad spend), LINE official account (from ¥10,000/month) and new business support are also available.</p>
+   + '''    <p class="biz__other rv"><b>ALL SERVICES</b>Website production, website operation, web advertising, LINE official account and new business support are also available.</p>
     <p class="rv" style="margin-top:30px"><a class="pb pb--c pb--ja" href="/en/services/">All services &amp; pricing<i></i></a></p>
   </div>
 </section>''')
