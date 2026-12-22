@@ -72,12 +72,12 @@ const pages = {
 </div><p class="nt">一般的な役割をまとめたものです。会社や契約の内容によって変わります。</p>`,
 'fdm-steps': `<h1>月5万円から始めて、<em>必要になったら</em>広げる。</h1><p class="sub">MICHINARIのFDMの進め方（料金は税抜の月額）</p>
 <div class="st">
-<div class="s" style="min-height:400px"><span class="n">はじめる</span><span class="p">5<small>万円</small></span><span class="h">月5時間・オンライン</span><ul><li>集客の数字を見て改善案</li><li>毎月60分の打ち合わせ</li><li>手間の多い仕事の書き出し</li></ul></div>
-<div class="s" style="min-height:470px"><span class="n">一緒に進める</span><span class="p">15<small>万円</small></span><span class="h">月12時間・月1回訪問</span><ul><li>集客の改善を一緒に実行</li><li>AIを使った仕組みを1つ</li><li>使い方の手順書</li></ul></div>
-<div class="s d" style="min-height:540px"><span class="n">現場に入る</span><span class="p">25<small>万円</small></span><span class="h">月25時間・週1日訪問</span><ul><li>2つ目以降の仕組みづくり</li><li>外注先のとりまとめ</li><li>担当の方への引き継ぎ</li></ul></div>
+<div class="s" style="min-height:400px"><span class="n">はじめる</span><span class="p">5<small>万円</small></span><span class="h">月5時間まで</span><ul><li>集客の数字を見て改善案</li><li>毎月60分の打ち合わせ</li><li>手間の多い仕事の書き出し</li></ul></div>
+<div class="s" style="min-height:470px"><span class="n">一緒に進める</span><span class="p">15<small>万円</small></span><span class="h">月12時間まで</span><ul><li>集客の改善を一緒に実行</li><li>AIを使った仕組みを1つ</li><li>使い方の手順書</li></ul></div>
+<div class="s d" style="min-height:540px"><span class="n">現場に入る</span><span class="p">25<small>万円</small></span><span class="h">月25時間まで</span><ul><li>2つ目以降の仕組みづくり</li><li>外注先のとりまとめ</li><li>担当の方への引き継ぎ</li></ul></div>
 <div class="s w" style="min-height:400px"><span class="n">見守り</span><span class="p">5<small>万円</small></span><span class="h">引き継いだあと・月5時間</span><ul><li>不具合の対応</li><li>数字の確認</li><li>小さな改善</li></ul></div>
 </div><p class="nt">上げるかどうかは、3か月ごとの振り返りで一緒に決めます。月5万円のまま続けることも、途中でやめることもできます。</p>`,
-'fdm-day': `<h1>現場に入る日は、<em>見て・作って・渡す</em>。</h1><p class="sub">週1日伺うプランの、ある1日の例</p>
+'fdm-day': `<h1>現場に入る日は、<em>見て・作って・渡す</em>。</h1><p class="sub">現場に入るプランの、ある1日の例</p>
 <div class="day">
 <div><span class="t">10:00</span><b>数字を一緒に見る</b><p>問い合わせの件数と、どこから来たかを確認します</p></div>
 <div><span class="t">10:30</span><b>仕事を横で見る</b><p>返信や見積もりづくりの流れを見て、手間のかかる所を探します</p></div>
@@ -101,7 +101,7 @@ const pages = {
 </div>`,
 'fdm-price': `<h1>いちばん安いプランでも、<em>月5万〜66万円</em>と幅がある。</h1><p class="sub">現場に入る支援と、マーケティングの相談・代行の月額（公開されている料金）</p>
 <div class="bars">${[
-['キボウの（相談）',5,'5万円'],['dob（代行）',5,'5万円〜'],['Rplus（代行）',10,'11万円（税込）'],['MICHINARI（FDM・はじめる）',5,'5万円',1],['MICHINARI（FDM・現場に入る）',25,'25万円（週1日）',1],
+['キボウの（相談）',5,'5万円'],['dob（代行）',5,'5万円〜'],['Rplus（代行）',10,'11万円（税込）'],['MICHINARI（FDM・はじめる）',5,'5万円',1],['MICHINARI（FDM・現場に入る）',25,'25万円（月25時間）',1],
 ['AuthenticAI（FDE）',20,'20万円（月10時間まで）'],['FDX（FDE・週1日）',30,'30万〜40万円'],['Abin（FDM）',30,'30万円〜'],['JIMOTO（外付けチーム）',30,'30万円〜'],['Round（伴走支援）',40,'約40万円〜'],['ティースリー（FDE）',60,'66万円〜（税込）']]
 .map(r=>`<div class="b ${r[3]?'me':''}"><span>${r[0]}</span><div class="tr"><div class="z" style="width:${r[1]/60*60}%"></div><span class="v" style="left:calc(${r[1]/60*60}% + 14px)">${r[2]}</span></div></div>`).join('')}</div>
 <p class="nt">2026年12月23日までに各社のページや比較記事で確認した料金です。棒の長さは税抜の目安です。<br>内容と時間がちがうため、金額だけでは比べられません。</p>`,
@@ -163,7 +163,7 @@ const pages = {
 'fdm-work-month': `<h1>1か月で<em>1つの仕事</em>を直し、使える形で渡す。</h1><p class="sub">月12時間の使い道の例（見積もりのあとの連絡を直す場合）</p>
 <div class="day">
 <div><span class="t">1週目<br>2時間</span><b>問い合わせを表にする</b><p>直近の10件を並べ、返事のない所に印をつける</p></div>
-<div><span class="t">2週目<br>4時間</span><b>訪問して、一緒に試す</b><p>仕事を横で見て、連絡文の下書きをつくり、2件送ってもらう</p></div>
+<div><span class="t">2週目<br>4時間</span><b>一緒に試す</b><p>仕事を横で見て、連絡文の下書きをつくり、2件送ってもらう</p></div>
 <div><span class="t">3週目<br>4時間</span><b>仕組みにして、直す</b><p>ひな形とAIへの指示文を整え、使いにくい所を直す</p></div>
 <div><span class="t">4週目<br>2時間</span><b>手順書にして、話し合う</b><p>1ページの手順書にまとめ、会議で次に直すことを決める</p></div>
 </div><p class="nt">残るもの：問い合わせの一覧表、連絡文のひな形、AIへの指示文、手順書</p>`,
