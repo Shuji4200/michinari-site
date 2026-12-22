@@ -234,7 +234,10 @@ def og_key(url):
     return url.strip("/").replace("/", "-") or "top"
 def og_image_for(url):
     f = f"images/og/p-{og_key(url)}.jpg"
-    return f if os.path.exists(os.path.join(ROOT, f)) else "images/ogp.jpg"
+    f = f if os.path.exists(os.path.join(ROOT, f)) else "images/ogp.jpg"
+    # 画像を作り直したらURLも変わるように（LINE・Xなどの古い画像の覚え直し対策）
+    import hashlib
+    return f + "?v=" + hashlib.md5(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
 OG_PAGES = {
   "/": ("Be the Light of Japan.", "人、企業、社会と。<br>ともに<em>道</em>を<em>歩む</em>。", "売上から逆算するWeb集客と、社内で回せる体制づくりを支援。", "v2-cmo.webp"),
   "/service/": ("SERVICE", "サービス一覧・料金", "マーケティング支援・ホームページ制作・Web広告・AIなどを、1か月単位で。", "biz-web.webp"),
@@ -257,6 +260,8 @@ OG_PAGES = {
 def dump_og_cards():
     cards = []
     for u, (lb, t, sub, img) in OG_PAGES.items():
+        if u in ("/", "/en/"):
+            continue  # トップ（日・英）は本物のファーストビューを撮る：node tools/og/render_top_fv.js
         cards.append({"out": f"images/og/p-{og_key(u)}.jpg", "label": lb, "title": t, "sub": sub, "img": f"images/{img}", "lang": "en" if u.startswith("/en/") else "ja"})
     for slug, name, en, grp, one, img, frm in SERVICES:
         cards.append({"out": f"images/og/p-service-{slug}.jpg", "label": en, "title": name, "sub": one, "price": frm, "img": f"images/{img}", "lang": "ja"})
@@ -265,7 +270,6 @@ def dump_og_cards():
     cols = [c for c in json.load(open(os.path.join(ROOT, "content", "columns.json"), encoding="utf-8")) if c.get("publish", True)]
     for c in cols:
         cards.append({"out": f"images/og/c/column-{c['slug']}.jpg", "label": "COLUMN・" + c["cat"], "title": re.sub(r"【[^】]*】", "", c["title"]), "sub": "", "img": c["image"], "col": True, "lang": "ja"})
-    cards.append({"out": "images/ogp.jpg", **{k: v for k, v in cards[0].items() if k != "out"}})
     os.makedirs(os.path.join(HERE, "og"), exist_ok=True)
     json.dump(cards, open(os.path.join(HERE, "og", "cards.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

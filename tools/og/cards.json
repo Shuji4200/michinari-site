@@ -1,13 +1,5 @@
 [
  {
-  "out": "images/og/p-top.jpg",
-  "label": "Be the Light of Japan.",
-  "title": "人、企業、社会と。<br>ともに<em>道</em>を<em>歩む</em>。",
-  "sub": "売上から逆算するWeb集客と、社内で回せる体制づくりを支援。",
-  "img": "images/v2-cmo.webp",
-  "lang": "ja"
- },
- {
   "out": "images/og/p-service.jpg",
   "label": "SERVICE",
   "title": "サービス一覧・料金",
@@ -102,14 +94,6 @@
   "sub": "フォーム入力なしで、すぐにダウンロードできます。",
   "img": "images/head-news.webp",
   "lang": "ja"
- },
- {
-  "out": "images/og/p-en.jpg",
-  "label": "Be the Light of Japan.",
-  "title": "Walk the path<br>with <em>people</em>, <em>companies</em><br>and society.",
-  "sub": "Marketing support, web marketing and AI for growing companies in Japan.",
-  "img": "images/v2-cmo.webp",
-  "lang": "en"
  },
  {
   "out": "images/og/p-en-services.jpg",
@@ -358,14 +342,6 @@
   "sub": "",
   "img": "images/column/sns-marketing.webp",
   "col": true,
-  "lang": "ja"
- },
- {
-  "out": "images/ogp.jpg",
-  "label": "Be the Light of Japan.",
-  "title": "人、企業、社会と。<br>ともに<em>道</em>を<em>歩む</em>。",
-  "sub": "売上から逆算するWeb集客と、社内で回せる体制づくりを支援。",
-  "img": "images/v2-cmo.webp",
   "lang": "ja"
  }
 ]
