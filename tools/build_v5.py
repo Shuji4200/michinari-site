@@ -227,6 +227,48 @@ REDIRECT = "<script>(function(){var m=%s,h=location.hash.slice(1);if(m[h])locati
 
 
 # ---------- 検索結果に出る説明文（title・description）を上書き ----------
+# ---------- リンクプレビュー（OGP画像）----------
+# ページごとの画像は images/og/p-<url>.jpg。カードの中身は tools/og/cards.json に書き出し、
+# node tools/og/render_og.js で画像を作る（作ったあともう一度ビルドすると各ページに反映）。
+def og_key(url):
+    return url.strip("/").replace("/", "-") or "top"
+def og_image_for(url):
+    f = f"images/og/p-{og_key(url)}.jpg"
+    return f if os.path.exists(os.path.join(ROOT, f)) else "images/ogp.jpg"
+OG_PAGES = {
+  "/": ("Be the Light of Japan.", "人、企業、社会と。<br>ともに<em>道</em>を<em>歩む</em>。", "売上から逆算するWeb集客と、社内で回せる体制づくりを支援。", "v2-cmo.webp"),
+  "/service/": ("SERVICE", "サービス一覧・料金", "マーケティング支援・ホームページ制作・Web広告・AIなどを、1か月単位で。", "biz-web.webp"),
+  "/service/terms/": ("TERMS", "ご契約の条件", "どのサービスも1か月単位。最低契約期間・解約金なし。", "v2-subsidy.webp"),
+  "/company/": ("COMPANY", "会社案内", "人、企業、社会と。ともに道を歩む。", "head-philosophy.webp"),
+  "/company/vision/": ("PHILOSOPHY", "ミッション・ビジョン・<br>バリュー", "価値ある商品やサービスを、必要としている人へ届ける。", "head-philosophy.webp"),
+  "/company/greeting/": ("MESSAGE", "代表ご挨拶", "企業の価値を、選ばれる理由へ。", "v2-inhouse.webp"),
+  "/company/difference/": ("DIFFERENCE", "ほかの会社との<br>ちがい", "作る・売るだけでなく、売上の目標から逆算して。", "biz-cmo.webp"),
+  "/company/method/": ("METHOD", "MICHINARI流<br>逆算メソッド", "売上の目標から、やることを決める。", "v2-dx.webp"),
+  "/company/target/": ("TARGET", "私たちのお客さまは<br>誰か", "マーケティングの担当がいない、これから成長したい会社へ。", "biz-inhouse.webp"),
+  "/company/price/": ("PRICE", "適正価格で<br>ご提供できる理由", "品質は下げずに、ムダなコストを下げる。", "v2-promo.webp"),
+  "/company/online/": ("ONLINE", "オンラインで<br>進めるメリット", "打ち合わせはオンラインで、全国対応。", "v2-web.webp"),
+  "/contact/": ("CONTACT", "まずは、<br>無料相談から。", "今の状況を伺い、何から始めるとよいかをお伝えします。", "v2-cta.webp"),
+  "/document/": ("DOCUMENT", "お役立ち資料<em>（無料）</em>", "フォーム入力なしで、すぐにダウンロードできます。", "head-news.webp"),
+  "/en/": ("Be the Light of Japan.", "Walk the path<br>with <em>people</em>, <em>companies</em><br>and society.", "Marketing support, web marketing and AI for growing companies in Japan.", "v2-cmo.webp"),
+  "/en/services/": ("SERVICES", "Services &amp; Pricing", "Marketing support, websites, ads, LINE and AI — month by month.", "biz-web.webp"),
+  "/en/company/": ("COMPANY", "About MICHINARI", "Walk the path with people, companies and society.", "head-philosophy.webp"),
+  "/en/contact/": ("CONTACT", "Start with a<br>free consultation.", "Tell us where you are now. We reply in English.", "v2-cta.webp"),
+}
+def dump_og_cards():
+    cards = []
+    for u, (lb, t, sub, img) in OG_PAGES.items():
+        cards.append({"out": f"images/og/p-{og_key(u)}.jpg", "label": lb, "title": t, "sub": sub, "img": f"images/{img}", "lang": "en" if u.startswith("/en/") else "ja"})
+    for slug, name, en, grp, one, img, frm in SERVICES:
+        cards.append({"out": f"images/og/p-service-{slug}.jpg", "label": en, "title": name, "sub": one, "price": frm, "img": f"images/{img}", "lang": "ja"})
+    for d in DOCS:
+        cards.append({"out": f"images/og/p-document-{d['slug']}.jpg", "label": "無料PDF・" + d["en"], "title": d["title_br"], "sub": d["card"], "img": f"document/{d['slug']}/p01.jpg", "doc": True, "lang": "ja"})
+    cols = [c for c in json.load(open(os.path.join(ROOT, "content", "columns.json"), encoding="utf-8")) if c.get("publish", True)]
+    for c in cols:
+        cards.append({"out": f"images/og/c/column-{c['slug']}.jpg", "label": "COLUMN・" + c["cat"], "title": re.sub(r"【[^】]*】", "", c["title"]), "sub": "", "img": c["image"], "col": True, "lang": "ja"})
+    cards.append({"out": "images/ogp.jpg", **{k: v for k, v in cards[0].items() if k != "out"}})
+    os.makedirs(os.path.join(HERE, "og"), exist_ok=True)
+    json.dump(cards, open(os.path.join(HERE, "og", "cards.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
 def _svc_meta():
     out = {}
     for slug, name, en, grp, one, img, frm in SERVICES_ALL:
@@ -337,9 +379,10 @@ def write(path, content):
             '<meta property="og:title" content="%s">' % title,
             '<meta property="og:description" content="%s">' % html.escape(desc),
             '<meta property="og:url" content="%s%s">' % (ORIGIN, url),
-            '<meta property="og:image" content="%s/images/ogp.jpg">' % ORIGIN,
+            '<meta property="og:image" content="%s/%s">' % (ORIGIN, og_image_for(url)),
             '<meta property="og:locale" content="ja_JP">',
             '<meta name="twitter:card" content="summary_large_image">',
+            '<meta name="twitter:image" content="%s/%s">' % (ORIGIN, og_image_for(url)),
             '<meta name="twitter:site" content="@shuji2000_jp">']
     if url in NOINDEX:
         head.insert(1, '<meta name="robots" content="noindex">')
@@ -752,6 +795,7 @@ DOCS.append(
      "shots": [("p03", "媒体ごとの利用者数"), ("p04", "年代別の利用率"), ("p05", "段階ごとに効く媒体"), ("p07", "SNS早見表"), ("p09", "広告の課金6パターン"), ("p10", "BtoB・BtoCでの選び方")],
      "cta": ("御社のお客さまがいる媒体を、一緒に見つけましょう。", "今の数字とお悩みを伺い、どの媒体から始めるのがいいかと予算の分け方をご提案します。<br>無料初期解析・無料相談は、どちらも費用はかかりません。")})
 DOC_HP = DOCS[0]  # トップの資料バナー
+dump_og_cards()
 DOC_CATS = [("web", "Webサイト・集客", "ホームページの見直しや、問い合わせを増やすための資料"),
             ("mkt", "マーケティングの進め方", "担当がいなくても、社内でマーケティングを回すための資料"),
             ("ai", "AI・業務改善", "AIで社内の手間を減らすための資料")]

@@ -1,0 +1,371 @@
+[
+ {
+  "out": "images/og/p-top.jpg",
+  "label": "Be the Light of Japan.",
+  "title": "人、企業、社会と。<br>ともに<em>道</em>を<em>歩む</em>。",
+  "sub": "売上から逆算するWeb集客と、社内で回せる体制づくりを支援。",
+  "img": "images/v2-cmo.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service.jpg",
+  "label": "SERVICE",
+  "title": "サービス一覧・料金",
+  "sub": "マーケティング支援・ホームページ制作・Web広告・AIなどを、1か月単位で。",
+  "img": "images/biz-web.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-terms.jpg",
+  "label": "TERMS",
+  "title": "ご契約の条件",
+  "sub": "どのサービスも1か月単位。最低契約期間・解約金なし。",
+  "img": "images/v2-subsidy.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company.jpg",
+  "label": "COMPANY",
+  "title": "会社案内",
+  "sub": "人、企業、社会と。ともに道を歩む。",
+  "img": "images/head-philosophy.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company-vision.jpg",
+  "label": "PHILOSOPHY",
+  "title": "ミッション・ビジョン・<br>バリュー",
+  "sub": "価値ある商品やサービスを、必要としている人へ届ける。",
+  "img": "images/head-philosophy.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company-greeting.jpg",
+  "label": "MESSAGE",
+  "title": "代表ご挨拶",
+  "sub": "企業の価値を、選ばれる理由へ。",
+  "img": "images/v2-inhouse.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company-difference.jpg",
+  "label": "DIFFERENCE",
+  "title": "ほかの会社との<br>ちがい",
+  "sub": "作る・売るだけでなく、売上の目標から逆算して。",
+  "img": "images/biz-cmo.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company-method.jpg",
+  "label": "METHOD",
+  "title": "MICHINARI流<br>逆算メソッド",
+  "sub": "売上の目標から、やることを決める。",
+  "img": "images/v2-dx.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company-target.jpg",
+  "label": "TARGET",
+  "title": "私たちのお客さまは<br>誰か",
+  "sub": "マーケティングの担当がいない、これから成長したい会社へ。",
+  "img": "images/biz-inhouse.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company-price.jpg",
+  "label": "PRICE",
+  "title": "適正価格で<br>ご提供できる理由",
+  "sub": "品質は下げずに、ムダなコストを下げる。",
+  "img": "images/v2-promo.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-company-online.jpg",
+  "label": "ONLINE",
+  "title": "オンラインで<br>進めるメリット",
+  "sub": "打ち合わせはオンラインで、全国対応。",
+  "img": "images/v2-web.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-contact.jpg",
+  "label": "CONTACT",
+  "title": "まずは、<br>無料相談から。",
+  "sub": "今の状況を伺い、何から始めるとよいかをお伝えします。",
+  "img": "images/v2-cta.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document.jpg",
+  "label": "DOCUMENT",
+  "title": "お役立ち資料<em>（無料）</em>",
+  "sub": "フォーム入力なしで、すぐにダウンロードできます。",
+  "img": "images/head-news.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-en.jpg",
+  "label": "Be the Light of Japan.",
+  "title": "Walk the path<br>with <em>people</em>, <em>companies</em><br>and society.",
+  "sub": "Marketing support, web marketing and AI for growing companies in Japan.",
+  "img": "images/v2-cmo.webp",
+  "lang": "en"
+ },
+ {
+  "out": "images/og/p-en-services.jpg",
+  "label": "SERVICES",
+  "title": "Services &amp; Pricing",
+  "sub": "Marketing support, websites, ads, LINE and AI — month by month.",
+  "img": "images/biz-web.webp",
+  "lang": "en"
+ },
+ {
+  "out": "images/og/p-en-company.jpg",
+  "label": "COMPANY",
+  "title": "About MICHINARI",
+  "sub": "Walk the path with people, companies and society.",
+  "img": "images/head-philosophy.webp",
+  "lang": "en"
+ },
+ {
+  "out": "images/og/p-en-contact.jpg",
+  "label": "CONTACT",
+  "title": "Start with a<br>free consultation.",
+  "sub": "Tell us where you are now. We reply in English.",
+  "img": "images/v2-cta.webp",
+  "lang": "en"
+ },
+ {
+  "out": "images/og/p-service-marketing.jpg",
+  "label": "MARKETING",
+  "title": "マーケティング支援",
+  "sub": "社外のマーケティング責任者として、計画から実行・育成まで",
+  "price": "月5万円〜",
+  "img": "images/v2-cmo.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-homepage.jpg",
+  "label": "WEBSITE",
+  "title": "ホームページ制作",
+  "sub": "問い合わせにつながる「型」で、企画から公開まで",
+  "price": "75万円〜",
+  "img": "images/v2-web.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-web-operation.jpg",
+  "label": "OPERATION",
+  "title": "ホームページ運用",
+  "sub": "数字を見て直し続け、問い合わせを増やす",
+  "price": "月2万円〜",
+  "img": "images/v2-subsidy.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-ads.jpg",
+  "label": "ADVERTISING",
+  "title": "Web広告",
+  "sub": "Google・Yahoo!・Instagramなど。最低出稿額・契約期間なし",
+  "price": "広告費の20%〜",
+  "img": "images/biz-promo.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-line.jpg",
+  "label": "LINE",
+  "title": "公式LINE運用",
+  "sub": "友だち集めから配信・分析まで、売上につながるLINEに",
+  "price": "月5万円〜",
+  "img": "images/biz-web.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-seo.jpg",
+  "label": "SEO",
+  "title": "SEO記事",
+  "sub": "検索で見つけてもらう記事を、設計から執筆・改善まで",
+  "price": "月5万円〜",
+  "img": "images/head-news.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-video.jpg",
+  "label": "SHORT VIDEO",
+  "title": "ショート動画",
+  "sub": "Instagram・TikTok・YouTubeショートの企画から制作まで",
+  "price": "月5万円〜",
+  "img": "images/v2-inhouse.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-lp.jpg",
+  "label": "LANDING PAGE",
+  "title": "LP制作",
+  "sub": "広告やキャンペーンの受け皿になる、1枚の申し込みページ",
+  "price": "15万円〜",
+  "img": "images/biz-cmo.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-ai.jpg",
+  "label": "AI",
+  "title": "AIによる業務改善",
+  "sub": "資料・議事録・顧客管理の手間をAIで減らす",
+  "price": "月5万円〜",
+  "img": "images/v2-dx.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-newbiz.jpg",
+  "label": "NEW BUSINESS",
+  "title": "新規事業支援",
+  "sub": "お客さまへのヒアリングと小さなテストで、売れる形を確かめる",
+  "price": "25万円〜",
+  "img": "images/v2-promo.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-hp-checklist.jpg",
+  "label": "無料PDF・CHECKLIST",
+  "title": "問い合わせが来る<br>ホームページ チェックリスト",
+  "sub": "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
+  "img": "document/hp-checklist/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-marketing-3months.jpg",
+  "label": "無料PDF・GUIDE",
+  "title": "マーケ担当がいない会社の<br>最初の3か月ガイド",
+  "sub": "専任がいなくても週2時間で回る形に。何から始めて何をやらないか、3か月の順番をまとめました。",
+  "img": "document/marketing-3months/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-ai-task-sheet.jpg",
+  "label": "無料PDF・WORKSHEET",
+  "title": "AIで減らせる業務<br>書き出しシート",
+  "sub": "社内の業務を書き出して仕分けるだけで、AIに任せられる業務と減らせる時間が見えてきます。",
+  "img": "document/ai-task-sheet/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-media-guide.jpg",
+  "label": "無料PDF・MEDIA GUIDE",
+  "title": "Web広告・SNS<br>媒体ユーザー早見表 2026",
+  "sub": "LINE・YouTube・Instagram・X・TikTokなどの利用者数、よく使う年代、広告のお金のかかり方を1冊にまとめました。",
+  "img": "document/media-guide/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-external-cmo.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "外部CMOとは？役割・費用相場・社員を採用する場合との比較",
+  "sub": "",
+  "img": "images/v2-cmo.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-cmo-vs-agency.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "外部CMO・マーケ顧問・広告代理店の違いと選び方｜向いている会社・向いていない会社",
+  "sub": "",
+  "img": "images/biz-cmo.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-first-3-months.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "マーケティングの担当がいない中小企業が、最初の3か月でやること",
+  "sub": "",
+  "img": "images/biz-inhouse.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-inhouse-marketing.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "マーケティング担当を社内で育てる6か月の進め方｜外注との分け方と内製化のロードマップ",
+  "sub": "",
+  "img": "images/v2-inhouse.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-agency-not-working.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "広告代理店に任せきりの会社が確かめたい5つの数字｜売上が伸びないときの見直し方",
+  "sub": "",
+  "img": "images/biz-promo.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-hp-no-inquiry.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "ホームページから問い合わせが来ない理由と直す順番｜7つの原因とチェック方法",
+  "sub": "",
+  "img": "images/v2-subsidy.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-ai-gyomu.jpg",
+  "label": "COLUMN・AIによる業務改善",
+  "title": "中小企業がAIで減らせる業務｜資料作成・議事録・問い合わせ対応・顧客管理から始める",
+  "sub": "",
+  "img": "images/v2-dx.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-new-service.jpg",
+  "label": "COLUMN・新規事業支援",
+  "title": "今の事業に一本足す｜Web・AIで新しいサービスをつくる5つの手順",
+  "sub": "",
+  "img": "images/v2-promo.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-before-hiring-marketer.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "マーケティングの担当がいない会社が、採用か外注かを決める前に確かめたい5つのこと",
+  "sub": "",
+  "img": "images/head-services.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-web-ad-types.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "Web広告の種類と選び方：検索広告・SNS広告・動画広告のちがい",
+  "sub": "",
+  "img": "images/column/web-ad-types.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-sns-marketing.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "SNSマーケティングとは？会社に合うSNSの選び方（Instagram・X・TikTok・LinkedIn・Threads）",
+  "sub": "",
+  "img": "images/column/sns-marketing.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/ogp.jpg",
+  "label": "Be the Light of Japan.",
+  "title": "人、企業、社会と。<br>ともに<em>道</em>を<em>歩む</em>。",
+  "sub": "売上から逆算するWeb集客と、社内で回せる体制づくりを支援。",
+  "img": "images/v2-cmo.webp",
+  "lang": "ja"
+ }
+]
