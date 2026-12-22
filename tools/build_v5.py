@@ -475,7 +475,7 @@ SV["fdm"] = dict(
          + '<h3 class="svh3 rv"><span>2</span>窓口は、お互いに1人ずつ</h3><p class="svtx rv">お客さまには、つくったものを最後に受け取る担当の方を1人決めていただきます。MICHINARIは責任者が窓口になり、やり取りはチャットと月1回の会議で進めます。今の代理店や制作会社との契約は、そのままで大丈夫です。</p>'
          + '<h3 class="svh3 rv"><span>3</span>引き継いだあとも、動き続けるように見ます</h3><p class="svtx rv">引き継いでから1か月は、つくったものの不具合を無料で直します。その後も続けて見てほしい場合は、月5万円の見守りプランをお選びいただけます。直すことがなくなれば、終えて大丈夫です。</p>'
          + sctable(["見守りプラン", "月5万円に入るもの", "別見積もり"], FDM_CARE)
-         + '<p class="svtx rv" style="margin-top:2.5rem"><b>業種別の進め方：</b><a href="/column/reform-followup/">リフォーム会社・工務店</a>、<a href="/column/construction-direct-orders/">建設会社</a>、<a href="/column/staffing-application-response/">人材派遣会社</a>、<a href="/column/video-production-orders/">動画制作会社</a>のコラムで、直す順番とひな形を紹介しています。</p>'),
+         + '<p class="svtx rv" style="margin-top:2.5rem"><b>業種別の進め方：</b><a href="/column/reform-followup/">リフォーム会社・工務店</a>、<a href="/column/construction-direct-orders/">建設会社</a>、<a href="/column/staffing-application-response/">人材派遣会社</a>、<a href="/column/video-production-orders/">動画制作会社</a>、<a href="/column/factory-inquiry/">町工場・部品加工</a>、<a href="/column/ryokan-direct-booking/">旅館・ホテル</a>、<a href="/column/vacant-house-consultation/">不動産会社</a>、<a href="/column/car-inspection-repeat/">自動車整備工場</a>のコラムで、直す順番とひな形を紹介しています。</p>'),
   flow=[("無料相談", "オンラインで、集客の状況と手間のかかる仕事を伺います。"), ("数字と仕事の確認", "最初の1か月で、問い合わせの数字と仕事の流れを確認します。"), ("改善を試す", "効きそうなところから1つずつ試します。"), ("3か月の振り返り", "数字を見て、続ける・広げる・終えるを一緒に決めます。"), ("引き継ぎ", "社内で回せる形にして、必要なら見守りに切り替えます。")],
   plans=FDM_PLANS, notes=FDM_NOTES,
   table=("引き継いだあと", [("見守りプラン（不具合の対応・数字の確認・小さな改善）", "<b>50,000</b>円/月（税込55,000円）")]),
