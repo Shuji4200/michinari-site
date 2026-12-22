@@ -1,0 +1,258 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>FDM（現場に入るマーケター）サービス資料｜MICHINARI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Noto+Sans+JP:wght@500;700;800;900&display=block" rel="stylesheet">
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Noto Sans JP",sans-serif;color:#1d2430;-webkit-font-smoothing:antialiased;letter-spacing:.04em}
+.en{font-family:"Barlow",sans-serif}
+.pg{width:1280px;height:720px;position:relative;overflow:hidden;background:#EFF0E8;page-break-after:always;padding:64px 80px}
+.pg:last-child{page-break-after:auto}
+.tri{position:absolute}.tri svg{width:100%;height:100%;overflow:visible}.tri path{fill:var(--c,#DC3F32);stroke:var(--c,#DC3F32);stroke-width:14;stroke-linejoin:round}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.hd .lb{font-family:"Barlow";font-weight:600;letter-spacing:.16em;font-size:15px;color:#DC3F32}
+.hd .lg{height:22px}
+.ft{position:absolute;left:80px;right:80px;bottom:30px;display:flex;justify-content:space-between;font-size:11px;color:#6d7480;font-family:"Barlow";letter-spacing:.12em}
+h2{font-size:38px;font-weight:800;line-height:1.4;color:#2B323D}
+h2 em{font-style:normal;color:#DC3F32}
+.lead{font-size:17px;line-height:1.9;margin-top:14px;color:#3a414c;font-weight:500}
+/* 表紙 */
+.cover{background:#2B323D;color:#fff;padding:80px 90px}
+.cover .tag{display:inline-block;background:#DC3F32;color:#fff;font-family:"Barlow";font-weight:600;letter-spacing:.16em;font-size:16px;padding:8px 18px;border-radius:8px}
+.cover h1{font-size:64px;font-weight:900;line-height:1.35;margin-top:34px;letter-spacing:.02em}
+.cover h1 small{display:block;font-size:30px;font-weight:700;margin-bottom:6px;color:#F2B8B0}
+.cover .sub{font-size:21px;margin-top:26px;font-weight:500;color:#e6e7e0}
+.cover .chips{display:flex;gap:12px;margin-top:40px}
+.cover .chips span{border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 20px;font-size:15px;font-weight:700}
+.cover .lg{position:absolute;left:90px;bottom:60px;height:30px}
+.cover .num{position:absolute;right:70px;top:70px;font-family:"Barlow";font-weight:700;font-size:240px;line-height:.8;color:rgba(255,255,255,.07)}
+/* 使い方 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.steps>div{background:#fff;border-radius:22px;padding:34px 30px;min-height:250px}
+.steps small{font-family:"Barlow";font-weight:600;color:#DC3F32;letter-spacing:.16em;font-size:15px}
+.steps b{display:block;font-size:25px;margin:10px 0 12px;font-weight:800;color:#2B323D}
+.steps p{font-size:16px;line-height:1.9}
+.note{margin-top:28px;font-size:15px;color:#6d7480}
+/* 全体図 */
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:46px}
+.map>div{background:#fff;border-radius:20px;padding:26px 18px 24px;text-align:center;position:relative}
+.map>div:nth-child(4){background:#2B323D;color:#fff}
+.map .k{font-family:"Barlow";font-weight:700;font-size:56px;line-height:1;color:#DC3F32}
+.map .e{font-family:"Barlow";font-weight:600;letter-spacing:.14em;font-size:12px;color:#6d7480;margin-top:6px}
+.map>div:nth-child(4) .e{color:#F2B8B0}
+.map b{display:block;font-size:18px;margin-top:12px;line-height:1.5}
+.flow{margin-top:30px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:700;color:#2B323D}
+.flow i{flex:1;height:3px;background:linear-gradient(90deg,#DC3F32,#2B323D);border-radius:3px;position:relative}
+.flow i::after{content:"";position:absolute;right:-2px;top:-6px;border-left:12px solid #2B323D;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+/* 各章 */
+.ch .top{display:flex;align-items:flex-end;gap:26px;margin-bottom:26px}
+.ch .k{font-family:"Barlow";font-weight:700;font-size:120px;line-height:.78;color:#DC3F32}
+.ch .top h2{font-size:34px}
+.ch .top p{font-size:15px;color:#3a414c;margin-top:6px;line-height:1.7}
+.ch .top .e{font-family:"Barlow";font-weight:600;letter-spacing:.16em;font-size:14px;color:#6d7480}
+ol.ck{list-style:none;display:grid;gap:11px}
+ol.ck li{background:#fff;border-radius:14px;display:grid;grid-template-columns:34px 44px 1fr;align-items:center;gap:0 14px;padding:15px 26px}
+ol.ck .bx{width:26px;height:26px;border:2.5px solid #2B323D;border-radius:6px}
+ol.ck .n{font-family:"Barlow";font-weight:700;font-size:22px;color:#DC3F32}
+ol.ck b{display:block;font-size:19px;font-weight:700;line-height:1.5;color:#1d2430}
+ol.ck div span{display:block;font-size:14.5px;color:#6d7480;line-height:1.6;margin-top:3px;font-weight:500}
+.cnt{position:absolute;right:80px;top:64px;background:#2B323D;color:#fff;border-radius:999px;padding:8px 22px;font-size:14px;font-weight:700}
+.cnt u{text-decoration:none;display:inline-block;width:46px;border-bottom:2px solid #fff;margin:0 6px}
+/* 採点 */
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.score>div{border-radius:22px;padding:34px 30px;background:#fff}
+.score>div:first-child{background:#2B323D;color:#fff}
+.score .r{font-family:"Barlow";font-weight:700;font-size:46px;color:#DC3F32;line-height:1}
+.score .r small{font-size:20px;margin-left:4px}
+.score b{display:block;font-size:24px;margin:16px 0 12px;font-weight:800}
+.score p{font-size:15.5px;line-height:1.9}
+.tally{display:flex;gap:10px;margin-top:26px;align-items:center}
+.tally span{background:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;color:#2B323D;font-family:"Barlow"}
+.tally span u{text-decoration:none;display:inline-block;width:34px;border-bottom:2px solid #2B323D;margin:0 4px}
+.tally span.t{background:#DC3F32;color:#fff;margin-left:auto}.tally span.t u{border-color:#fff;width:46px}
+/* 直す順番 */
+.ord{display:flex;gap:12px;margin-top:40px;align-items:stretch}
+.ord>div{flex:1;background:#fff;border-radius:20px;padding:26px 20px;position:relative}
+.ord>div:first-child{background:#DC3F32;color:#fff}
+.ord small{font-family:"Barlow";font-weight:600;letter-spacing:.14em;font-size:13px;opacity:.7}
+.ord b{display:block;font-size:20px;font-weight:800;margin:6px 0 8px;line-height:1.45}
+.ord p{font-size:14px;line-height:1.8}
+/* 最後 */
+.last{background:#2B323D;color:#fff}
+.last h2{color:#fff}
+.last .lead{color:#e6e7e0}
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.offer>div{background:#fff;color:#1d2430;border-radius:22px;padding:30px 28px}
+.offer small{font-family:"Barlow";font-weight:600;letter-spacing:.16em;color:#DC3F32;font-size:13px}
+.offer b{display:block;font-size:22px;font-weight:800;margin:8px 0 10px;color:#2B323D}
+.offer p{font-size:15px;line-height:1.85}
+.url{margin-top:36px;display:flex;gap:30px;align-items:center;font-size:17px;font-weight:700}
+.url span{background:#DC3F32;border-radius:999px;padding:12px 30px;font-family:"Barlow";letter-spacing:.06em;font-size:20px}
+.last .lg{height:26px;position:absolute;right:80px;bottom:44px}
+
+.cover h1{font-size:60px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.k{background:#fff;border-radius:22px;padding:30px 28px}
+.k small{font-family:"Barlow";font-weight:700;letter-spacing:.14em;color:#DC3F32;font-size:15px}
+.k b{display:block;font-size:24px;font-weight:900;color:#2B323D;margin:8px 0 10px;line-height:1.45}
+.k p,.k li{font-size:16.5px;line-height:1.8}.k ul{list-style:none;margin-top:10px}
+.k li{border-top:1px solid #e3e4dc;padding:8px 0}
+.k.dk{background:#2B323D;color:#fff}.k.dk b{color:#fff}.k.dk small{color:#F08A7E}.k.dk li{border-color:#444b57}
+.src{position:absolute;left:80px;right:80px;bottom:58px;font-size:12px;color:#6d7480;line-height:1.6}
+.sum{display:grid;gap:12px;margin-top:28px}
+.sum>div{background:#fff;border-radius:18px;padding:20px 30px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.sum b{font-size:21px;font-weight:900;color:#DC3F32}.sum p{font-size:18.5px;line-height:1.7;font-weight:500}
+.k p.big{font-family:"Barlow";font-weight:700;font-size:70px;line-height:1;color:#DC3F32}.k p.big small{font-size:32px;color:#DC3F32;letter-spacing:0}
+.im{margin:0 -6px}.im img{width:100%;height:auto;display:block}
+.pg.f{padding:28px 60px;background:#F3F1EC}.pg.f .ft{left:80px;right:80px;bottom:22px}
+.pg.f .im{width:1140px;margin:14px auto 0}
+.tb{width:100%;border-collapse:collapse;margin-top:28px;background:#fff;border-radius:18px;overflow:hidden}
+.tb th,.tb td{padding:14px 20px;font-size:17px;text-align:left;border-bottom:1px solid #e3e4dc;line-height:1.55}
+.tb thead th{background:#2B323D;color:#fff;font-size:17px}.tb thead th.me{background:#DC3F32}
+.tb tbody th{font-weight:800;color:#2B323D;width:190px}.tb td.me{background:#fdf0ee;font-weight:800}
+.ba{display:grid;gap:14px;margin-top:28px}
+.ba>div{display:grid;grid-template-columns:200px 1fr 34px 1fr;gap:18px;align-items:center}
+.ba b{font-size:20px;font-weight:900;color:#2B323D}
+.ba p{background:#fff;border-radius:16px;padding:20px 24px;font-size:16.5px;line-height:1.75;min-height:104px;display:flex;align-items:center}
+.ba p.a{background:#2B323D;color:#fff}
+.ba i{border-left:20px solid #DC3F32;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.ba .h{font-size:14px;font-weight:800;color:#6d7480}
+.ckl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:26px}
+.ckl div{background:#fff;border-radius:14px;padding:17px 22px 17px 58px;position:relative;font-size:17.5px;font-weight:700;line-height:1.55}
+.ckl div::before{content:"";position:absolute;left:20px;top:20px;width:20px;height:20px;border:2.5px solid #2B323D;border-radius:5px}
+.jd{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.jd div{border-radius:16px;padding:18px 22px;background:#2B323D;color:#fff;font-size:15.5px;line-height:1.7}
+.jd b{display:block;font-size:20px;font-weight:900;margin-bottom:4px}.jd div:first-child{background:#DC3F32}
+.jd div:last-child{background:#d9dbd2;color:#2B323D}
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.pr>div{background:#fff;border-radius:20px;padding:24px 22px}
+.pr .n{font-size:17px;font-weight:900;color:#DC3F32}.pr .y{font-family:"Barlow";font-size:38px;font-weight:700;color:#2B323D;line-height:1.2;margin-top:4px;letter-spacing:0}
+.pr .y small{font-size:16px;font-family:"Noto Sans JP"}.pr .x{font-size:13px;color:#6d7480}.pr .m{font-size:14.5px;font-weight:800;margin:8px 0 8px}
+.pr ul{list-style:none}.pr li{font-size:15px;line-height:1.55;border-top:1px solid #e3e4dc;padding:7px 0}
+.nn{list-style:none;margin-top:16px}.nn li{font-size:14px;line-height:1.75;color:#3a414c;padding-left:16px;position:relative}.nn li::before{content:"・";position:absolute;left:0}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.qa div{background:#fff;border-radius:18px;padding:22px 26px}.qa b{display:block;font-size:18px;font-weight:900;color:#2B323D;line-height:1.5;margin-bottom:6px}
+.qa p{font-size:15.5px;line-height:1.75}
+</style></head><body>
+<section class="pg cover">
+<div class="tri" style="right:-120px;bottom:-160px;width:560px;height:560px;transform:rotate(-24deg)"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="tri" style="right:300px;bottom:-40px;width:180px;height:180px;transform:rotate(14deg);--c:#a8271e"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="tri" style="right:480px;bottom:120px;width:90px;height:90px;transform:rotate(30deg);--c:#F08A7E"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="num">FDM</div>
+<span class="tag">SERVICE GUIDE</span>
+<h1><small>集客とAIの仕組みを、一緒につくって社内に渡す</small>FDM（現場に入る<br>マーケター）サービス資料</h1>
+<p class="sub">月5万円のオンライン支援から、必要になったら現場まで。</p>
+<div class="chips"><span>FDMとは</span><span>最初の3か月</span><span>料金</span></div>
+<img class="lg" src="../../images/logo-wordmark-white.webp" alt="MICHINARI">
+</section><section class="pg">
+<div class="hd"><span class="lb">SUMMARY</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>1分でわかる、<em>FDM</em>。</h2>
+<div class="sum">
+<div><b>FDMとは</b><p>会社の現場に入り、集客とAIの仕組みをつくって社内に渡すマーケター</p></div>
+<div><b>向いている会社</b><p>マーケティングの担当がいない、または、ほかの仕事と兼任している会社</p></div>
+<div><b>始め方</b><p>月5万円のオンライン支援から。必要になったら月15万円、月25万円へ</p></div>
+<div><b>社内に残るもの</b><p>集客の数字を見る習慣、毎日使える仕組み、だれでも使える手順書</p></div>
+<div><b>契約</b><p>1か月単位。最低契約期間も解約金もなし</p></div>
+</div>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>02</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">BACKGROUND</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>計画はあるのに、<em>進める人がいない</em>。</h2>
+<p class="lead">従業員10〜299名の会社でマーケティングに関わる200人への調査では、次のような結果が出ています。</p>
+<div class="g3">
+<div class="k"><small>PEOPLE</small><p class="big">44<small>%</small></p><b>担当がいない・兼任</b><p>「特定の担当者はいない」20.0%と「他の業務と兼任」24.0%の合計</p></div>
+<div class="k"><small>RESOURCE</small><p class="big">42<small>%</small></p><b>人手が足りない</b><p>マーケティングの課題として「人員・リソース不足」を挙げた人</p></div>
+<div class="k dk"><small>OUTSOURCING</small><p class="big" style="color:#F08A7E">26<small style="color:#F08A7E">%</small></p><b>提案を実行できない</b><p>外注への不満として「現場で実行できる内容ではなかった」を挙げた割合</p></div>
+</div>
+<p class="src">出典：株式会社PLAN-B「中小企業のマーケティング体制と外注活用の実態調査 2026」（2026年4月7日公表、200人）。外注への不満は複数回答で、母数は公表資料に記載がありません。</p>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>03</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">WHAT IS FDM</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>FDMは、<em>現場に入る</em>マーケター。</h2>
+<p class="lead">IT企業で広がった「FDE（お客さまの現場に入るエンジニア）」の考え方を、マーケティングに当てはめた新しい呼び名です。<br>決まった定義はまだないため、MICHINARIでは、次の3つをそろえた支援をFDMと呼んでいます。</p>
+<div class="g3">
+<div class="k"><small>01 ／ JOIN</small><b>現場に入る</b><p>会議だけでなく、実際の仕事の流れを見ます。困りごとは、働いている方の横で見つかることが多いからです。</p></div>
+<div class="k"><small>02 ／ BUILD</small><b>一緒につくる</b><p>計画を渡して終わりにせず、集客の改善と、AIを使った仕組みづくりを、担当の方と一緒に進めます。</p></div>
+<div class="k dk"><small>03 ／ HAND OVER</small><b>社内に渡す</b><p>手順書とAIへの指示文を残します。支援が終わっても、社内で続けられる形を目指します。</p></div>
+</div>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>04</span></div>
+</section><section class="pg f"><div class="im"><img src="../../images/column/fdm-compare.webp" alt="3つの頼み方のちがい"></div><div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>05</span></div></section><section class="pg">
+<div class="hd"><span class="lb">WHAT WE DO</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>お任せいただけること。</h2>
+<div class="g3">
+<div class="k"><small>MARKETING</small><b>集客を立て直す</b><ul><li>問い合わせの数を見えるようにする</li><li>ホームページ・広告・SNSの直す順番を決める</li><li>外注先への依頼内容を整理する</li><li>改善を試して、数字で確かめる</li></ul></div>
+<div class="k"><small>AI &amp; WORKFLOW</small><b>AIで手間を減らす</b><ul><li>手間の多い仕事を書き出す</li><li>AIに任せる仕事を1つ選ぶ</li><li>ひな形とAIへの指示文をつくる</li><li>使いながら直す</li></ul></div>
+<div class="k dk"><small>HANDOVER</small><b>社内に渡す</b><ul><li>だれでも使える手順書</li><li>AIへの指示文集</li><li>AIに入れてよい情報のルール</li><li>担当の方への説明会</li></ul></div>
+</div>
+<p class="note">ホームページ制作、広告の運用、記事や動画の制作は、別のプランを組み合わせます。基幹システムなど大きなシステムの開発は行っていません。</p>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>06</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">EXAMPLES</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>現場でつくる<em>仕組みの例</em>。</h2>
+<div class="ba">
+<div><span></span><span class="h">よくある今のやり方</span><span></span><span class="h">仕組みを入れたあと</span></div>
+<div><b>問い合わせへの返信</b><p>届くたびに、一から文章を考えて返信している</p><i></i><p class="a">種類ごとのひな形をもとにAIが下書き。人が確かめて送る</p></div>
+<div><b>見積もり・提案書</b><p>過去の書類を探して、毎回つくり直している</p><i></i><p class="a">打ち合わせのメモからAIがたたき台をつくり、人が仕上げる</p></div>
+<div><b>毎月の報告</b><p>広告やサイトの数字を、画面から手で写している</p><i></i><p class="a">数字を1か所に集め、変化のあった所をAIがまとめる</p></div>
+</div>
+<p class="note">仕組みのイメージです。最後の確認は必ず人が行います。どの仕事から始めるかは、かかっている時間と回数を見て決めます。</p>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>07</span></div>
+</section><section class="pg f"><div class="im"><img src="../../images/column/fdm-steps.webp" alt="広げ方の4段階"></div><div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>08</span></div></section><section class="pg">
+<div class="hd"><span class="lb">FIRST 3 MONTHS</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>最初の<em>3か月</em>の進め方。</h2>
+<p class="lead">月5万円の「はじめるプラン」の例です。</p>
+<div class="g3">
+<div class="k"><small>1か月目</small><b>今を知る</b><ul><li>60分の聞き取り</li><li>問い合わせの数と、来た道を確認</li><li>手間の多い仕事を書き出す</li></ul></div>
+<div class="k"><small>2か月目</small><b>1つ試す</b><ul><li>いちばん効きそうな改善を1つ選ぶ</li><li>社内か外注先で試していただく</li><li>AIの使い方をチャットで助言</li></ul></div>
+<div class="k dk"><small>3か月目</small><b>決める</b><ul><li>試した結果を数字で見る</li><li>次に取り組むことを決める</li><li>続ける・広げる・終えるを選ぶ</li></ul></div>
+</div>
+<p class="note">ご用意いただくもの：窓口になる担当の方1名、アクセス解析などを見られる権限、毎月60分のお時間。</p>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>09</span></div>
+</section><section class="pg f"><div class="im"><img src="../../images/column/fdm-day.webp" alt="現場に入る1日の例"></div><div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>10</span></div></section><section class="pg">
+<div class="hd"><span class="lb">SELF CHECK</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>FDMが向いている会社の<em>チェック</em>。</h2>
+<div class="ckl"><div>マーケティングの担当がいない、または兼任している</div><div>広告やホームページを、別々の会社に頼んでいる</div><div>提案はもらうが、社内で実行が止まってしまう</div><div>問い合わせが月に何件あるか、すぐに答えられない</div><div>同じような返信や書類づくりに、毎週時間を取られている</div><div>AIを試したが、一部の人しか使っていない</div><div>将来は、社内で集客を回せるようにしたい</div><div>週に2時間ほど動ける担当の方を1人決められる</div></div>
+<div class="jd"><div><b>5つ以上</b>FDMが合いやすい状態です。まずは月5万円から試せます。</div><div><b>3〜4つ</b>困りごとが1つに絞れるなら、その部分だけの依頼でも足ります。</div><div><b>2つ以下</b>必要な作業だけを代理店や制作会社に頼むほうが、合いそうです。</div></div>
+<p class="note" style="margin-top:14px">点数は、相談の前に考えを整理するための目安です。</p>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>11</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">PRICE</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>料金（月額・税抜）</h2>
+<div class="pr">
+<div><p class="n">はじめる</p><p class="y">50,000<small>円</small></p><p class="x">税込 55,000円</p><p class="m">月5時間まで・オンライン</p><ul><li>集客の数字の確認と改善案</li><li>毎月60分の打ち合わせ</li><li>チャット相談</li><li>提案・見積りの確認</li><li>手間の多い仕事の書き出し</li></ul></div>
+<div><p class="n">一緒に進める</p><p class="y">150,000<small>円</small></p><p class="x">税込 165,000円</p><p class="m">月12時間まで・月1回訪問</p><ul><li>左の内容すべて</li><li>集客の改善を一緒に実行</li><li>AIを使った仕組みを1つ</li><li>外注先への依頼の整理</li><li>使い方の説明と手順書</li></ul></div>
+<div><p class="n">現場に入る</p><p class="y">250,000<small>円</small></p><p class="x">税込 275,000円</p><p class="m">月25時間まで・週1日訪問</p><ul><li>左の内容すべて</li><li>2つ目以降の仕組みづくり</li><li>外注先・社内の進行のとりまとめ</li><li>社内の会議に参加</li><li>担当の方への引き継ぎ</li></ul></div>
+<div style="background:#e4e6dc"><p class="n">見守り</p><p class="y">50,000<small>円</small></p><p class="x">税込 55,000円</p><p class="m">引き継いだあと・月5時間まで</p><ul><li>不具合の対応</li><li>数字の確認</li><li>小さな改善</li></ul></div>
+</div>
+<ul class="nn"><li>交通費・ツールの利用料・広告費は実費です。遠方の場合は、訪問を月1回にしてオンラインと組み合わせます。</li><li>「現場に入る」は、3か月を一区切りにおすすめしています。週1日伺うため、同時にお受けできるのは2社までです。</li></ul>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>12</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">RULES</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>安心して始めるための<em>約束</em>。</h2>
+<div class="rules" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px">
+<div class="k"><small>CONTRACT</small><b>契約は1か月単位</b><p>最低契約期間も解約金もありません。終えるときは、1か月前までにご連絡ください。</p></div>
+<div class="k"><small>INFORMATION</small><b>情報の扱いを先に決める</b><p>秘密保持の約束を結び、AIに入れてよい情報と使うツールを、始める前に一覧にします。</p></div>
+<div class="k"><small>SCOPE</small><b>やることと時間を先に決める</b><p>対象の仕事と月の時間を書面にします。範囲を超えるときは、始める前にご相談します。</p></div>
+<div class="k"><small>HANDOVER</small><b>つくったものは残る</b><p>お客さま専用につくった手順書や指示文は、支援が終わったあともお使いいただけます。</p></div>
+</div>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>13</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">FAQ</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>よくあるご質問</h2>
+<div class="qa"><div><b>月5万円のまま続けてもいいですか？</b><p>はい。上のプランへの変更は、必要だと感じたときだけで大丈夫です。</p></div><div><b>今の代理店との契約はそのままでいいですか？</b><p>そのままで大丈夫です。レポートや提案を一緒に確認します。</p></div><div><b>AIに詳しい人がいなくても平気ですか？</b><p>はい。専門用語を使わずに説明し、手順書もお渡しします。</p></div><div><b>地方の会社でも頼めますか？</b><p>はい。訪問を月1回にして、オンラインと組み合わせます。</p></div><div><b>成果はどれくらいで出ますか？</b><p>会社の状況で変わるため、お約束はできません。3か月ごとに数字で確かめ、続けるかを一緒に決めます。</p></div><div><b>補助金は使えますか？</b><p>対象になる制度は時期と条件で変わります。使える前提での計画はおすすめしていません。</p></div></div>
+<div class="ft"><span>MICHINARI ｜ FDM（現場に入るマーケター）サービス資料</span><span>14</span></div>
+</section><section class="pg last">
+<div class="tri" style="right:-140px;top:-160px;width:520px;height:520px;transform:rotate(60deg);--c:#DC3F32"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="hd"><span class="lb" style="color:#F08A7E">NEXT STEP</span></div>
+<h2>現場の話から、聞かせてください。</h2>
+<p class="lead">今の集客と、手間のかかるお仕事を伺い、何から始めるとよいかをお伝えします。</p>
+<div class="offer">
+<div><small>FREE</small><b>無料初期解析</b><p>今のホームページと数字を拝見し、直す場所と費用の見積もりを3営業日でお出しします。</p></div>
+<div><small>FREE</small><b>無料相談</b><p>オンラインで、今のお悩みを伺います。売り込みはしません。</p></div>
+<div><small>LINE</small><b>LINEで相談</b><p>まずは気軽に聞いてみたい方は、公式LINEからどうぞ。</p></div>
+</div>
+<div class="url"><span>michinari-inc.jp</span>お問い合わせページから、お申し込みいただけます。</div>
+<img class="lg" src="../../images/logo-wordmark-white.webp" alt="MICHINARI">
+</section>
+</body></html>

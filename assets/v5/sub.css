@@ -335,3 +335,9 @@ a.doc{color:inherit;text-decoration:none}
   .vals .vic{grid-row:1 / 3;width:2.25rem;height:2.25rem;margin:0}
   .vals b{margin:0;line-height:1.4}
 }
+/* サービスページの図と説明（FDM） */
+.svfig{margin:0 0 1.75rem}
+.svfig img{width:100%;height:auto;display:block;border-radius:1.25rem}
+.svfig figcaption{margin-top:.625rem;font-size:.875rem;opacity:.75;text-align:center}
+.svtx{max-width:56rem;margin:0 auto;line-height:2.1}
+.svtx a{color:#DC3F32;text-decoration:underline}

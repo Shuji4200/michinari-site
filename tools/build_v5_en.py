@@ -5,6 +5,8 @@ import os, re, json, html
 
 EN_SERVICES = [
   # (日本語版のslug, 英語名, 英字見出し, 一言, 画像, 料金の目安, 中身)
+  ("fdm", "FDM (Forward Deployed Marketer)", "FDM", "A marketer who works inside your company, builds marketing and AI workflows with your team, and hands them over.", "biz-inhouse.webp",
+   "From ¥50,000 / month", ["Start online: monthly review of your numbers and a 60-minute meeting", "Step up to monthly visits and one AI workflow (¥150,000 / month)", "Weekly on-site day and full handover (¥250,000 / month)", "Month-to-month contract, no minimum term"]),
   ("marketing", "Marketing Support", "MARKETING", "A marketing lead from outside your company, from planning to execution and training.", "v2-cmo.webp",
    "From ¥50,000 / month", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
   ("homepage", "Website Production", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries.", "v2-web.webp",
@@ -375,11 +377,11 @@ body = en_hero([("Services", None)], "SERVICES", "Services &amp; pricing", "Plan
 body += sec(f'<div class="svl">{cards}</div>', "bg-c", "LINEUP", "All services")
 body += sec(f'<div class="esvs">{blocks}</div>', "bg-w", "DETAILS", "What is included")
 body += sec(flow([("Free consultation", "An online meeting to hear about your situation and goals."), ("Review", "We look at your numbers, website and current proposals."),
-                  ("Proposal", "We propose what to do, who does what, and a quote."), ("Start", "Marketing support starts with a free first month."),
+                  ("Proposal", "We propose what to do, who does what, and a quote."), ("Start", "Start small. Marketing support begins at ¥50,000 a month."),
                   ("Monthly review", "We review the numbers each month and decide the next move.")]), "bg-c", "FLOW", "How we work", id="flow")
 body += sec(faq([("Can I contact you in English?", "Yes. Send your inquiry in English and we will reply in English."),
                  ("Do you work with companies outside Tokyo or outside Japan?", "Yes. Meetings are held online, so location is not a problem. We focus on reaching customers in Japan."),
-                 ("Is there a minimum contract period?", "No. Marketing support starts with a free first month, and there is no lock-in."),
+                 ("Is there a minimum contract period?", "No. Contracts are month to month, and there is no lock-in."),
                  ("Are prices fixed?", "The prices shown are starting points. We confirm the exact scope and quote before you decide.")]), "bg-w", "FAQ", "Frequently asked questions")
 body += en_cta()
 en_page("/en/services/", "Services & pricing | MICHINARI", "Marketing support, website production and operation, web advertising, LINE official account, AI for operations and new business support, with prices.", body)
