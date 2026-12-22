@@ -16,7 +16,7 @@ X = """
 .k.dk{background:#2B323D;color:#fff}.k.dk b{color:#fff}.k.dk small{color:#F08A7E}.k.dk li{border-color:#444b57}
 .src{position:absolute;left:80px;right:80px;bottom:58px;font-size:12px;color:#6d7480;line-height:1.6}
 .sum{display:grid;gap:12px;margin-top:28px}
-.sum>div{background:#fff;border-radius:18px;padding:20px 30px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
+.sum>div{background:#fff;border-radius:18px;padding:15px 30px;display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center}
 .sum b{font-size:21px;font-weight:900;color:#DC3F32}.sum p{font-size:18.5px;line-height:1.7;font-weight:500}
 .k p.big{font-family:"Barlow";font-weight:700;font-size:70px;line-height:1;color:#DC3F32}.k p.big small{font-size:32px;color:#DC3F32;letter-spacing:0}
 .im{margin:0 -6px}.im img{width:100%;height:auto;display:block}
@@ -51,9 +51,11 @@ X = """
 .qa p{font-size:15.5px;line-height:1.75}
 """
 P = []
-def pg(label, h2, inner, n):
+def pg(label, h2, inner, n=0):
+    n = len(P) + 1
     P.append(f'<section class="pg">\n{head(label)}\n<h2>{h2}</h2>\n{inner}\n{foot(n)}\n</section>')
-def figpg(img, alt, n):
+def figpg(img, alt, n=0):
+    n = len(P) + 1
     P.append(f'<section class="pg f"><div class="im"><img src="../../images/column/{img}.webp" alt="{alt}"></div>{foot(n)}</section>')
 
 P.append(f'''<section class="pg cover">
@@ -63,7 +65,7 @@ P.append(f'''<section class="pg cover">
 <div class="num">FDM</div>
 <span class="tag">SERVICE GUIDE</span>
 <h1><small>集客とAIの仕組みを、一緒につくって社内に渡す</small>FDM（現場に入る<br>マーケター）サービス資料</h1>
-<p class="sub">月5万円のオンライン支援から、必要になったら現場まで。</p>
+<p class="sub">マーケの担当がいない会社に。月5万円のオンライン支援から。</p>
 <div class="chips"><span>FDMとは</span><span>最初の3か月</span><span>料金</span></div>
 <img class="lg" src="../../images/logo-wordmark-white.webp" alt="MICHINARI">
 </section>''')
@@ -71,10 +73,11 @@ P.append(f'''<section class="pg cover">
 pg("SUMMARY", "1分でわかる、<em>FDM</em>。", '''<div class="sum">
 <div><b>FDMとは</b><p>会社の現場に入り、集客とAIの仕組みをつくって社内に渡すマーケター</p></div>
 <div><b>向いている会社</b><p>マーケティングの担当がいない、または、ほかの仕事と兼任している会社</p></div>
+<div><b>最初に直すこと</b><p>届いた問い合わせの返信、見積もり、その後の連絡</p></div>
 <div><b>始め方</b><p>月5万円のオンライン支援から。必要になったら月15万円、月25万円へ</p></div>
-<div><b>社内に残るもの</b><p>集客の数字を見る習慣、毎日使える仕組み、だれでも使える手順書</p></div>
+<div><b>終わり方</b><p>担当の方だけで回せるようになったら、手順書と一緒に引き継ぎ</p></div>
 <div><b>契約</b><p>1か月単位。最低契約期間も解約金もなし</p></div>
-</div>''', 2)
+</div>''')
 
 pg("BACKGROUND", "計画はあるのに、<em>進める人がいない</em>。", '''<p class="lead">従業員10〜299名の会社でマーケティングに関わる200人への調査では、次のような結果が出ています。</p>
 <div class="g3">
@@ -82,22 +85,31 @@ pg("BACKGROUND", "計画はあるのに、<em>進める人がいない</em>。",
 <div class="k"><small>RESOURCE</small><p class="big">42<small>%</small></p><b>人手が足りない</b><p>マーケティングの課題として「人員・リソース不足」を挙げた人</p></div>
 <div class="k dk"><small>OUTSOURCING</small><p class="big" style="color:#F08A7E">26<small style="color:#F08A7E">%</small></p><b>提案を実行できない</b><p>外注への不満として「現場で実行できる内容ではなかった」を挙げた割合</p></div>
 </div>
-<p class="src">出典：株式会社PLAN-B「中小企業のマーケティング体制と外注活用の実態調査 2026」（2026年4月7日公表、200人）。外注への不満は複数回答で、母数は公表資料に記載がありません。</p>''', 3)
+<p class="src">出典：株式会社PLAN-B「中小企業のマーケティング体制と外注活用の実態調査 2026」（2026年4月7日公表、200人）。外注への不満は複数回答で、母数は公表資料に記載がありません。</p>''')
 
 pg("WHAT IS FDM", "FDMは、<em>現場に入る</em>マーケター。", '''<p class="lead">IT企業で広がった「FDE（お客さまの現場に入るエンジニア）」の考え方を、マーケティングに当てはめた新しい呼び名です。<br>決まった定義はまだないため、MICHINARIでは、次の3つをそろえた支援をFDMと呼んでいます。</p>
 <div class="g3">
 <div class="k"><small>01 ／ JOIN</small><b>現場に入る</b><p>会議だけでなく、実際の仕事の流れを見ます。困りごとは、働いている方の横で見つかることが多いからです。</p></div>
 <div class="k"><small>02 ／ BUILD</small><b>一緒につくる</b><p>計画を渡して終わりにせず、集客の改善と、AIを使った仕組みづくりを、担当の方と一緒に進めます。</p></div>
 <div class="k dk"><small>03 ／ HAND OVER</small><b>社内に渡す</b><p>手順書とAIへの指示文を残します。支援が終わっても、社内で続けられる形を目指します。</p></div>
-</div>''', 4)
+</div>''')
 figpg("fdm-compare", "3つの頼み方のちがい", 5)
+
+pg("OUR FDM", "MICHINARIのFDMの、<em>3つの特徴</em>。", '''<p class="lead">マーケティングの担当がいない会社に向けた支援です。</p>
+<div class="g3">
+<div class="k"><small>01 ／ START</small><b>問い合わせのあとから直す</b><p>広告を増やす前に、届いた問い合わせの返信、見積もり、その後の連絡を見ます。費用をかけずに試せて、取りこぼしが減るからです。</p></div>
+<div class="k"><small>02 ／ GOAL</small><b>終わり方を先に決める</b><p>担当の方だけで1か月回せたか、など5つの条件を始める前に決めます。社内に渡すことがゴールです。</p></div>
+<div class="k dk"><small>03 ／ PRICE</small><b>月5万円から広げる</b><p>料金と時間をすべて公開しています。必要になったときだけ、訪問のあるプランに広げられます。</p></div>
+</div>
+<p class="note">問い合わせ自体がまだ少ない場合は、ホームページや広告から先に直します。</p>''')
+figpg("fdm-calc", "問い合わせのあとを直す計算例")
 
 pg("WHAT WE DO", "お任せいただけること。", '''<div class="g3">
 <div class="k"><small>MARKETING</small><b>集客を立て直す</b><ul><li>問い合わせの数を見えるようにする</li><li>ホームページ・広告・SNSの直す順番を決める</li><li>外注先への依頼内容を整理する</li><li>改善を試して、数字で確かめる</li></ul></div>
 <div class="k"><small>AI &amp; WORKFLOW</small><b>AIで手間を減らす</b><ul><li>手間の多い仕事を書き出す</li><li>AIに任せる仕事を1つ選ぶ</li><li>ひな形とAIへの指示文をつくる</li><li>使いながら直す</li></ul></div>
 <div class="k dk"><small>HANDOVER</small><b>社内に渡す</b><ul><li>だれでも使える手順書</li><li>AIへの指示文集</li><li>AIに入れてよい情報のルール</li><li>担当の方への説明会</li></ul></div>
 </div>
-<p class="note">ホームページ制作、広告の運用、記事や動画の制作は、別のプランを組み合わせます。基幹システムなど大きなシステムの開発は行っていません。</p>''', 6)
+<p class="note">ホームページ制作、広告の運用、記事や動画の制作は、別のプランを組み合わせます。基幹システムなど大きなシステムの開発は行っていません。</p>''')
 
 pg("EXAMPLES", "現場でつくる<em>仕組みの例</em>。", '''<div class="ba">
 <div><span></span><span class="h">よくある今のやり方</span><span></span><span class="h">仕組みを入れたあと</span></div>
@@ -105,7 +117,7 @@ pg("EXAMPLES", "現場でつくる<em>仕組みの例</em>。", '''<div class="b
 <div><b>見積もり・提案書</b><p>過去の書類を探して、毎回つくり直している</p><i></i><p class="a">打ち合わせのメモからAIがたたき台をつくり、人が仕上げる</p></div>
 <div><b>毎月の報告</b><p>広告やサイトの数字を、画面から手で写している</p><i></i><p class="a">数字を1か所に集め、変化のあった所をAIがまとめる</p></div>
 </div>
-<p class="note">仕組みのイメージです。最後の確認は必ず人が行います。どの仕事から始めるかは、かかっている時間と回数を見て決めます。</p>''', 7)
+<p class="note">仕組みのイメージです。最後の確認は必ず人が行います。どの仕事から始めるかは、かかっている時間と回数を見て決めます。</p>''')
 figpg("fdm-steps", "広げ方の4段階", 8)
 
 pg("FIRST 3 MONTHS", "最初の<em>3か月</em>の進め方。", '''<p class="lead">月5万円の「はじめるプラン」の例です。</p>
@@ -114,14 +126,15 @@ pg("FIRST 3 MONTHS", "最初の<em>3か月</em>の進め方。", '''<p class="le
 <div class="k"><small>2か月目</small><b>1つ試す</b><ul><li>いちばん効きそうな改善を1つ選ぶ</li><li>社内か外注先で試していただく</li><li>AIの使い方をチャットで助言</li></ul></div>
 <div class="k dk"><small>3か月目</small><b>決める</b><ul><li>試した結果を数字で見る</li><li>次に取り組むことを決める</li><li>続ける・広げる・終えるを選ぶ</li></ul></div>
 </div>
-<p class="note">ご用意いただくもの：窓口になる担当の方1名、アクセス解析などを見られる権限、毎月60分のお時間。</p>''', 9)
+<p class="note">ご用意いただくもの：窓口になる担当の方1名、アクセス解析などを見られる権限、毎月60分のお時間。</p>''')
 figpg("fdm-day", "現場に入る1日の例", 10)
+figpg("fdm-handover", "引き継ぎの5つの条件")
 
 CK = ["マーケティングの担当がいない、または兼任している", "広告やホームページを、別々の会社に頼んでいる", "提案はもらうが、社内で実行が止まってしまう", "問い合わせが月に何件あるか、すぐに答えられない",
       "同じような返信や書類づくりに、毎週時間を取られている", "AIを試したが、一部の人しか使っていない", "将来は、社内で集客を回せるようにしたい", "週に2時間ほど動ける担当の方を1人決められる"]
 pg("SELF CHECK", "FDMが向いている会社の<em>チェック</em>。", '<div class="ckl">' + "".join(f"<div>{x}</div>" for x in CK) + '''</div>
 <div class="jd"><div><b>5つ以上</b>FDMが合いやすい状態です。まずは月5万円から試せます。</div><div><b>3〜4つ</b>困りごとが1つに絞れるなら、その部分だけの依頼でも足ります。</div><div><b>2つ以下</b>必要な作業だけを代理店や制作会社に頼むほうが、合いそうです。</div></div>
-<p class="note" style="margin-top:14px">点数は、相談の前に考えを整理するための目安です。</p>''', 11)
+<p class="note" style="margin-top:14px">点数は、相談の前に考えを整理するための目安です。</p>''')
 
 pg("PRICE", "料金（月額・税抜）", '''<div class="pr">
 <div><p class="n">はじめる</p><p class="y">50,000<small>円</small></p><p class="x">税込 55,000円</p><p class="m">月5時間まで・オンライン</p><ul><li>集客の数字の確認と改善案</li><li>毎月60分の打ち合わせ</li><li>チャット相談</li><li>提案・見積りの確認</li><li>手間の多い仕事の書き出し</li></ul></div>
@@ -129,14 +142,14 @@ pg("PRICE", "料金（月額・税抜）", '''<div class="pr">
 <div><p class="n">現場に入る</p><p class="y">250,000<small>円</small></p><p class="x">税込 275,000円</p><p class="m">月25時間まで・週1日訪問</p><ul><li>左の内容すべて</li><li>2つ目以降の仕組みづくり</li><li>外注先・社内の進行のとりまとめ</li><li>社内の会議に参加</li><li>担当の方への引き継ぎ</li></ul></div>
 <div style="background:#e4e6dc"><p class="n">見守り</p><p class="y">50,000<small>円</small></p><p class="x">税込 55,000円</p><p class="m">引き継いだあと・月5時間まで</p><ul><li>不具合の対応</li><li>数字の確認</li><li>小さな改善</li></ul></div>
 </div>
-<ul class="nn"><li>交通費・ツールの利用料・広告費は実費です。遠方の場合は、訪問を月1回にしてオンラインと組み合わせます。</li><li>「現場に入る」は、3か月を一区切りにおすすめしています。週1日伺うため、同時にお受けできるのは2社までです。</li></ul>''', 12)
+<ul class="nn"><li>交通費・ツールの利用料・広告費は実費です。遠方の場合は、訪問を月1回にしてオンラインと組み合わせます。</li><li>「現場に入る」は、3か月を一区切りにおすすめしています。週1日伺うため、同時にお受けできるのは2社までです。</li></ul>''')
 
 pg("RULES", "安心して始めるための<em>約束</em>。", '''<div class="rules" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px">
 <div class="k"><small>CONTRACT</small><b>契約は1か月単位</b><p>最低契約期間も解約金もありません。終えるときは、1か月前までにご連絡ください。</p></div>
 <div class="k"><small>INFORMATION</small><b>情報の扱いを先に決める</b><p>秘密保持の約束を結び、AIに入れてよい情報と使うツールを、始める前に一覧にします。</p></div>
 <div class="k"><small>SCOPE</small><b>やることと時間を先に決める</b><p>対象の仕事と月の時間を書面にします。範囲を超えるときは、始める前にご相談します。</p></div>
 <div class="k"><small>HANDOVER</small><b>つくったものは残る</b><p>お客さま専用につくった手順書や指示文は、支援が終わったあともお使いいただけます。</p></div>
-</div>''', 13)
+</div>''')
 
 QA = [("月5万円のまま続けてもいいですか？", "はい。上のプランへの変更は、必要だと感じたときだけで大丈夫です。"),
       ("今の代理店との契約はそのままでいいですか？", "そのままで大丈夫です。レポートや提案を一緒に確認します。"),

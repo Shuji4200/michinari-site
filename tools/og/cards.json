@@ -231,7 +231,7 @@
   "out": "images/og/p-document-fdm-guide.jpg",
   "label": "無料PDF・FDM GUIDE",
   "title": "FDM（現場に入るマーケター）<br>サービス資料",
-  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方と料金を15ページにまとめました。",
+  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方と料金を18ページにまとめました。",
   "img": "document/fdm-guide/p01.jpg",
   "doc": true,
   "lang": "ja"
@@ -374,9 +374,36 @@
  {
   "out": "images/og/c/column-fdm-cost.jpg",
   "label": "COLUMN・マーケティング支援・内製化支援",
-  "title": "FDMの費用相場と選び方｜公開されている8社の月額を比較",
+  "title": "FDMの費用相場と選び方｜公開されている10社の月額を比較",
   "sub": "",
   "img": "images/v2-promo.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-fdm-companies.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "FDM（現場に入るマーケター）の会社を比較｜国内8社の得意な相手・料金と選び方",
+  "sub": "",
+  "img": "images/biz-cmo.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-inquiry-response.jpg",
+  "label": "COLUMN・AIによる業務改善",
+  "title": "問い合わせ対応を早くする仕組みの作り方｜返信のひな形3つとAIへの指示文つき",
+  "sub": "",
+  "img": "images/v2-dx.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-fdm-handover.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "外注を「社内に渡して終わる」ための引き継ぎ5つの条件｜1ページ手順書のひな形つき",
+  "sub": "",
+  "img": "images/v2-inhouse.webp",
   "col": true,
   "lang": "ja"
  }

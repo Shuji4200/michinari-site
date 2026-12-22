@@ -341,3 +341,6 @@ a.doc{color:inherit;text-decoration:none}
 .svfig figcaption{margin-top:.625rem;font-size:.875rem;opacity:.75;text-align:center}
 .svtx{max-width:56rem;margin:0 auto;line-height:2.1}
 .svtx a{color:#DC3F32;text-decoration:underline}
+.svh3{display:flex;align-items:center;gap:.875rem;font-size:1.375rem;font-weight:900;margin:3rem 0 1.25rem;line-height:1.5}
+.svh3 span{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--en);font-size:1.25rem}
+.svh3:first-of-type{margin-top:0}

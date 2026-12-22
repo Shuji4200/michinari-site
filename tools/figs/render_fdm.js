@@ -32,6 +32,14 @@ h1{font-size:44px;font-weight:900;line-height:1.4}h1 em{font-style:normal;color:
 .b{display:grid;grid-template-columns:430px 1fr;gap:24px;align-items:center;font-size:24px;font-weight:700}
 .b .tr{position:relative;height:44px}
 .b .z{position:absolute;top:0;bottom:0;left:0;border-radius:0 10px 10px 0;background:#b9bcc4}
+.hd{margin-top:36px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.hd>div{background:#fff;border-radius:22px;padding:30px 24px}.hd i{font-style:normal;font-family:Barlow;font-weight:700;font-size:46px;color:#DC3F32;line-height:1;display:block}
+.hd b{display:block;font-size:27px;font-weight:900;line-height:1.45;margin:14px 0 10px;word-break:auto-phrase}.hd p{font-size:21px;line-height:1.6;color:#4a5160;font-weight:500}
+.hd>div:last-child{background:#0B1423;color:#fff}.hd>div:last-child p{color:#c8ccd5}
+.cl{margin-top:34px;display:grid;gap:18px}.cl>div{display:grid;grid-template-columns:330px 1fr 60px 1fr 60px 1fr;align-items:center;background:#fff;border-radius:22px;padding:26px 34px;gap:10px}
+.cl h2{font-size:27px;font-weight:900;line-height:1.4}.cl p{text-align:center;font-size:23px;font-weight:700;color:#4a5160}.cl p b{display:block;font-size:46px;font-weight:900;color:#0B1423;font-family:Barlow,'Noto Sans JP';line-height:1.2}.cl p b.r{color:#DC3F32}
+.cl u{text-decoration:none;justify-self:center;border-left:22px solid #b9bcc4;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.cl .me{background:#0B1423;color:#fff}.cl .me p{color:#c8ccd5}.cl .me p b{color:#fff}.cl .me p b.r{color:#F08A7E}
 .b.me .z{background:#DC3F32}.b .v{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:23px}
 `;
 // スマホ用：縦に並べて文字を大きく（images/column/fdm-*-sp.webp）
@@ -41,6 +49,8 @@ body{width:760px;padding:44px 36px}h1{font-size:46px;word-break:auto-phrase}.sub
 .c h2{font-size:40px}.c small{font-size:28px}.fl div{font-size:30px}.rs{font-size:28px}.rs b{font-size:36px}
 .s .n{font-size:32px}.s .p{font-size:62px}.s .p small{font-size:34px}.s .h{font-size:28px}.s li{font-size:30px}
 .nt{font-size:25px}.day>div{grid-template-columns:130px 1fr;gap:4px 22px}.day .t{font-size:38px;grid-row:1/3}.day b{font-size:33px}.day p{font-size:28px}
+.hd{grid-template-columns:1fr}.hd>div{display:grid;grid-template-columns:70px 1fr;gap:2px 14px;padding:28px 30px}.hd i{grid-row:1/3;font-size:56px}.hd b{font-size:33px;margin:0}.hd p{font-size:27px}
+.cl>div{grid-template-columns:1fr 34px 1fr 34px 1fr;padding:28px 22px;gap:14px 4px}.cl h2{grid-column:1/-1;font-size:33px}.cl p{font-size:25px}.cl p b{font-size:50px}.cl u{border-left-width:16px}
 .b{grid-template-columns:1fr;gap:4px;font-size:29px}.b .v{font-size:27px}.bars{gap:18px}
 `;
 const pages = {
@@ -65,12 +75,26 @@ const pages = {
 <div><span class="t">14:00</span><b>使ってもらう</b><p>担当の方に実際に使っていただき、使いにくい所を直します</p></div>
 <div><span class="t">15:30</span><b>手順を残す</b><p>やり方を手順書にまとめ、来週までにやることを決めます</p></div>
 </div><p class="nt">途中に1時間の休憩をはさみます。時間と内容は、会社の仕事に合わせて変わります。</p>`,
+'fdm-calc': `<h1>受注を3件にする方法は、<em>問い合わせを増やす</em>だけではない。</h1><p class="sub">商談から受注になる割合を25%とした計算例（月の件数）</p>
+<div class="cl">
+<div><h2>今</h2><p>問い合わせ<b>20件</b></p><u></u><p>商談（40%）<b>8件</b></p><u></u><p>受注<b>2件</b></p></div>
+<div><h2>問い合わせを増やす</h2><p>問い合わせ<b class="r">30件</b></p><u></u><p>商談（40%）<b>12件</b></p><u></u><p>受注<b>3件</b></p></div>
+<div class="me"><h2>問い合わせのあとを直す</h2><p>問い合わせ<b>20件</b></p><u></u><p>商談（60%）<b class="r">12件</b></p><u></u><p>受注<b>3件</b></p></div>
+</div><p class="nt">考え方を示すための計算例です。実際の割合は、業種や金額によって変わります。</p>`,
+'fdm-handover': `<h1>5つそろったら、<em>社内に渡せた</em>と言える。</h1><p class="sub">支援を始める前に決めておく、引き継ぎの条件</p>
+<div class="hd">
+<div><i>1</i><b>一人で1か月使えた</b><p>外の人が手を出さずに回った</p></div>
+<div><i>2</i><b>別の人もできる</b><p>手順書だけを見て、同じようにできる</p></div>
+<div><i>3</i><b>名義が自社にある</b><p>アカウントもデータも自社のもの</p></div>
+<div><i>4</i><b>やめる基準がある</b><p>見る数字と、続ける条件が決まっている</p></div>
+<div><i>5</i><b>自分たちで直せる</b><p>困ったときの直し方と相談先が分かる</p></div>
+</div>`,
 'fdm-price': `<h1>いちばん安いプランでも、<em>月5万〜66万円</em>と幅がある。</h1><p class="sub">現場に入る支援と、マーケティングの相談・代行の月額（公開されている料金）</p>
 <div class="bars">${[
 ['キボウの（相談）',5,'5万円'],['dob（代行）',5,'5万円〜'],['Rplus（代行）',10,'11万円（税込）'],['MICHINARI（FDM・はじめる）',5,'5万円',1],['MICHINARI（FDM・現場に入る）',25,'25万円（週1日）',1],
-['AuthenticAI（FDE）',20,'20万円（月10時間まで）'],['FDX（FDE・週1日）',30,'30万〜40万円'],['Abin（FDM）',30,'30万円〜'],['ティースリー（FDE）',60,'66万円〜（税込）']]
+['AuthenticAI（FDE）',20,'20万円（月10時間まで）'],['FDX（FDE・週1日）',30,'30万〜40万円'],['Abin（FDM）',30,'30万円〜'],['JIMOTO（外付けチーム）',30,'30万円〜'],['Round（伴走支援）',40,'約40万円〜'],['ティースリー（FDE）',60,'66万円〜（税込）']]
 .map(r=>`<div class="b ${r[3]?'me':''}"><span>${r[0]}</span><div class="tr"><div class="z" style="width:${r[1]/60*60}%"></div><span class="v" style="left:calc(${r[1]/60*60}% + 14px)">${r[2]}</span></div></div>`).join('')}</div>
-<p class="nt">2026年12月22日に各社のページや比較記事で確認した料金です。棒の長さは税抜の目安です。<br>内容と時間がちがうため、金額だけでは比べられません。</p>`,
+<p class="nt">2026年12月23日までに各社のページや比較記事で確認した料金です。棒の長さは税抜の目安です。<br>内容と時間がちがうため、金額だけでは比べられません。</p>`,
 };
 (async () => {
   const b = await chromium.launch();
