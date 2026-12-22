@@ -8,7 +8,7 @@ const DOCS = {
   'hp-checklist': { pdf: 'michinari-hp-checklist.pdf', shots: [1, 3, 4, 5, 7, 10, 11] },
   'marketing-3months': { pdf: 'michinari-marketing-3months-guide.pdf', shots: [1, 3, 4, 6, 8, 9, 11] },
   'ai-task-sheet': { pdf: 'michinari-ai-task-sheet.pdf', shots: [1, 3, 4, 5, 6, 7, 9] },
-  'media-guide': { pdf: 'michinari-media-guide-2026.pdf', shots: [1, 3, 4, 5, 7, 9, 10] },
+  'media-guide': { pdf: 'michinari-media-guide-2026.pdf', shots: [1, 3, 4, 5, 7, 9, 10], w: 1920, h: 1080 },
 };
 (async () => {
   const root = path.resolve(__dirname, '..', '..');
@@ -18,10 +18,10 @@ const DOCS = {
     const d = DOCS[slug];
     const out = path.join(root, 'document', slug);
     fs.mkdirSync(out, { recursive: true });
-    const p = await b.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const p = await b.newPage({ viewport: { width: d.w || 1280, height: d.h || 720 }, deviceScaleFactor: 1 });
     await p.goto('file://' + path.join(__dirname, slug + '.html'), { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
-    await p.pdf({ path: path.join(out, d.pdf), width: '1280px', height: '720px', printBackground: true });
+    await p.pdf({ path: path.join(out, d.pdf), width: (d.w || 1280) + 'px', height: (d.h || 720) + 'px', printBackground: true });
     const els = await p.$$('.pg');
     for (let i = 0; i < els.length; i++) {
       const nn = String(i + 1).padStart(2, '0');

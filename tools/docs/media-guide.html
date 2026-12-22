@@ -648,11 +648,11 @@ section .src li { font-size: 26px; line-height: 1.5; color: var(--body); }
 .st td.n > * { display: inline-flex; vertical-align: middle; }
 .st td.n span { font-size: 28px; }
 
-@page { size: 1280px 720px; margin: 0; }
+@page { size: 1920px 1080px; margin: 0; }
 html, body { margin: 0; padding: 0; }
 body { counter-reset: page; }
-.pg { width: 1280px; height: 720px; overflow: hidden; break-after: page; position: relative; }
-.pg > section { width: 1920px; height: 1080px; transform: scale(0.666667); transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+.pg { width: 1920px; height: 1080px; overflow: hidden; break-after: page; position: relative; }
+.pg > section { width: 1920px; height: 1080px; transform: none !important; position: absolute; left: 0; top: 0; }
 .pop { animation: none !important; opacity: 1 !important; transform: none !important; }
 .ic:empty, .ci:empty { display: none; }
 .cover .cv-logo { height: 90px; }
