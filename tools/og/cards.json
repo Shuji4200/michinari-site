@@ -231,7 +231,7 @@
   "out": "images/og/p-document-fdm-guide.jpg",
   "label": "無料PDF・FDM GUIDE",
   "title": "FDM（現場に入るマーケター）<br>サービス資料",
-  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方、支援の範囲、料金を21ページにまとめました。",
+  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方、業種ごとにすること、料金を24ページにまとめました。",
   "img": "document/fdm-guide/p01.jpg",
   "doc": true,
   "lang": "ja"
@@ -485,6 +485,15 @@
   "title": "自動車整備工場が車検の入庫を増やす方法｜案内の時期とはがき・LINEの文面つき",
   "sub": "",
   "img": "images/about-street.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-fdm-work-example.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "FDMは具体的に何をする？1か月の作業と、つくるものの実物を公開",
+  "sub": "",
+  "img": "images/head-services.webp",
   "col": true,
   "lang": "ja"
  }

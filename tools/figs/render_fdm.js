@@ -152,6 +152,13 @@ const pages = {
 <div><span class="t">1か月前</span><b>最後の確認</b><p>電話で伺い、ほかで決めた方には案内を止める</p></div>
 <div><span class="t">終了後</span><b>次の約束</b><p>「次でよい」とした所を名簿に残し、点検の時期を決める</p></div>
 </div><p class="nt">予約をいただいた方には、そのあとの案内を送りません。</p>`,
+'fdm-work-month': `<h1>1か月で<em>1つの仕事</em>を直し、使える形で渡す。</h1><p class="sub">月12時間の使い道の例（見積もりのあとの連絡を直す場合）</p>
+<div class="day">
+<div><span class="t">1週目<br>2時間</span><b>問い合わせを表にする</b><p>直近の10件を並べ、返事のない所に印をつける</p></div>
+<div><span class="t">2週目<br>4時間</span><b>訪問して、一緒に試す</b><p>仕事を横で見て、連絡文の下書きをつくり、2件送ってもらう</p></div>
+<div><span class="t">3週目<br>4時間</span><b>仕組みにして、直す</b><p>ひな形とAIへの指示文を整え、使いにくい所を直す</p></div>
+<div><span class="t">4週目<br>2時間</span><b>手順書にして、話し合う</b><p>1ページの手順書にまとめ、会議で次に直すことを決める</p></div>
+</div><p class="nt">残るもの：問い合わせの一覧表、連絡文のひな形、AIへの指示文、手順書</p>`,
 };
 (async () => {
   const b = await chromium.launch();

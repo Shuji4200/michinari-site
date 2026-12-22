@@ -422,8 +422,8 @@
     "image_alt": "会議室で画面のグラフを見ながら一緒に仕事を進める様子",
     "body": "content/columns/fdm.html",
     "related": [
-      "fdm-companies",
-      "inquiry-response"
+      "fdm-work-example",
+      "fdm-companies"
     ],
     "cta_title": "自社の現場に合う始め方を、無料相談で一緒に整理しませんか",
     "shindan": "無料の業務の棚卸し診断"
@@ -716,5 +716,29 @@
     ],
     "cta_title": "車検のご案内の仕組みづくりを、無料相談で一緒に整理しませんか",
     "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "fdm-work-example",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "マーケティング支援・内製化支援",
+    "publish": true,
+    "title": "FDMは具体的に何をする？1か月の作業と、つくるものの実物を公開",
+    "description": "FDM（現場に入るマーケター）が実際にすることを、リフォーム会社の例で公開します。問い合わせ10件の表、訪問日の4時間、連絡文、AIへの指示文、手順書の実物と、8業種で最初の1か月にすることをまとめました。",
+    "keywords": [
+      "FDM 仕事内容",
+      "FDM マーケター 具体的",
+      "Forward Deployed Marketer 仕事",
+      "FDM 支援内容"
+    ],
+    "image": "images/head-services.webp",
+    "image_alt": "会議の机を囲んで、資料を見ながら話し合う人たち",
+    "body": "content/columns/fdm-work-example.html",
+    "related": [
+      "fdm",
+      "fdm-handover"
+    ],
+    "cta_title": "最初の1か月で何をするか、無料相談で一緒に決めませんか",
+    "shindan": "無料の業務の棚卸し診断"
   }
 ]
