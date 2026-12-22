@@ -309,6 +309,8 @@ META = {
                 "社内の業務を書き出して仕分けるだけで、AIに任せられる業務が見つかる無料のワークシートです。記入例・よく減らせる業務10・2週間で試す計画シートつき。入力フォームなしでダウンロードできます。"),
   "/document/fdm-guide/": ("FDM（現場に入るマーケター）サービス資料（無料PDF）｜MICHINARI",
                 "FDM（Forward Deployed Marketer）とは何か、代理店や顧問とのちがい、最初の3か月の進め方、向いている会社のチェック、料金（月5万円〜）をまとめた無料のサービス資料です。入力フォームなしでダウンロードできます。"),
+  "/document/growth-checklist/": ("売上につながる 集客・AI活用 チェックリスト（無料PDF）｜MICHINARI",
+                "30の質問に答えるだけで、集客・ホームページ・問い合わせ対応・AI活用のどこから手をつけるとよいかが分かる無料のチェックリストです。入力フォームなしで、PDFをそのままダウンロードできます。"),
   "/document/hp-checklist/": ("問い合わせが来るホームページ チェックリスト（無料PDF）｜MICHINARI",
                 "30の質問に答えるだけで、ホームページのどこを直せば問い合わせが増えるかが分かる無料のチェックリストです。入力フォームなしで、PDFをそのままダウンロードできます。"),
   "/contact/": ("お問い合わせ・無料相談｜MICHINARI",
@@ -821,6 +823,13 @@ cpage("online", "ONLINE", "オンラインで進めるメリット", "全国ど�
 # 資料（ベイスの資料ページの型：入力フォームなしでPDFをそのまま渡す → 詳細ページに大きなダウンロードボタン＋無料解析への誘導）
 # PDFと見本画像は tools/docs/（build_*.py → render_doc.js）で作る。資料を足すときは DOCS に1件足す。
 DOCS = [
+    {"slug": "growth-checklist", "pdf": "michinari-growth-checklist.pdf", "pages": 12, "cat": "mkt", "tag": "集客・AI", "en": "CHECKLIST",
+     "title": "売上につながる 集客・AI活用 チェックリスト", "title_br": "売上につながる<br>集客・AI活用 チェックリスト",
+     "card": "集客・ホームページ・問い合わせ対応・AIの30問で、売上への道がどこで止まっているかを確かめられます。",
+     "lead": "30の質問に「はい・いいえ」で答えると、集客・ホームページ・問い合わせ対応・AI活用のどこから手をつけるとよいかが分かります。",
+     "points": ["売上までの道を6つに分けた、30項目のチェック", "印の少ない章の見つけ方と、手をつける順番", "章ごとの「今週、自社でできること」"],
+     "shots": [("p03", "売上までの6つの章"), ("p05", "集客のチェック"), ("p07", "問い合わせ対応のチェック"), ("p08", "AI活用のチェック"), ("p10", "点数の見方"), ("p11", "章ごとの最初の一歩")],
+     "cta": ("印の少ない章から、一緒に進めませんか。", "チェックの結果をそのままお聞かせください。集客・ホームページ・AIのどこから始めるとよいかをお伝えします。<br>無料初期解析・無料相談は、どちらも費用はかかりません。")},
     {"slug": "hp-checklist", "pdf": "michinari-hp-checklist.pdf", "pages": 12, "cat": "web", "tag": "HP改善", "en": "CHECKLIST",
      "title": "問い合わせが来るホームページ チェックリスト", "title_br": "問い合わせが来る<br>ホームページ チェックリスト",
      "card": "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
@@ -859,7 +868,7 @@ DOCS.insert(1,
      "points": ["FDMとは何か、顧問・代理店とのちがい", "最初の3か月と、現場に入る1日の流れ", "向いている会社のチェックと、月5万円からの料金"],
      "shots": [("p04", "FDMとは"), ("p05", "頼み方のちがい"), ("p06", "3つの特徴"), ("p13", "引き継ぎの条件"), ("p14", "向いている会社のチェック"), ("p15", "料金")],
      "cta": ("現場の話から、聞かせてください。", "今の集客と、手間のかかるお仕事を伺い、何から始めるとよいかをお伝えします。<br>無料相談だけで終わっても、費用はかかりません。")})
-DOC_HP = DOCS[0]  # トップの資料バナー
+DOC_TOP = DOCS[0]  # トップの資料バナー
 dump_og_cards()
 DOC_CATS = [("web", "Webサイト・集客", "ホームページの見直しや、問い合わせを増やすための資料"),
             ("mkt", "マーケティングの進め方", "担当がいなくても、社内でマーケティングを回すための資料"),
@@ -1046,7 +1055,7 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
     <p class="hero__lead"><span><i>売上から逆算するWeb集客と、<br class="only-sp">社内で回せる体制づくりを支援。</i></span></p>
     <p class="hero__entxt"><span><i>We help companies turn their value into the reason customers choose them, from strategy to execution, and into a team that keeps it going.</i></span></p>
     <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
-    <a class="fvdl" href="document/{DOC_HP["slug"]}/index.html"><div class="fvdl__tx"><b>「問い合わせが来るホームページ チェックリスト」<br class="only-pc">無料ダウンロード</b><ul class="fvdl__ck"><li>30の質問で今を見直す</li><li>直す順番がわかる</li><li>入力フォームなし</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_HP["slug"]}/p04.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_HP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
+    <a class="fvdl" href="document/{DOC_TOP["slug"]}/index.html"><div class="fvdl__tx"><b>「売上につながる 集客・AI活用 チェックリスト」<br>無料ダウンロード</b><ul class="fvdl__ck"><li>集客もAIも30問で確認</li><li>始める順番がわかる</li><li>入力フォームなし</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_TOP["slug"]}/p05.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_TOP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
   </div>
   <p class="fv__scroll en" aria-hidden="true">SCROLL</p>
 </section>"""

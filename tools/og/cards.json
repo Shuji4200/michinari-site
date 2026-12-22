@@ -219,11 +219,11 @@
   "lang": "ja"
  },
  {
-  "out": "images/og/p-document-hp-checklist.jpg",
+  "out": "images/og/p-document-growth-checklist.jpg",
   "label": "無料PDF・CHECKLIST",
-  "title": "問い合わせが来る<br>ホームページ チェックリスト",
-  "sub": "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
-  "img": "document/hp-checklist/p01.jpg",
+  "title": "売上につながる<br>集客・AI活用 チェックリスト",
+  "sub": "集客・ホームページ・問い合わせ対応・AIの30問で、売上への道がどこで止まっているかを確かめられます。",
+  "img": "document/growth-checklist/p01.jpg",
   "doc": true,
   "lang": "ja"
  },
@@ -233,6 +233,15 @@
   "title": "FDM（現場に入るマーケター）<br>サービス資料",
   "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方と料金を18ページにまとめました。",
   "img": "document/fdm-guide/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-hp-checklist.jpg",
+  "label": "無料PDF・CHECKLIST",
+  "title": "問い合わせが来る<br>ホームページ チェックリスト",
+  "sub": "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
+  "img": "document/hp-checklist/p01.jpg",
   "doc": true,
   "lang": "ja"
  },
