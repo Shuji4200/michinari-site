@@ -90,7 +90,10 @@ def _og(path):
     # ページごとのリンクプレビュー画像（tools/og/render_og.js が作る）。無ければ共通の画像
     k = path.strip("/").replace("/", "-") or "top"
     f = f"images/og/p-{k}.jpg"
-    return f if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f)) else "images/ogp.jpg"
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    f = f if os.path.exists(os.path.join(root, f)) else "images/ogp.jpg"
+    import hashlib
+    return f + "?v=" + hashlib.md5(open(os.path.join(root, f), "rb").read()).hexdigest()[:8]
 
 
 def en_page(path, title, desc, body, top=False):
