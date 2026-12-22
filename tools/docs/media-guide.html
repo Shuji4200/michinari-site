@@ -1,0 +1,726 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>Web広告・SNS 媒体ユーザー早見表</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Barlow:wght@500;600;700&display=swap">
+<style>:root {
+  --navy: #0B1423; --navy2: #1E2735; --red: #DC3F32; --red-t: #C8372B; --red-soft: #F08A7E;
+  --cream: #EFF0E8; --cream2: #F7F7F2; --card: #FBFBF7; --line: #D9DAD2; --body: #3F4652; --muted: #5F6672; --on-dark: #C9CCD2; --tint: #FBEAE7;
+}
+body { font-family: 'Zen Kaku Gothic New', Arial, sans-serif; color: var(--navy); font-weight: 500; }
+section { background: var(--cream2); padding: 112px 128px 160px; display: flex; flex-direction: column; gap: 40px; box-sizing: border-box; letter-spacing: 0.04em; counter-increment: page; }
+section[lang="ja"] :is(p, h1, h2, h3, li, td, th) { word-break: auto-phrase; }
+section.dark { background: var(--navy); }
+section.alt { background: var(--cream); }
+p, h1, h2, h3 { margin: 0; }
+.en { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-weight: 600; letter-spacing: 0.12em; }
+.head { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.14em; color: var(--red-t); }
+h2 { font-size: 52px; font-weight: 900; line-height: 1.35; color: var(--navy); }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.4; color: var(--navy); }
+.lead { font-size: 28px; line-height: 1.7; color: var(--body); }
+.txt { font-size: 24px; line-height: 1.7; color: var(--body); }
+.dark h2, .dark h3 { color: var(--card); }
+.dark .eyebrow { color: var(--red-soft); }
+.dark .lead, .dark .txt { color: var(--on-dark); }
+.foot { position: absolute; left: 128px; bottom: 56px; width: 1664px; display: flex; align-items: center; gap: 24px; }
+.foot img { width: 132px; height: 30px; object-fit: contain; object-position: left center; }
+.foot p { font-size: 24px; color: var(--muted); flex: 1; }
+.foot .pgn { flex: none; font-family: 'Barlow', sans-serif; }
+.foot .pgn::after { content: counter(page); }
+.dark .foot p { color: var(--on-dark); }
+.tri { position: absolute; width: 0; height: 0; }
+/* 表紙 */
+.cover { justify-content: center; gap: 36px; padding: 128px; overflow: hidden; }
+.cover .cv-logo { width: 420px; height: 150px; object-fit: contain; object-position: left center; }
+.cover h1 { font-size: 104px; font-weight: 900; line-height: 1.2; color: var(--card); }
+.cover .cv-sub { font-size: 36px; font-weight: 700; color: var(--on-dark); }
+.cover .cv-date { font-family: 'Barlow', sans-serif; font-size: 26px; letter-spacing: 0.14em; color: var(--red-soft); }
+.deco { position: absolute; right: -80px; top: 0; width: 900px; height: 1080px; }
+/* 目次 */
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; }
+.toc-i { display: flex; align-items: baseline; gap: 28px; padding: 26px 0; border-bottom: 2px solid var(--line); }
+.toc-i .no { font-family: 'Barlow', sans-serif; font-size: 48px; font-weight: 700; color: var(--red-t); width: 72px; flex: none; }
+.toc-i h3 { font-size: 34px; }
+.toc-i .txt { margin-top: 4px; }
+/* 会社概要 */
+.co { display: flex; gap: 72px; flex: 1; }
+.co-mv { flex: 0 0 620px; background: var(--navy); border-radius: 22px; padding: 56px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.co-mv .k { font-family: 'Barlow', sans-serif; font-size: 26px; letter-spacing: 0.14em; color: var(--red-soft); font-weight: 600; }
+.co-mv .m { font-size: 46px; font-weight: 900; line-height: 1.45; color: var(--card); }
+.co-mv .txt { color: var(--on-dark); }
+.co-t { flex: 1; display: flex; flex-direction: column; }
+.co-r { display: flex; gap: 24px; padding: 20px 0; border-bottom: 2px solid var(--line); }
+.co-r .k { flex: 0 0 180px; font-size: 24px; font-weight: 700; color: var(--red-t); line-height: 1.7; }
+.co-r .v { flex: 1; font-size: 26px; line-height: 1.7; color: var(--navy); }
+/* 強み */
+.st3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.st { background: var(--card); border-radius: 22px; padding: 44px 40px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 10px 30px rgba(11,20,35,0.06); }
+.st .no { font-family: 'Barlow', sans-serif; font-size: 72px; font-weight: 700; color: var(--red-t); line-height: 1; }
+.st h3 { font-size: 34px; }
+.band { background: var(--navy); border-radius: 18px; padding: 28px 44px; display: flex; align-items: center; gap: 32px; }
+.band p { font-size: 28px; font-weight: 700; color: var(--card); line-height: 1.6; }
+.band .k { font-family: 'Barlow', sans-serif; color: var(--red-soft); font-size: 26px; letter-spacing: 0.12em; flex: none; }
+/* 全体像 */
+.ov { display: flex; gap: 64px; align-items: center; flex: 1; }
+.ov-l { flex: 0 0 560px; display: flex; flex-direction: column; gap: 28px; }
+.ov-l .big { font-size: 44px; font-weight: 900; line-height: 1.5; }
+.ov-l .big b { color: var(--red-t); }
+.ov-map { position: relative; width: 1040px; height: 640px; flex: none; }
+.ov-c { position: absolute; left: 400px; top: 200px; width: 240px; height: 240px; border-radius: 50%; background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.ov-c .en { font-size: 26px; color: var(--red-soft); }
+.ov-c p { font-size: 40px; font-weight: 900; color: var(--card); }
+.ov-n { position: absolute; width: 330px; box-sizing: border-box; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 16px 24px; display: flex; flex-direction: column; gap: 6px; }
+.ov-n .k { font-size: 24px; font-weight: 700; color: var(--red-t); }
+.ov-n h3 { font-size: 30px; }
+.ov-n .txt { font-size: 24px; line-height: 1.5; }
+/* 進め方 */
+.mt { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.mt-s { background: var(--card); padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 18px; border-top: 8px solid var(--red); position: relative; }
+.mt-s + .mt-s { border-left: 2px solid var(--line); }
+.mt-s .no { font-family: 'Barlow', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.12em; color: var(--red-t); }
+.mt-s h3 { font-size: 36px; }
+.mt-s ul { margin: 0; padding-left: 1.1em; font-size: 24px; line-height: 1.8; color: var(--body); }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.tag { font-size: 24px; font-weight: 700; color: var(--red-t); background: var(--tint); border-radius: 999px; padding: 4px 16px; }
+/* サービス紹介 */
+.sv3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; flex: 1; }
+.sv { background: var(--card); border-radius: 22px; padding: 40px 36px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 10px 30px rgba(11,20,35,0.06); }
+.sv .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sv .no { font-family: 'Barlow', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.12em; color: var(--red-t); }
+.sv .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--tint); display: flex; align-items: center; justify-content: center; color: var(--red-t); }
+.sv h3 { font-size: 36px; }
+.sv ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.sv li { font-size: 24px; line-height: 1.5; color: var(--navy); padding-left: 36px; position: relative; }
+.sv li x-icon { position: absolute; left: 0; top: 4px; width: 26px; height: 26px; color: var(--red-t); }
+.sv .pr { margin-top: auto; padding-top: 18px; border-top: 2px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.sv .pk { font-size: 24px; color: var(--muted); }
+.sv .pv { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 36px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; line-height: 1.3; }
+.sv .txt { font-size: 24px; line-height: 1.6; }
+.badge { font-size: 24px; font-weight: 700; color: var(--card); background: var(--navy2); border-radius: 8px; padding: 2px 12px; }
+/* 料金表 */
+.pt { width: 100%; border-collapse: collapse; }
+.pt th { font-size: 24px; font-weight: 700; color: var(--card); background: var(--navy); text-align: left; padding: 14px 24px; }
+.pt td { font-size: 24px; color: var(--navy); padding: 12px 24px; border-bottom: 2px solid var(--line); background: var(--card); line-height: 1.45; }
+.pt td.n { font-weight: 700; width: 360px; }
+.pt td.y { font-weight: 700; color: var(--red-t); width: 420px; }
+.note { font-size: 24px; color: var(--muted); line-height: 1.6; }
+/* プラン */
+.pl3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.pl { background: var(--card); border-radius: 22px; padding: 40px 40px 44px; display: flex; flex-direction: column; gap: 16px; border: 3px solid var(--line); }
+.pl.pick { border-color: var(--red); box-shadow: 0 14px 36px rgba(200,55,43,0.14); }
+.pl .tg { font-size: 24px; color: var(--muted); }
+.pl h3 { font-size: 36px; }
+.pl .yen { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 72px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+.pl .yen small { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 28px; font-weight: 700; }
+.pl .free { align-self: flex-start; font-size: 24px; font-weight: 700; color: var(--card); background: var(--red-t); border-radius: 999px; padding: 4px 18px; }
+.pl ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--line); padding-top: 18px; }
+.pl li { font-size: 24px; line-height: 1.5; padding-left: 36px; position: relative; color: var(--navy); }
+.pl li x-icon { position: absolute; left: 0; top: 4px; width: 26px; height: 26px; color: var(--red-t); }
+/* 流れ */
+.fl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.fs { background: var(--card); border-radius: 18px; padding: 32px 24px; display: flex; flex-direction: column; gap: 14px; }
+.fs.free { background: var(--tint); }
+.fs .no { font-family: 'Barlow', sans-serif; font-size: 44px; font-weight: 700; color: var(--red-t); line-height: 1; }
+.fs h3 { font-size: 30px; }
+.fs .txt { font-size: 24px; line-height: 1.6; }
+.fl-k { display: flex; gap: 16px; }
+.fl-k p { font-size: 24px; font-weight: 700; padding: 8px 20px; border-radius: 10px; }
+.fl-k .a { background: var(--red-t); color: var(--card); flex: 0 0 calc((100% - 80px) / 6 * 3 + 32px); box-sizing: border-box; }
+.fl-k .b { background: var(--navy); color: var(--card); flex: 1; }
+/* 条件 */
+.tm { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.tm-i { background: var(--card); border-radius: 18px; padding: 32px 36px; display: flex; gap: 24px; align-items: flex-start; }
+.tm-i .ic { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: var(--card); display: flex; align-items: center; justify-content: center; }
+.tm-i .ic x-icon { width: 32px; height: 32px; color: var(--card); }
+.tm-i h3 { font-size: 30px; margin-bottom: 6px; }
+/* FAQ */
+.fq { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.qa { background: var(--card); border-radius: 18px; padding: 30px 36px; display: flex; flex-direction: column; gap: 12px; }
+.qa .q { font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1.5; }
+.qa .q span, .qa .a span { font-family: 'Barlow', sans-serif; font-weight: 700; color: var(--red-t); margin-right: 12px; }
+.qa .a { font-size: 24px; line-height: 1.7; color: var(--body); }
+/* 締め */
+.cl { align-items: center; justify-content: center; text-align: center; gap: 40px; overflow: hidden; }
+.cl h2 { font-size: 64px; }
+.cl .lead { max-width: 1300px; }
+.cta { display: flex; gap: 32px; }
+.cta div { background: var(--card); border-radius: 20px; padding: 32px 48px; display: flex; flex-direction: column; gap: 10px; min-width: 560px; box-sizing: border-box; }
+.cta .k { font-size: 24px; font-weight: 700; color: var(--red-t); }
+.cta .v { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 40px; font-weight: 700; color: var(--navy); letter-spacing: 0.02em; }
+.cta .t { font-size: 24px; color: var(--body); }
+/* 動き */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.pop { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+/* == brand == */
+.bcs { display: flex; flex-wrap: wrap; gap: 12px; }
+.bc { display: inline-flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid rgba(11,20,35,0.10); border-radius: 999px; padding: 8px 20px 8px 10px; }
+.bc .bn { font-size: 24px; font-weight: 700; color: #0B1423; white-space: nowrap; line-height: 1.2; }
+.bm { display: block; flex: none; }
+.bt { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; color: #FFFFFF; font-weight: 900; font-size: 22px; font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; }
+/* しくみ図 */
+.mp { display: flex; align-items: stretch; gap: 0; }
+.mp-st { flex: 1; background: var(--card, #FBFBF7); border-radius: 22px; padding: 30px 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 2px 0 rgba(11,20,35,0.05); border-top: 8px solid #0B1423; }
+.mp-st.last { border-top-color: #DC3F32; }
+.mp-st .no { font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.1em; color: #C8372B; }
+.mp-st h3 { font-size: 32px; line-height: 1.35; }
+.mp-st .txt { font-size: 24px; line-height: 1.6; color: #3A4250; }
+.mp-st .lg { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.mp-st .lg .bc { align-self: flex-start; }
+.mp-ar { width: 44px; flex: none; display: flex; align-items: center; justify-content: center; }
+.mp-ar::after { content: ''; width: 0; height: 0; border-left: 22px solid #DC3F32; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+.mp-goal { margin-top: 26px; background: #0B1423; color: #FBFBF7; border-radius: 18px; padding: 22px 36px; display: flex; align-items: center; gap: 28px; }
+.mp-goal .en { font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.14em; color: #F08A7E; flex: none; }
+.mp-goal p { font-size: 28px; font-weight: 700; line-height: 1.5; color: #FBFBF7; }
+/* ロゴ一覧 */
+.tl { display: grid; grid-template-columns: 300px 1fr; gap: 18px 28px; align-items: start; }
+.tl .g { background: #0B1423; color: #FBFBF7; border-radius: 14px; padding: 14px 22px; font-size: 26px; font-weight: 700; line-height: 1.4; }
+.tl .g small { display: block; font-size: 24px; font-weight: 500; color: #F08A7E; margin-top: 4px; }
+.tl-note { margin-top: 24px; font-size: 24px; color: #5A6270; line-height: 1.6; }
+
+.tl { gap: 22px 32px; }
+.tl .bcs { gap: 16px; }
+.tl .bc { padding: 10px 24px 10px 12px; }
+.tl .bc .bn { font-size: 26px; }
+.tl .g { padding: 16px 24px; }
+
+.sv-lg { display: flex; gap: 12px; align-items: center; }
+.tl-s { gap: 14px 28px; } .tl-s .g { padding: 10px 22px; } .tl-s .bc { padding: 6px 18px 6px 8px; } .tl-s .bcs { gap: 10px; }
+.jg { display: grid; grid-template-columns: 220px repeat(4, 1fr); gap: 12px 14px; align-items: stretch; }
+.jb { background: #0B1423; color: #FBFBF7; height: 64px; display: flex; align-items: center; justify-content: center; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); }
+.jb.last { background: #C8372B; }
+.jb p { font-size: 28px; font-weight: 700; color: #FBFBF7; }
+.jl { background: #E4E5DC; border-radius: 12px; display: flex; align-items: center; padding: 0 18px; font-size: 24px; font-weight: 700; color: #0B1423; line-height: 1.4; }
+.jc { background: #FBFBF7; border-radius: 14px; padding: 18px 20px; display: flex; align-items: center; }
+.jc .t { font-size: 26px; font-weight: 700; line-height: 1.5; color: #0B1423; }
+.jc.lg { gap: 14px; flex-wrap: wrap; }
+.jc.sv { background: #FCE9E6; }
+.jc .s { font-size: 24px; font-weight: 700; line-height: 1.5; color: #C8372B; }
+
+.sv .top .sv-lg { margin-left: 16px; margin-right: auto; }
+
+
+.cv-art { position: absolute; right: 60px; top: 110px; width: 860px; height: 860px; }
+/* == 見やすさ調整 12/22 == */
+:root { --body: #2B323D; --muted: #474E59; }
+section .eyebrow { font-size: 26px; }
+section h2 { font-size: 60px; line-height: 1.3; }
+section h3 { font-size: 36px; }
+section .lead { font-size: 31px; line-height: 1.65; color: var(--body); }
+section li, section :is(.txt, .is-c .s, .qa .a, .pt td, .pt th, .note, .co-r .v, .tl-note, .mp-st .txt, .pc .tg, .pl .tg, .cta .t, .sv .pk, .ov-st .txt, .ov-n .txt, .sv .txt, .fs .txt) { font-size: 28px; line-height: 1.6; }
+section :is(.mp-goal p, .band p, .jb p, .core p) { font-size: 30px; }
+section .pt td { padding: 14px 24px; }
+section .cmp th { font-size: 30px; padding: 22px 24px; }
+section .cmp td { font-size: 30px; padding: 26px 24px; }
+section .of th { font-size: 30px; padding: 34px 36px; }
+section .of td { font-size: 30px; padding: 34px 40px; }
+section .qa { padding: 44px 48px; gap: 18px; }
+section .qa .q { font-size: 32px; }
+section .qa .a { font-size: 30px; }
+section .sub { font-size: 34px; }
+section .nts li { font-size: 30px; line-height: 1.7; }
+section .dt-box li { font-size: 30px; }
+section .mk-top p, section .mk-th p, section .mk-kpi .k, section .mk-leg p, section .mk-flow div, section .mk-chat .b, section .mk-doc .h { font-size: 26px; }
+section .tl .bc .bn { font-size: 28px; }
+section .tl .g { font-size: 28px; }
+
+/* ===== サービス別資料 ===== */
+.cover .cv-en { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.16em; color: var(--red-soft); }
+.cover h1 { font-size: 96px; }
+.cover .cv-sub { max-width: 1000px; line-height: 1.6; }
+.bh { font-size: 26px; font-weight: 700; color: var(--card); background: var(--navy); border-radius: 10px; padding: 10px 24px; align-self: flex-start; }
+/* 概要 */
+.ov-steps { display: flex; align-items: stretch; gap: 0; }
+.ov-st { flex: 1; background: var(--card); border-radius: 18px; padding: 26px 24px; display: flex; flex-direction: column; gap: 10px; border-top: 8px solid var(--red); }
+.ov-st .no { font-family: 'Barlow', sans-serif; font-size: 24px; font-weight: 700; letter-spacing: 0.12em; color: var(--red-t); }
+.ov-st h3 { font-size: 28px; }
+.ov-st .txt { font-size: 24px; line-height: 1.55; }
+.ov-ar { flex: 0 0 36px; position: relative; }
+.ov-ar::after { content: ''; position: absolute; left: 8px; top: 50%; margin-top: -14px; border-left: 20px solid var(--red-soft); border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.ov-bt { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+.ov-bt .box { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 28px 36px; display: flex; flex-direction: column; gap: 14px; }
+.nl { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+.nl li { font-size: 26px; font-weight: 700; color: var(--navy); display: flex; gap: 14px; align-items: baseline; line-height: 1.45; }
+.nl li span { font-family: 'Barlow', sans-serif; color: var(--red-t); font-size: 28px; flex: none; }
+.ov-bt .pv { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 44px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.ov-bt .pv small { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 24px; color: var(--muted); }
+/* お悩み */
+.is { display: flex; flex-direction: column; gap: 18px; }
+.is-h { display: grid; grid-template-columns: 1fr 44px 1.25fr 44px 0.85fr; }
+.is-h p { font-size: 26px; font-weight: 700; color: var(--card); text-align: center; padding: 10px 0; border-radius: 10px; }
+.is-h .q { background: var(--red-t); }
+.is-h .a { background: var(--navy); grid-column: 3; }
+.is-h .e { background: var(--navy2); grid-column: 5; }
+.is-r { display: grid; grid-template-columns: 1fr 44px 1.25fr 44px 0.85fr; align-items: stretch; }
+.is-c { background: var(--card); border-radius: 14px; padding: 20px 26px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.is-c .t { font-size: 26px; font-weight: 700; line-height: 1.45; color: var(--navy); }
+.is-c .s { font-size: 24px; line-height: 1.55; color: var(--body); }
+.is-c.q { border-left: 8px solid var(--red); }
+.is-c.e { background: var(--tint); }
+.is-c.e .t { color: var(--red-t); }
+.is-ar { position: relative; }
+.is-ar::after { content: ''; position: absolute; left: 14px; top: 50%; margin-top: -12px; border-left: 16px solid var(--red-soft); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+/* 詳細 */
+.dt { display: flex; gap: 56px; flex: 1; align-items: stretch; }
+.dt-box { flex: 0 0 600px; background: var(--card); border-radius: 18px; padding: 36px 40px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 10px 30px rgba(11,20,35,0.06); }
+.dt-box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.dt-box li { font-size: 28px; line-height: 1.5; color: var(--navy); padding-left: 44px; position: relative; font-weight: 700; padding-bottom: 14px; border-bottom: 2px solid var(--line); }
+.dt-box li x-icon { position: absolute; left: 0; top: 6px; width: 30px; height: 30px; color: var(--red-t); }
+/* イメージ図 */
+.mk { flex: 1; background: var(--card); border-radius: 18px; border: 2px solid var(--line); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 14px 40px rgba(11,20,35,0.08); }
+.mk-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: var(--navy); }
+.mk-top p { font-size: 24px; font-weight: 700; color: var(--card); }
+.mk-top .ex { font-size: 24px; font-weight: 700; color: var(--navy); background: var(--red-soft); border-radius: 999px; padding: 0 14px; }
+.mk-in { flex: 1; padding: 32px 36px; display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+.mk-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mk-kpi div { background: var(--cream2); border-radius: 12px; padding: 14px 20px; border: 2px solid var(--line); }
+.mk-kpi .k { font-size: 24px; color: var(--muted); }
+.mk-kpi .v { font-family: 'Barlow', sans-serif; font-size: 40px; font-weight: 700; color: var(--red-t); }
+.mk-bars { display: flex; align-items: flex-end; gap: 18px; height: 200px; border-bottom: 3px solid var(--line); padding: 0 10px; }
+.mk-bars i { display: block; flex: 1; background: var(--navy); border-radius: 6px 6px 0 0; }
+.mk-bars i:last-child { background: var(--red); }
+.mk-lines { display: flex; flex-direction: column; gap: 12px; }
+.mk-lines i, .mk-doc i, .mk-video .sb i { display: block; height: 14px; border-radius: 7px; background: var(--line); width: 100%; }
+.mk-th { display: grid; grid-template-columns: 1.4fr 2fr 0.8fr; gap: 16px; background: var(--cream); border-radius: 10px; padding: 10px 18px; }
+.mk-th p { font-size: 24px; font-weight: 700; color: var(--navy); }
+.mk-tr { display: grid; grid-template-columns: 1.4fr 2fr 0.8fr; gap: 16px; align-items: center; padding: 8px 18px; border-bottom: 2px solid var(--line); }
+.mk-tr i { display: block; height: 16px; border-radius: 8px; background: var(--line); font-style: normal; }
+.mk-tr i.c3 { width: 70px; height: 28px; border-radius: 999px; }
+.mk-tr i.c3.on { background: var(--red-soft); }
+.mk-tr i.n { background: none; height: auto; font-size: 24px; font-weight: 700; color: var(--navy); }
+.mk-tree { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.mk-tree .row { display: flex; gap: 22px; }
+.mk-tree .n { font-size: 26px; font-weight: 700; color: var(--card); background: var(--navy); border-radius: 12px; padding: 14px 26px; }
+.mk-tree .n.top { background: var(--red-t); font-size: 30px; padding: 16px 48px; }
+.mk-tree .n.s { background: var(--card); color: var(--navy); border: 2px solid var(--navy); font-size: 24px; padding: 10px 18px; }
+.mk-page { border: 2px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.mk-page .nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 22px; border-bottom: 2px solid var(--line); }
+.mk-page .nav i { display: block; width: 140px; height: 18px; border-radius: 9px; background: var(--navy); }
+.mk-page b { font-size: 24px; color: var(--card); background: var(--red-t); border-radius: 8px; padding: 4px 16px; }
+.mk-page .fv { background: var(--navy); padding: 34px 30px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.mk-page .fv i.h { display: block; width: 70%; height: 26px; border-radius: 13px; background: var(--card); }
+.mk-page .fv i.h2 { display: block; width: 50%; height: 18px; border-radius: 9px; background: var(--on-dark); opacity: 0.6; }
+.mk-page .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 22px; }
+.mk-page .cards i { display: block; height: 80px; border-radius: 10px; background: var(--cream); }
+.mk-page .form { display: flex; gap: 14px; align-items: center; padding: 0 22px 22px; }
+.mk-page .form i { display: block; flex: 1; height: 36px; border-radius: 8px; border: 2px solid var(--line); }
+.mk-doc { display: flex; flex-direction: column; gap: 18px; padding: 10px 30px; border-left: 6px solid var(--red-soft); }
+.mk-doc .h { font-size: 26px; font-weight: 700; color: var(--navy); margin-top: 8px; }
+.mk-chat { background: #E8ECF2; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.mk-chat .b { font-size: 24px; line-height: 1.5; padding: 10px 20px; border-radius: 18px; max-width: 70%; }
+.mk-chat .b.l { background: var(--card); color: var(--navy); align-self: flex-start; }
+.mk-chat .b.r { background: #8DE055; color: var(--navy); align-self: flex-end; }
+.mk-chat .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mk-chat .menu i { font-style: normal; font-size: 24px; font-weight: 700; text-align: center; color: var(--card); background: var(--navy); border-radius: 10px; padding: 12px 0; }
+.mk-video { display: flex; gap: 36px; align-items: center; justify-content: center; }
+.mk-video .ph { width: 230px; height: 410px; border-radius: 28px; background: var(--navy); border: 8px solid var(--navy2); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 40px; box-sizing: border-box; }
+.mk-video .ph p { font-size: 26px; font-weight: 900; color: var(--card); text-align: center; line-height: 1.4; background: var(--red-t); padding: 4px 12px; border-radius: 6px; }
+.mk-video .pl { position: absolute; top: 140px; left: 50%; margin-left: -22px; border-left: 50px solid var(--card); border-top: 30px solid transparent; border-bottom: 30px solid transparent; }
+.mk-video .sb { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.mk-video .sb .h { font-size: 26px; font-weight: 700; color: var(--navy); }
+.mk-flow { display: flex; align-items: center; gap: 0; }
+.mk-flow div { flex: 1; font-size: 24px; font-weight: 700; text-align: center; color: var(--navy); background: var(--cream); border: 2px solid var(--line); border-radius: 12px; padding: 30px 8px; }
+.mk-flow div.on { background: var(--red-t); color: var(--card); border-color: var(--red-t); }
+.mk-flow b { flex: 0 0 30px; height: 4px; background: var(--red-soft); }
+/* 比較表 */
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0; }
+.cmp th { font-size: 26px; font-weight: 700; color: var(--card); background: var(--navy2); padding: 16px 20px; }
+.cmp th:first-child { background: none; }
+.cmp th.me { background: var(--red-t); }
+.cmp td { font-size: 26px; text-align: center; padding: 18px 20px; background: var(--card); border-bottom: 2px solid var(--line); color: var(--navy); }
+.cmp td.k { font-weight: 700; text-align: left; background: var(--cream); width: 340px; }
+.cmp td.me { background: var(--tint); font-weight: 700; color: var(--red-t); }
+/* ご提供内容 */
+.of { width: 100%; border-collapse: collapse; }
+.of th { width: 320px; font-size: 26px; font-weight: 700; color: var(--card); background: var(--navy); text-align: left; padding: 26px 32px; border-bottom: 4px solid var(--cream); vertical-align: top; }
+.of td { font-size: 28px; line-height: 1.6; color: var(--navy); background: var(--card); padding: 26px 36px; border-bottom: 4px solid var(--cream); }
+/* 強み */
+.sgw { display: flex; gap: 64px; align-items: center; flex: 1; }
+.sgl { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.sg { display: flex; gap: 28px; align-items: flex-start; background: var(--card); border-radius: 18px; padding: 28px 36px; }
+.sg .no { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--red-t); color: var(--card); font-family: 'Barlow', sans-serif; font-size: 34px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.sg h3 { font-size: 32px; margin-bottom: 6px; }
+.sgv { flex: 0 0 600px; display: flex; justify-content: center; }
+/* 料金 */
+.pcs { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 28px; }
+.pc { background: var(--card); border: 3px solid var(--line); border-radius: 20px; padding: 32px 32px 36px; display: flex; flex-direction: column; gap: 12px; position: relative; max-width: 760px; }
+.pc.pick { border-color: var(--red); box-shadow: 0 14px 36px rgba(200,55,43,0.14); }
+.pc .rec { position: absolute; top: -20px; right: 28px; font-size: 24px; font-weight: 700; color: var(--card); background: var(--red-t); border-radius: 999px; padding: 2px 18px; }
+.pc h3 { font-size: 34px; }
+.pc .tg { font-size: 24px; color: var(--muted); line-height: 1.5; }
+.pc .yen { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 56px; font-weight: 700; color: var(--navy); line-height: 1.15; }
+.pc .yen small { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 26px; font-weight: 700; }
+.pc .yen.sm { font-size: 40px; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; }
+.pc .mts { display: flex; gap: 10px; }
+.pc .mt { font-size: 24px; font-weight: 700; color: var(--red-t); background: var(--tint); border-radius: 8px; padding: 2px 12px; }
+.pc ul { margin: 0; padding: 14px 0 0; list-style: none; display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--line); }
+.pc li { font-size: 24px; line-height: 1.45; padding-left: 36px; position: relative; color: var(--navy); }
+.pc li x-icon { position: absolute; left: 0; top: 3px; width: 26px; height: 26px; color: var(--red-t); }
+.pc li.no { color: var(--muted); }
+.pc li.no::before { content: '－'; position: absolute; left: 2px; color: var(--muted); }
+.pc li small { font-size: 24px; }
+.nts { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+.nts li { font-size: 24px; line-height: 1.6; color: var(--muted); }
+/* スケジュール */
+.gt { display: flex; flex-direction: column; gap: 14px; }
+.gr { display: flex; gap: 20px; align-items: stretch; }
+.gr .lb { flex: 0 0 230px; font-size: 26px; font-weight: 700; color: var(--card); background: var(--navy); border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 14px 0; }
+.gr.hd .lb { background: none; }
+.gr .lb.dv { background: var(--red-t); }
+.gr .cells { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.gr.hd .cells p { font-size: 26px; font-weight: 700; text-align: center; color: var(--navy); border-bottom: 3px solid var(--navy); padding-bottom: 8px; }
+.cells.mi p { font-size: 24px; font-weight: 700; color: var(--red-t); text-align: center; align-self: center; }
+.chev { font-size: 24px; font-weight: 700; color: var(--card); background: var(--navy2); text-align: center; padding: 26px 10px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%, 12% 50%); display: flex; align-items: center; justify-content: center; line-height: 1.35; }
+.chev:first-child { clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); }
+.chev.last { background: var(--red-t); }
+.bar { grid-column: 2 / 7; font-size: 24px; font-weight: 700; color: var(--red-t); background: var(--tint); border: 2px solid var(--red-soft); border-radius: 999px; padding: 14px 28px; text-align: center; }
+.dvt { grid-column: 1 / 7; font-size: 26px; font-weight: 700; color: var(--navy); align-self: center; }
+.vn { position: relative; width: 560px; height: 520px; }
+.vn svg { position: absolute; left: 0; top: 0; }
+.vn p { position: absolute; margin: 0; text-align: center; font-size: 30px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.vn p.c { background: var(--cream2); border-radius: 8px; padding: 2px 0; font-family: 'Barlow', sans-serif; font-size: 28px; letter-spacing: 0.14em; color: var(--red-t); }
+.mk-in .mk-bars { height: 260px; }
+.sub { font-size: 30px; font-weight: 700; color: var(--navy); border-left: 8px solid var(--red); padding-left: 18px; }
+.nts li { font-size: 26px; color: var(--body); }
+.pc .mts { flex-wrap: wrap; }
+.pc .mt { white-space: nowrap; }
+.pcs.n4 { gap: 20px; }
+.pcs.n4 .pc { padding: 28px 24px 30px; }
+.pcs.n4 .pc h3 { font-size: 30px; }
+.pcs.n4 .pc .yen { font-size: 46px; }
+.pcs.n4 .pc li { padding-left: 32px; }
+.gt { gap: 22px; }
+.chev { padding: 34px 10px; }
+.gr .lb { padding: 20px 0; }
+.bar { padding: 20px 28px; }
+.qa { padding: 36px 40px; gap: 16px; }
+.qa .a { font-size: 26px; }
+/* == 画面イラストの仕上げ == */
+.mk-top p { display: flex; align-items: center; gap: 14px; }
+.mk-top .dots { display: inline-flex; gap: 8px; }
+.mk-top .dots i { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--red); }
+.mk-top .dots i:nth-child(2) { background: var(--red-soft); }
+.mk-top .dots i:nth-child(3) { background: var(--card); opacity: 0.6; }
+.mk-kpi .v { display: flex; align-items: center; gap: 12px; }
+.mk-kpi .v x-icon { width: 34px; height: 34px; color: var(--red-t); }
+.mk-kpi .v .mk-bar { display: block; flex: 1; height: 16px; border-radius: 8px; background: var(--navy); opacity: 0.85; }
+.mk-chart { position: relative; }
+.mk-chart .mk-spark { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.mk-in .mk-chart .mk-bars { height: 230px; }
+.mk-chart .mk-bars i { background: #C9CEDA; }
+.mk-chart .mk-bars i:last-child { background: #8F98AB; }
+.mk-leg { display: flex; gap: 28px; }
+.mk-leg p { font-size: 24px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.mk-leg i { display: block; width: 26px; height: 12px; border-radius: 6px; }
+.mk-leg i.n { background: #C9CEDA; } .mk-leg i.r { background: var(--red); }
+.mk-tr .c1 { display: flex; align-items: center; gap: 12px; }
+.mk-tr .c1 i { flex: 1; }
+.mk-tr .dot { display: block; width: 28px; height: 28px; border-radius: 50%; flex: none; }
+.mk-tr .dot.d0 { background: var(--red-soft); } .mk-tr .dot.d1 { background: var(--navy); } .mk-tr .dot.d2 { background: #C9CEDA; }
+.mk-page .fv { flex-direction: row; justify-content: space-between; align-items: center; }
+.mk-page .fv-t { flex: 1; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.mk-page .fv-a { width: 150px; height: 110px; position: relative; flex: none; }
+.mk-page .fv-a .c { position: absolute; left: 0; top: 10px; width: 90px; height: 90px; border-radius: 50%; background: var(--red-soft); }
+.mk-page .fv-a .r { position: absolute; right: 0; bottom: 0; width: 90px; height: 70px; border-radius: 12px; background: var(--card); opacity: 0.9; }
+.mk-page .cards p { height: 80px; border-radius: 10px; background: var(--cream); display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.mk-page .cards p x-icon { width: 30px; height: 30px; color: var(--red-t); flex: none; }
+.mk-page .cards p i { height: 14px; flex: 1; border-radius: 7px; background: var(--line); }
+.mk-doc2 { display: flex; gap: 26px; align-items: stretch; }
+.mk-doc2 .mk-doc { flex: 1; }
+.mk-side { width: 220px; display: flex; flex-direction: column; gap: 18px; }
+.mk-side .ph { background: var(--cream); border-radius: 12px; overflow: hidden; height: 130px; display: flex; align-items: flex-end; }
+.mk-side .ph svg { width: 100%; height: 110px; }
+.mk-side .mc { flex: 1; display: flex; align-items: flex-end; gap: 12px; background: var(--cream); border-radius: 12px; padding: 16px; min-height: 130px; }
+.mk-side .mc i { display: block; flex: 1; background: var(--navy); border-radius: 4px 4px 0 0; }
+.mk-side .mc i.r { background: var(--red); }
+.mk-chat .hd { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.mk-chat .hd span { display: block; width: 40px; height: 40px; border-radius: 50%; background: var(--red-t); }
+.mk-chat .hd i { display: block; width: 160px; height: 16px; border-radius: 8px; background: #C9CEDA; }
+.mk-flow div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mk-flow div x-icon { width: 40px; height: 40px; color: var(--red-t); }
+.mk-flow div.on x-icon { color: var(--card); }
+.mk-tree .row { position: relative; }
+.mk-tree .row::before { content: ''; position: absolute; left: 14%; right: 14%; top: -22px; height: 22px; border: 3px solid var(--red-soft); border-bottom: none; border-radius: 10px 10px 0 0; }
+.mk-tree .n.top { position: relative; }
+.mk-tree .n.top::after { content: ''; position: absolute; left: 50%; bottom: -20px; width: 3px; height: 20px; background: var(--red-soft); }
+.mk-side .mc { height: 150px; flex: none; box-sizing: border-box; }
+/* == 見やすさ調整 12/22 == */
+:root { --body: #2B323D; --muted: #474E59; }
+section .eyebrow { font-size: 26px; }
+section h2 { font-size: 60px; line-height: 1.3; }
+section h3 { font-size: 36px; }
+section .lead { font-size: 31px; line-height: 1.65; color: var(--body); }
+section li, section :is(.txt, .is-c .s, .qa .a, .pt td, .pt th, .note, .co-r .v, .tl-note, .mp-st .txt, .pc .tg, .pl .tg, .cta .t, .sv .pk, .ov-st .txt, .ov-n .txt, .sv .txt, .fs .txt) { font-size: 28px; line-height: 1.6; }
+section :is(.mp-goal p, .band p, .jb p, .core p) { font-size: 30px; }
+section .pt td { padding: 14px 24px; }
+section .cmp th { font-size: 30px; padding: 22px 24px; }
+section .cmp td { font-size: 30px; padding: 26px 24px; }
+section .of th { font-size: 30px; padding: 34px 36px; }
+section .of td { font-size: 30px; padding: 34px 40px; }
+section .qa { padding: 44px 48px; gap: 18px; }
+section .qa .q { font-size: 32px; }
+section .qa .a { font-size: 30px; }
+section .sub { font-size: 34px; }
+section .nts li { font-size: 30px; line-height: 1.7; }
+section .dt-box li { font-size: 30px; }
+section .mk-top p, section .mk-th p, section .mk-kpi .k, section .mk-leg p, section .mk-flow div, section .mk-chat .b, section .mk-doc .h { font-size: 26px; }
+section .tl .bc .bn { font-size: 28px; }
+section .tl .g { font-size: 28px; }
+
+/* ===== 一次情報マーケティング ===== */
+.divider { justify-content: center; gap: 24px; overflow: hidden; }
+.divider .dv-no { font-family: 'Barlow', sans-serif; font-size: 120px; font-weight: 700; color: var(--red-soft); line-height: 1; }
+.divider .dv-en { font-family: 'Barlow', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: 0.16em; color: var(--on-dark); }
+.divider h2 { font-size: 72px; color: var(--card); }
+.divider .lead { max-width: 1000px; color: var(--on-dark); }
+.row3 { display: flex; align-items: stretch; }
+.mk3 { flex: 1; background: var(--card); border-radius: 22px; padding: 40px 36px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 10px 30px rgba(11,20,35,0.06); }
+.mk3 .ic, .me .ic { width: 72px; height: 72px; border-radius: 50%; background: var(--tint); display: flex; align-items: center; justify-content: center; color: var(--red-t); }
+.mk3 .ic x-icon, .me .ic x-icon { width: 36px; height: 36px; color: var(--red-t); }
+.mk3:last-child { background: var(--navy); }
+.mk3:last-child h3 { color: var(--card); }
+.mk3:last-child .txt { color: var(--on-dark); }
+.row3 .ar { flex: 0 0 56px; position: relative; }
+.row3 .ar::after { content: ''; position: absolute; left: 16px; top: 50%; margin-top: -16px; border-left: 24px solid var(--red-soft); border-top: 16px solid transparent; border-bottom: 16px solid transparent; }
+.tri3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.tk { background: var(--card); border-radius: 22px; padding: 40px 36px; display: flex; flex-direction: column; gap: 14px; border-top: 8px solid var(--navy); }
+.tk .k { font-size: 26px; font-weight: 700; color: var(--red-t); }
+.tk h3 { font-size: 32px; }
+.core { background: var(--red-t); border-radius: 18px; padding: 28px 44px; display: flex; align-items: center; gap: 32px; }
+.core p { font-size: 30px; font-weight: 700; color: var(--card); line-height: 1.5; }
+.core .en { font-family: 'Barlow', sans-serif; font-size: 26px; letter-spacing: 0.14em; color: var(--navy); background: var(--card); border-radius: 999px; padding: 4px 20px; flex: none; }
+.wl4 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+.wl { background: var(--card); border-radius: 20px; padding: 40px 44px; display: flex; gap: 32px; align-items: flex-start; border-left: 10px solid var(--red); }
+.wl .no { font-family: 'Barlow', sans-serif; font-size: 64px; font-weight: 700; color: var(--red-t); line-height: 1; flex: none; }
+.wl h3 { font-size: 34px; margin-bottom: 10px; }
+.cy4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; flex: 1; }
+.cy { background: var(--card); border-radius: 20px; padding: 36px 32px; display: flex; flex-direction: column; gap: 16px; border-top: 8px solid var(--red); }
+.cy:nth-child(2) { border-top-color: var(--navy); }
+.cy:nth-child(3) { border-top-color: var(--red-soft); }
+.cy:nth-child(4) { border-top-color: var(--navy2); }
+.cy .no { font-family: 'Barlow', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 0.12em; color: var(--red-t); }
+.cy h3 { font-size: 36px; }
+.sgl { display: flex; flex-direction: column; gap: 28px; }
+.sgl .sg { padding: 36px 44px; }
+.sgl .sg h3 { font-size: 36px; }
+.me6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.me { background: var(--card); border-radius: 20px; padding: 30px 34px; display: flex; flex-direction: column; gap: 10px; }
+.me .no { font-size: 24px; font-weight: 700; color: var(--red-t); }
+.me h3 { font-size: 32px; }
+.md { display: grid; grid-template-columns: 1fr 1.3fr 0.9fr; gap: 28px; flex: 1; }
+.md-c { background: var(--card); border-radius: 20px; padding: 32px 34px; display: flex; flex-direction: column; gap: 20px; }
+.md-c.pain { border-left: 8px solid var(--red); }
+.md-c.pain .bh { background: var(--red-t); }
+.md-c.use { background: var(--tint); }
+.pl2 { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 14px; }
+.pl2 li { font-size: 28px; line-height: 1.55; color: var(--navy); font-weight: 700; }
+.dl { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.dl li { font-size: 28px; line-height: 1.5; color: var(--navy); padding-left: 42px; position: relative; padding-bottom: 12px; border-bottom: 2px solid var(--line); }
+.dl li x-icon { position: absolute; left: 0; top: 6px; width: 28px; height: 28px; color: var(--red-t); }
+.md-c.use .tags { flex-direction: column; align-items: flex-start; margin-top: 0; }
+.md-c.use .tag { font-size: 26px; background: var(--card); }
+.cs4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; flex: 1; }
+.cs { background: var(--card); border-radius: 20px; padding: 32px 30px; display: flex; flex-direction: column; gap: 16px; }
+.cs .k { align-self: flex-start; font-size: 24px; font-weight: 700; color: var(--card); background: var(--navy); border-radius: 8px; padding: 4px 14px; }
+.cs h3 { font-size: 28px; line-height: 1.45; padding-bottom: 16px; border-bottom: 2px solid var(--line); }
+.cs ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.cs li { font-size: 24px; line-height: 1.5; padding-left: 34px; position: relative; color: var(--navy); }
+.cs li x-icon { position: absolute; left: 0; top: 4px; width: 24px; height: 24px; color: var(--red-t); }
+.ut td { font-size: 24px; }
+.ut td.n { width: 520px; }
+.ut td.y { width: 300px; }
+.cl h2 { line-height: 1.4; }
+.src-lg { margin-top: auto; }
+.src-t { margin-top: auto; font-size: 24px; font-weight: 700; color: var(--navy); background: #FFFFFF; border: 2px solid rgba(11,20,35,0.10); border-radius: 999px; padding: 10px 20px; align-self: flex-start; }
+.md-c .bh.nv { background: var(--navy); margin-top: 8px; }
+.mlg { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.hb { position: relative; width: 1640px; height: 600px; }
+.hb-c { position: absolute; left: 660px; top: 140px; width: 320px; height: 320px; border-radius: 50%; background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.hb-c .en { font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.14em; color: #F08A7E; }
+.hb-c .t { font-size: 44px; font-weight: 900; color: #FBFBF7; }
+.hb-c .s { font-size: 24px; line-height: 1.5; color: #D9DAD2; }
+.hb-n { position: absolute; width: 380px; height: 160px; background: var(--card); border-radius: 20px; padding: 20px 26px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 2px 0 rgba(11,20,35,0.06); border-left: 8px solid var(--red); }
+.hb-n .k { font-size: 24px; font-weight: 700; color: var(--red-t); }
+.hb-n h3 { font-size: 32px; }
+.hb-lg { display: flex; gap: 12px; margin-top: auto; }
+.wl h3 { display: flex; align-items: center; gap: 14px; }
+.wl h3 .wi { width: 40px; height: 40px; color: var(--red-t); flex: none; }
+.cy .ci { width: 72px; height: 72px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.cy .ci x-icon { width: 38px; height: 38px; }
+
+.bcs { display: flex; flex-wrap: wrap; gap: 12px; }
+.bc { display: inline-flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid rgba(11,20,35,0.10); border-radius: 999px; padding: 8px 20px 8px 10px; }
+.bc .bn { font-size: 24px; font-weight: 700; color: #0B1423; white-space: nowrap; line-height: 1.2; }
+.bm { display: block; flex: none; }
+.bt { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; color: #FFFFFF; font-weight: 900; font-size: 22px; font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; }
+/* しくみ図 */
+.mp { display: flex; align-items: stretch; gap: 0; }
+.mp-st { flex: 1; background: var(--card, #FBFBF7); border-radius: 22px; padding: 30px 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 2px 0 rgba(11,20,35,0.05); border-top: 8px solid #0B1423; }
+.mp-st.last { border-top-color: #DC3F32; }
+.mp-st .no { font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 0.1em; color: #C8372B; }
+.mp-st h3 { font-size: 32px; line-height: 1.35; }
+.mp-st .txt { font-size: 24px; line-height: 1.6; color: #3A4250; }
+.mp-st .lg { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.mp-st .lg .bc { align-self: flex-start; }
+.mp-ar { width: 44px; flex: none; display: flex; align-items: center; justify-content: center; }
+.mp-ar::after { content: ''; width: 0; height: 0; border-left: 22px solid #DC3F32; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+.mp-goal { margin-top: 26px; background: #0B1423; color: #FBFBF7; border-radius: 18px; padding: 22px 36px; display: flex; align-items: center; gap: 28px; }
+.mp-goal .en { font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 0.14em; color: #F08A7E; flex: none; }
+.mp-goal p { font-size: 28px; font-weight: 700; line-height: 1.5; color: #FBFBF7; }
+/* ロゴ一覧 */
+.tl { display: grid; grid-template-columns: 300px 1fr; gap: 18px 28px; align-items: start; }
+.tl .g { background: #0B1423; color: #FBFBF7; border-radius: 14px; padding: 14px 22px; font-size: 26px; font-weight: 700; line-height: 1.4; }
+.tl .g small { display: block; font-size: 24px; font-weight: 500; color: #F08A7E; margin-top: 4px; }
+.tl-note { margin-top: 24px; font-size: 24px; color: #5A6270; line-height: 1.6; }
+
+.tl { gap: 22px 32px; }
+.tl .bcs { gap: 16px; }
+.tl .bc { padding: 10px 24px 10px 12px; }
+.tl .bc .bn { font-size: 26px; }
+.tl .g { padding: 16px 24px; }
+/* == media guide == */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.br { display: flex; align-items: center; gap: 28px; }
+.bl { flex: 0 0 300px; display: flex; align-items: center; gap: 16px; }
+.bl p { font-size: 30px; font-weight: 700; color: var(--navy); }
+.bt2 { flex: 1; height: 44px; background: #E6E7DF; border-radius: 10px; overflow: hidden; }
+.bt2 i { display: block; height: 100%; border-radius: 10px; }
+.bv { flex: 0 0 420px; }
+.bv .v { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 34px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+.bv .d { font-size: 24px; color: var(--muted); line-height: 1.3; }
+.ht { width: 100%; border-collapse: separate; border-spacing: 6px; }
+.ht th { font-size: 28px; font-weight: 700; color: var(--card); background: var(--navy); padding: 14px 10px; border-radius: 8px; }
+.ht td { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 32px; font-weight: 700; text-align: center; padding: 14px 10px; border-radius: 8px; color: var(--navy); }
+.ht td.n { background: var(--card); text-align: left; display: flex; align-items: center; gap: 14px; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 30px; }
+.h1 { background: #F7F7F2; } .h2 { background: #FBE3DF; } .h3 { background: #F6B8AE; } .h4 { background: #EE8A7C; }
+.ht td.h5, .lg i.h5 { background: #C8372B; color: #FBFBF7; }
+.lg { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; }
+.lg p { font-size: 24px; color: var(--body); display: flex; align-items: center; gap: 10px; }
+.lg i { display: block; width: 36px; height: 24px; border-radius: 6px; border: 2px solid var(--line); }
+.lg .s { flex-basis: 100%; color: var(--muted); }
+.fn { display: flex; flex-direction: column; gap: 16px; }
+.fn-r { display: flex; align-items: center; gap: 36px; }
+.fn-r .fn-b { flex: none; display: flex; align-items: center; justify-content: center; gap: 24px; height: 128px; background: var(--navy); border-radius: 16px; margin-left: 0; box-sizing: border-box; }
+.fn-r:nth-child(1) .fn-b { background: #F08A7E; } .fn-r:nth-child(2) .fn-b { background: #DC3F32; } .fn-r:nth-child(3) .fn-b { background: #A82E24; } .fn-r:nth-child(4) .fn-b { background: var(--navy); }
+.fn-b .t { font-size: 40px; font-weight: 900; color: #FBFBF7; }
+.fn-r:nth-child(1) .fn-b .t, .fn-r:nth-child(1) .fn-b .s { color: var(--navy); }
+.fn-b .s { font-size: 26px; font-weight: 700; color: #FBFBF7; }
+.fn-m { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.fn-m p { font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+.fn-m .bcs { gap: 12px; }
+.mc3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.mc2 { background: var(--card); border-radius: 20px; padding: 36px 36px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(11,20,35,0.06); }
+.mc2 .mh { display: flex; align-items: center; gap: 16px; }
+.mc2 .mv { font-family: 'Barlow', 'Zen Kaku Gothic New', sans-serif; font-size: 48px; font-weight: 700; color: var(--red-t); line-height: 1.1; }
+.mc2 .ms { font-size: 24px; color: var(--muted); }
+.mc2 ul { margin: 0; padding-left: 1.1em; }
+.mc2 .mb { font-size: 26px; color: var(--navy); border-top: 2px solid var(--line); padding-top: 14px; line-height: 1.5; }
+.mc2 .mb b { display: block; font-size: 24px; color: var(--red-t); }
+.st { width: 100%; border-collapse: collapse; }
+.st th { font-size: 26px; font-weight: 700; color: var(--card); background: var(--navy); text-align: left; padding: 16px 20px; }
+.st td { font-size: 26px; line-height: 1.5; color: var(--navy); background: var(--card); padding: 22px 20px; border-bottom: 4px solid var(--cream); vertical-align: middle; }
+section .st td { font-size: 26px; }
+.st td.n { width: 260px; }
+.st td.n span { font-size: 30px; font-weight: 700; margin-left: 14px; vertical-align: middle; }
+.st td.n .bm { vertical-align: middle; }
+.st td.v { font-weight: 700; color: var(--red-t); width: 260px; }
+.bl6s { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.bl6 { background: var(--card); border-radius: 20px; padding: 30px 32px; display: flex; flex-direction: column; gap: 14px; }
+.bl6 .top { display: flex; align-items: center; gap: 18px; }
+.bl6 .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--red); display: flex; align-items: center; justify-content: center; flex: none; color: #FBFBF7; }
+.bl6 .ic x-icon { width: 34px; height: 34px; color: #FBFBF7; }
+.bl6 .en { font-size: 24px; color: var(--red-t); letter-spacing: 0.1em; }
+.bl6 .bcs { gap: 10px; }
+.mx { display: flex; gap: 20px; flex: 1; }
+.ya { flex: 0 0 150px; display: flex; flex-direction: column; justify-content: space-around; background: var(--navy); border-radius: 16px; padding: 20px; }
+.ya p { font-size: 26px; font-weight: 700; color: #FBFBF7; text-align: center; line-height: 1.4; }
+.qs { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.q { background: var(--card); border-radius: 18px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; border-top: 8px solid var(--red-soft); }
+.q:nth-child(2), .q:nth-child(4) { border-top-color: var(--navy); }
+.q .k { font-size: 32px; font-weight: 900; color: var(--navy); }
+.q .s { font-size: 26px; color: var(--body); }
+.q .qc .bcs { gap: 10px; }
+.ail .bcs { gap: 14px; }
+.cy3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.src { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+section .src li { font-size: 26px; line-height: 1.5; color: var(--body); }
+.bars { gap: 10px; }
+.br .bv .v { font-size: 30px; }
+.st td { padding: 14px 18px; line-height: 1.4; }
+.st td.n { white-space: nowrap; }
+.st td.n > * { display: inline-flex; vertical-align: middle; }
+.st td.n span { font-size: 28px; }
+
+@page { size: 1280px 720px; margin: 0; }
+html, body { margin: 0; padding: 0; }
+body { counter-reset: page; }
+.pg { width: 1280px; height: 720px; overflow: hidden; break-after: page; position: relative; }
+.pg > section { width: 1920px; height: 1080px; transform: scale(0.666667); transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+.pop { animation: none !important; opacity: 1 !important; transform: none !important; }
+.ic:empty, .ci:empty { display: none; }
+.cover .cv-logo { height: 90px; }
+.ht td, .ht th { padding-top: 10px; padding-bottom: 10px; }
+</style></head><body>
+<div class="pg"><section lang="ja" id="cover" class="dark cover" data-transition="fade">
+<svg class="cv-art" data-alt="表紙のイラスト" width="860" height="860" viewBox="0 0 860 860" xmlns="http://www.w3.org/2000/svg"><circle cx="430" cy="430" r="380" fill="#1E2735" opacity="0.55"/><rect x="90" y="170" width="420" height="80" rx="40" fill="#F7F7F2" /><circle cx="150" cy="210" r="22" fill="none" stroke="#0B1423" stroke-width="8"/><path d="M166 226 L186 246" fill="none" stroke="#0B1423" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><rect x="200" y="202" width="220" height="16" rx="8" fill="#2F3C52" /><rect x="90" y="300" width="300" height="100" rx="18" fill="#2F3C52" /><circle cx="140" cy="350" r="24" fill="#F08A7E" /><rect x="180" y="330" width="170" height="14" rx="7" fill="#F7F7F2" /><rect x="180" y="358" width="120" height="12" rx="6" fill="#F7F7F2" opacity="0.5"/><rect x="90" y="420" width="300" height="100" rx="18" fill="#1E2735" /><circle cx="140" cy="470" r="24" fill="#F08A7E" /><rect x="180" y="450" width="170" height="14" rx="7" fill="#F7F7F2" /><rect x="180" y="478" width="120" height="12" rx="6" fill="#F7F7F2" opacity="0.5"/><rect x="90" y="540" width="300" height="100" rx="18" fill="#2F3C52" /><circle cx="140" cy="590" r="24" fill="#F08A7E" /><rect x="180" y="570" width="170" height="14" rx="7" fill="#F7F7F2" /><rect x="180" y="598" width="120" height="12" rx="6" fill="#F7F7F2" opacity="0.5"/><path d="M520 210 C 600 230, 600 330, 590 380" fill="none" stroke="#F08A7E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 18"/><path d="M400 470 C 480 470, 520 460, 570 440" fill="none" stroke="#F08A7E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 18"/><rect x="560" y="300" width="230" height="400" rx="24" fill="#F7F7F2" /><rect x="580" y="320" width="190" height="90" rx="14" fill="#0B1423" /><rect x="580" y="440" width="190" height="12" rx="6.0" fill="#2F3C52" /><rect x="580" y="466" width="190" height="12" rx="6.0" fill="#2F3C52" /><rect x="580" y="492" width="114.0" height="12" rx="6.0" fill="#2F3C52" /><rect x="590" y="620" width="170" height="50" rx="25" fill="#DC3F32" /><circle cx="650" cy="200" r="22" fill="#F08A7E" /><rect x="624" y="226" width="52" height="30" rx="15" fill="#F08A7E" /><circle cx="730" cy="230" r="22" fill="#F08A7E" /><rect x="704" y="256" width="52" height="30" rx="15" fill="#F08A7E" /></svg>
+<img class="cv-logo pop" style="--i:0" src="file:///home/user/michinari-site/images/logo-wordmark-white.webp" alt="michinari　人、企業、社会と。ともに道を歩む。">
+<p class="cv-en pop" style="--i:1">MEDIA GUIDE ｜ 2026.12</p>
+<h1 class="pop" style="--i:2">Web広告・SNS<br>媒体ユーザー早見表</h1>
+<p class="cv-sub pop" style="--i:3">どの媒体に、どんな人が、どれくらいいるのか。</p>
+<p class="cv-date pop" style="--i:4">お役立ち資料　2026年12月版</p>
+
+</section>
+</div><div class="pg"><section lang="ja" id="summary" class="alt" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">SUMMARY</p><h2>この資料でわかる3つのこと</h2></div><div class="row3"><div class="mk3 pop" style="--i:1"><div class="ic"></div><h3>媒体の大きさ</h3><p class="txt">LINEは月1億人、YouTubeは18歳以上で7,370万人以上。まずは「どれくらい人がいるか」をつかみます。</p></div><div class="ar"></div><div class="mk3 pop" style="--i:2"><div class="ic"></div><h3>年代のちがい</h3><p class="txt">10〜20代はTikTok・X・Instagram、30〜40代はFacebookも。同じSNSでも年代で使われ方が変わります。</p></div><div class="ar"></div><div class="mk3 pop" style="--i:3"><div class="ic"></div><h3>お金のかかり方</h3><p class="txt">クリックされたら、表示されたら、友だち追加されたら。媒体ごとに課金のしくみがちがいます。</p></div></div><div class="band pop" style="--i:5"><p class="k">POINT</p><p>大事なのは「人が多い媒体」ではなく「御社のお客さまがいる媒体」を選ぶことです。</p></div><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="size" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">USERS</p><h2>日本の主な媒体の利用者数</h2></div><div class="bars"><div class="br pop" style="--i:1"><div class="bl"><svg class="bm" data-alt="LINEのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg><p>LINE</p></div><div class="bt2"><i style="width:100.0%;background:#00C300"></i></div><div class="bv"><p class="v">1億人</p><p class="d">2025年12月末・月間利用者</p></div></div><div class="br pop" style="--i:2"><div class="bl"><svg class="bm" data-alt="YouTubeのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/></svg><p>YouTube</p></div><div class="bt2"><i style="width:73.7%;background:#FF0000"></i></div><div class="bv"><p class="v">7,370万人以上</p><p class="d">2024年5月・18歳以上</p></div></div><div class="br pop" style="--i:3"><div class="bl"><svg class="bm" data-alt="Xのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"/></svg><p>X</p></div><div class="bt2"><i style="width:68.0%;background:#0B1423"></i></div><div class="bv"><p class="v">約6,800万人</p><p class="d">2025年・月間利用者</p></div></div><div class="br pop" style="--i:4"><div class="bl"><svg class="bm" data-alt="Instagramのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#FF0069"/></svg><p>Instagram</p></div><div class="bt2"><i style="width:66.0%;background:#FF0069"></i></div><div class="bv"><p class="v">6,600万人</p><p class="d">2023年11月・月間アクティブ</p></div></div><div class="br pop" style="--i:5"><div class="bl"><svg class="bm" data-alt="TikTokのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"/></svg><p>TikTok</p></div><div class="bt2"><i style="width:42.0%;background:#0B1423"></i></div><div class="bv"><p class="v">4,200万人</p><p class="d">2025年11月・月間アクティブ（TikTok Lite含む）</p></div></div><div class="br pop" style="--i:6"><div class="bl"><svg class="bm" data-alt="Facebookのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"/></svg><p>Facebook</p></div><div class="bt2"><i style="width:26.0%;background:#0866FF"></i></div><div class="bv"><p class="v">2,600万人</p><p class="d">2019年7月・月間アクティブ</p></div></div><div class="br pop" style="--i:7"><div class="bl"><span class="bm bt" style="width:40px;height:40px;background:#0A66C2" title="LinkedIn">L</span><p>LinkedIn</p></div><div class="bt2"><i style="width:5.0%;background:#0A66C2"></i></div><div class="bv"><p class="v">約500万人</p><p class="d">2026年・登録者数</p></div></div></div><p class="note pop" style="--i:9">各社の公表値。時点や数え方（月間利用者・18歳以上・登録者など）が媒体ごとに異なるため、大きさの目安として比べてください。Threadsは日本の人数を公表していません（世界で月5億人、2026年6月）。</p><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="age" class="alt" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">AGE</p><h2>年代別の利用率（総務省調査）</h2><p class="lead">色が濃いほど、その年代でよく使われています。</p></div><table class="ht pop" style="--i:1"><tr><th>媒体</th><th>全年代</th><th>10代</th><th>20代</th><th>30代</th><th>40代</th><th>50代</th><th>60代</th></tr><tr><td class="n"><svg class="bm" data-alt="LINEのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg><span>LINE</span></td><td class="h5">91.1%</td><td class="h5">93.6%</td><td class="h5">97.7%</td><td class="h5">97.9%</td><td class="h5">94.8%</td><td class="h5">94.5%</td><td class="h5">91.1%</td></tr><tr><td class="n"><svg class="bm" data-alt="YouTubeのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/></svg><span>YouTube</span></td><td class="h4">80.8%</td><td class="h5">95.7%</td><td class="h5">97.2%</td><td class="h5">97.9%</td><td class="h5">91.8%</td><td class="h4">83.0%</td><td class="h4">71.2%</td></tr><tr><td class="n"><svg class="bm" data-alt="Instagramのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#FF0069"/></svg><span>Instagram</span></td><td class="h3">52.6%</td><td class="h4">75.0%</td><td class="h4">78.0%</td><td class="h4">70.5%</td><td class="h3">67.0%</td><td class="h3">52.7%</td><td class="h2">34.7%</td></tr><tr><td class="n"><svg class="bm" data-alt="Xのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"/></svg><span>X</span></td><td class="h2">43.3%</td><td class="h3">62.1%</td><td class="h4">78.0%</td><td class="h3">61.6%</td><td class="h2">48.7%</td><td class="h2">43.6%</td><td class="h1">22.1%</td></tr><tr><td class="n"><svg class="bm" data-alt="TikTokのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"/></svg><span>TikTok</span></td><td class="h2">33.2%</td><td class="h3">65.7%</td><td class="h3">58.7%</td><td class="h2">39.7%</td><td class="h2">39.9%</td><td class="h1">25.5%</td><td class="h1">18.8%</td></tr><tr><td class="n"><svg class="bm" data-alt="Facebookのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"/></svg><span>Facebook</span></td><td class="h1">26.8%</td><td class="h1">13.6%</td><td class="h1">22.9%</td><td class="h2">39.2%</td><td class="h2">38.6%</td><td class="h2">32.1%</td><td class="h1">26.6%</td></tr></table><div class="lg pop" style="--i:2"><p><i class="h1"></i>30%未満</p><p><i class="h2"></i>30%〜</p><p><i class="h3"></i>50%〜</p><p><i class="h4"></i>70%〜</p><p><i class="h5"></i>90%〜</p><p class="s">出典：総務省「令和6年度 情報通信メディアの利用時間と情報行動に関する調査」（2024年12月調査）</p></div><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="funnel" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">FUNNEL</p><h2>お客さまの段階ごとに、効く媒体がちがいます</h2></div><div class="fn"><div class="fn-r pop" style="--i:1"><div class="fn-b" style="width:1080px"><p class="t">認知</p><p class="s">知ってもらう</p></div><div class="fn-m"><div class="bcs"><svg class="bm" data-alt="TikTokのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"/></svg><svg class="bm" data-alt="YouTubeのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/></svg><svg class="bm" data-alt="Instagramのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#FF0069"/></svg><svg class="bm" data-alt="Xのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"/></svg><span class="bm bt" style="width:40px;height:40px;background:#1E50A2" title="PR TIMES">P</span></div><p>ショート動画・SNS広告・プレスリリース</p></div></div><div class="fn-r pop" style="--i:2"><div class="fn-b" style="width:930px"><p class="t">興味・比較</p><p class="s">調べて比べてもらう</p></div><div class="fn-m"><div class="bcs"><svg class="bm" data-alt="Google検索のロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="#4285F4"/></svg><span class="bm bt" style="width:40px;height:40px;background:#7B0099" title="Yahoo!広告">Y</span><span class="bm bt" style="width:40px;height:40px;background:#0B7A5F" title="ChatGPT">C</span><svg class="bm" data-alt="WordPressのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0" fill="#21759B"/></svg><svg class="bm" data-alt="noteのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z" fill="#000000"/></svg></div><p>検索・SEO記事・AI検索・お役立ち資料</p></div></div><div class="fn-r pop" style="--i:3"><div class="fn-b" style="width:780px"><p class="t">行動</p><p class="s">問い合わせ・購入してもらう</p></div><div class="fn-m"><div class="bcs"><svg class="bm" data-alt="Google広告のロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z" fill="#4285F4"/></svg><svg class="bm" data-alt="Googleマップのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z" fill="#4285F4"/></svg><svg class="bm" data-alt="LINEのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg></div><p>検索広告・LP・Googleマップ・LINE</p></div></div><div class="fn-r pop" style="--i:4"><div class="fn-b" style="width:630px"><p class="t">継続</p><p class="s">また選んでもらう・紹介</p></div><div class="fn-m"><div class="bcs"><svg class="bm" data-alt="LINEのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg><svg class="bm" data-alt="Instagramのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#FF0069"/></svg></div><p>公式LINE・SNS・メール</p></div></div></div><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="search" class="alt" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">SEARCH</p><h2>検索・地図：「今すぐ探している人」に会える場所</h2></div><div class="mc3"><div class="mc2 pop" style="--i:1"><div class="mh"><svg class="bm" data-alt="Google検索のロゴ" width="56" height="56" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="#4285F4"/></svg><h3>Google検索</h3></div><p class="mv">月8,476万人</p><p class="ms">ニールセン 2025年平均</p><ul><li>調べもの・比較</li><li>スマホの検索シェアは7割以上</li></ul><p class="mb"><b>お金のかかり方</b>クリック課金（検索広告）</p></div><div class="mc2 pop" style="--i:2"><div class="mh"><span class="bm bt" style="width:56px;height:56px;background:#7B0099" title="Yahoo!広告">Y</span><h3>Yahoo! JAPAN</h3></div><p class="mv">月8,295万人</p><p class="ms">ニールセン 2025年平均</p><ul><li>ニュース・検索・ショッピング</li><li>40代以上の利用も多い</li></ul><p class="mb"><b>お金のかかり方</b>クリック課金・表示課金</p></div><div class="mc2 pop" style="--i:3"><div class="mh"><svg class="bm" data-alt="Googleマップのロゴ" width="56" height="56" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z" fill="#4285F4"/></svg><h3>Googleマップ</h3></div><p class="mv">人数は非公表</p><p class="ms"></p><ul><li>お店・会社を探す入口</li><li>口コミ・営業時間を見て決める</li></ul><p class="mb"><b>お金のかかり方</b>ビジネスプロフィールは無料（MEO）</p></div></div><p class="note pop" style="--i:5">パソコンではGoogle 47.5%・Bing 46.9%と、Bingの利用が伸びています（StatCounter 2026年3月、総務省 情報通信白書）。</p><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="sns1" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">SNS 1/2</p><h2>SNS早見表：LINE・YouTube・X・Instagram</h2></div><table class="st pop" style="--i:1"><tr><th>媒体</th><th>利用者数</th><th>よく使う年代</th><th>主な使われ方</th><th>広告の課金</th></tr><tr><td class="n"><svg class="bm" data-alt="LINEのロゴ" width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg><span>LINE</span></td><td class="v">1億人</td><td>全年代（20〜50代は95%前後）</td><td>家族・友人との連絡、お店や会社からのお知らせ</td><td>クリック・表示・友だち追加ごと</td></tr><tr><td class="n"><svg class="bm" data-alt="YouTubeのロゴ" width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/></svg><span>YouTube</span></td><td class="v">7,370万人以上（18歳以上）</td><td>10〜30代は95%超、60代も7割</td><td>動画で調べる・学ぶ・楽しむ。テレビでの視聴も</td><td>視聴（再生）・表示ごと</td></tr><tr><td class="n"><svg class="bm" data-alt="Xのロゴ" width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"/></svg><span>X</span></td><td class="v">約6,800万人</td><td>20代が78%と最も高い</td><td>速報・話題・趣味の情報を追う</td><td>目的ごと（クリック・フォロー・表示など）</td></tr><tr><td class="n"><svg class="bm" data-alt="Instagramのロゴ" width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#FF0069"/></svg><span>Instagram</span></td><td class="v">6,600万人</td><td>10〜30代で7割以上、女性が多め</td><td>写真・リールで発見、お店や商品を探す</td><td>表示ごと中心（クリックも可）</td></tr></table><p class="note pop" style="--i:2">年代は総務省調査の利用率。利用者数は各社の公表値（出典は最後のページ）。</p><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="sns2" class="alt" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">SNS 2/2</p><h2>SNS早見表：TikTok・Facebook・Threads・LinkedIn</h2></div><table class="st pop" style="--i:1"><tr><th>媒体</th><th>利用者数</th><th>よく使う年代</th><th>主な使われ方</th><th>広告の課金</th></tr><tr><td class="n"><svg class="bm" data-alt="TikTokのロゴ" width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"/></svg><span>TikTok</span></td><td class="v">4,200万人</td><td>10代66%・20代59%</td><td>おすすめのショート動画で発見・娯楽</td><td>表示・クリックごと</td></tr><tr><td class="n"><svg class="bm" data-alt="Facebookのロゴ" width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"/></svg><span>Facebook</span></td><td class="v">2,600万人（2019年）</td><td>30〜40代で4割弱</td><td>知人・仕事のつながり、地域やコミュニティ</td><td>表示ごと中心（クリックも可）</td></tr><tr><td class="n"><svg class="bm" data-alt="Threadsのロゴ" width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z" fill="#000000"/></svg><span>Threads</span></td><td class="v">日本の人数は非公表</td><td>公表データなし</td><td>文章での交流・発信（Instagramと連携）</td><td>Meta広告から配信</td></tr><tr><td class="n"><span class="bm bt" style="width:44px;height:44px;background:#0A66C2" title="LinkedIn">L</span><span>LinkedIn</span></td><td class="v">約500万人（登録者）</td><td>ビジネスパーソン中心</td><td>仕事・転職・業界のつながり</td><td>クリック・表示・メッセージ送信ごと</td></tr></table><p class="note pop" style="--i:2">Facebookの人数は2019年が最後の公表です。LinkedInは登録者数で、毎月の利用者数ではありません。</p><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="billing" class="alt" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">PRICING</p><h2>広告のお金のかかり方は、6つのパターン</h2></div><div class="bl6s"><div class="bl6 pop" style="--i:1"><div class="top"><div class="ic"></div><div><h3>クリック課金</h3><p class="en">CPC</p></div></div><p class="txt">広告がクリックされたら費用がかかる。見られただけでは無料。</p><div class="bcs"><svg class="bm" data-alt="Google広告のロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z" fill="#4285F4"/></svg><span class="bm bt" style="width:36px;height:36px;background:#7B0099" title="Yahoo!広告">Y</span><svg class="bm" data-alt="LINEのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg><span class="bm bt" style="width:36px;height:36px;background:#0A66C2" title="LinkedIn">L</span></div></div><div class="bl6 pop" style="--i:2"><div class="top"><div class="ic"></div><div><h3>表示課金</h3><p class="en">CPM</p></div></div><p class="txt">広告が1,000回表示されるごとに費用。知ってもらう目的向き。</p><div class="bcs"><svg class="bm" data-alt="Meta広告のロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" fill="#0467DF"/></svg><svg class="bm" data-alt="TikTokのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"/></svg><svg class="bm" data-alt="Xのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"/></svg><svg class="bm" data-alt="YouTubeのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/></svg></div></div><div class="bl6 pop" style="--i:3"><div class="top"><div class="ic"></div><div><h3>視聴課金</h3><p class="en">CPV</p></div></div><p class="txt">動画が一定時間見られたら費用。途中で飛ばされたら無料。</p><div class="bcs"><svg class="bm" data-alt="YouTubeのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/></svg></div></div><div class="bl6 pop" style="--i:4"><div class="top"><div class="ic"></div><div><h3>友だち追加課金</h3><p class="en">CPF</p></div></div><p class="txt">LINE公式アカウントの友だちが1人増えるごとに費用。</p><div class="bcs"><svg class="bm" data-alt="LINEのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg></div></div><div class="bl6 pop" style="--i:5"><div class="top"><div class="ic"></div><div><h3>エンゲージメント課金</h3><p class="en">CPE</p></div></div><p class="txt">いいね・リポスト・クリックなどの反応があったら費用。</p><div class="bcs"><svg class="bm" data-alt="Xのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"/></svg></div></div><div class="bl6 pop" style="--i:6"><div class="top"><div class="ic"></div><div><h3>インストール課金</h3><p class="en">CPI</p></div></div><p class="txt">アプリが1回インストールされるごとに費用（アプリ広告）。</p><div class="bcs"><svg class="bm" data-alt="Google広告のロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z" fill="#4285F4"/></svg><svg class="bm" data-alt="Meta広告のロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z" fill="#0467DF"/></svg><svg class="bm" data-alt="TikTokのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"/></svg></div></div></div><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="matrix" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">HOW TO CHOOSE</p><h2>BtoBかBtoCか、今すぐか、そのうちか</h2></div><div class="mx"><div class="ya"><p>今すぐ<br>探している</p><p>まだ<br>探していない</p></div><div class="qs"><div class="q pop" style="--i:1"><p class="k">BtoC × 今すぐ</p><p class="s">近くのお店・すぐ欲しい商品</p><div class="qc"><span class="bcs"><span class="bc"><svg class="bm" data-alt="Google広告のロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z" fill="#4285F4"/></svg><span class="bn">Google広告</span></span><span class="bc"><svg class="bm" data-alt="Googleマップのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z" fill="#4285F4"/></svg><span class="bn">Googleマップ</span></span><span class="bc"><svg class="bm" data-alt="LINEのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#00C300"/></svg><span class="bn">LINE</span></span><span class="bc"><span class="bm bt" style="width:36px;height:36px;background:#7B0099" title="Yahoo!広告">Y</span><span class="bn">Yahoo!広告</span></span></span></div></div><div class="q pop" style="--i:2"><p class="k">BtoB × 今すぐ</p><p class="s">比較・見積もりを探している会社</p><div class="qc"><span class="bcs"><span class="bc"><svg class="bm" data-alt="Google広告のロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3.9998 22.9291C1.7908 22.9291 0 21.1383 0 18.9293s1.7908-3.9998 3.9998-3.9998 3.9998 1.7908 3.9998 3.9998-1.7908 3.9998-3.9998 3.9998zm19.4643-6.0004L15.4632 3.072C14.3586 1.1587 11.9121.5028 9.9988 1.6074S7.4295 5.1585 8.5341 7.0718l8.0009 13.8567c1.1046 1.9133 3.5511 2.5679 5.4644 1.4646 1.9134-1.1046 2.568-3.5511 1.4647-5.4644zM7.5137 4.8438L1.5645 15.1484A4.5 4.5 0 0 1 4 14.4297c2.5597-.0075 4.6248 2.1585 4.4941 4.7148l3.2168-5.5723-3.6094-6.25c-.4499-.7793-.6322-1.6394-.5878-2.4784z" fill="#4285F4"/></svg><span class="bn">Google広告</span></span><span class="bc"><span class="bm bt" style="width:36px;height:36px;background:#7B0099" title="Yahoo!広告">Y</span><span class="bn">Yahoo!広告</span></span><span class="bc"><svg class="bm" data-alt="WordPressのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0" fill="#21759B"/></svg><span class="bn">WordPress</span></span><span class="bc"><span class="bm bt" style="width:36px;height:36px;background:#0B7A5F" title="ChatGPT">C</span><span class="bn">ChatGPT</span></span></span></div></div><div class="q pop" style="--i:3"><p class="k">BtoC × そのうち</p><p class="s">まだ探していないが興味はある人</p><div class="qc"><span class="bcs"><span class="bc"><svg class="bm" data-alt="Instagramのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="#FF0069"/></svg><span class="bn">Instagram</span></span><span class="bc"><svg class="bm" data-alt="TikTokのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#000000"/></svg><span class="bn">TikTok</span></span><span class="bc"><svg class="bm" data-alt="YouTubeのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000"/></svg><span class="bn">YouTube</span></span><span class="bc"><svg class="bm" data-alt="Xのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z" fill="#000000"/></svg><span class="bn">X</span></span></span></div></div><div class="q pop" style="--i:4"><p class="k">BtoB × そのうち</p><p class="s">情報収集中の担当者・経営者</p><div class="qc"><span class="bcs"><span class="bc"><span class="bm bt" style="width:36px;height:36px;background:#0A66C2" title="LinkedIn">L</span><span class="bn">LinkedIn</span></span><span class="bc"><svg class="bm" data-alt="Facebookのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"/></svg><span class="bn">Facebook</span></span><span class="bc"><svg class="bm" data-alt="noteのロゴ" width="36" height="36" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z" fill="#000000"/></svg><span class="bn">note</span></span><span class="bc"><span class="bm bt" style="width:36px;height:36px;background:#1E50A2" title="PR TIMES">P</span><span class="bn">PR TIMES</span></span></span></div></div></div></div><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="ai" class="alt" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">AI SEARCH</p><h2>これからは「AIに聞いて選ぶ」も入口になります</h2></div><div class="ail pop" style="--i:0"><span class="bcs"><span class="bc"><span class="bm bt" style="width:40px;height:40px;background:#0B7A5F" title="ChatGPT">C</span><span class="bn">ChatGPT</span></span><span class="bc"><svg class="bm" data-alt="Geminiのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="#8E75B2"/></svg><span class="bn">Gemini</span></span><span class="bc"><svg class="bm" data-alt="Claudeのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="#D97757"/></svg><span class="bn">Claude</span></span><span class="bc"><svg class="bm" data-alt="Perplexityのロゴ" width="40" height="40" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.3977 7.0896h-2.3106V.0676l-7.5094 6.3542V.1577h-1.1554v6.1966L4.4904 0v7.0896H1.6023v10.3976h2.8882V24l6.932-6.3591v6.2005h1.1554v-6.0469l6.9318 6.1807v-6.4879h2.8882V7.0896zm-3.4657-4.531v4.531h-5.355l5.355-4.531zm-13.2862.0676 4.8691 4.4634H5.6458V2.6262zM2.7576 16.332V8.245h7.8476l-6.1149 6.1147v1.9723H2.7576zm2.8882 5.0404v-3.8852h.0001v-2.6488l5.7763-5.7764v7.0111l-5.7764 5.2993zm12.7086.0248-5.7766-5.1509V9.0618l5.7766 5.7766v6.5588zm2.8882-5.0652h-1.733v-1.9723L13.3948 8.245h7.8478v8.087z" fill="#1FB8CD"/></svg><span class="bn">Perplexity</span></span></span></div><div class="row3"><div class="mk3 pop" style="--i:1"><div class="ic"></div><h3>AIに聞く人が急増</h3><p class="txt">日本のChatGPTの週間利用者は、前年から80%以上増えました（OpenAI、2026年12月）。</p></div><div class="ar"></div><div class="mk3 pop" style="--i:2"><div class="ic"></div><h3>検索だけでなくAIの回答で選ばれる</h3><p class="txt">AIは、ネット上の情報をまとめて答えます。会社の情報が整っていないと、紹介されません。</p></div><div class="ar"></div><div class="mk3 pop" style="--i:3"><div class="ic"></div><h3>LLMO＝AIに紹介される準備</h3><p class="txt">自社の数字・事例・よくある質問を、AIにも人にもわかる形でHPに載せておくことが大切です。</p></div></div><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="start" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">NEXT STEP</p><h2>媒体選びは、3つのステップで</h2></div><div class="cy3"><div class="cy pop" style="--i:1"><p class="no">STEP 01</p><h3>お客さまを決める</h3><p class="txt">だれに・何を売りたいか。年代・BtoBかBtoCか・今すぐかそのうちか。</p></div><div class="cy pop" style="--i:2"><p class="no">STEP 02</p><h3>段階ごとに媒体を選ぶ</h3><p class="txt">ファネルのどこが足りないかを見て、1〜2媒体から始めます。</p></div><div class="cy pop" style="--i:3"><p class="no">STEP 03</p><h3>数字で見直す</h3><p class="txt">問い合わせ1件あたりの費用を毎月見て、効く媒体に寄せます。</p></div></div><div class="band pop" style="--i:4"><p class="k">FREE</p><p>MICHINARIでは、御社のお客さまに合う媒体と予算の配分を、無料相談・無料初期解析でお伝えしています。</p></div><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="sources" class="alt" data-transition="fade">
+<div class="head pop" style="--i:0"><p class="eyebrow">SOURCES</p><h2>出典</h2></div><ul class="src pop" style="--i:1"><li>LINE：LINEヤフー「LINE、国内月間利用者数が1億ユーザーを突破」（2025年12月末時点）</li><li>YouTube：Google「YouTube Brandcast Japan 2024」（2024年5月時点、18歳以上）／宣伝会議 AdverTimes 報道</li><li>X：X Japan 講演（2025年）の報道（Web担当者Forum ほか）</li><li>Instagram：Meta 発表（2023年11月、国内月間アクティブアカウント）</li><li>TikTok：TikTok Japan「日本の月間アクティブユーザー数が4,200万を突破」（2025年11月）</li><li>Facebook：Facebook Japan 発表（2019年7月）　Threads：Meta 発表（2026年6月、世界で月5億人）</li><li>LinkedIn：報道（2026年、国内登録者数 約500万人）</li><li>年代別利用率：総務省「令和6年度 情報通信メディアの利用時間と情報行動に関する調査」（2024年12月調査）</li><li>Google・Yahoo! JAPAN：ニールセン デジタル「Tops of 2025: Digital in Japan」（2025年平均の月間利用者）</li><li>検索シェア：StatCounter（2026年3月）／総務省「情報通信白書」　ChatGPT：OpenAI（2026年12月）</li></ul><p class="note pop" style="--i:2">数字は2026年12月時点で公表されているものです。各ロゴ・サービス名は各社の商標です。</p><div class="foot"><img src="file:///home/user/michinari-site/images/logo-wordmark.webp" alt="michinari"><p>Web広告・SNS 媒体ユーザー早見表（2026年12月版）</p><p class="pgn"></p></div>
+
+</section>
+</div><div class="pg"><section lang="ja" id="closing" class="dark cl" data-transition="fade">
+<img class="pop" style="--i:0; width:360px; height:120px; object-fit:contain" src="file:///home/user/michinari-site/images/logo-wordmark-white.webp" alt="michinari　人、企業、社会と。ともに道を歩む。">
+<h2 class="pop" style="--i:1">御社のお客さまがいる媒体を、<br>一緒に見つけましょう。</h2>
+<p class="lead pop" style="--i:2">今の数字とお悩みを伺い、どの媒体から始めるのがいいかを無料でご提案します。</p>
+<div class="cta pop" style="--i:3"><div><p class="k">Webサイト</p><p class="v">michinari-inc.jp</p><p class="t">無料相談・無料初期解析のお申し込み</p></div><div><p class="k">公式LINE</p><p class="v">lin.ee/5DKzvf8P</p><p class="t">友だち追加で、ご相談・資料のご案内</p></div></div>
+
+</section>
+</div>
+</body></html>

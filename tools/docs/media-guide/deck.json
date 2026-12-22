@@ -1,0 +1,65 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T01:45:28Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Web広告・SNS 媒体ユーザー早見表 2026",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "summary",
+    "size",
+    "age",
+    "funnel",
+    "search",
+    "sns1",
+    "sns2",
+    "billing",
+    "matrix",
+    "ai",
+    "start",
+    "sources",
+    "closing"
+  ],
+  "sections": {
+    "s1": {
+      "description": "表紙とまとめ",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "利用者数・年代・ファネル",
+      "start": "size"
+    },
+    "s3": {
+      "description": "検索とSNSの早見表",
+      "start": "search"
+    },
+    "s4": {
+      "description": "課金方式と媒体の選び方",
+      "start": "billing"
+    },
+    "s5": {
+      "description": "出典とお問い合わせ",
+      "start": "sources"
+    }
+  },
+  "faces": {
+    "zen-kaku-gothic-new": {
+      "family": "Zen Kaku Gothic New",
+      "href": "https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+    },
+    "barlow": {
+      "family": "Barlow",
+      "href": "https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
