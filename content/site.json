@@ -1,7 +1,7 @@
 {
   "_note": "サイト共通の設定。変更したら python3 tools/build_site.py を実行してください。空欄（\"\"）の項目は出力されません。",
   "origin": "https://michinari-inc.jp",
-  "updated": "2026-11-29",
+  "updated": "2026-12-23",
   "org": {
     "name": "MICHINARI",
     "alternateName": "ミチナリ",

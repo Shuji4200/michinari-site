@@ -120,6 +120,15 @@
   "lang": "en"
  },
  {
+  "out": "images/og/p-service-fdm.jpg",
+  "label": "FDM",
+  "title": "FDM（現場に入るマーケター）",
+  "sub": "会社の中に入り、集客とAIの仕組みを一緒につくって、社内に渡す",
+  "price": "月5万円〜",
+  "img": "images/biz-inhouse.webp",
+  "lang": "ja"
+ },
+ {
   "out": "images/og/p-service-marketing.jpg",
   "label": "MARKETING",
   "title": "マーケティング支援",
@@ -215,6 +224,15 @@
   "title": "問い合わせが来る<br>ホームページ チェックリスト",
   "sub": "30の質問で、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
   "img": "document/hp-checklist/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-fdm-guide.jpg",
+  "label": "無料PDF・FDM GUIDE",
+  "title": "FDM（現場に入るマーケター）<br>サービス資料",
+  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方と料金を15ページにまとめました。",
+  "img": "document/fdm-guide/p01.jpg",
   "doc": true,
   "lang": "ja"
  },
@@ -341,6 +359,24 @@
   "title": "SNSマーケティングとは？会社に合うSNSの選び方（Instagram・X・TikTok・LinkedIn・Threads）",
   "sub": "",
   "img": "images/column/sns-marketing.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-fdm.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "FDM（Forward Deployed Marketer）とは？FDE・代理店・顧問とのちがいと、向いている会社",
+  "sub": "",
+  "img": "images/biz-inhouse.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-fdm-cost.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "FDMの費用相場と選び方｜公開されている8社の月額を比較",
+  "sub": "",
+  "img": "images/v2-promo.webp",
   "col": true,
   "lang": "ja"
  }

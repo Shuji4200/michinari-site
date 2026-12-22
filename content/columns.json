@@ -402,5 +402,55 @@
     ],
     "cta_title": "自社に合うSNSを、無料で一緒に整理しませんか",
     "shindan": "無料のWeb集客診断"
+  },
+  {
+    "slug": "fdm",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "マーケティング支援・内製化支援",
+    "publish": true,
+    "title": "FDM（Forward Deployed Marketer）とは？FDE・代理店・顧問とのちがいと、向いている会社【図解】",
+    "description": "FDM（Forward Deployed Marketer）とは、会社の現場に入り、集客とAIの仕組みを一緒につくって社内に渡すマーケターのことです。FDEや代理店・顧問とのちがい、仕事の中身、中小企業に合う理由と始め方を図でまとめました。",
+    "keywords": [
+      "FDM マーケティング",
+      "FDMとは マーケター",
+      "Forward Deployed Marketer",
+      "フォワードデプロイドマーケター",
+      "FDM FDE 違い"
+    ],
+    "image": "images/biz-inhouse.webp",
+    "image_alt": "会議室で画面のグラフを見ながら一緒に仕事を進める様子",
+    "body": "content/columns/fdm.html",
+    "related": [
+      "fdm-cost",
+      "ai-gyomu"
+    ],
+    "cta_title": "自社の現場に合う始め方を、無料相談で一緒に整理しませんか",
+    "shindan": "無料の業務の棚卸し診断"
+  },
+  {
+    "slug": "fdm-cost",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "cat": "マーケティング支援・内製化支援",
+    "publish": true,
+    "title": "FDMの費用相場と選び方｜公開されている8社の月額を比較【2026年12月】",
+    "description": "FDM・FDEの支援は、公開されている料金では月20万〜66万円からが目安です。料金を公開している8社の月額と時間を一覧にし、1時間あたりで比べる方法、社員を採用する場合との比較、頼む前に聞きたい7つのことをまとめました。",
+    "keywords": [
+      "FDM 費用",
+      "FDM 料金 相場",
+      "FDE 費用",
+      "マーケティング支援 月5万円",
+      "マーケティング 外注 費用 比較"
+    ],
+    "image": "images/v2-promo.webp",
+    "image_alt": "費用を比べながら相談する打ち合わせのイメージ",
+    "body": "content/columns/fdm-cost.html",
+    "related": [
+      "fdm",
+      "before-hiring-marketer"
+    ],
+    "cta_title": "自社の予算で何から始められるか、無料相談でお伝えします",
+    "shindan": "無料のWeb集客診断"
   }
 ]

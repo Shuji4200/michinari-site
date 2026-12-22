@@ -266,5 +266,91 @@
         ]
       ]
     }
+  },
+  {
+    "id": "fdm-start",
+    "slug": "2026-12-23-fdm-start",
+    "date": "2026-12-23",
+    "updated": "2026-12-23",
+    "ja": {
+      "cat": "お知らせ",
+      "title": "FDM（現場に入るマーケター）のサービスを始めました",
+      "description": "MICHINARIは、会社の現場に入り、集客とAIの仕組みを一緒につくって社内に渡す「FDM（現場に入るマーケター）」のサービスを始めました。月5万円（税抜）のオンライン支援から始められます。",
+      "thumb": {
+        "img": "images/biz-inhouse.webp"
+      },
+      "body": [
+        [
+          "p",
+          "このたびMICHINARIは、「FDM（Forward Deployed Marketer・現場に入るマーケター）」のサービスを始めました。会社の現場に入り、集客の改善とAIを使った仕組みづくりを一緒に進め、社内で使い続けられる形にしてお渡しします。"
+        ],
+        [
+          "h",
+          "月5万円のオンライン支援から"
+        ],
+        [
+          "ul",
+          [
+            "はじめるプラン：月5万円（月5時間まで・オンライン）",
+            "一緒に進めるプラン：月15万円（月12時間まで・月1回訪問）",
+            "現場に入るプラン：月25万円（月25時間まで・週1日訪問）"
+          ]
+        ],
+        [
+          "p",
+          "料金はすべて税抜で、契約は1か月単位です。これに合わせて、マーケティング支援のプランも同じ3段階にそろえ、「初月無料」は終了しました。"
+        ],
+        [
+          "h",
+          "資料とコラムも公開しました"
+        ],
+        [
+          "link",
+          [
+            "FDMのサービス内容と料金",
+            "/service/fdm/"
+          ]
+        ],
+        [
+          "link",
+          [
+            "FDMのサービス資料（無料・入力なし）",
+            "/document/fdm-guide/"
+          ]
+        ],
+        [
+          "link",
+          [
+            "FDMとは？FDE・代理店・顧問とのちがい",
+            "/column/fdm/"
+          ]
+        ],
+        [
+          "link",
+          [
+            "FDMの費用相場と選び方",
+            "/column/fdm-cost/"
+          ]
+        ]
+      ]
+    },
+    "en": {
+      "cat": "News",
+      "title": "We have launched our FDM (Forward Deployed Marketer) service",
+      "description": "MICHINARI now offers FDM: a marketer who works inside your company, builds marketing and AI workflows with your team, and hands them over. Plans start at 50,000 yen per month.",
+      "thumb": {
+        "img": "images/biz-inhouse.webp"
+      },
+      "body": [
+        [
+          "p",
+          "MICHINARI has launched its FDM (Forward Deployed Marketer) service. We work inside your company, improve how you win customers, build AI workflows with your team, and hand everything over so you can keep running it."
+        ],
+        [
+          "p",
+          "Plans start at ¥50,000 per month online, with monthly visits (¥150,000) and a weekly on-site day (¥250,000) available when you need them. Prices exclude tax, and contracts are month to month."
+        ]
+      ]
+    }
   }
 ]
