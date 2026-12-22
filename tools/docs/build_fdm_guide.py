@@ -25,7 +25,8 @@ X = """
 .tb{width:100%;border-collapse:collapse;margin-top:28px;background:#fff;border-radius:18px;overflow:hidden}
 .tb th,.tb td{padding:14px 20px;font-size:17px;text-align:left;border-bottom:1px solid #e3e4dc;line-height:1.55}
 .tb thead th{background:#2B323D;color:#fff;font-size:17px}.tb thead th.me{background:#DC3F32}
-.tb tbody th{font-weight:800;color:#2B323D;width:190px}.tb td.me{background:#fdf0ee;font-weight:800}
+.ind{margin-top:22px}.ind th,.ind td{padding:11px 20px}
+.tb tbody th{font-weight:800;color:#2B323D;width:190px}.tb.ind tbody th{width:250px}.tb td.me{background:#fdf0ee;font-weight:800}
 .ba{display:grid;gap:14px;margin-top:28px}
 .ba>div{display:grid;grid-template-columns:200px 1fr 34px 1fr;gap:18px;align-items:center}
 .ba b{font-size:20px;font-weight:900;color:#2B323D}
@@ -128,6 +129,20 @@ pg("FIRST 3 MONTHS", "最初の<em>3か月</em>の進め方。", '''<p class="le
 </div>
 <p class="note">ご用意いただくもの：窓口になる担当の方1名、アクセス解析などを見られる権限、毎月60分のお時間。</p>''')
 figpg("fdm-day", "現場に入る1日の例", 10)
+figpg("fdm-work-month", "1か月12時間の使い道の例")
+
+pg("REAL OUTPUT", "実際に<em>つくって渡すもの</em>。", '''<div class="g3">
+<div class="k"><small>01 ／ LIST</small><b>問い合わせの一覧表</b><ul><li>1番：見積もり6日後、連絡なし、返事がない</li><li>2番：見積もり8日後、連絡1回、契約</li><li>3番：見積もり5日後、連絡なし、返事がない</li><li>止まっている所が、ひと目で分かる</li></ul></div>
+<div class="k"><small>02 ／ MESSAGE</small><b>連絡文とAIへの指示文</b><ul><li>見積もりの3日後、10日後、1か月後の3通</li><li>「今回しなくてもよい工事」を先に伝える</li><li>AIには「200字以内、金額は書かない、メモにないことは要確認」と指示</li></ul></div>
+<div class="k dk"><small>03 ／ MANUAL</small><b>1ページの手順書</b><ul><li>する人と、休みの日に代わる人</li><li>一覧表を見る、下書きをつくる、確かめて送る、記録する</li><li>やめるときと、困ったときの決まり</li><li>毎月見る数字3つ</li></ul></div>
+</div>
+<p class="note">見積もりのあとの連絡を直す場合の例です。文章の全文は、コラム「FDMは具体的に何をする？」で公開しています。お客さまの名前や連絡先は、AIに入れません。</p>''')
+
+IND = [["リフォーム・工務店", "見積もりを出した10件の、その後", "見積もり後の連絡文と、送る日の表"], ["建設会社", "元請けと直接の仕事の割合", "施工実績3件と、見積もり依頼フォーム"],
+       ["人材派遣会社", "応募から最初の電話までの時間", "自動返信、電話の当番表、連絡文"], ["動画制作会社", "納品した会社の、2回目の受注", "納品後の質問表と、次の提案の型"],
+       ["町工場・部品加工", "図面が届いてから返事までの日数", "受け取った日の返信と、加工事例5件"], ["旅館・ホテル", "予約サイトと公式サイトの人数", "公式で予約する理由と、宿泊のお礼の文"],
+       ["不動産会社（空き家）", "決まらなかった相談の理由", "査定の説明書と、半年後の連絡文"], ["自動車整備工場", "半年以内に車検が来る方の一覧", "2か月前の案内文と、電話で聞くこと"]]
+pg("BY INDUSTRY", "業種ごとに、<em>最初の1か月</em>ですること。", '<table class="tb ind"><thead><tr><th>業種</th><th>最初に見るもの</th><th class="me">つくるもの</th></tr></thead><tbody>' + "".join(f"<tr><th>{a}</th><td>{b}</td><td class=me>{c}</td></tr>" for a, b, c in IND) + "</tbody></table>")
 figpg("fdm-handover", "引き継ぎの5つの条件")
 
 def tb(headrow, rows):
