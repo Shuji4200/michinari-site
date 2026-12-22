@@ -77,7 +77,7 @@ pg("SUMMARY", "1分でわかる、<em>FDM</em>。", '''<div class="sum">
 <div><b>最初に直すこと</b><p>届いた問い合わせの返信、見積もり、その後の連絡</p></div>
 <div><b>始め方</b><p>月5万円から。必要になったら月15万円、月25万円へ</p></div>
 <div><b>終わり方</b><p>担当の方だけで回せるようになったら、手順書と一緒に引き継ぎ</p></div>
-<div><b>契約</b><p>1か月単位。最低契約期間も解約金もなし</p></div>
+<div><b>契約</b><p>最低契約期間は3か月。4か月目からは1か月ごとの更新</p></div>
 </div>''')
 
 pg("BACKGROUND", "計画はあるのに、<em>進める人がいない</em>。", '''<p class="lead">従業員10〜299名の会社でマーケティングに関わる200人への調査では、次のような結果が出ています。</p>
@@ -184,7 +184,7 @@ pg("PRICE", "料金（月額・税抜）", '''<div class="pr">
 <ul class="nn"><li>ツールの利用料・広告費・交通費などは実費です。</li><li>「現場に入る」は、3か月を一区切りにおすすめしています。時間をしっかり取るため、同時にお受けできるのは2社までです。</li></ul>''')
 
 pg("RULES", "安心して始めるための<em>約束</em>。", '''<div class="rules" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px">
-<div class="k"><small>CONTRACT</small><b>契約は1か月単位</b><p>最低契約期間も解約金もありません。終えるときは、1か月前までにご連絡ください。</p></div>
+<div class="k"><small>CONTRACT</small><b>最低契約期間は3か月</b><p>4か月目からは1か月ごとの更新です。終えるときは、1か月前までにご連絡ください。</p></div>
 <div class="k"><small>INFORMATION</small><b>情報の扱いを先に決める</b><p>秘密保持の約束を結び、AIに入れてよい情報と使うツールを、始める前に一覧にします。</p></div>
 <div class="k"><small>SCOPE</small><b>やることと時間を先に決める</b><p>対象の仕事と月の時間を書面にします。範囲を超えるときは、始める前にご相談します。</p></div>
 <div class="k"><small>HANDOVER</small><b>つくったものは残る</b><p>お客さま専用につくった手順書や指示文は、支援が終わったあともお使いいただけます。</p></div>

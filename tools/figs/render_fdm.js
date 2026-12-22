@@ -76,7 +76,7 @@ const pages = {
 <div class="s" style="min-height:470px"><span class="n">一緒に進める</span><span class="p">15<small>万円</small></span><span class="h">月12時間まで</span><ul><li>集客の改善を一緒に実行</li><li>AIを使った仕組みを1つ</li><li>使い方の手順書</li></ul></div>
 <div class="s d" style="min-height:540px"><span class="n">現場に入る</span><span class="p">25<small>万円</small></span><span class="h">月25時間まで</span><ul><li>2つ目以降の仕組みづくり</li><li>外注先のとりまとめ</li><li>担当の方への引き継ぎ</li></ul></div>
 <div class="s w" style="min-height:400px"><span class="n">見守り</span><span class="p">5<small>万円</small></span><span class="h">引き継いだあと・月5時間</span><ul><li>不具合の対応</li><li>数字の確認</li><li>小さな改善</li></ul></div>
-</div><p class="nt">上げるかどうかは、3か月ごとの振り返りで一緒に決めます。月5万円のまま続けることも、途中でやめることもできます。</p>`,
+</div><p class="nt">上げるかどうかは、3か月ごとの振り返りで一緒に決めます。最低契約期間は3か月で、月5万円のまま続けることもできます。</p>`,
 'fdm-day': `<h1>現場に入る日は、<em>見て・作って・渡す</em>。</h1><p class="sub">現場に入るプランの、ある1日の例</p>
 <div class="day">
 <div><span class="t">10:00</span><b>数字を一緒に見る</b><p>問い合わせの件数と、どこから来たかを確認します</p></div>
