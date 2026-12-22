@@ -353,3 +353,16 @@ a.doc{color:inherit;text-decoration:none}
 @media(max-width:768px){.sct thead{display:none}.sct,.sct tbody{display:block}.sct{background:none;border-radius:0;overflow:visible}
 .sct tr{display:block;background:var(--cream2);border-radius:1rem;overflow:hidden;margin-bottom:.75rem}.sct tbody th,.sct td{display:block;width:auto;border:0;padding:.75rem 1rem}
 .sct tbody th{background:var(--pill);color:#fff}.sct td::before{content:attr(data-h);display:block;font-size:.75rem;font-weight:700;color:var(--red)}}
+/* お役立ち資料：入力してダウンロード（2026-12-23） */
+.dlf{position:relative;color:var(--ink)}
+#dl{scroll-margin-top:4rem}
+.dlf__lead{text-align:center;font-weight:700;margin:0 0 1rem}
+.dlf select{appearance:auto}
+.dlf textarea{min-height:6.5rem}
+.dlok{color:var(--ink);background:#fff;border-radius:var(--r);padding:2.75rem 2.5rem;max-width:53.75rem;margin:0 auto;text-align:center}
+.dlok[hidden]{display:none}
+.dlok b{display:block;font-size:1.25rem;margin-bottom:.5rem}
+.dlok .dlb{max-width:26rem;margin:1.5rem auto}
+.dlok__nt{font-size:.875rem}
+.dlok__nt a{color:var(--red);text-decoration:underline}
+@media(max-width:768px){.dlok{padding:1.75rem 1.25rem}}
