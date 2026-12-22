@@ -237,6 +237,15 @@
   "lang": "ja"
  },
  {
+  "out": "images/og/p-document-btob-strategy-sheet.jpg",
+  "label": "無料PDF・WORKSHEET",
+  "title": "狙う会社を決める<br>BtoB戦略シート",
+  "sub": "今のお客さまから、次に声をかける20社と伝えることを決める、書き込み式のシート6枚です。記入例と90日の計画表つき。",
+  "img": "document/btob-strategy-sheet/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
   "out": "images/og/p-document-hp-checklist.jpg",
   "label": "無料PDF・CHECKLIST",
   "title": "問い合わせが来る<br>ホームページ チェックリスト",
@@ -494,6 +503,24 @@
   "title": "FDMは具体的に何をする？1か月の作業と、つくるものの実物を公開",
   "sub": "",
   "img": "images/head-services.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-abm-pmf.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "PMFとABMのちがいと使い分け｜中小企業はどちらから始める？2つの質問で決める方法",
+  "sub": "",
+  "img": "images/head-services.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-btob-strategy.jpg",
+  "label": "COLUMN・マーケティング支援・内製化支援",
+  "title": "BtoBマーケティングの戦略の立て方｜施策の前に決める4つと、1枚で書けるひな形",
+  "sub": "",
+  "img": "images/v2-cmo.webp",
   "col": true,
   "lang": "ja"
  }

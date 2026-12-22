@@ -43,6 +43,12 @@ h1{font-size:44px;font-weight:900;line-height:1.4}h1 em{font-style:normal;color:
 .cl u{text-decoration:none;justify-self:center;border-left:22px solid #b9bcc4;border-top:15px solid transparent;border-bottom:15px solid transparent}
 .cl .me{background:#0B1423;color:#fff}.cl .me p{color:#c8ccd5}.cl .me p b{color:#fff}.cl .me p b.r{color:#F08A7E}
 .b.me .z{background:#DC3F32}.b .v{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:23px}
+.tree{margin-top:40px;display:grid;grid-template-columns:1fr 210px 1fr;gap:0}.tree>div{border-radius:22px;padding:30px 34px;background:#fff}
+.tree small{display:block;font-size:22px;font-weight:700;color:#DC3F32}.tree s{display:none;text-decoration:none}.tree b,.tree p{word-break:auto-phrase}.tree b{display:block;font-size:31px;font-weight:900;line-height:1.45}.tree p{font-size:23px;line-height:1.6;font-weight:500;color:#4a5160;margin-top:6px}
+.tree .a{background:#0B1423;color:#fff}.tree .a small{color:#F08A7E}.tree .a p{color:#c8ccd5}
+.tree i,.tree u{font-style:normal;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px;font-size:25px;font-weight:800;color:#0B1423}
+.tree i::after,.tree u::after{content:"";border-left:20px solid #DC3F32;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.tree u{grid-column:1;height:74px}.tree u::after{border:0;border-top:20px solid #DC3F32;border-left:13px solid transparent;border-right:13px solid transparent}
 `;
 // スマホ用：縦に並べて文字を大きく（images/column/fdm-*-sp.webp）
 const sp = `
@@ -54,6 +60,8 @@ body{width:760px;padding:44px 36px}h1{font-size:46px;word-break:auto-phrase}.sub
 .hd,.hd[style]{grid-template-columns:1fr}.hd>div{display:grid;grid-template-columns:70px 1fr;gap:2px 14px;padding:28px 30px}.hd i{grid-row:1/3;font-size:56px}.hd b{font-size:33px;margin:0}.hd p{font-size:27px}
 .cl>div{grid-template-columns:1fr 34px 1fr 34px 1fr;padding:28px 22px;gap:14px 4px}.cl h2{grid-column:1/-1;font-size:33px}.cl p{font-size:25px}.cl p b{font-size:50px}.cl u{border-left-width:16px}
 .b{grid-template-columns:1fr;gap:4px;font-size:29px}.b .v{font-size:27px}.bars{gap:18px}
+.tree{grid-template-columns:1fr}.tree i,.tree u{height:76px;font-size:30px}.tree i::after{border:0;border-top:20px solid #DC3F32;border-left:13px solid transparent;border-right:13px solid transparent}
+.tree s{display:inline}.tree span{display:none}.tree i,.tree u{gap:4px}.tree i::after,.tree u::after{margin-left:10px}.tree small{font-size:27px}.tree b{font-size:36px}.tree p{font-size:28px}
 `;
 const pages = {
 'fdm-compare': `<h1>FDMは、<em>作って、社内に渡す</em>ところまで。</h1><p class="sub">マーケティングを外に頼むときの、3つの頼み方</p>
@@ -159,6 +167,39 @@ const pages = {
 <div><span class="t">3週目<br>4時間</span><b>仕組みにして、直す</b><p>ひな形とAIへの指示文を整え、使いにくい所を直す</p></div>
 <div><span class="t">4週目<br>2時間</span><b>手順書にして、話し合う</b><p>1ページの手順書にまとめ、会議で次に直すことを決める</p></div>
 </div><p class="nt">残るもの：問い合わせの一覧表、連絡文のひな形、AIへの指示文、手順書</p>`,
+'fdm-abm-choice': `<h1>2つの質問で、<em>最初にやること</em>が決まる。</h1><p class="sub">PMFとABMの使い分け（中小企業向けに、MICHINARIが整理したもの）</p>
+<div class="tree">
+<div><small>質問1</small><b>お客さまは、続いていますか？</b><p>くり返しの注文や、紹介があるか</p></div><i><s>質問1が「</s>いいえ<s>」なら</s></i><div class="a"><small>先にPMF</small><b>続く理由をつくる</b><p>続いた人とやめた人に聞き、商品と伝え方を直す</p></div>
+<u><s>質問1が「</s>はい<s>」なら</s></u><span></span><span></span>
+<div><small>質問2</small><b>相手の会社は、名前で数えられますか？</b><p>1社との取引が大きく、数が限られるか</p></div><i><s>質問2が「</s>はい<s>」なら</s></i><div class="a"><small>ABM</small><b>20社を決めて、深く入る</b><p>町工場、建設の法人営業、専門商社、人材派遣など</p></div>
+<u><s>質問2が「</s>いいえ<s>」なら</s></u><span></span><span></span>
+<div class="a"><small>広く集める</small><b>検索・紹介・広告で見つけてもらう</b><p>リフォーム、飲食店、宿、自動車整備など</p></div>
+</div>`,
+'fdm-abm-order': `<h1>戦略を決めてから、<em>現場の仕事</em>を直す。</h1><p class="sub">FDMで会社に入るときの、3か月の順番</p>
+<div class="hd hd-e" style="--n:3">
+<div><i>1</i><b>見極める</b><p>続いているお客さまと、決まらなかったお客さまを並べ、選ばれる理由を見つける。<br><br><strong>残るもの</strong><br>戦略シート1枚</p></div>
+<div><i>2</i><b>直す</b><p>狙う相手に合わせて、返信、見積もり、提案などから1つを直して試す。<br><br><strong>残るもの</strong><br>ひな形と、AIへの指示文</p></div>
+<div class="on"><i>3</i><b>渡す</b><p>始める前と数字を比べ、続ける・広げる・終えるを一緒に決める。<br><br><strong>残るもの</strong><br>手順書と、次にすることの表</p></div>
+</div>`,
+'fdm-btob-four': `<h1>広告やSNSの前に、<em>4つ</em>を決める。</h1><p class="sub">BtoBの戦略を1枚にまとめるときの項目</p>
+<div class="hd hd-e" style="--n:4">
+<div><i>1</i><b>だれに</b><p>業種、大きさ、困りごとで、相手を1つにしぼる。<br><br><strong>例</strong><br>従業員20〜100人の食品工場</p></div>
+<div><i>2</i><b>どんな価値を</b><p>相手が選ぶ理由を、一文にする。<br><br><strong>例</strong><br>急な故障に、当日中に伺える</p></div>
+<div><i>3</i><b>どう届けるか</b><p>知ってから契約までの、階段をつくる。<br><br><strong>例</strong><br>点検表の配布から無料点検へ</p></div>
+<div class="on"><i>4</i><b>どの数字を見るか</b><p>契約の目標から、必要な数を逆算する。<br><br><strong>例</strong><br>契約1件に、商談4件</p></div>
+</div>`,
+'fdm-btob-stairs': `<h1>階段は、<em>契約に近い段</em>からつくる。</h1><p class="sub">設備の保守会社を例にした、契約までの4段</p>
+<div class="st">
+<div class="s" style="min-height:300px"><span class="n">4番目につくる</span><span class="p" style="font-size:36px;margin-bottom:12px">知ってもらう</span><ul><li>検索、紹介、展示会</li><li>狙う会社への手紙</li></ul></div>
+<div class="s" style="min-height:370px"><span class="n">3番目につくる</span><span class="p" style="font-size:36px;margin-bottom:12px">役立つものを渡す</span><ul><li>自分で使える点検表</li><li>故障の前ぶれ一覧</li></ul></div>
+<div class="s" style="min-height:440px"><span class="n">2番目につくる</span><span class="p" style="font-size:36px;margin-bottom:12px">小さく試す</span><ul><li>1台だけの無料点検</li><li>結果を1枚の表で渡す</li></ul></div>
+<div class="s d" style="min-height:510px"><span class="n">最初につくる</span><span class="p" style="font-size:36px;margin-bottom:12px">契約する</span><ul><li>料金と範囲の表</li><li>社内で説明しやすい提案書</li></ul></div>
+</div><p class="nt">先に人を集めても、受け止める段がないと契約につながりません。</p>`,
+'fdm-btob-calc': `<h1>契約1件に、<em>いくつ必要か</em>を逆算する。</h1><p class="sub">広く集める場合と、会社を決めて声をかける場合の計算例</p>
+<div class="cl">
+<div><h2>広く集める</h2><p>サイトの訪問<b>800人</b></p><u></u><p>問い合わせ<b>8件</b></p><u></u><p>契約<b class="r">1件</b></p></div>
+<div class="me"><h2>会社を決めて<br>声をかける</h2><p>声をかける<b>20社</b></p><u></u><p>商談<b>4社</b></p><u></u><p>契約<b class="r">1社</b></p></div>
+</div><p class="nt">考え方を示すための仮の数字です。割合は業種や商品で変わるので、自社の数字に置きかえてください。</p>`,
 };
 (async () => {
   const b = await chromium.launch();
