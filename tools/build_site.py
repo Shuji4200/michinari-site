@@ -685,6 +685,9 @@ COL_CSS = """<style>
 .col-card img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:8px}
 .col-card .t{font-weight:900;font-size:17px;line-height:1.6}
 .col-card .d{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.8}
+.article .col-fig{margin:18px 0 0}
+.article .col-fig img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+.article .col-fig figcaption{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7}
 .article .mid-cta{margin-top:28px;border:2px solid var(--red);border-radius:12px;padding:18px 22px;background:#fff}
 .article .mid-cta p{margin-top:4px}
 .article .mid-cta-t{font-weight:900;font-size:16.5px!important;margin-top:0!important}
