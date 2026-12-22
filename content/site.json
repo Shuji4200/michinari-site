@@ -10,8 +10,11 @@
     "description_en": "MICHINARI (ミチナリ) is a Tokyo-based team that provides marketing support for companies in Japan, from strategy to websites, ads and LINE, and helps teams run marketing in-house, along with AI for operations and new business support.",
     "foundingDate": "2026-11-01",
     "email": "",
-    "address_ja": "東京都渋谷区千駄ヶ谷",
-    "address_en": "Sendagaya, Shibuya-ku, Tokyo, Japan"
+    "address_ja": "〒150-0022 東京都渋谷区恵比寿南3-1-1 いちご恵比寿グリーングラス6F",
+    "address_en": "6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami, Shibuya-ku, Tokyo 150-0022, Japan",
+    "postalCode": "150-0022",
+    "addressRegion_ja": "東京都", "addressLocality_ja": "渋谷区", "streetAddress_ja": "恵比寿南3-1-1 いちご恵比寿グリーングラス6F",
+    "addressRegion_en": "Tokyo", "addressLocality_en": "Shibuya-ku", "streetAddress_en": "6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami"
   },
   "person": {
     "name": "河本修司",

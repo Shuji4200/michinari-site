@@ -74,7 +74,7 @@ def en_footer():
   <div class="wrap ft__g">
     <div>
       <div class="ft__logo"><img src="/images/logo-wordmark.webp" alt="michinari" width="720" height="141"></div>
-      <p class="ft__addr">Walking the road together with people, companies and society.<br>MICHINARI | Shibuya, Tokyo, Japan<br>Online meetings, anywhere</p>
+      <p class="ft__addr">Walking the road together with people, companies and society.<br>MICHINARI<br>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022<br>Online meetings, anywhere</p>
       <a class="pb" href="/en/contact/">CONTACT<i></i></a>
     </div>
     <nav class="ft__nav" aria-label="Footer menu">
@@ -393,7 +393,7 @@ profile = '''<table class="ctbl rv">
 <tr><th>Name</th><td>MICHINARI<br><small>To be incorporated as MICHINARI Inc. (株式会社MICHINARI) on December 25, 2026.</small></td></tr>
 <tr><th>Founder</th><td>Shuji Kawamoto (河本 修司)</td></tr>
 <tr><th>Capital</th><td>¥1,000,000</td></tr>
-<tr><th>Location</th><td>Shibuya, Tokyo, Japan<br><small>Meetings are held online, so we work with clients anywhere.</small></td></tr>
+<tr><th>Location</th><td>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan<br><small>Meetings are held online, so we work with clients anywhere.</small></td></tr>
 <tr><th>Business</th><td>Marketing support and in-house team building / Web marketing (website production and operation, web advertising, LINE official account) / AI for operations / New business support</td></tr>
 <tr><th>Contact</th><td><a href="/en/contact/">Contact form</a></td></tr>
 </table>'''

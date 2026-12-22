@@ -62,7 +62,11 @@ def org_person(lang):
     if org.get('foundingDate'): o["foundingDate"] = org['foundingDate']
     if org.get('email'): o["email"] = org['email']
     addr = org.get('address_ja' if lang == 'ja' else 'address_en')
-    if addr: o["address"] = {"@type": "PostalAddress", "addressLocality": addr, "addressCountry": "JP"}
+    if org.get('streetAddress_ja'):
+        k = 'ja' if lang == 'ja' else 'en'
+        o["address"] = {"@type": "PostalAddress", "postalCode": org['postalCode'], "addressRegion": org['addressRegion_' + k],
+                        "addressLocality": org['addressLocality_' + k], "streetAddress": org['streetAddress_' + k], "addressCountry": "JP"}
+    elif addr: o["address"] = {"@type": "PostalAddress", "addressLocality": addr, "addressCountry": "JP"}
     p = {"@type": "Person", "@id": PERSON_ID,
          "name": per['name'] if lang == 'ja' else per['alternateName'],
          "alternateName": per['alternateName'] if lang == 'ja' else per['name'],
