@@ -907,13 +907,13 @@ def _top_columns():
     pvd = json.load(open(pvf, encoding="utf-8")) if os.path.exists(pvf) else {"pv": {}}
     pv = pvd.get("pv", {})
     def card(c, i, mode):
-        img = "img/" + os.path.basename(c["image"])
+        img = "/" + c["image"].lstrip("/")  # images/column/… のようなサブフォルダもそのまま
         title = re.sub(r"【[^】]*】", "", c["title"])
         d = c["date"].replace("-", ".")
         badge = f'<span class="cc__rk">{i + 1}</span>' if mode == "p" else ""
         meta = f'<span class="cc__d">{d}</span>' + ('<span class="cc__new">NEW</span>' if mode == "n" and i < 3 else "")
         dl = f" d{i % 4}" if i % 4 else ""
-        return (f'<a class="cc rv{dl}" href="https://michinari-inc.jp/column/{c["slug"]}/"><div class="cc__th">{badge}<img src="{img}" alt="" loading="lazy"></div>'
+        return (f'<a class="cc rv{dl}" href="https://michinari-inc.jp/column/{c["slug"]}/"><div class="cc__th{' cc__th--fig' if '/column/' in img else ''}">{badge}<img src="{img}" alt="" loading="lazy"></div>'
                 f'<div class="cc__b"><span class="cc__cat">{c["cat"]}</span><h3>{title}</h3><p class="cc__m">{meta}</p></div></a>')
     pop = sorted(cols, key=lambda c: (-pv.get(c["slug"], 0), c["date"]), reverse=False)[:6]
     new = sorted(cols, key=lambda c: (c["date"], c.get("updated", "")), reverse=True)[:6]
