@@ -980,6 +980,7 @@ opts = "".join(f'<label><input type="checkbox" name="相談内容" value="{s[1]}
 form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="noopener"><span>LINEで気軽に相談<small>友だち追加してメッセージを送るだけ</small></span><span class="en">LINE</span></a><a class="f" href="#form"><span>フォームで相談<small>2営業日以内にご返信します</small></span><span class="en">FORM</span></a></div>
 <form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <input type="hidden" name="_subject" value="【MICHINARI】無料相談のお申し込み">
+<input type="hidden" name="_cc" value="info@michinari-inc.jp">
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <div class="row"><label class="l">会社名<span class="req">必須</span></label><input type="text" name="会社名" maxlength="100" required placeholder="個人の方は「個人」とご記入ください"></div>
 <div class="row"><label class="l">お名前<span class="req">必須</span></label><input type="text" name="お名前" maxlength="100" required></div>
