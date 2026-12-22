@@ -24,11 +24,11 @@ css = css.replace('.foot .pg', '.foot .pgn')
 html = f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>Web広告・SNS 媒体ユーザー早見表</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Barlow:wght@500;600;700&display=swap">
 <style>{css}
-@page {{ size: 1280px 720px; margin: 0; }}
+@page {{ size: 1920px 1080px; margin: 0; }}
 html, body {{ margin: 0; padding: 0; }}
 body {{ counter-reset: page; }}
-.pg {{ width: 1280px; height: 720px; overflow: hidden; break-after: page; position: relative; }}
-.pg > section {{ width: 1920px; height: 1080px; transform: scale(0.666667); transform-origin: 0 0; position: absolute; left: 0; top: 0; }}
+.pg {{ width: 1920px; height: 1080px; overflow: hidden; break-after: page; position: relative; }}
+.pg > section {{ width: 1920px; height: 1080px; transform: none !important; position: absolute; left: 0; top: 0; }}
 .pop {{ animation: none !important; opacity: 1 !important; transform: none !important; }}
 .ic:empty, .ci:empty {{ display: none; }}
 .cover .cv-logo {{ height: 90px; }}
