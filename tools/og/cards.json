@@ -231,7 +231,7 @@
   "out": "images/og/p-document-fdm-guide.jpg",
   "label": "無料PDF・FDM GUIDE",
   "title": "FDM（現場に入るマーケター）<br>サービス資料",
-  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方と料金を18ページにまとめました。",
+  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方、支援の範囲、料金を21ページにまとめました。",
   "img": "document/fdm-guide/p01.jpg",
   "doc": true,
   "lang": "ja"
@@ -413,6 +413,42 @@
   "title": "外注を「社内に渡して終わる」ための引き継ぎ5つの条件｜1ページ手順書のひな形つき",
   "sub": "",
   "img": "images/v2-inhouse.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-reform-followup.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "リフォーム会社・工務店の集客は「見積もりのあと」から直す｜返信・見積もり・連絡のひな形つき",
+  "sub": "",
+  "img": "images/v2-cta.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-construction-direct-orders.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "建設会社が紹介・元請け以外の受注を増やす4つの手順｜施工実績のひな形つき",
+  "sub": "",
+  "img": "images/hero-city.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-staffing-application-response.jpg",
+  "label": "COLUMN・AIによる業務改善",
+  "title": "人材派遣会社の応募対応｜応募から3日間の動き方と連絡文のひな形で登録を増やす",
+  "sub": "",
+  "img": "images/biz-dx.webp",
+  "col": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-video-production-orders.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "動画制作会社が直接の受注を増やす方法｜納品のあとの提案と、提案書のひな形",
+  "sub": "",
+  "img": "images/v2-promo.webp",
   "col": true,
   "lang": "ja"
  }

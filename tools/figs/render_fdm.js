@@ -36,6 +36,7 @@ h1{font-size:44px;font-weight:900;line-height:1.4}h1 em{font-style:normal;color:
 .hd>div{background:#fff;border-radius:22px;padding:30px 24px}.hd i{font-style:normal;font-family:Barlow;font-weight:700;font-size:46px;color:#DC3F32;line-height:1;display:block}
 .hd b{display:block;font-size:27px;font-weight:900;line-height:1.45;margin:14px 0 10px;word-break:auto-phrase}.hd p{font-size:21px;line-height:1.6;color:#4a5160;font-weight:500}
 .hd>div:last-child{background:#0B1423;color:#fff}.hd>div:last-child p{color:#c8ccd5}
+.hd-e>div:last-child{background:#fff;color:#0B1423}.hd-e>div:last-child p{color:#4a5160}.hd-e>div.on{background:#0B1423;color:#fff}.hd-e>div.on p{color:#c8ccd5}
 .cl{margin-top:34px;display:grid;gap:18px}.cl>div{display:grid;grid-template-columns:330px 1fr 60px 1fr 60px 1fr;align-items:center;background:#fff;border-radius:22px;padding:26px 34px;gap:10px}
 .cl h2{font-size:27px;font-weight:900;line-height:1.4}.cl p{text-align:center;font-size:23px;font-weight:700;color:#4a5160}.cl p b{display:block;font-size:46px;font-weight:900;color:#0B1423;font-family:Barlow,'Noto Sans JP';line-height:1.2}.cl p b.r{color:#DC3F32}
 .cl u{text-decoration:none;justify-self:center;border-left:22px solid #b9bcc4;border-top:15px solid transparent;border-bottom:15px solid transparent}
@@ -48,7 +49,7 @@ body{width:760px;padding:44px 36px}h1{font-size:46px;word-break:auto-phrase}.sub
 .cols,.st{grid-template-columns:1fr;gap:22px}.c,.s{padding:32px 34px;min-height:0!important}
 .c h2{font-size:40px}.c small{font-size:28px}.fl div{font-size:30px}.rs{font-size:28px}.rs b{font-size:36px}
 .s .n{font-size:32px}.s .p{font-size:62px}.s .p small{font-size:34px}.s .h{font-size:28px}.s li{font-size:30px}
-.nt{font-size:25px}.day>div{grid-template-columns:130px 1fr;gap:4px 22px}.day .t{font-size:38px;grid-row:1/3}.day b{font-size:33px}.day p{font-size:28px}
+.nt{font-size:25px}.day>div{grid-template-columns:140px 1fr;gap:4px 22px}.day .t{font-size:33px;white-space:nowrap;grid-row:1/3}.day p,.hd p,.nt,.sub{word-break:auto-phrase}.day b{font-size:33px}.day p{font-size:28px}
 .hd{grid-template-columns:1fr}.hd>div{display:grid;grid-template-columns:70px 1fr;gap:2px 14px;padding:28px 30px}.hd i{grid-row:1/3;font-size:56px}.hd b{font-size:33px;margin:0}.hd p{font-size:27px}
 .cl>div{grid-template-columns:1fr 34px 1fr 34px 1fr;padding:28px 22px;gap:14px 4px}.cl h2{grid-column:1/-1;font-size:33px}.cl p{font-size:25px}.cl p b{font-size:50px}.cl u{border-left-width:16px}
 .b{grid-template-columns:1fr;gap:4px;font-size:29px}.b .v{font-size:27px}.bars{gap:18px}
@@ -95,11 +96,41 @@ const pages = {
 ['AuthenticAI（FDE）',20,'20万円（月10時間まで）'],['FDX（FDE・週1日）',30,'30万〜40万円'],['Abin（FDM）',30,'30万円〜'],['JIMOTO（外付けチーム）',30,'30万円〜'],['Round（伴走支援）',40,'約40万円〜'],['ティースリー（FDE）',60,'66万円〜（税込）']]
 .map(r=>`<div class="b ${r[3]?'me':''}"><span>${r[0]}</span><div class="tr"><div class="z" style="width:${r[1]/60*60}%"></div><span class="v" style="left:calc(${r[1]/60*60}% + 14px)">${r[2]}</span></div></div>`).join('')}</div>
 <p class="nt">2026年12月23日までに各社のページや比較記事で確認した料金です。棒の長さは税抜の目安です。<br>内容と時間がちがうため、金額だけでは比べられません。</p>`,
+'fdm-reform-flow': `<h1>お客さまの不安は、<em>場面ごとに変わる</em>。</h1><p class="sub">リフォームの契約までの5つの場面と、お客さまが気にしていること</p>
+<div class="hd hd-e">
+<div><i>1</i><b>問い合わせ</b><p>いつ返事が来るのか。相談だけでもよいのか</p></div>
+<div><i>2</i><b>現地調査</b><p>どんな人が来るのか。強くすすめられないか</p></div>
+<div><i>3</i><b>見積もり</b><p>この金額は高いのか。何が入っているのか</p></div>
+<div class="on"><i>4</i><b>その後の連絡</b><p>家族と話すと質問が出る。だれに聞けばよいのか</p></div>
+<div><i>5</i><b>契約</b><p>追加の費用は出ないか。工事中はどうなるのか</p></div>
+</div>`,
+'fdm-construction-route': `<h1>仕事の入り方は3つ。<em>割合を少しずつ変える</em>。</h1><p class="sub">建設会社の仕事の入り方と、それぞれの特徴</p>
+<div class="cols">
+<div class="c"><h2>元請けから</h2><small>下請けとして受ける</small><div class="fl"><div>まとまった仕事が続きやすい</div><div>営業の手間が少ない</div></div><p class="rs">気をつけること<b>条件を相手が決める</b></p></div>
+<div class="c"><h2>紹介</h2><small>知り合いやお客さまから</small><div class="fl"><div>信頼がある所から始まる</div><div>費用がかからない</div></div><p class="rs">気をつけること<b>時期と数を選べない</b></p></div>
+<div class="c me"><h2>直接の受注</h2><small>発注する会社から依頼が来る</small><div class="fl"><div>工事と金額を自分たちで決める</div><div>次の仕事につなげやすい</div></div><p class="rs">気をつけること<b>見せ方と早い返事がいる</b></p></div>
+</div>`,
+'fdm-staffing-3days': `<h1>応募から3日間、<em>だれが何をするか</em>を決めておく。</h1><p class="sub">営業時間中に応募が届いたときの例</p>
+<div class="day">
+<div><span class="t">すぐ</span><b>受付のお知らせ</b><p>自動の返信で、いつまでに連絡するかを伝える</p></div>
+<div><span class="t">10分以内</span><b>1回目の電話</b><p>当番の1人がかけ、登録の日時をその場で決める</p></div>
+<div><span class="t">直後</span><b>つながらなければ連絡文</b><p>候補の日時を3つ送り、番号だけで返せるようにする</p></div>
+<div><span class="t">翌日</span><b>時間を変えて2回目</b><p>昼休みや夕方など、出やすい時間にかける</p></div>
+<div><span class="t">3日目</span><b>最後の連絡</b><p>都合のよいときに返せる方法を伝え、いったん区切る</p></div>
+</div><p class="nt">時間と回数は目安です。会社の人数や応募の数に合わせて変えてください。</p>`,
+'fdm-video-after': `<h1>納品は終わりではなく、<em>次の提案の始まり</em>。</h1><p class="sub">動画を納品したあとの動き方の例</p>
+<div class="day">
+<div><span class="t">納品の日</span><b>使う場所を決める</b><p>だれに、どこで見せるかを確かめ、次に話す日を決める</p></div>
+<div><span class="t">2週間後</span><b>使えているかを聞く</b><p>載せる場所や送り方で困っていれば手伝う</p></div>
+<div><span class="t">2か月後</span><b>一緒に数字を見る</b><p>見られた数と、使った場面での反応を確かめる</p></div>
+<div><span class="t">半年後</span><b>次を提案する</b><p>短い版への切り分けや、別の場面の動画を案として出す</p></div>
+</div>`,
 };
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
-  for (const [name, h] of Object.entries(pages)) for (const m of [0, 1]) {
+  const only = process.argv[2]; // 名前の一部で絞り込み
+  for (const [name, h] of Object.entries(pages).filter(([n]) => !only || new RegExp(only).test(n))) for (const m of [0, 1]) {
     const k = name + (m ? '-sp' : ''), W = m ? 760 : 1600;
     await p.setViewportSize({ width: W, height: 900 });
     await p.setContent(`<!doctype html><html lang="ja"><head><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@700&family=Noto+Sans+JP:wght@500;700;800;900&display=block" rel="stylesheet"><style>${css}${m ? sp : ''}</style></head><body>${h}</body></html>`, { waitUntil: 'networkidle' });

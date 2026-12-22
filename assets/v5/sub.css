@@ -344,3 +344,12 @@ a.doc{color:inherit;text-decoration:none}
 .svh3{display:flex;align-items:center;gap:.875rem;font-size:1.375rem;font-weight:900;margin:3rem 0 1.25rem;line-height:1.5}
 .svh3 span{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--en);font-size:1.25rem}
 .svh3:first-of-type{margin-top:0}
+/* 範囲・見守りの表（FDM） */
+.sct{width:100%;border-collapse:separate;border-spacing:0;background:var(--cream2);border-radius:1.125rem;overflow:hidden;font-size:.9375rem;margin-top:1.5rem}
+.sct th,.sct td{padding:1rem 1.25rem;text-align:left;line-height:1.7;border-bottom:1px solid var(--line);vertical-align:middle}
+.sct tr:last-child>*{border-bottom:0}
+.sct thead th{background:var(--pill);color:#fff;font-weight:700}.sct thead th:nth-child(2){background:var(--red)}
+.sct tbody th{font-weight:700;width:11rem}.sct td:nth-child(2){background:#fff4f2;font-weight:700}
+@media(max-width:768px){.sct thead{display:none}.sct,.sct tbody{display:block}.sct{background:none;border-radius:0;overflow:visible}
+.sct tr{display:block;background:var(--cream2);border-radius:1rem;overflow:hidden;margin-bottom:.75rem}.sct tbody th,.sct td{display:block;width:auto;border:0;padding:.75rem 1rem}
+.sct tbody th{background:var(--pill);color:#fff}.sct td::before{content:attr(data-h);display:block;font-size:.75rem;font-weight:700;color:var(--red)}}
