@@ -1,0 +1,249 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>狙う会社を決める BtoB戦略シート｜MICHINARI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Noto+Sans+JP:wght@500;700;800;900&display=block" rel="stylesheet">
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:"Noto Sans JP",sans-serif;color:#1d2430;-webkit-font-smoothing:antialiased;letter-spacing:.04em}
+.en{font-family:"Barlow",sans-serif}
+.pg{width:1280px;height:720px;position:relative;overflow:hidden;background:#EFF0E8;page-break-after:always;padding:64px 80px}
+.pg:last-child{page-break-after:auto}
+.tri{position:absolute}.tri svg{width:100%;height:100%;overflow:visible}.tri path{fill:var(--c,#DC3F32);stroke:var(--c,#DC3F32);stroke-width:14;stroke-linejoin:round}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.hd .lb{font-family:"Barlow";font-weight:600;letter-spacing:.16em;font-size:15px;color:#DC3F32}
+.hd .lg{height:22px}
+.ft{position:absolute;left:80px;right:80px;bottom:30px;display:flex;justify-content:space-between;font-size:11px;color:#6d7480;font-family:"Barlow";letter-spacing:.12em}
+h2{font-size:38px;font-weight:800;line-height:1.4;color:#2B323D}
+h2 em{font-style:normal;color:#DC3F32}
+.lead{font-size:17px;line-height:1.9;margin-top:14px;color:#3a414c;font-weight:500}
+/* 表紙 */
+.cover{background:#2B323D;color:#fff;padding:80px 90px}
+.cover .tag{display:inline-block;background:#DC3F32;color:#fff;font-family:"Barlow";font-weight:600;letter-spacing:.16em;font-size:16px;padding:8px 18px;border-radius:8px}
+.cover h1{font-size:64px;font-weight:900;line-height:1.35;margin-top:34px;letter-spacing:.02em}
+.cover h1 small{display:block;font-size:30px;font-weight:700;margin-bottom:6px;color:#F2B8B0}
+.cover .sub{font-size:21px;margin-top:26px;font-weight:500;color:#e6e7e0}
+.cover .chips{display:flex;gap:12px;margin-top:40px}
+.cover .chips span{border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 20px;font-size:15px;font-weight:700}
+.cover .lg{position:absolute;left:90px;bottom:60px;height:30px}
+.cover .num{position:absolute;right:70px;top:70px;font-family:"Barlow";font-weight:700;font-size:240px;line-height:.8;color:rgba(255,255,255,.07)}
+/* 使い方 */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.steps>div{background:#fff;border-radius:22px;padding:34px 30px;min-height:250px}
+.steps small{font-family:"Barlow";font-weight:600;color:#DC3F32;letter-spacing:.16em;font-size:15px}
+.steps b{display:block;font-size:25px;margin:10px 0 12px;font-weight:800;color:#2B323D}
+.steps p{font-size:16px;line-height:1.9}
+.note{margin-top:28px;font-size:15px;color:#6d7480}
+/* 全体図 */
+.map{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:46px}
+.map>div{background:#fff;border-radius:20px;padding:26px 18px 24px;text-align:center;position:relative}
+.map>div:nth-child(4){background:#2B323D;color:#fff}
+.map .k{font-family:"Barlow";font-weight:700;font-size:56px;line-height:1;color:#DC3F32}
+.map .e{font-family:"Barlow";font-weight:600;letter-spacing:.14em;font-size:12px;color:#6d7480;margin-top:6px}
+.map>div:nth-child(4) .e{color:#F2B8B0}
+.map b{display:block;font-size:18px;margin-top:12px;line-height:1.5}
+.flow{margin-top:30px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:700;color:#2B323D}
+.flow i{flex:1;height:3px;background:linear-gradient(90deg,#DC3F32,#2B323D);border-radius:3px;position:relative}
+.flow i::after{content:"";position:absolute;right:-2px;top:-6px;border-left:12px solid #2B323D;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent}
+/* 各章 */
+.ch .top{display:flex;align-items:flex-end;gap:26px;margin-bottom:26px}
+.ch .k{font-family:"Barlow";font-weight:700;font-size:120px;line-height:.78;color:#DC3F32}
+.ch .top h2{font-size:34px}
+.ch .top p{font-size:15px;color:#3a414c;margin-top:6px;line-height:1.7}
+.ch .top .e{font-family:"Barlow";font-weight:600;letter-spacing:.16em;font-size:14px;color:#6d7480}
+ol.ck{list-style:none;display:grid;gap:11px}
+ol.ck li{background:#fff;border-radius:14px;display:grid;grid-template-columns:34px 44px 1fr;align-items:center;gap:0 14px;padding:15px 26px}
+ol.ck .bx{width:26px;height:26px;border:2.5px solid #2B323D;border-radius:6px}
+ol.ck .n{font-family:"Barlow";font-weight:700;font-size:22px;color:#DC3F32}
+ol.ck b{display:block;font-size:19px;font-weight:700;line-height:1.5;color:#1d2430}
+ol.ck div span{display:block;font-size:14.5px;color:#6d7480;line-height:1.6;margin-top:3px;font-weight:500}
+.cnt{position:absolute;right:80px;top:64px;background:#2B323D;color:#fff;border-radius:999px;padding:8px 22px;font-size:14px;font-weight:700}
+.cnt u{text-decoration:none;display:inline-block;width:46px;border-bottom:2px solid #fff;margin:0 6px}
+/* 採点 */
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.score>div{border-radius:22px;padding:34px 30px;background:#fff}
+.score>div:first-child{background:#2B323D;color:#fff}
+.score .r{font-family:"Barlow";font-weight:700;font-size:46px;color:#DC3F32;line-height:1}
+.score .r small{font-size:20px;margin-left:4px}
+.score b{display:block;font-size:24px;margin:16px 0 12px;font-weight:800}
+.score p{font-size:15.5px;line-height:1.9}
+.tally{display:flex;gap:10px;margin-top:26px;align-items:center}
+.tally span{background:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;color:#2B323D;font-family:"Barlow"}
+.tally span u{text-decoration:none;display:inline-block;width:34px;border-bottom:2px solid #2B323D;margin:0 4px}
+.tally span.t{background:#DC3F32;color:#fff;margin-left:auto}.tally span.t u{border-color:#fff;width:46px}
+/* 直す順番 */
+.ord{display:flex;gap:12px;margin-top:40px;align-items:stretch}
+.ord>div{flex:1;background:#fff;border-radius:20px;padding:26px 20px;position:relative}
+.ord>div:first-child{background:#DC3F32;color:#fff}
+.ord small{font-family:"Barlow";font-weight:600;letter-spacing:.14em;font-size:13px;opacity:.7}
+.ord b{display:block;font-size:20px;font-weight:800;margin:6px 0 8px;line-height:1.45}
+.ord p{font-size:14px;line-height:1.8}
+/* 最後 */
+.last{background:#2B323D;color:#fff}
+.last h2{color:#fff}
+.last .lead{color:#e6e7e0}
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.offer>div{background:#fff;color:#1d2430;border-radius:22px;padding:30px 28px}
+.offer small{font-family:"Barlow";font-weight:600;letter-spacing:.16em;color:#DC3F32;font-size:13px}
+.offer b{display:block;font-size:22px;font-weight:800;margin:8px 0 10px;color:#2B323D}
+.offer p{font-size:15px;line-height:1.85}
+.url{margin-top:36px;display:flex;gap:30px;align-items:center;font-size:17px;font-weight:700}
+.url span{background:#DC3F32;border-radius:999px;padding:12px 30px;font-family:"Barlow";letter-spacing:.06em;font-size:20px}
+.last .lg{height:26px;position:absolute;right:80px;bottom:44px}
+
+.hd{margin-bottom:22px}h2{font-size:34px}.lead{font-size:16.5px;margin-top:8px;line-height:1.8}
+.steps>div{min-height:270px}
+.sh{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.sh>div{background:#fff;border-radius:18px;padding:24px 26px}
+.sh i{font-style:normal;font-family:"Barlow";font-weight:700;font-size:38px;line-height:1;color:#DC3F32}
+.sh b{display:block;font-size:21px;font-weight:800;color:#2B323D;margin:8px 0 6px}
+.sh p{font-size:15px;line-height:1.75}
+.sh small{display:block;margin-top:8px;font-size:13.5px;color:#6d7480;font-weight:700}
+.tb{width:100%;border-collapse:separate;border-spacing:0 7px;margin-top:18px;table-layout:fixed}
+.tb th,.tb td{background:#fff;padding:12px 18px;font-size:16px;text-align:left;line-height:1.55;font-weight:500}
+.tb th{font-weight:800;color:#2B323D}
+.tb thead th{background:#2B323D;color:#fff;font-size:14px;padding:9px 18px}
+.tb tr>*:first-child{border-radius:12px 0 0 12px}.tb tr>*:last-child{border-radius:0 12px 12px 0}
+.tb .ex>*{background:#F8E3DF}.tb .e td{height:44px}
+.tb .c{text-align:center}
+.tree{display:grid;grid-template-columns:1fr 130px 1fr;margin-top:18px}
+.tree>div{background:#fff;border-radius:18px;padding:13px 26px}
+.tree small{font-size:14px;font-weight:700;color:#DC3F32}.tree b{display:block;font-size:22px;font-weight:800;line-height:1.5;color:#2B323D}
+.tree p{font-size:15px;line-height:1.7;margin-top:4px}
+.tree .a{background:#2B323D;color:#fff}.tree .a b{color:#fff}.tree .a small{color:#F08A7E}
+.tree i,.tree u{font-style:normal;text-decoration:none;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+.tree i::after,.tree u::after{content:"";border-left:14px solid #DC3F32;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.tree u{height:36px}.tree u::after{border:0;border-top:14px solid #DC3F32;border-left:9px solid transparent;border-right:9px solid transparent}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.qs>div{background:#fff;border-radius:16px;padding:16px 24px;height:136px}
+.qs b{font-size:18px;font-weight:800;color:#2B323D;display:block;line-height:1.5}.qs b i{font-style:normal;font-family:"Barlow";color:#DC3F32;font-size:24px;margin-right:12px}
+.qs p{font-size:14px;color:#6d7480;margin-top:4px}
+.one{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.one>div{background:#fff;border-radius:16px;padding:15px 22px;height:142px}.one .w{grid-column:1/-1;height:84px}
+.one b{font-size:16px;font-weight:800;color:#2B323D}.one span{font-size:13.5px;color:#6d7480;margin-left:10px}
+.one p{font-size:15.5px;line-height:1.75;margin-top:6px;color:#B5342A;font-weight:500}
+.one--b>div{height:154px}.one--b .w{height:70px}
+.val{background:#fff;border-radius:20px;padding:26px 34px;margin-top:20px;font-size:21px;font-weight:700;line-height:2.35;color:#2B323D}
+.val u{text-decoration:none;display:inline-block;border-bottom:2px solid #2B323D;margin:0 8px;text-align:center;font-size:13px;color:#6d7480;line-height:1.6;vertical-align:baseline}
+.exm{background:#2B323D;color:#fff;border-radius:16px;padding:18px 28px;margin-top:14px;font-size:17px;line-height:1.8}.exm b{color:#F08A7E;margin-right:12px}
+.calc{display:grid;grid-template-columns:170px 1fr 30px 1fr 30px 1fr 30px 1fr;align-items:center;gap:8px;margin-top:14px}
+.calc h3{font-size:18px;font-weight:800;color:#2B323D;line-height:1.5}
+.calc div{background:#fff;border-radius:16px;padding:16px 12px;text-align:center;height:112px}
+.calc small{display:block;font-size:14px;font-weight:700;color:#6d7480}.calc b{display:block;font-family:"Barlow";font-size:38px;font-weight:700;color:#2B323D;line-height:1.35}
+.calc b span{font-family:"Noto Sans JP";font-size:16px;margin-left:3px}
+.calc .r{background:#DC3F32}.calc .r small,.calc .r b{color:#fff}
+.calc s{text-decoration:none;justify-self:center;border-left:14px solid #DC3F32;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.src{position:absolute;left:80px;right:80px;bottom:58px;font-size:13px;color:#6d7480;line-height:1.7}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.l20{border-spacing:0 5px}.l20 th,.l20 td{height:36px;padding:0 14px;font-size:14px}.l20 thead th{height:32px;padding:0 14px}
+.l20 td{border-left:1.5px solid #EFF0E8}
+.tb .e td{border-left:1.5px solid #EFF0E8}
+</style></head><body>
+<section class="pg cover">
+<div class="tri" style="right:-120px;bottom:-160px;width:560px;height:560px;transform:rotate(-24deg)"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="tri" style="right:300px;bottom:-40px;width:180px;height:180px;transform:rotate(14deg);--c:#a8271e"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="tri" style="right:480px;bottom:120px;width:90px;height:90px;transform:rotate(30deg);--c:#F08A7E"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="num">20</div>
+<span class="tag">FREE WORKSHEET</span>
+<h1><small>広告や営業の前に、半日で書ける</small>狙う会社を決める<br>BtoB戦略シート</h1>
+<p class="sub">今のお客さまから、次に声をかける20社と、伝えることを決めます。</p>
+<div class="chips"><span>書き込めるシート6枚</span><span>記入例つき</span><span>90日の計画表</span></div>
+<img class="lg" src="../../images/logo-wordmark-white.webp" alt="MICHINARI">
+</section><section class="pg">
+<div class="hd"><span class="lb">HOW TO USE</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>このシートの<em>使い方</em>。</h2>
+<p class="lead">BtoBとは、会社が会社に売る取引のことです。社長と、お客さまとよく話す方の2人で書くのがおすすめです。</p>
+<div class="steps">
+<div><small>STEP 01</small><b>印刷して、順番に書く</b><p>シート1から6まで、上から埋めます。分からないところは空けたままで進めてください。</p></div>
+<div><small>STEP 02</small><b>半分の出来で止める</b><p>はじめから正しく書く必要はありません。半日と決めて、いったん終わりにします。</p></div>
+<div><small>STEP 03</small><b>お客さまの声で直す</b><p>実際に話を聞き、声をかけてみて、ちがっていたところを書きかえます。</p></div>
+</div>
+<p class="src">参考：株式会社才流『BtoBマーケティングガイドブック』（第一版、2024年10月）。同書の考え方を参考に、文章・表・図はMICHINARIがつくりました。</p>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>02</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">CONTENTS</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>6枚のシートで、<em>だれに・何を・いくつ</em>を決める。</h2>
+<p class="lead">書き終わると、最後の90日計画にまとまります。</p><div class="sh"><div><i>1</i><b>続いているお客さま</b><p>選ばれている理由を、事実から見つける</p><small>目安 30分</small></div><div><i>2</i><b>お客さまへの質問</b><p>思い込みと、本当の理由をくらべる</p><small>目安 1社20分</small></div><div><i>3</i><b>会社選びの点数表</b><p>次に声をかける20社に、順番をつける</p><small>目安 60分</small></div><div><i>4</i><b>1社1枚シート</b><p>だれに、何を伝えるかを会社ごとに決める</p><small>目安 1社60分まで</small></div><div><i>5</i><b>価値の一文</b><p>自社が選ばれる理由を、短い言葉にする</p><small>目安 30分</small></div><div><i>6</i><b>数字の逆算</b><p>契約の目標から、必要な数を計算する</p><small>目安 20分</small></div></div>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>03</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">BEFORE YOU START</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>書く前に、<em>2つの質問</em>に答える。</h2>
+<p class="lead">答えによって、使うシートが変わります。いちばん売上の大きい商品で考えてください。</p>
+<div class="tree">
+<div><small>質問1</small><b>お客さまは、続いていますか？</b><p>くり返しの注文や、紹介があるか</p></div><i>いいえ</i><div class="a"><small>先に、続く理由をつくる（PMF）</small><b>シート1・2・5</b><p>声をかける会社は、まだ増やしません</p></div>
+<u>はい</u><span></span><span></span>
+<div><small>質問2</small><b>相手の会社は、名前で数えられますか？</b><p>1社との取引が大きく、数が限られるか</p></div><i>はい</i><div class="a"><small>会社を決めて、深く入る（ABM）</small><b>シート1から6まで全部</b><p>町工場、専門商社、人材派遣など</p></div>
+<u>いいえ</u><span></span><span></span>
+<div class="a"><small>広く集める</small><b>シート1・2・5・6</b><p>リフォーム、飲食店、宿など、個人のお客さまが中心の会社</p></div>
+</div>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>04</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 1</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>続いているお客さまを、<em>並べる</em>。</h2>
+<p class="lead">直近1年ほどで、続いている会社と、決まらなかった相談を、合わせて6件ほど書きます。同じ言葉が2回出たら、丸をつけます。</p><table class="tb"><colgroup><col style="width:20%"><col style="width:18%"><col style="width:24%"><col style="width:26%"><col style="width:12%"></colgroup><thead><tr><th>会社名</th><th>業種・人数</th><th>頼んだきっかけ</th><th>決まった・決まらなかった理由</th><th>紹介</th></tr></thead><tbody><tr class="ex"><th>例）A社</th><td>食品工場・60人</td><td>冷蔵設備が夜に止まった</td><td>当日に来てくれた</td><td>1件</td></tr><tr class="e"><td></td><td></td><td></td><td></td><td></td></tr><tr class="e"><td></td><td></td><td></td><td></td><td></td></tr><tr class="e"><td></td><td></td><td></td><td></td><td></td></tr><tr class="e"><td></td><td></td><td></td><td></td><td></td></tr><tr class="e"><td></td><td></td><td></td><td></td><td></td></tr><tr class="e"><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><p class="note" style="margin-top:12px">丸がついた言葉から見えた、いちばん合う相手：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>05</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 2</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>お客さまに、<em>6つだけ</em>聞く。</h2>
+<p class="lead">20分ほどの電話で十分です。売り込みはせず、出てきた言葉をそのまま書きます。</p><div class="qs"><div><b><i>1</i>頼もうと思ったとき、何に困っていましたか？</b><p>きっかけが分かります</p></div><div><b><i>2</i>ほかに、どんな方法や会社と比べましたか？</b><p>本当の競争相手が分かります</p></div><div><b><i>3</i>最後に決めた理由は何でしたか？</b><p>伝えるべき強みが分かります</p></div><div><b><i>4</i>いちばん助かったことは何ですか？</b><p>続いている理由が分かります</p></div><div><b><i>5</i>明日から使えなくなったら、どれくらい困りますか？</b><p>とても困る ・ 少し困る ・ 困らない</p></div><div><b><i>6</i>ほかの会社にすすめるなら、どう説明しますか？</b><p>そのまま使える言葉が見つかります</p></div></div>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>06</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 3</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>次に声をかける会社に、<em>点数</em>をつける。</h2>
+<p class="lead">1つ2点、合計10点です。7点以上から進め、4点以下はいったん外します。区切りは目安です。</p><table class="tb"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:26%"><col style="width:24%"></colgroup><thead><tr><th>見ること</th><th>2点</th><th>1点</th><th>0点</th></tr></thead><tbody><tr class=""><th>お客さまとの共通点</th><td>業種も大きさも近い</td><td>どちらかが近い</td><td>どちらもちがう</td></tr><tr class=""><th>困りごと</th><td>公開情報から見える</td><td>たぶんありそう</td><td>分からない</td></tr><tr class=""><th>取引の大きさ</th><td>続けて頼まれそう</td><td>1回は頼まれそう</td><td>見えない</td></tr><tr class=""><th>決める人への道</th><td>紹介できる人がいる</td><td>直接話せる場がある</td><td>代表の連絡先だけ</td></tr><tr class=""><th>自社の強み</th><td>同じ仕事の経験がある</td><td>近い経験がある</td><td>初めての仕事</td></tr></tbody></table><p class="note" style="margin-top:14px">次のページの一覧に、20社分の点数を書きます。連絡を断られた会社には、もう送らないようにします。</p>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>07</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 3 ／ LIST</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>声をかける<em>20社の一覧</em>。</h2>
+<p class="lead">業界団体の名簿、展示会の出展者、求人情報などから、シート1で見つけた相手に近い会社を探します。</p><div class="two"><table class="tb l20"><colgroup><col style="width:12%"><col style="width:42%"><col style="width:15%"><col style="width:31%"></colgroup><thead><tr><th>No</th><th>会社名</th><th>点数</th><th>連絡した日・返事</th></tr></thead><tbody><tr><th>1</th><td></td><td></td><td></td></tr><tr><th>2</th><td></td><td></td><td></td></tr><tr><th>3</th><td></td><td></td><td></td></tr><tr><th>4</th><td></td><td></td><td></td></tr><tr><th>5</th><td></td><td></td><td></td></tr><tr><th>6</th><td></td><td></td><td></td></tr><tr><th>7</th><td></td><td></td><td></td></tr><tr><th>8</th><td></td><td></td><td></td></tr><tr><th>9</th><td></td><td></td><td></td></tr><tr><th>10</th><td></td><td></td><td></td></tr></tbody></table><table class="tb l20"><colgroup><col style="width:12%"><col style="width:42%"><col style="width:15%"><col style="width:31%"></colgroup><thead><tr><th>No</th><th>会社名</th><th>点数</th><th>連絡した日・返事</th></tr></thead><tbody><tr><th>11</th><td></td><td></td><td></td></tr><tr><th>12</th><td></td><td></td><td></td></tr><tr><th>13</th><td></td><td></td><td></td></tr><tr><th>14</th><td></td><td></td><td></td></tr><tr><th>15</th><td></td><td></td><td></td></tr><tr><th>16</th><td></td><td></td><td></td></tr><tr><th>17</th><td></td><td></td><td></td></tr><tr><th>18</th><td></td><td></td><td></td></tr><tr><th>19</th><td></td><td></td><td></td></tr><tr><th>20</th><td></td><td></td><td></td></tr></tbody></table></div>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>08</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 4</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>会社ごとに、<em>1枚</em>にまとめる。</h2>
+<p class="lead">1社に使う時間は、1時間までと決めます。赤い文字は記入例です。次のページの白紙を、会社の数だけ印刷してお使いください。</p>
+<div class="one">
+<div class="w"><b>会社名・点数</b><p>D食品株式会社　8点</p></div>
+<div><b>今、困っていそうなこと</b><span>どこを見てそう思ったか</span><p>夜間の設備担当を募集している。人手が足りず、夜の故障に困っていそう（求人情報から）</p></div>
+<div><b>会って話したい人</b><span>決める人・使う人・つないでくれる人</span><p>決める人：工場長　使う人：設備担当の方<br>つないでくれる人：取引のあるB社の社長</p></div>
+<div><b>それぞれに伝えること</b><span>売上や費用・手間が減ること</span><p>工場長：止まったときの損失を減らせる<br>設備担当：夜の呼び出しを代わりに受けられる</p></div>
+<div><b>最初に送る一言と、次にすること</b><p>「夜間の体制づくりでお困りでしたら、点検表をお使いください」<br>1月20日に電話する</p></div>
+</div>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>09</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 4 ／ BLANK</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>1社1枚シート<em>（白紙）</em></h2>
+<div class="one one--b"><div class="w"><b>会社名・点数</b></div><div><b>今、困っていそうなこと</b><span>どこを見てそう思ったか</span></div><div><b>会って話したい人</b><span>決める人・使う人・つないでくれる人</span></div><div><b>それぞれに伝えること</b><span>売上や費用・手間が減ること</span></div><div><b>最初に送る一言と、次にすること</b><span>日付も書く</span></div><div class="w"><b>結果と理由</b><span>契約 ・ 見送り ・ 返事なし</span></div></div>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>10</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 5</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>選ばれる理由を、<em>一文</em>にする。</h2>
+<p class="lead">シート2で聞いた言葉を使います。実際にできることだけを書いてください。</p>
+<div class="val"><u style="width:260px">だれ</u>が、<u style="width:420px">どんなとき</u>に困っている<br><u style="width:330px">困りごと</u>を、<u style="width:350px">自社だけのやり方</u>で解決します。</div>
+<div class="exm"><b>記入例</b>夜も設備を動かす食品工場が、急な故障で出荷が止まりそうなとき、車で1時間以内の拠点から、当日中に伺って直します。</div>
+<table class="tb"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th>伝わりにくい言葉</th><th>直した例</th></tr></thead><tbody><tr class=""><th>高品質なサービス</th><td>点検のたびに、写真つきの記録をお渡しします</td></tr><tr class=""><th>迅速に対応します</th><td>平日17時までのご連絡なら、その日のうちにお返事します</td></tr></tbody></table>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>11</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">SHEET 6</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2>契約の目標から、<em>必要な数</em>を逆算する。</h2>
+<p class="lead">左から順に計算します。割合が分からないときは、仮の数字で始めて、3か月後に入れかえます。</p><div class="calc"><h3>記入例<br>広く集める</h3><div class=""><small>増やしたい売上（年）</small><b>600<span>万円</span></b></div><s></s><div class=""><small>契約（1件200万円）</small><b>3<span>件</span></b></div><s></s><div class=""><small>商談（25%が契約）</small><b>12<span>件</span></b></div><s></s><div class="r"><small>問い合わせ（50%が商談）</small><b>24<span>件</span></b></div></div><div class="calc"><h3>記入例<br>会社を決める</h3><div class=""><small>増やしたい売上（年）</small><b>600<span>万円</span></b></div><s></s><div class=""><small>契約（1件200万円）</small><b>3<span>件</span></b></div><s></s><div class=""><small>商談（25%が契約）</small><b>12<span>件</span></b></div><s></s><div class="r"><small>声をかける（20%が商談）</small><b>60<span>社</span></b></div></div><div class="calc"><h3>自社の数字</h3><div class=""><small>増やしたい売上（年）</small><b>&nbsp;<span></span></b></div><s></s><div class=""><small>契約</small><b>&nbsp;<span></span></b></div><s></s><div class=""><small>商談</small><b>&nbsp;<span></span></b></div><s></s><div class=""><small>問い合わせ・声をかける</small><b>&nbsp;<span></span></b></div></div><p class="note" style="margin-top:20px">1件の契約に使ってよい金額：＿＿＿＿万円　（1件の契約で1年に残る利益より、小さくします）</p><p class="note" style="margin-top:6px">金額と割合はすべて例です。60社のように数が多いときは、20社ずつ3回に分けて進めます。</p>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>12</span></div>
+</section><section class="pg">
+<div class="hd"><span class="lb">90 DAYS</span><img class="lg" src="../../images/logo-wordmark.webp" alt=""></div>
+<h2><em>90日</em>の計画にする。</h2>
+<p class="lead">20社は一度に連絡せず、返事を見ながら進めます。やめる目安も、始める前に決めておきます。</p><table class="tb"><colgroup><col style="width:15%"><col style="width:41%"><col style="width:26%"><col style="width:18%"></colgroup><thead><tr><th>時期</th><th>すること</th><th>確かめること</th><th>担当・日付</th></tr></thead><tbody><tr class=""><th>1〜2週目</th><td>お客さま5社に話を聞き、シート1・2・5を書く</td><td>同じ理由が3社以上から出たか</td><td></td></tr><tr class=""><th>3〜4週目</th><td>20社に点数をつけ、上の5社をシート4にまとめる</td><td>7点以上が5社あるか</td><td></td></tr><tr class=""><th>5〜8週目</th><td>5社に連絡し、返事を見て一言を直す。次の5社へ</td><td>2社以上から返事があるか</td><td></td></tr><tr class=""><th>9〜12週目</th><td>残りの10社に連絡し、商談と小さなお試しを進める</td><td>契約か、次の約束があるか</td><td></td></tr><tr class=""><th>最後の週</th><td>シート6の数字を入れかえ、次の90日を決める</td><td>続ける・変える・やめる</td><td></td></tr></tbody></table><div class="exm"><b>やめる・変える目安</b>10社に連絡して返事が1社もなければ、数を増やす前に「だれに」と「最初の一言」を見直します。</div>
+<div class="ft"><span>MICHINARI ｜ 狙う会社を決める BtoB戦略シート</span><span>13</span></div>
+</section><section class="pg last">
+<div class="tri" style="right:-140px;top:-160px;width:520px;height:520px;transform:rotate(60deg);--c:#DC3F32"><svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg></div>
+<div class="hd"><span class="lb" style="color:#F08A7E">NEXT STEP</span></div>
+<h2>書いたシートを見ながら、<br>一緒に整理しませんか。</h2>
+<p class="lead">途中まででも大丈夫です。だれに、何を、どの順番で届けるかを決め、最初に直す仕事を一緒に選びます。</p>
+<div class="offer">
+<div><small>FREE</small><b>無料初期解析</b><p>今のホームページと数字を拝見し、直す場所と費用の見積もりを3営業日でお出しします。</p></div>
+<div><small>FREE</small><b>無料相談</b><p>オンラインで、今のお悩みを伺います。売り込みはしません。</p></div>
+<div><small>LINE</small><b>LINEで相談</b><p>まずは気軽に聞いてみたい方は、公式LINEからどうぞ。</p></div>
+</div>
+<div class="url"><span>michinari-inc.jp</span>お問い合わせページから、お申し込みいただけます。</div>
+<img class="lg" src="../../images/logo-wordmark-white.webp" alt="MICHINARI">
+</section>
+</body></html>
