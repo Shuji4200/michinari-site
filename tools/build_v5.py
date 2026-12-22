@@ -98,7 +98,7 @@ def footer(d):
   <div class="wrap ft__g">
     <div>
       <div class="ft__logo"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></div>
-      <p class="ft__addr">人、企業、社会と。ともに道を歩む。<br>MICHINARI（ミチナリ）｜東京都渋谷区<br>オンラインで全国対応</p>
+      <p class="ft__addr">人、企業、社会と。ともに道を歩む。<br>MICHINARI（ミチナリ）<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F<br>オンラインで全国対応</p>
       <a class="pb" href="{r}contact/index.html">CONTACT<i></i></a>
     </div>
     <nav class="ft__nav" aria-label="フッターメニュー">
@@ -784,7 +784,7 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
 <tr><th>名称</th><td>MICHINARI（ミチナリ）<br><small>※2026年12月25日に株式会社として設立予定。設立後に「株式会社MICHINARI」へ表記を変えます。</small></td></tr>
 <tr><th>代表</th><td>河本 修司</td></tr>
 <tr><th>資本金</th><td>100万円</td></tr>
-<tr><th>所在地</th><td>東京都渋谷区<br><small>※打ち合わせはオンラインで全国対応</small></td></tr>
+<tr><th>所在地</th><td>〒150-0022<br>東京都渋谷区恵比寿南3-1-1 いちご恵比寿グリーングラス6F<br><small>※打ち合わせはオンラインで全国対応</small></td></tr>
 <tr><th>事業内容</th><td>マーケティング支援・内製化支援／Web集客支援（ホームページ制作・運用、Web広告、公式LINE運用）／AIによる業務改善／新規事業支援</td></tr>
 <tr><th>お問い合わせ</th><td>お問い合わせフォーム、または公式LINEから</td></tr>
 </table>''', "bg-w", "PROFILE", "会社概要") +
