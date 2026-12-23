@@ -120,6 +120,22 @@
   "lang": "en"
  },
  {
+  "out": "images/og/p-fdm.jpg",
+  "label": "WHAT IS FDM",
+  "title": "FDMとは",
+  "sub": "現場に入って、つくって、社内に渡すマーケター。定義・3つの条件・ちがい・進め方。",
+  "img": "images/biz-inhouse.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-fdm-shisaku.jpg",
+  "label": "WHAT FDM BUILDS",
+  "title": "FDMの施策一覧",
+  "sub": "FDMで一緒につくれるものを、目的ごとに23個。",
+  "img": "images/head-services.webp",
+  "lang": "ja"
+ },
+ {
   "out": "images/og/p-service-fdm.jpg",
   "label": "FDM",
   "title": "FDM（現場に入るマーケター）",
@@ -377,15 +393,6 @@
   "title": "SNSマーケティングとは？会社に合うSNSの選び方（Instagram・X・TikTok・LinkedIn・Threads）",
   "sub": "",
   "img": "images/column/sns-marketing.webp",
-  "col": true,
-  "lang": "ja"
- },
- {
-  "out": "images/og/c/column-fdm.jpg",
-  "label": "COLUMN・マーケティング支援・内製化支援",
-  "title": "FDM（Forward Deployed Marketer）とは？FDE・代理店・顧問とのちがいと、向いている会社",
-  "sub": "",
-  "img": "images/biz-inhouse.webp",
   "col": true,
   "lang": "ja"
  },

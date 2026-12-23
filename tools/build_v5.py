@@ -72,6 +72,7 @@ def header(d):
     <ul>
       <li class="has"><a href="{r}service/index.html">サービス</a><div class="dd"><ul><li><a href="{r}service/index.html">サービス一覧</a></li>{sv}</ul></div></li>
       <li class="has"><a href="{r}company/index.html">会社案内</a><div class="dd"><ul>{co}</ul></div></li>
+      <li><a href="{r}fdm/index.html">FDMとは</a></li>
       <li><a href="https://michinari-inc.jp/column/">コラム</a></li>
       <li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>
       <li><a href="{r}document/index.html">お役立ち資料</a></li>
@@ -88,7 +89,7 @@ def header(d):
   </ul>
   <h5>SERVICE</h5><div class="sm"><a href="{r}service/index.html">サービス一覧</a>{sv_sm}</div>
   <h5>COMPANY</h5><div class="sm">{co_sm}</div>
-  <h5>CONTENTS</h5><div class="sm"><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a></div>
+  <h5>CONTENTS</h5><div class="sm"><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a></div>
   <a class="pb pb--r pb--ja" style="margin-top:24px" href="{r}contact/index.html">無料相談を申し込む<i></i></a>
   <a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a>
 </div>'''
@@ -107,7 +108,7 @@ def footer(d):
     <nav class="ft__nav" aria-label="フッターメニュー">
       <div><h4>サービス<span class="en">SERVICE</span></h4><a href="{r}service/index.html">サービス一覧</a>{sv}</div>
       <div><h4>会社案内<span class="en">COMPANY</span></h4>{co}</div>
-      <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}service/terms/index.html">ご契約の条件</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a></div>
+      <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}service/terms/index.html">ご契約の条件</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a></div>
     </nav>
   </div>
   <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">事業者情報</a></span><span class="en">©2026 MICHINARI</span></div>
@@ -365,6 +366,7 @@ def page_ld(url, content, desc):
         g.append(sv)
     if url == "/service/":
         g.append({"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s[1], "url": f"{ORIGIN}/service/{s[0]}/"} for i, s in enumerate(SERVICES)]})
+    g.extend(globals().get("EXTRA_LD", {}).get(url, []))
     qa = re.findall(r'<details class="rv"><summary>(.*?)</summary><p>(.*?)</p></details>', content, re.S)
     if qa:
         g.append({"@type": "FAQPage", "@id": ORIGIN + url + "#faq", "mainEntity": [{"@type": "Question", "name": _txt(q), "acceptedAnswer": {"@type": "Answer", "text": _txt(a)}} for q, a in qa]})
@@ -467,7 +469,7 @@ SV["fdm"] = dict(
            ("AIを使いたいが、どの仕事から始めればいいか分からない", "試した人だけが使って、広がらない")],
   ans="現場を見て、<em>使える形になるまで</em>一緒に進めます。",
   intro=("bg-w", "WHAT IS FDM", "FDMとは", fig("fdm-compare", "顧問・コンサル、広告代理店・運用代行、FDMの3つの頼み方のちがい。FDMは仕組みと手順書が社内に残る", 1600, 865)
-         + '<p class="svtx rv">FDMは、IT企業で広がった「FDE（お客さまの現場に入るエンジニア）」の考え方を、マーケティングに当てはめた新しい呼び名です。決まった定義はまだないため、MICHINARIでは<b>「現場に入る・一緒につくる・社内に渡す」</b>の3つをそろえた支援をFDMと呼んでいます。くわしくは<a href="/column/fdm/">コラム「FDMとは？」</a>にまとめました。</p>'
+         + '<p class="svtx rv">FDMは、IT企業で広がった「FDE（お客さまの現場に入るエンジニア）」の考え方を、マーケティングに当てはめた新しい呼び名です。決まった定義はまだないため、MICHINARIでは<b>「現場に入る・一緒につくる・社内に渡す」</b>の3つをそろえた支援をFDMと呼んでいます。くわしくは<a href="/fdm/">コラム「FDMとは？」</a>にまとめました。</p>'
          + '<h3 class="svh3 rv" style="margin-top:3rem"><span>先</span>作業の前に、戦略を1枚にまとめます</h3>' + fig("fdm-abm-order", "3か月の順番。1か月目に見極めて戦略シート1枚、2か月目に仕事を1つ直してひな形とAIへの指示文、3か月目に手順書を渡す", 1600, 606)
          + '<p class="svtx rv">最初の1か月で、今のお客さまが続いている理由を確かめます。まだ続いていなければ、商品と伝え方から直します。続いていて、相手の会社を名前で数えられるなら、狙う会社を決めて深く入ります。個人のお客さまが中心なら、検索や紹介で広く集めます。決め方は<a href="/column/abm-pmf/">コラム「PMFとABMのちがいと使い分け」</a>で紹介しています。月5万円のプランでは1か月目の戦略づくりまでをご一緒し、その後のひな形づくりは、会議で確認しながら社内で進めていただきます。</p>'),
   feats=[("集客を立て直す", "問い合わせの数字を一緒に見て、ホームページ・広告・SNSのどこから直すかを決め、実行まで進めます。", ["問い合わせの数の見える化", "直す順番の決定", "外注先への依頼の整理"]),
@@ -493,7 +495,7 @@ SV["fdm"] = dict(
   flow=[("無料相談", "オンラインで、集客の状況と手間のかかる仕事を伺います。"), ("数字と仕事の確認", "最初の1か月で、問い合わせの数字と仕事の流れを確認します。"), ("改善を試す", "効きそうなところから1つずつ試します。"), ("3か月の振り返り", "数字を見て、続ける・広げる・終えるを一緒に決めます。"), ("引き継ぎ", "社内で回せる形にして、必要なら見守りに切り替えます。")],
   plans=FDM_PLANS, notes=FDM_NOTES,
   table=("引き継いだあと", [("見守りプラン（不具合の対応・数字の確認・小さな改善）", "<b>50,000</b>円/月（税込55,000円）")]),
-  after='<p class="rv" style="text-align:center;margin-top:2.5rem"><a class="pb pb--ja" href="/document/fdm-guide/index.html">FDMのサービス資料を見る<i></i></a></p>',
+  after='<p class="rv" style="text-align:center;margin-top:2.5rem;display:flex;gap:.875rem;justify-content:center;flex-wrap:wrap"><a class="pb pb--ja" href="/document/fdm-guide/index.html">FDMのサービス資料を見る<i></i></a><a class="pb pb--ja" href="/fdm/shisaku/index.html">FDMの施策一覧を見る<i></i></a><a class="pb pb--ja" href="/fdm/index.html">FDMとは（くわしい解説）<i></i></a></p>',
   faq=[("ほかのFDMの会社とは、何がちがいますか？", "マーケティングの担当がいない会社に向けて、問い合わせのあとの返信や見積もりから直すこと、引き継ぎの条件を先に決めること、月5万円から始められることが特徴です。大きなシステムの開発や常駐が必要な場合は、ほかの会社が合います。国内8社の比較はコラム「FDMの会社を比較」にまとめています。"),
        ("FDMとは何の略ですか？", "Forward Deployed Marketer（フォワード・デプロイド・マーケター）の略です。会社の現場に入り、集客やAIの仕組みを一緒につくって、社内に渡すマーケターを指します。"),
        ("FDEとのちがいは何ですか？", "FDEはお客さまの現場でシステムをつくるエンジニア、FDMは現場で集客とマーケティングの仕組みをつくるマーケターです。MICHINARIのFDMは、大きなシステムの開発は行いません。"),
@@ -743,6 +745,9 @@ for slug, name, en, grp, one, img, frm in SERVICES_ALL:
     body += sec(faq(d["faq"]), "bg-c", "FAQ", "よくあるご質問")
     body += cta(2)
     write(f"service/{slug}/index.html", page(2, f"{name}｜MICHINARI", one, body))
+
+# FDMの解説ページと施策一覧（tools/v5/fdm_pages.py）
+exec(open(os.path.join(HERE, "v5", "fdm_pages.py"), encoding="utf-8").read())
 
 # サービス一覧
 groups = {}
