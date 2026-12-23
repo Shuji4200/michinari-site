@@ -408,7 +408,7 @@
     "date": "2026-12-23",
     "updated": "2026-12-23",
     "cat": "マーケティング支援・内製化支援",
-    "publish": true,
+    "publish": false,
     "title": "FDM（Forward Deployed Marketer）とは？FDE・代理店・顧問とのちがいと、向いている会社【図解】",
     "description": "FDM（Forward Deployed Marketer）とは、会社の現場に入り、集客とAIの仕組みを一緒につくって社内に渡すマーケターのことです。FDE・代理店・顧問とのちがい、最初に直す場所、終わり方の決め方を、担当がいない会社の目線で図解します。",
     "keywords": [
@@ -448,7 +448,7 @@
     "body": "content/columns/fdm-cost.html",
     "related": [
       "fdm-companies",
-      "fdm"
+      "fdm-work-example"
     ],
     "cta_title": "自社の予算で何から始められるか、無料相談でお伝えします",
     "shindan": "無料のWeb集客診断"
@@ -735,7 +735,6 @@
     "image_alt": "会議の机を囲んで、資料を見ながら話し合う人たち",
     "body": "content/columns/fdm-work-example.html",
     "related": [
-      "fdm",
       "fdm-handover"
     ],
     "cta_title": "最初の1か月で何をするか、無料相談で一緒に決めませんか",

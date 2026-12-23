@@ -606,7 +606,7 @@ def sitemap(items_ja, items_en):
     # tools/build_v5.py で作るページ（サービス・会社情報・資料・お問い合わせ）
     v5 = ['/service/'] + ['/service/%s/' % p.parent.name for p in sorted((ROOT / 'service').glob('*/index.html'))] + \
          ['/company/'] + ['/company/%s/' % p.parent.name for p in sorted((ROOT / 'company').glob('*/index.html'))] + \
-         ['/document/'] + ['/document/%s/' % p.parent.name for p in sorted((ROOT / 'document').glob('*/index.html'))] + ['/contact/']
+         ['/document/'] + ['/document/%s/' % p.parent.name for p in sorted((ROOT / 'document').glob('*/index.html'))] + ['/contact/'] + ['/fdm/', '/fdm/shisaku/']
     for u in v5:
         f = ROOT / u.strip('/') / 'index.html'
         if f.exists() and 'name="robots" content="noindex"' not in f.read_text(encoding='utf-8'):  # 非表示のサービス等は載せない
