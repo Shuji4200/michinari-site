@@ -460,3 +460,20 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 @media(max-width:768px){.alls b{font-size:0.9375rem;letter-spacing:0}}
 /* コラムの図解サムネイル（images/column/）は切らずに全体を見せる */
 .cc__th--fig{background:#f1efe9}.cc__th--fig img{object-fit:contain}
+/* 12/23 FV: 画面の高さが低いとき、資料バナーが下で切れないよう FV を中身に合わせて伸ばす */
+@media(min-width:769px){.fv{height:auto;min-height:max(100svh,40rem)}.fv__in{padding-bottom:clamp(3rem,7vh,5rem)}}
+@media(min-width:769px){
+.fv{--av:calc(min(72.5rem,90vw) / 2 - 4.25rem)}
+.fv .hero__ttl{font-size:calc(var(--av) / 9.8)}
+.fv .hero__lead{font-size:min(clamp(1rem,1.45vw,1.5rem),calc(var(--av) / 17))}
+.fv .hero__entxt,.fv .hero__btns,.fv .fvdl{max-width:var(--av)}
+.fv .hero__btns{flex-wrap:nowrap}.fv .hero__btns .pb{flex:1 1 0;min-width:0}
+}
+@media(min-width:769px) and (max-width:1024px){.fv{--av:calc(39vw - 3rem)}}
+@media(min-width:769px){
+.fv .hero__btns .pb{gap:.75rem;padding-left:1.25rem;letter-spacing:.06em;white-space:nowrap}
+.fv .fvdl__tx b{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+}
+@media(min-width:769px){.fv .hero__btns .pb i{flex:none}.fv .fvdl__go{white-space:nowrap}}
+@media(min-width:769px) and (max-width:1100px){.fv .hero__btns{flex-wrap:wrap}.fv .hero__btns .pb{flex:1 1 100%}}
+@media(min-width:769px){.en-site .fv .hero__ttl{font-size:calc(var(--av) / 12.4)}.en-site .fv .hero__lead{font-size:min(clamp(1rem,1.45vw,1.5rem),calc(var(--av) / 29))}}
