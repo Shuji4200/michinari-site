@@ -188,7 +188,7 @@ def form(ja):
 <p class="src" style="margin:0">{t["pv"]}</p><div><button class="btn" type="submit">{t["s"]}</button></div><p class="msg" id="msg" role="status" hidden></p></form>'''
 
 def fscript(ja):
-    m = (("ありがとうございます。2営業日以内にご返信します。","送信できませんでした。時間をおいて、もう一度お試しください。","営業のご連絡と判断されたため、送信しませんでした。ご相談の場合は、文章を少し変えてお試しください。","ご相談の内容を1つ以上お選びください。") if ja else
+    m = (("ありがとうございます。内容を確認のうえ、ご返信します。","送信できませんでした。時間をおいて、もう一度お試しください。","営業のご連絡と判断されたため、送信しませんでした。ご相談の場合は、文章を少し変えてお試しください。","ご相談の内容を1つ以上お選びください。") if ja else
          ("Thank you. We will reply within two business days (Japan time).","Your message was not sent. Please try again in a few minutes.","This looks like a sales message, so it was not sent. If you are asking for help with Japan, please reword it and try again.","Please choose at least one."))
     return f'''<script src="/assets/v5/form-guard.js"></script>
 <script>{{const t0=Date.now(),f=document.getElementById('form'),g=document.getElementById('msg'),c=[...f.querySelectorAll('[name=Topic]')];
@@ -210,7 +210,7 @@ P["ja.html"] = ("海外企業と組みたい日本企業の方へ | MICHINARI", 
 <div><h3>共同で事業をしたい会社</h3><p>海外の技術やサービスを、自社の事業と組み合わせたい会社</p></div>
 <div><h3>司法書士・行政書士・税理士などの専門家</h3><p>英語で、海外企業の設立や税務に対応できる方。お仕事は、お客さまと直接ご契約いただきます。紹介料はいただきません</p></div></div></div></section>
 <section class="b cream"><div class="w"><h2>ご相談からの流れ</h2><ol class="st"><li><h3>ご希望を伺う</h3><p>扱いたい商品、地域、取引の条件をオンラインで伺います。</p></li><li><h3>候補をお知らせする</h3><p>条件に合う海外企業が見つかったときに、ご連絡します。すぐにご紹介できない場合もあります。</p></li><li><h3>オンラインで面談する</h3><p>MICHINARIが同席し、日本語と英語のやり取りをお手伝いします。</p></li><li><h3>条件を決める</h3><p>契約は両社で直接結んでいただきます。契約書の確認は弁護士にご依頼ください。</p></li></ol><p class="src">日本企業の方のご登録とご相談は無料です。人材の紹介、不動産の仲介、投資の勧誘は行っていません。</p></div></section>
-<section class="b" id="form-area"><div class="w two top"><div><h2>ご相談フォーム</h2><p class="lead">2営業日以内にご返信します。</p></div><div>{form(True)}</div></div></section>''')
+<section class="b" id="form-area"><div class="w two top"><div><h2>ご相談フォーム</h2><p class="lead">内容を確認のうえ、ご返信します。</p></div><div>{form(True)}</div></div></section>''')
 
 P["privacy.html"] = ("Privacy policy | MICHINARI", "How MICHINARI handles personal information sent through this website.", f'''
 <section class="ph"><div class="w"><h1>Privacy policy</h1><p class="lead">How we handle information you send through this website. The <a href="https://michinari-inc.jp/privacy/">Japanese policy</a> is the full version and applies if the two differ.</p></div></section>
