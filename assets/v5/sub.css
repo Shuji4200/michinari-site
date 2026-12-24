@@ -561,3 +561,27 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 @media(max-width:720px){.mc-diagram{padding:20px 15px}}
 .mc-diagram ol{list-style:none}.mc-diagram p{letter-spacing:.02em}
 
+
+/* FDMの4つの入り口 */
+.mc-diagram .mc-entries{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mc-diagram .mc-from{background:var(--mc-navy);color:var(--mc-white);text-align:center;padding:14px;line-height:1.5}
+.mc-diagram .mc-from--r{background:var(--mc-red)}
+.mc-diagram .mc-from b{display:block;font-size:22px;font-weight:900}
+.mc-diagram .mc-from span{font-size:14px;font-weight:700}
+.mc-diagram .mc-side{display:flex;flex-direction:column}
+.mc-diagram .mc-two{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mc-diagram .mc-entry{display:flex;flex-direction:column;align-items:flex-start;color:inherit;transition:background .2s}
+.mc-diagram .mc-entry .mc-h3{font-size:18px;letter-spacing:0}
+.mc-diagram .mc-entry .mc-h3,.mc-diagram .mc-entry p{word-break:auto-phrase}
+.mc-diagram .mc-entry:hover{background:#fff4f2}
+.mc-eno,.eno{flex:none;display:inline-grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-family:var(--en);font-weight:700;line-height:1}
+.mc-eno{width:34px;height:34px;font-size:18px;margin-bottom:10px}
+.eno{width:28px;height:28px;font-size:15px}
+.mc-diagram .mc-more{margin-top:auto;padding-top:12px;font-size:14px;font-weight:800;color:var(--mc-red);text-decoration:underline;text-underline-offset:4px}
+.sct--e tr{scroll-margin-top:7rem}
+.sct--e tbody th{word-break:auto-phrase}.sct--e .enr{display:flex;align-items:center;gap:.625rem}
+@media(min-width:769px){.sct--e tbody th{width:17rem}}
+.sct--e td{word-break:auto-phrase}
+.fdm-links{display:flex;flex-wrap:wrap;gap:.875rem;justify-content:center;margin-top:2.5rem}
+@media(max-width:900px){.mc-diagram .mc-entries{grid-template-columns:1fr}}
+@media(max-width:480px){.mc-diagram .mc-two{grid-template-columns:1fr}}
