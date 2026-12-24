@@ -20,7 +20,7 @@ def yen(n):  # 税抜 -> "150,000" と税込
 SERVICES = [
   # (slug, 名前, 英字, グループ, 一言, 画像, 「〜から」表示)
   ("fdm",           "FDM（現場に入るマーケター）", "FDM",      "現場でつくる",  "会社の中に入り、集客とAIの仕組みを一緒につくって、社内に渡す",     "biz-inhouse.webp", "月5万円〜"),
-  ("marketing",     "マーケティング支援", "MARKETING",     "考える・任せる", "社外のマーケティング責任者として、計画から実行・育成まで", "v2-cmo.webp",     "月5万円〜"),
+  ("marketing",     "マーケティング支援", "MARKETING",     "考える・決める", "社外のマーケティング責任者として、外から計画と判断を支える", "v2-cmo.webp",     "月5万円〜"),
   ("homepage",      "ホームページ制作",   "WEBSITE",       "つくる",       "問い合わせにつながる「型」で、企画から公開まで",             "v2-web.webp",     "50万円〜"),
   ("web-operation", "ホームページ運用",   "OPERATION",     "育てる",       "数字を見て直し続け、問い合わせを増やす",                       "v2-subsidy.webp", "月2万円〜"),
   ("ads",           "Web広告",            "ADVERTISING",   "集める",       "Google・Yahoo!・Instagramなど。最低出稿額なし",       "biz-promo.webp",  "広告費の20%〜"),
@@ -38,6 +38,12 @@ SERVICES = [
 HIDDEN_SERVICES = {"recruit"}
 SERVICES_ALL = SERVICES
 SERVICES = [s for s in SERVICES_ALL if s[0] not in HIDDEN_SERVICES]
+# 4つの事業と、その中のサービス（トップのOUR BUSINESSと同じ並び）
+BIZ_GROUPS = [("01", "FDM", "FDM（現場に入るマーケター）", ["fdm"]),
+              ("02", "MARKETING", "マーケティング支援", ["marketing", "newbiz"]),
+              ("03", "WEB", "Web集客支援", ["homepage", "web-operation", "ads", "lp", "seo", "line", "video"]),
+              ("04", "AI", "AIによる業務改善", ["ai"])]
+SV_BY = {s[0]: s for s in SERVICES}
 COMPANY = [
   ("",           "会社案内",               "COMPANY"),
   ("vision",     "ミッション・ビジョン・バリュー", "VISION"),
@@ -52,8 +58,8 @@ COMPANY = [
 TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
 
 # 5つのバリュー（ベイスと同じく、線のアイコン＋ひとこと）
-VAL_ICON = {'逆算': '<path d="M6 34h8V24h8V14h8V6h8"/><path d="M34 6h4v4"/><circle cx="8" cy="9" r="3"/><path d="M11 9h10"/><path d="M18 6l3 3-3 3"/>', '数字': '<path d="M6 36h32"/><rect x="9" y="22" width="5" height="12" rx="1"/><rect x="19.5" y="15" width="5" height="19" rx="1"/><rect x="30" y="8" width="5" height="26" rx="1"/>', '伴走': '<circle cx="14" cy="9" r="4"/><circle cx="29" cy="9" r="4"/><path d="M8 36l3-12 4 3 3 9"/><path d="M14 18v6"/><path d="M23 36l3-12 4 3 3 9"/><path d="M29 18v6"/><path d="M18 22h7"/>', '手渡す': '<path d="M4 28h8l6 4h10a3 3 0 0 0 0-6h-8"/><path d="M12 24l6-3h6"/><rect x="20" y="6" width="14" height="12" rx="2"/><path d="M24 10h6M24 14h4"/>', '効率': '<path d="M22 4l-10 18h9l-3 14 12-20h-9z"/>'}
-VALS = [('逆算', '売上の目標から、やることを決める'), ('数字', '感覚ではなく、数字で判断する'), ('伴走', '提案だけでなく、実行まで一緒に動く'), ('手渡す', 'ノウハウを社内に残す'), ('効率', 'AIで手間を減らし、価値ある仕事に時間を使う')]
+VAL_ICON = {'逆算': '<path d="M6 34h8V24h8V14h8V6h8"/><path d="M34 6h4v4"/><circle cx="8" cy="9" r="3"/><path d="M11 9h10"/><path d="M18 6l3 3-3 3"/>', '数字': '<path d="M6 36h32"/><rect x="9" y="22" width="5" height="12" rx="1"/><rect x="19.5" y="15" width="5" height="19" rx="1"/><rect x="30" y="8" width="5" height="26" rx="1"/>', '現場に入る': '<circle cx="14" cy="9" r="4"/><circle cx="29" cy="9" r="4"/><path d="M8 36l3-12 4 3 3 9"/><path d="M14 18v6"/><path d="M23 36l3-12 4 3 3 9"/><path d="M29 18v6"/><path d="M18 22h7"/>', '手渡す': '<path d="M4 28h8l6 4h10a3 3 0 0 0 0-6h-8"/><path d="M12 24l6-3h6"/><rect x="20" y="6" width="14" height="12" rx="2"/><path d="M24 10h6M24 14h4"/>', 'AIで減らす': '<path d="M22 4l-10 18h9l-3 14 12-20h-9z"/>'}
+VALS = [('逆算', '売上の目標から、やることを決める'), ('数字', '感覚ではなく、数字で判断する'), ('現場に入る', '中に入って、一緒につくる'), ('手渡す', 'ノウハウを社内に残す'), ('AIで減らす', 'AIで手間を減らし、価値ある仕事に時間を使う')]
 def val_ic(k):
     return f'<svg class="vic" viewBox="0 0 40 40" aria-hidden="true">{VAL_ICON[k]}</svg>'
 
@@ -62,7 +68,7 @@ def rel(depth):
 
 def header(d):
     r = rel(d)
-    sv = "".join(f'<li><a href="{r}service/{s[0]}/index.html">{s[1]}</a></li>' for s in SERVICES)
+    sv = "".join(f'<li class="dd__g">{g[2]}</li>' + "".join(f'<li><a href="{r}service/{k}/index.html">{SV_BY[k][1]}</a></li>' for k in g[3] if k in SV_BY) for g in BIZ_GROUPS)
     co = "".join(f'<li><a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a></li>' for c in COMPANY)
     sv_sm = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
     co_sm = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
@@ -250,7 +256,7 @@ OG_PAGES = {
   "/service/": ("SERVICE", "サービス一覧", "マーケティング支援・ホームページ制作・Web広告・AIなどを、必要な分だけ。", "biz-web.webp"),
   "/service/terms/": ("TERMS", "ご契約の条件", "月額のサービスは、最低契約期間3か月から。", "v2-subsidy.webp"),
   "/company/": ("COMPANY", "会社案内", "人、企業、社会と。ともに道を歩む。", "head-philosophy.webp"),
-  "/company/vision/": ("PHILOSOPHY", "ミッション・ビジョン・<br>バリュー", "価値ある商品やサービスを、必要としている人へ届ける。", "head-philosophy.webp"),
+  "/company/vision/": ("PHILOSOPHY", "ミッション・ビジョン・<br>バリュー", "AIとデジタルマーケティングで、価値ある商品やサービスを、必要としている人へ届ける。", "head-philosophy.webp"),
   "/company/greeting/": ("MESSAGE", "代表ご挨拶", "企業の価値を、選ばれる理由へ。", "v2-inhouse.webp"),
   "/company/difference/": ("DIFFERENCE", "ほかの会社との<br>ちがい", "作る・売るだけでなく、売上の目標から逆算して。", "biz-cmo.webp"),
   "/company/method/": ("METHOD", "MICHINARI流<br>逆算メソッド", "売上の目標から、やることを決める。", "v2-dx.webp"),
@@ -280,11 +286,24 @@ def dump_og_cards():
     os.makedirs(os.path.join(HERE, "og"), exist_ok=True)
     json.dump(cards, open(os.path.join(HERE, "og", "cards.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+# 検索結果に出すタイトル（お客さまが検索する言葉を前に）
+SVC_TITLE = {
+  "marketing": "マーケティング支援｜社外の責任者が計画と判断を支える｜料金・進め方",
+  "homepage": "問い合わせが来るホームページ制作｜料金・進め方",
+  "web-operation": "ホームページ運用・改善｜数字を見て問い合わせを増やす｜料金",
+  "ads": "Web広告の運用代行（Google・Yahoo!・Instagram）｜料金・進め方",
+  "line": "公式LINEの運用代行｜友だち集めから配信・分析まで｜料金",
+  "seo": "SEO記事の制作｜検索で見つけてもらう記事の設計から執筆まで｜料金",
+  "video": "ショート動画の制作（Instagram・TikTok・YouTubeショート）｜料金",
+  "lp": "LP制作｜広告の受け皿になる申し込みページ｜料金・進め方",
+  "ai": "AIによる業務改善｜資料・議事録・問い合わせ対応の手間を減らす｜料金",
+  "newbiz": "新規事業支援｜ヒアリングと小さなテストで売れる形を確かめる｜料金",
+}
 def _svc_meta():
     out = {}
     for slug, name, en, grp, one, img, frm in SERVICES_ALL:
         price = "内容に合わせてお見積り" if frm == "お見積り" else f"{frm}（税抜）"
-        out[f"/service/{slug}/"] = (f"{name}の内容と料金｜MICHINARI", f"{one}。料金は{price}。オンラインで全国対応しています。まずは無料相談からお気軽にどうぞ。")
+        out[f"/service/{slug}/"] = (f"{SVC_TITLE[slug]}｜MICHINARI" if slug in SVC_TITLE else f"{name}の内容と料金｜MICHINARI", f"{one}。料金は{price}。オンラインで全国対応しています。まずは無料相談からお気軽にどうぞ。")
     return out
 META = {
   "/service/": ("サービス一覧｜FDM・マーケティング支援・HP制作・Web広告・AI｜MICHINARI",
@@ -292,7 +311,7 @@ META = {
   "/company/": ("会社案内｜MICHINARI（ミチナリ）",
                 "MICHINARI（ミチナリ）の会社案内です。会社概要・沿革のほか、ミッション・ビジョン、代表あいさつ、ほかの会社とのちがい、売上から逆算する進め方をご紹介します。"),
   "/company/vision/": ("ミッション・ビジョン・バリュー｜MICHINARI",
-                "MICHINARIのミッションは、価値ある商品やサービスを必要としている人へ届けること。「人、企業、社会と。ともに道を歩む。」を掲げ、逆算・数字・伴走・手渡す・効率の5つを大切にしています。"),
+                "MICHINARIのミッションは、AIとデジタルマーケティングで、価値ある商品やサービスを必要としている人へ届けること。「人、企業、社会と。ともに道を歩む。」を掲げ、逆算・数字・現場に入る・手渡す・AIで減らすの5つを大切にしています。"),
   "/company/greeting/": ("代表ご挨拶｜MICHINARI",
                 "MICHINARI代表 河本修司のごあいさつです。企業の価値を選ばれる理由に変えるために、なぜマーケティング支援を始めたのか、どんな会社と一緒に歩みたいのかをお伝えします。"),
   "/company/difference/": ("ほかの会社とのちがい｜MICHINARI",
@@ -310,7 +329,7 @@ META = {
   "/document/": ("お役立ち資料（無料）｜MICHINARI",
                 "マーケティングやWeb集客、AIによる業務改善に役立つ資料を無料でご用意しています。社内での検討にお使いください。"),
   "/document/marketing-3months/": ("マーケ担当がいない会社の 最初の3か月ガイド（無料PDF）｜MICHINARI",
-                "マーケティングの担当がいない会社が、最初の3か月でやることと、やらないことをまとめた無料ガイドです。目標の立て方、5つの数字、週30分の定例まで。かんたんな入力のあと、すぐにダウンロードできます。"),
+                "マーケティングの担当がいない会社が、最初の3か月でやることと、やらないことをまとめた無料ガイドです。目標の立て方、5つの数字、毎週の短い定例まで。かんたんな入力のあと、すぐにダウンロードできます。"),
   "/document/btob-strategy-sheet/": ("狙う会社を決める BtoB戦略シート（無料PDF）｜MICHINARI",
                 "BtoBの会社が、今のお客さまから次に声をかける20社と伝えることを決めるための無料ワークシートです。会社選びの点数表、1社1枚シート、数字の逆算、90日の計画表つき。かんたんな入力のあと、すぐにダウンロードできます。"),
   "/document/ai-task-sheet/": ("AIで減らせる業務 書き出しシート（無料PDF）｜MICHINARI",
@@ -437,6 +456,17 @@ FDM_NOTES = ["表示は税抜価格です。最低契約期間は3か月で、4�
              "「現場に入るプラン」は、引き継ぎまで進めるため3か月を一区切りにおすすめしています。時間をしっかり取るため、同時にお受けできるのは2社までです。",
              "ツールの利用料・広告費・交通費などは実費です。",
              "ホームページ制作、広告の運用、記事や動画の制作は、各サービスのプランを組み合わせます。"]
+# マーケティング支援は「外から見て決める右腕」。料金の段階はFDMと同じで、プランの名前と中身を役割に合わせる
+MKT_PLANS = [
+  dict(name="相談プラン", tag="まず相談相手がほしい・何から直すか決めたい", yen=50000, per="/月", meta=["月5時間まで"],
+       items=["集客の数字の確認と改善案（月1回）", "毎月の打ち合わせ（60分）", "チャットでの相談", "提案・見積りの確認", "-制作・配信などの実作業"]),
+  dict(name="とりまとめプラン", tag="外注先が多く、全体を見る人がいない", yen=150000, per="/月", meta=["月12時間まで"],
+       items=["相談プランの内容すべて", "毎月追う数字と、やることの順番づくり", "外注先への依頼内容の整理", "代理店・制作会社との打ち合わせに同席", "社内への説明と手順書"]),
+  dict(name="責任者プラン", tag="マーケティングの責任者を任せたい", yen=250000, per="/月", meta=["月25時間まで"],
+       items=["とりまとめプランの内容すべて", "社内のマーケティング会議の進行", "外注先・社内の進行のとりまとめ", "予算の配分と見直しの提案", "担当の方の育成"]),
+]
+MKT_NOTES = [FDM_NOTES[0], "「責任者プラン」は時間をしっかり取るため、同時にお受けできるのは2社までです。",
+             FDM_NOTES[2], FDM_NOTES[3], "会社の中に入って仕組みを一緒につくり、社内に渡すところまで任せたい場合は、FDMをご覧ください。"]
 # 支援の範囲と見守りの中身（tools/docs/build_fdm_guide.py の SCOPE・CARE とそろえる）
 FDM_SCOPE = [["問い合わせ対応", "返信のひな形、一覧表、見積もり後の連絡の決まり", "お客さまの代わりに返信・電話・商談をすること"],
              ["ホームページ", "直す場所と文章の案、制作会社への依頼内容づくり", "更新作業、制作（各プランの料金）"],
@@ -446,8 +476,8 @@ FDM_SCOPE = [["問い合わせ対応", "返信のひな形、一覧表、見積�
 FDM_CARE = [["毎月の点検", "仕組みが使われているか、AIの下書きの抜き取り確認", "すべての下書きの確認"],
             ["修正", "ひな形・指示文・手順書の小さな修正", "新しい仕組みづくり、仕事の流れが変わるときのつくり直し"],
             ["道具の変更", "AIの種類が変わったときの動作確認と調整", "別の道具への移し替え"],
-            ["ご相談", "チャット、月1回30分の会議", "研修"],
-            ["困ったとき", "平日に受け付け、翌営業日までに最初のお返事", "夜間・休日の対応"]]
+            ["ご相談", "チャット、月1回の会議", "研修"],
+            ["困ったとき", "チャットで受け付け、なるべく早く最初のお返事", "夜間・休日の対応"]]
 # 業種ごとに最初の1か月ですること（tools/docs/build_fdm_guide.py の IND とそろえる）
 FDM_IND = [["リフォーム・工務店", "見積もりを出した10件の、その後", "見積もり後の連絡文と、送る日の表"], ["建設会社", "元請けと直接の仕事の割合", "施工実績3件と、見積もり依頼フォーム"],
            ["人材派遣会社", "応募から最初の電話までの時間", "自動返信、電話の当番表、連絡文"], ["動画制作会社", "納品した会社の、2回目の受注", "納品後の質問表と、次の提案の型"],
@@ -505,15 +535,15 @@ SV["fdm"] = dict(
   faq=[("ほかのFDMの会社とは、何がちがいますか？", "マーケティングの担当がいない会社に向けて、問い合わせのあとの返信や見積もりから直すこと、引き継ぎの条件を先に決めること、月5万円から始められることが特徴です。大きなシステムの開発や常駐が必要な場合は、ほかの会社が合います。国内8社の比較はコラム「FDMの会社を比較」にまとめています。"),
        ("FDMとは何の略ですか？", "Forward Deployed Marketer（フォワード・デプロイド・マーケター）の略です。会社の現場に入り、集客やAIの仕組みを一緒につくって、社内に渡すマーケターを指します。"),
        ("FDEとのちがいは何ですか？", "FDEはお客さまの現場でシステムをつくるエンジニア、FDMは現場で集客とマーケティングの仕組みをつくるマーケターです。MICHINARIのFDMは、大きなシステムの開発は行いません。"),
-       ("マーケティング支援とは何がちがいますか？", "プランと料金は同じです。相談から始めて、現場に入り、AIの仕組みづくりと引き継ぎまで広げる進め方をFDMと呼んでいます。"),
+       ("マーケティング支援とは何がちがいますか？", "料金の段階は同じです。マーケティング支援は外から全体を見て、計画と判断を支える役割です。FDMは会社の中に入り、問い合わせ対応やAIの仕組みを一緒につくって、社内に渡すところまで受け持ちます。"),
        ("月5万円のまま続けられますか？", "はい。上のプランへの変更は、3か月ごとの振り返りで必要だと感じたときだけで大丈夫です。"),
        ("AIに詳しい人が社内にいなくても大丈夫ですか？", "はい。今の仕事を伺うところから始め、専門用語を使わずに説明します。使い方の手順書もお渡しします。"),
        ("社内では何を用意すればいいですか？", "窓口になる担当の方を1人決めていただき、アクセス解析などを見られるようにしてください。現場に入るプランでは、担当の方に週2時間ほどお時間をいただきます。"),
        ("地方の会社でも頼めますか？", "はい。全国からご依頼いただけます。進め方はご相談のうえで決めます。")])
 
 SV["marketing"] = dict(
-  catch="社外の<em>マーケティング責任者</em>として、<br>計画から実行・育成まで。",
-  lead="制作会社でも広告代理店でもない、中立な立場の「右腕」です。代理店や制作会社の提案を見きわめ、やることの順番を決め、社内外のメンバーへの指示まで整えます。最後は社内で回せる状態を目指します。",
+  catch="社外の<em>マーケティング責任者</em>として、<br>計画と判断を支える。",
+  lead="制作会社でも広告代理店でもない、中立な立場の「右腕」です。外から全体を見て、代理店や制作会社の提案を見きわめ、やることの順番を決め、社内外のメンバーへの指示まで整えます。中に入って仕組みを一緒につくる場合はFDMが合います。",
   worries=[("代理店や制作会社の提案が、妥当なのか判断できない", "見積りや施策の良し悪しを相談できる人がいない"),
            ("広告・HP・SNSを別々に頼んでいて、全体を見る人がいない", "それぞれが自分の担当だけを見ている"),
            ("社内にマーケティングが分かる人がいない", "担当が替わるたびに、やり方が引き継がれない")],
@@ -529,9 +559,10 @@ SV["marketing"] = dict(
         ["外注先への指示づくり", "◯", "△", "△"],
         ["実行（制作・配信）", "一緒に進める（制作は別プラン）", "◯", "◯"]]),
   flow=[("無料相談", "オンラインで今の状況とお悩みを伺います。"), ("現状の確認", "数字や提案書を拝見し、課題を整理します。"), ("ご提案", "やることと役割分担、プランをご提案します。"), ("開始", "月5万円のプランから始められます。"), ("振り返り・伴走", "毎月の打ち合わせで改善を進め、3か月ごとにプランを見直します。")],
-  plans=FDM_PLANS, notes=FDM_NOTES,
-  after='<p class="rv" style="text-align:center;margin-top:2.5rem"><a class="pb pb--ja" href="/service/fdm/index.html">現場に入る進め方（FDM）を見る<i></i></a></p>',
-  faq=[("社内にWebが分かる人がいなくても大丈夫ですか？", "はい。いない会社ほどお役に立てます。専門用語を使わずに、決めることと順番をお伝えします。"),
+  plans=MKT_PLANS, notes=MKT_NOTES,
+  after='<p class="rv" style="text-align:center;margin-top:2.5rem"><a class="pb pb--ja" href="/service/fdm/index.html">中に入って一緒につくる「FDM」を見る<i></i></a></p>',
+  faq=[("FDMとは何がちがいますか？", "マーケティング支援は、外から全体を見て、計画と判断を支える役割です。FDMは会社の中に入り、問い合わせ対応やAIの仕組みを一緒につくって、社内に渡すところまで受け持ちます。料金の段階はどちらも同じです。"),
+       ("社内にWebが分かる人がいなくても大丈夫ですか？", "はい。いない会社ほどお役に立てます。専門用語を使わずに、決めることと順番をお伝えします。"),
        ("今の代理店との契約はそのままでいいですか？", "そのままで大丈夫です。提案やレポートを一緒に確認し、必要なときだけ見直しをご提案します。"),
        ("最低契約期間はありますか？", "はい。3か月です。4か月目からは1か月ごとの更新で、終了したい月の1か月前までにご連絡いただければ終えられます。")])
 
@@ -608,7 +639,7 @@ SV["ads"] = dict(
   notes=["表示は税抜価格です。広告費は別途、媒体へのお支払いです。", "最低出稿額はありません。最低契約期間は3か月です。"],
   faq=[("広告費はいくらから始められますか？", "最低出稿額はありません。目標の数字から、無理のない金額をご提案します。"),
        ("今の代理店から乗り換えられますか？", "はい。アカウントをそのまま引き継いで運用することもできます。"),
-       ("最低契約期間はありますか？", "3か月です。4か月目からは、3営業日前までのご連絡で終えられます。")])
+       ("最低契約期間はありますか？", "3か月です。4か月目からは、1週間前までのご連絡で終えられます。")])
 
 SV["line"] = dict(
   catch="友だちを集めて、配信して、<br><em>売上につながる</em>公式LINEに。",
@@ -621,7 +652,7 @@ SV["line"] = dict(
               items=["アカウント・プロフィールの設定", "リッチメニュー・あいさつ文", "Lステップなど配信ツールの初期設定", "友だち集めの導線づくり（HP・店頭・SNS）"]),
          dict(name="おまかせプラン", tag="配信と分析まで任せたい", yen=50000, per="/月", pop=True,
               items=["目標と配信の計画づくり", "画像制作と配信（月4回まで）", "友だち・配信の分析", "毎月のレポートと改善提案", "社内担当者へのレクチャー"])],
-  notes=["表示は税抜価格です。", "すでに公式LINEをお持ちの場合は、立ち上げを省いておまかせプランから始められます。", "LINE・配信ツールの月額利用料は別途です。", "最低契約期間は3か月です。4か月目からは、3営業日前までのご連絡で終えられます。"],
+  notes=["表示は税抜価格です。", "すでに公式LINEをお持ちの場合は、立ち上げを省いておまかせプランから始められます。", "LINE・配信ツールの月額利用料は別途です。", "最低契約期間は3か月です。4か月目からは、1週間前までのご連絡で終えられます。"],
   faq=[("まだ公式LINEを作っていません。", "アカウントの作成から対応します。"), ("どんな業種に向いていますか？", "店舗・サロン・飲食・住宅・スクールなど、お客さまとくり返しやりとりする業種に特に向いています。"), ("最低契約期間はありますか？", "3か月です。4か月目からは1か月ごとの更新です。")])
 
 SV["ai"] = dict(
@@ -765,10 +796,15 @@ exec(open(os.path.join(HERE, "v5", "fdm_pages.py"), encoding="utf-8").read())
 # サービス一覧
 groups = {}
 cards = ""
-for slug, name, en, grp, one, img, frm in SERVICES:
-    cards += f'<a class="rv" href="{slug}/index.html"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}｜{grp}</small><h3>{name}</h3><p>{one}</p></div></a>'
-body = ph_hero(1, [("サービス一覧", None)], "SERVICE", "サービス一覧", "考える・つくる・集める・<em>育てる</em>を、<br>一つの窓口で。", "必要なものだけでも、まとめてでもご依頼いただけます。料金は、それぞれのサービスのページでご案内しています。")
-body += sec(f'<div class="svl">{cards}</div><p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="terms/index.html">ご契約の条件を見る<i></i></a></p>', "bg-c", "LINEUP", "サービス一覧", "月額のサービスは最低3か月からです。")
+for no, gen, gname, keys in BIZ_GROUPS:
+    cards += f'<h3 class="svl__g rv"><small>BUSINESS {no}.</small>{gname}</h3><div class="svl">'
+    for slug in keys:
+        if slug not in SV_BY: continue
+        _, name, en, grp, one, img, frm = SV_BY[slug]
+        cards += f'<a class="rv" href="{slug}/index.html"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}｜{grp}</small><h3>{name}</h3><p>{one}</p></div></a>'
+    cards += '</div>'
+body = ph_hero(1, [("サービス一覧", None)], "SERVICE", "サービス一覧", "4つの事業と、<br>その中の<em>サービス</em>。", "FDM・マーケティング支援・Web集客支援・AIによる業務改善の4つの事業に、それぞれのサービスがあります。必要なものだけでも、まとめてでもご依頼いただけます。料金は、それぞれのサービスのページでご案内しています。")
+body += sec(f'{cards}<p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="terms/index.html">ご契約の条件を見る<i></i></a></p>', "bg-c", "LINEUP", "サービス一覧", "月額のサービスは最低3か月からです。")
 body += sec(compare(["FDM・マーケティング支援", "ホームページ運用", "Web広告"], [
     ["向いている会社", "全体を見る人・進める人がいない", "HPから問い合わせを増やしたい", "すぐに問い合わせを増やしたい"],
     ["実行まで", "プランにより一緒に", "◯", "◯"]]), "bg-w", "WHICH", "どれを選べばいい？", "迷ったら、まずは無料相談で今の状況をお聞かせください。いちばん効くところからご提案します。")
@@ -777,19 +813,19 @@ write("service/index.html", page(1, "サービス一覧｜MICHINARI", "MICHINARI
 
 # ---------- 無料の入口（トップ・サービス一覧で共通） ----------
 ENTRY = [("FREE DOCUMENT", "FDMの<br>サービス資料", "現場に入るマーケター「FDM」の進め方と料金、向いている会社のチェックをまとめました。かんたんな入力ですぐに受け取れます。", "/document/fdm-guide/", "資料を見る"),
-         ("FREE ANALYSIS", "無料の<br>初期解析", "アクセス解析とサーチコンソールの閲覧権限をいただき、課題と見積りを3営業日以内にお出しします。", "/contact/", "解析を申し込む"),
+         ("FREE ANALYSIS", "無料の<br>初期解析", "アクセス解析とサーチコンソールの閲覧権限をいただき、課題と見積りをお出しします。", "/contact/", "解析を申し込む"),
          ("FREE CONSULTATION", "無料相談<br>（LINEでも）", "何を頼めばいいか決まっていなくても大丈夫です。今の状況を伺い、何から始めるとよいかをお伝えします。", LINE, "LINEで相談する")]
 
 # ---------- ご契約の条件 ----------
 terms = [("契約期間", "月額のサービスは、最低契約期間3か月です。4か月目からは1か月ごとの更新です。ホームページ制作・LP制作など1回きりの制作は、納品までのご契約です。"),
-         ("解約", "4か月目以降、終了したい月の1か月前までにご連絡ください。Web広告と公式LINEは3営業日前までで大丈夫です。"),
+         ("解約", "4か月目以降、終了したい月の1か月前までにご連絡ください。Web広告と公式LINEは1週間前までで大丈夫です。"),
          ("お支払い", "請求書でのお支払いです。月末締め、翌月末払いです。お支払い後の返金はいたしかねます。"),
          ("料金に含まないもの", "広告費・求人媒体の掲載費・ツールやサーバーの利用料は実費です。FDM・マーケティング支援のプランには、ホームページ・記事・動画の制作や、広告の運用作業は含みません。訪問の交通費も実費です。"),
          ("表示価格", "このサイトの価格はすべて税抜です。内容や範囲により変わる場合は、事前にお見積りをお出しします。")]
 tt = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in terms)
 body = ph_hero(2, [("サービス", "../index.html"), ("ご契約の条件", None)], "TERMS", "ご契約の条件", "まず3か月、<br><em>成果で続けてもらう</em>。", "月額のサービスは、成果を確かめられる3か月を最低契約期間にしています。契約の前に知っておいていただきたいことをまとめました。", btns=False)
 body += sec(f'<table class="ctbl rv">{tt}</table>', "bg-w", "CONDITIONS", "契約の条件")
-body += sec(flow([("お問い合わせ", "フォームか公式LINEから。"), ("無料相談", "オンラインで現状と課題を伺います。"), ("無料の初期解析", "数字や業務を見て、課題を整理します。"), ("お見積り", "解析から3営業日以内にお出しします。"), ("ご契約・開始", "毎月の振り返りで進めます。")]), "bg-c", "FLOW", "ご依頼の流れ")
+body += sec(flow([("お問い合わせ", "フォームか公式LINEから。"), ("無料相談", "オンラインで現状と課題を伺います。"), ("無料の初期解析", "数字や業務を見て、課題を整理します。"), ("お見積り", "解析のあとにお出しします。"), ("ご契約・開始", "毎月の振り返りで進めます。")]), "bg-c", "FLOW", "ご依頼の流れ")
 body += cta(2)
 write("service/terms/index.html", page(2, "ご契約の条件｜MICHINARI", "月額は最低3か月から", body))
 
@@ -827,11 +863,11 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
 <li><time>2026.12.25</time><p>株式会社MICHINARIを設立（予定）</p></li>
 </ul>''', "bg-c", "HISTORY", "沿革"))
 
-cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "企業の価値を、<em>選ばれる理由</em>へ。",
+cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "",
   sec('''<div class="mvv">
-<article class="rv"><p class="lb"><b>M</b>ISSION<small>使命</small></p><div><h3>価値ある商品やサービスを、<br>必要としている人へ届ける。</h3><p>磨いてきた商品やサービスがあっても、伝え方や届け方が整っていないために知られていない。そんな会社を一社でも減らします。</p></div></article>
-<article class="rv"><p class="lb"><b>V</b>ISION<small>目指す未来</small></p><div><h3>人、企業、社会と。<br>ともに道を歩む。</h3><p>一社一社の成長が、日本を明るくしていく。「Be the Light of Japan.」を合言葉に、お客さまと同じ道を歩みます。</p></div></article>
-<article class="rv"><p class="lb"><b>V</b>ALUE<small>大切にしていること</small></p><div><h3>5つの約束</h3>
+<article class="rv"><p class="lb"><b>M</b>ISSION<small>使命</small></p><div><h3>AIとデジタルマーケティングで、<br>価値ある商品やサービスを、<br>必要としている人へ届ける。</h3><p>磨いてきた商品やサービスがあっても、伝え方や届け方が整っていないために知られていない。そんな会社を一社でも減らします。</p></div></article>
+<article class="rv"><p class="lb"><b>V</b>ISION<small>目指す未来</small></p><div><h3>人、企業、社会と。<br>ともに道を歩む。</h3><p>マーケティングの担当がいない会社でも、売れる流れを自分たちで回せる日本へ。一社一社の成長が、日本を明るくしていきます。</p></div></article>
+<article class="rv"><p class="lb"><b>V</b>ALUE<small>大切にしていること</small></p><div><h3>5つのバリュー</h3>
 ''' + '<ul class="vals2">' + "".join(f'<li>{val_ic(k)}<b>{k}</b>{t}</li>' for k, t in VALS) + '</ul>' + '''</div></article>
 </div>''', "bg-w"))
 
@@ -894,13 +930,13 @@ DOCS = [
      "lead": "30の質問に「はい・いいえ」で答えるだけで、今のホームページのどこを直せば問い合わせが増えるかが分かります。",
      "points": ["問い合わせが来るホームページの「6つの段」", "30項目のチェックと、合計点の見方", "直す順番（ゴールを決めて、出口から）"],
      "shots": [("p03", "全体の地図"), ("p04", "ゴールのチェック"), ("p05", "最初の画面のチェック"), ("p07", "問い合わせの入口のチェック"), ("p10", "合計点の見方"), ("p11", "直す順番")],
-     "cta": ("チェックして迷ったら、ご相談ください。", "売上の目標から逆算して、何を・どの順番で直すかを一緒に決めます。<br>無料初期解析では、直す場所と費用の見積もりを3営業日でお出しします。")},
+     "cta": ("チェックして迷ったら、ご相談ください。", "売上の目標から逆算して、何を・どの順番で直すかを一緒に決めます。<br>無料初期解析では、直す場所と費用の見積もりをお出しします。")},
     {"slug": "marketing-3months", "pdf": "michinari-marketing-3months-guide.pdf", "pages": 12, "cat": "mkt", "tag": "進め方", "en": "GUIDE",
      "title": "マーケ担当がいない会社の 最初の3か月ガイド", "title_br": "マーケ担当がいない会社の<br>最初の3か月ガイド",
      "card": "専任がいなくても週2時間で回る形に。何から始めて何をやらないか、3か月の順番をまとめました。",
      "lead": "マーケティングの担当がいない会社が、最初の3か月で「決める・計る → 1つ試す → 仕組みにする」まで進めるための手順書です。",
-     "points": ["売上の目標を、毎月の問い合わせ数に直す計算", "今を計る5つの数字と、試す方法の選び方", "週30分の定例と、社内・外注・AIの役割分担"],
-     "shots": [("p03", "3か月の全体の地図"), ("p04", "目標を問い合わせ数に直す"), ("p06", "試す方法の選び方"), ("p08", "週30分の定例"), ("p09", "役割の分け方"), ("p11", "3か月後のチェック")],
+     "points": ["売上の目標を、毎月の問い合わせ数に直す計算", "今を計る5つの数字と、試す方法の選び方", "毎週の短い定例と、社内・外注・AIの役割分担"],
+     "shots": [("p03", "3か月の全体の地図"), ("p04", "目標を問い合わせ数に直す"), ("p06", "試す方法の選び方"), ("p08", "毎週の短い定例"), ("p09", "役割の分け方"), ("p11", "3か月後のチェック")],
      "cta": ("3か月の計画づくりから、ご一緒します。", "マーケティングの担当がいなくても、何を・どの順番で進めるかを一緒に決めます。<br>マーケティング支援は月5万円から始められます。")},
     {"slug": "ai-task-sheet", "pdf": "michinari-ai-task-sheet.pdf", "pages": 10, "cat": "ai", "tag": "AI活用", "en": "WORKSHEET",
      "title": "AIで減らせる業務 書き出しシート", "title_br": "AIで減らせる業務<br>書き出しシート",
@@ -997,7 +1033,7 @@ for d in DOCS:
     write(f'document/{d["slug"]}/index.html', page(2, f'{d["title"]}（無料ダウンロード）｜MICHINARI', d["title"], body))
 
 opts = "".join(f'<label><input type="checkbox" name="相談内容" value="{s[1]}"> {s[1]}</label>' for s in SERVICES) + '<label><input type="checkbox" name="相談内容" value="まだ決まっていない"> まだ決まっていない</label>'
-form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="noopener"><span>LINEで気軽に相談<small>友だち追加してメッセージを送るだけ</small></span><span class="en">LINE</span></a><a class="f" href="#form"><span>フォームで相談<small>2営業日以内にご返信します</small></span><span class="en">FORM</span></a></div>
+form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="noopener"><span>LINEで気軽に相談<small>友だち追加してメッセージを送るだけ</small></span><span class="en">LINE</span></a><a class="f" href="#form"><span>フォームで相談<small>内容を確認のうえ、ご返信します</small></span><span class="en">FORM</span></a></div>
 <form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <input type="hidden" name="_subject" value="【MICHINARI】無料相談のお申し込み">
 <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
@@ -1011,7 +1047,7 @@ form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="
 <div class="row"><span class="l">ご確認<span class="req">必須</span></span><div class="chk"><label><input type="checkbox" id="nosales" required> 営業・売り込みや、人材・案件の紹介ではありません</label></div></div>
 <p class="agree"><a href="https://michinari-inc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意のうえ送信してください。</p>
 <p class="sbm"><button class="pb pb--r pb--ja" type="submit">同意して送信する<i></i></button></p>
-<p class="msg-ok" id="formok">送信しました。2営業日以内にご返信します。</p>
+<p class="msg-ok" id="formok">送信しました。内容を確認のうえ、ご返信します。</p>
 <p class="msg-ng" id="formng" role="alert" hidden></p>
 </form>
 <script src="/assets/v5/form-guard.js"></script>
@@ -1031,8 +1067,8 @@ LEAD_JS = """<script>(function(){var f=0;try{if(sessionStorage.getItem('mn_lead'
 if(/[?&]sent=1/.test(location.search)){f=1;try{history.replaceState(null,'',location.pathname)}catch(e){}}
 if(f&&window.gtag)gtag('event','generate_lead',{method:'contact_form',form_language:'%s'});})();</script>"""
 body = ph_hero(1, [("お問い合わせ", "../contact/index.html"), ("送信完了", None)], "THANK YOU", "お問い合わせを受け付けました",
-               "お問い合わせ、<br><em>ありがとうございます。</em>", "いただいた内容を確認のうえ、2営業日以内にメールでご連絡します。今しばらくお待ちください。", btns=False)
-body += sec(flow([("メールでご連絡", "2営業日以内に、担当からメールでご連絡します。"), ("無料相談", "オンラインで、今の状況と目指したい姿を伺います。"), ("ご提案・お見積り", "いちばん効くところから、進め方と料金をご提案します。")])
+               "お問い合わせ、<br><em>ありがとうございます。</em>", "いただいた内容を確認のうえ、メールでご連絡します。今しばらくお待ちください。", btns=False)
+body += sec(flow([("メールでご連絡", "担当からメールでご連絡します。"), ("無料相談", "オンラインで、今の状況と目指したい姿を伺います。"), ("ご提案・お見積り", "いちばん効くところから、進め方と料金をご提案します。")])
             + f'<p class="rv" style="text-align:center;margin-top:48px">メールより気軽にやりとりしたい方は、公式LINEもご利用ください。</p><div class="ph-btns rv" style="justify-content:center"><a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">公式LINEを登録する<i></i></a><a class="pb pb--ja" href="/index.html">トップへ戻る<i></i></a></div>',
             "bg-c", "NEXT", "このあとの流れ")
 write("thanks/index.html", page(1, "お問い合わせありがとうございます｜MICHINARI", "お問い合わせを受け付けました。", body).replace("</main>", "</main>\n" + LEAD_JS % "ja"))
@@ -1110,7 +1146,7 @@ secs = {m.group(2): m.group(1) for m in re.finditer(r'(<section class="(\w+)"[\s
 values = '<ul class="vals">' + "".join(f'<li>{val_ic(k)}<b>{k}</b>{t}</li>' for k, t in VALS) + '</ul>'
 about = secs["about"].replace('<b>A</b>BOUT US<span class="hh-ja">MICHINARIについて</span>', '<b>V</b>ISION<span class="hh-ja">ビジョンと価値観</span>')
 about = about.replace('<p class="about__ttl"><small>MISSION</small>', '<p class="about__ttl"><small>MISSION 使命</small>')
-about = about.replace('<p>一社一社の成長が、日本を明るくしていく。お客さまと同じ道を歩みます。</p>', '<p><b class="vis">VISION 目指す未来</b>人、企業、社会と。ともに道を歩む。一社一社の成長が、日本を明るくしていきます。</p></div><div class="about__val"><b class="vis">VALUE 5つのバリュー</b>' + values)
+about = about.replace('<p>一社一社の成長が、日本を明るくしていく。お客さまと同じ道を歩みます。</p>', '<p><b class="vis">VISION 目指す未来</b>人、企業、社会と。ともに道を歩む。マーケティングの担当がいない会社でも、売れる流れを自分たちで回せる日本へ。</p></div><div class="about__val"><b class="vis">VALUE 5つのバリュー</b>' + values)
 promise = sec(feats([("目標を数字で決めてから始めます", "「何件の問い合わせが必要か」を先に決め、そこから逆算して進めます。"),
                      ("毎月、数字でご報告します", "何をして、何が変わったかを毎月お伝えします。"),
                      ("3か月ごとに続けるかを決めます", "成果を数字で確かめ、続けるかどうかを一緒に判断します。"),
@@ -1153,7 +1189,7 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
   <p class="fv__scroll en" aria-hidden="true">SCROLL</p>
 </section>"""
 secs["hero"] = hero
-entry = sec('<div class="ent">' + "".join(f'<a class="ent__c rv d{i}" href="{u}"{' target="_blank" rel="noopener"' if u.startswith("http") else ''}><small>{e}</small><b>{t}</b><p>{d}</p><span class="ent__go">{g}<i></i></span></a>' for i, (e, t, d, u, g) in enumerate(ENTRY)) + "</div>", "bg-n", "FREE START", "まずは、無料で試す", "実績の数字より、まずは一緒に仕事をして確かめてください。月額のサービスは、最低3か月からご契約いただけます。", white=True)
+entry = sec('<div class="ent">' + "".join(f'<a class="ent__c rv d{i}" href="{u}"{' target="_blank" rel="noopener"' if u.startswith("http") else ''}><small>{e}</small><b>{t}</b><p>{d}</p><span class="ent__go">{g}<i></i></span></a>' for i, (e, t, d, u, g) in enumerate(ENTRY)) + "</div>", "bg-n", "FREE START", "まずは、無料でできること", "ご契約の前に、資料・初期解析・相談を無料でお使いいただけます。今の状況に合わせて、何から始めるとよいかをお伝えします。", white=True)
 # ---- サービス一覧（Lit株式会社のトップの型：カテゴリ名・英語の見出し・説明1〜2行・VIEW MORE・中のサービスのボタン・写真）----
 SVX = [
   ("sv-fdm", "FDM（現場に入るマーケター）", "Forward Deployed Marketer", "biz-inhouse.webp", "お客さまの会社で一緒に仕事を進める様子",
@@ -1191,7 +1227,7 @@ biz = re.sub(r'(<a class="pb pb--c" href="[^"]*">READ MORE<i></i></a>)',
              lambda m: '<ul class="bz__sub">' + "".join(f'<li><a href="{su}">{st}<i></i></a></li>' for st, su in next(_subs)) + '</ul>' + m.group(1), biz, count=4)
 top = secs["hero"] + "\n" + about + "\n" + biz + "\n" + secs["str"] + "\n" + entry + "\n" + secs["col"] + "\n" + topics + "\n" + secs["ct"]
 top = splash() + top
-write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
+write("index.html", page(0, "MICHINARI（ミチナリ）｜AI×デジタルマーケティング・FDM（現場に入るマーケター）", "MICHINARIは、AI×デジタルマーケティングの会社です。FDM（現場に入るマーケター）として現場に入り、Web集客・AI活用・マーケティングの仕組みをつくって、売れる流れを社内に残します。", top))
 print("built")
 
 # 英語版（/en/）
