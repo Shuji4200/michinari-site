@@ -524,3 +524,7 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .bz__sub a i{width:1.5rem;height:1.5rem;border:1px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;flex:none}
 .bz__sub a i::after{content:"";border-left:.38rem solid #fff;border-top:.25rem solid transparent;border-bottom:.25rem solid transparent;margin-left:.12rem}
 .bz__sub a:hover{background:#fff;color:var(--red)}.bz__sub a:hover i{border-color:var(--red)}.bz__sub a:hover i::after{border-left-color:var(--red)}
+
+/* メニュー：サービスを4つの事業ごとに */
+.dd li.dd__g{font-size:.75rem;font-weight:700;color:var(--red);letter-spacing:.08em;padding:.75rem 1rem .25rem;pointer-events:none}
+.dd li.dd__g:first-child{padding-top:.25rem}
