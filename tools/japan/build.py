@@ -68,22 +68,32 @@ CTA = '''<section class="b cream cta"><div class="w two"><div><h2>Start with a f
 
 ROLES = '''<div class="roles">
 <div><h3>You</h3><ul><li>Decide the goal and the budget</li><li>Share your product and home-market data</li><li>Approve every page, ad and message</li></ul></div><span></span>
-<div class="us"><h3>MICHINARI</h3><ul><li>One contact in English, from test to growth</li><li>Japanese pages, LINE, ads and reporting</li><li>Partner research and outreach in Japanese</li><li>Setup schedule, and joining the calls</li></ul></div><span></span>
+<div class="us"><h3>MICHINARI</h3><ul><li>One FDM as your contact in English, from test to growth</li><li>Japanese pages, LINE, ads and reporting</li><li>Partner research and outreach in Japanese</li><li>Setup schedule, and joining the calls</li></ul></div><span></span>
 <div><h3>Licensed professionals</h3><ul><li>Company registration: judicial scrivener</li><li>Visas and permits: administrative scrivener or lawyer</li><li>Tax and payroll: tax accountant, labour consultant</li></ul></div>
 </div>
 <p class="direct">You contract with each licensed professional directly and see their fee as it is. We do not prepare registration or visa documents ourselves, and we take no referral fee from them.</p>'''
 
 P = {}
-P["index.html"] = ("Japan market entry | MICHINARI", "Test demand in Japan in six weeks, then set up and grow. MICHINARI is a Tokyo team for overseas companies: Japanese marketing, partner search and setup coordination.", f'''
+P["index.html"] = ("Forward Deployed Marketer (FDM) for Japan | MICHINARI", "A marketer in Japan who works inside your team. MICHINARI tests demand in six weeks, speaks with Japanese buyers and partners, builds what sells, and hands it over to you.", f'''
 <section class="hero"><img src="img/hero-tokyo.webp" width="1680" height="944" alt="Central Tokyo with Tokyo Tower on a clear day" fetchpriority="high">
-<div class="bg"><div class="w"><div class="card"><h1>Find out if Japan will buy, before you set up a company here.</h1>
-<p class="lead">We are a Tokyo marketing team for overseas companies. We test real demand in six weeks, then help you find partners, coordinate your company setup and grow sales.</p>
+<div class="bg"><div class="w"><div class="card"><h1>Your marketer in Japan, working inside your team.</h1>
+<p class="lead">MICHINARI is a Forward Deployed Marketer (FDM) for overseas companies. We find out in six weeks if Japan will buy, then do the work of selling here with you.</p>
 <div class="acts"><a class="btn" href="contact.html">Request a free Japan Check</a><a class="btn o" href="#test">See the six-week test</a></div></div></div></div></section>
 
-<section class="b"><div class="w"><h2>Three steps, and you can stop after any of them</h2>
+<section class="b" id="fdm"><div class="w"><h2>What a Forward Deployed Marketer does</h2><p class="lead">An FDM joins your team instead of working from outside it. We sit in your regular meetings, work in your tools, and do the Japan work ourselves.</p>
+<div class="rows"><div><h3>Listen in Japan</h3><p>We speak with buyers, shops and possible partners in Japanese, and bring you what they said in English.</p></div>
+<div><h3>Build and run</h3><p>We make the Japanese page, the ads, the LINE account and the replies, then change them as answers come in.</p></div>
+<div><h3>Connect you</h3><p>We contact Japanese companies that fit, join the meetings and keep the follow-up moving.</p></div>
+<div><h3>Hand it over</h3><p>Accounts and data stay in your name. When you hire in Japan, we pass on the work with written steps.</p></div></div>
+<div class="sc" style="margin-top:48px"><table class="stack"><thead><tr><th>Who you could ask</th><th>What you usually get</th><th>Who does the Japan work</th></tr></thead><tbody>
+<tr><th>Consultant</th><td data-l="What you usually get">Research and a plan</td><td data-l="Who does the Japan work">You, or someone you hire next</td></tr>
+<tr><th>Agency</th><td data-l="What you usually get">The ads, website or PR you order</td><td data-l="Who does the Japan work">The agency, within that order</td></tr>
+<tr><th>FDM</th><td data-l="What you usually get">A teammate who decides with you what to do next</td><td data-l="Who does the Japan work">We do, and we show your team how</td></tr></tbody></table></div></div></section>
+
+<section class="b cream"><div class="w"><h2>Three steps, and you can stop after any of them</h2>
 <div class="path"><div><small>Online meeting</small><h3>Japan Check</h3><p>Free. We look at your offer, your likely buyers and any licence questions to settle first.</p></div>
 <div class="hot"><small>Six weeks</small><h3>Japan Test</h3><p>A Japanese page, a small ad budget and a way for people to reply. You get numbers, and a clear recommendation: go, change or stop.</p></div>
-<div><small>From three months</small><h3>Set up and grow</h3><p>Monthly marketing, partner search and company setup, in the order your test results call for.</p></div></div>
+<div><small>From three months</small><h3>FDM for Japan</h3><p>We join your team each month. Marketing, partner search and company setup, in the order your test results call for.</p></div></div>
 <div class="acts"><a class="btn o" href="services.html">What each step includes</a></div></div></section>
 
 <section class="b navy"><div class="w"><h2>Language, hiring and partners shape the work in Japan</h2>
@@ -107,7 +117,8 @@ P["index.html"] = ("Japan market entry | MICHINARI", "Test demand in Japan in si
 <section class="b"><div class="w"><h2>Questions we expect from you</h2><div style="margin-top:28px">
 <details open><summary>Do we need a Japanese company before the test?</summary><p>Usually not, because the test measures interest and does not complete sales. If your plan involves importing, selling or a regulated product, a licensed professional should confirm what you need first. We will tell you when that applies.</p></details>
 <details><summary>How much does it cost?</summary><p>The Japan Check is free. After it, you get a fixed quote that lists our fee, the ad budget and any professional fees separately. Nothing starts until you accept it.</p></details>
-<details><summary>How long is the contract?</summary><p>The Japan Test and partner search are one-off projects. Monthly marketing has a minimum of three months, then continues month to month.</p></details>
+<details><summary>How long is the contract?</summary><p>The Japan Test and partner search are one-off projects. Monthly FDM work has a minimum of three months, then continues month to month.</p></details>
+<details><summary>Is an FDM a full-time employee?</summary><p>No. We agree on a set number of hours each month, and work inside your meetings and tools for that time. If you need someone every day, we will tell you when it is time to hire.</p></details>
 <details><summary>Can you guarantee sales or a distributor?</summary><p>No. We agree on the work, the dates and what we will measure, and we report the result as it is.</p></details>
 <details><summary>Do you work in languages other than English?</summary><p>We work with you in English and with your customers in Japanese.</p></details></div></div></section>
 {CTA}''')
@@ -116,17 +127,17 @@ def svc(id_, h, who, get, you, time, note):
     li = "".join(f"<li>{x}</li>" for x in get)
     return f'''<section class="b {'cream' if id_ in ('partners','growth') else ''}" id="{id_}"><div class="w two top"><div><h2>{h}</h2><p class="lead">{who}</p><p class="p"><strong>Timing:</strong> {time}</p><p class="p"><strong>From you:</strong> {you}</p></div><div><h3>What you get</h3><ul class="ul">{li}</ul><p class="src">{note}</p></div></div></section>'''
 
-P["services.html"] = ("Services for entering Japan | MICHINARI", "Japan Test, partner search, company setup coordination and monthly Japanese marketing for overseas companies. What each includes, how long it takes and what it does not cover.", '''
+P["services.html"] = ("Services for entering Japan | MICHINARI", "Japan Test, partner search, company setup coordination and a monthly Forward Deployed Marketer (FDM) for overseas companies. What each includes, how long it takes and what it does not cover.", '''
 <section class="ph"><div class="w"><h1>Services, in the order most companies need them</h1><p class="lead">Buy one, or connect them. Every project starts with a free Japan Check and a fixed quote.</p></div></section>
 ''' + svc("test","Japan Test","For companies that want evidence before spending on an entity, an office or a hire.",["One landing page written in Japanese","Ads on one or two platforms, with tracking","A LINE official account, if it fits and your business is eligible","Weekly numbers, and a final report in English","A recommendation: go, change or stop"],"product information, brand files and one person who can approve quickly.","six weeks.","Ad spend is paid by you to the platforms. The test does not include taking payment or shipping goods.")
  + svc("partners","Partner search","For companies that need a distributor, reseller, agency or pilot customer in Japan.",["A profile of the partner you need, agreed first","A checked list of Japanese companies that fit","First contact by email or phone, in Japanese","Online meetings with an English and Japanese speaker in the room","Notes and follow-up after each meeting"],"a one-page offer for partners, including margin or terms.","about eight weeks.","We report who we contacted and what they said. We do not guarantee a deal or negotiate contracts for you.")
  + svc("setup","Company setup coordination","For companies that have decided to open a subsidiary or branch.",["Introductions to licensed professionals who fit your case","One schedule and document list for everyone","A plain-English explanation of each step","Someone to join calls and chase open items","Your website, email and Japanese profiles ready for opening day"],"a decision maker, and time for notarised documents at home.","plan for two to three months for a subsidiary.",'Registration, visa and tax work is done by licensed professionals under their own contract with you. <a href="company-setup.html">Read the setup guide</a>.')
- + svc("growth","Monthly Japan marketing","For companies with a first result in Japan who are not ready to hire a local marketing team.",["Ads, search, LINE and page improvements, set by priority each month","A monthly meeting in English, with numbers against your target","Japanese copy, banners and replies prepared for you","Briefing and checking of Japanese suppliers","Handover documents for the person you hire later"],"a sales target and access to your enquiry or sales data.","three months minimum, then month to month.","Ad spend and outside production are quoted separately.") + '''
+ + svc("growth","FDM for Japan, monthly","For companies with a first result in Japan who are not ready to hire a local marketing team. We join your team for a set number of hours each month.",["A marketer in your regular meetings and work chat","Conversations with Japanese buyers and partners, reported in English","Ads, search, LINE and page improvements, set by priority each month","A monthly meeting in English, with numbers against your target","Japanese copy, banners and replies prepared for you","Briefing and checking of Japanese suppliers","Handover documents for the person you hire later"],"a sales target and access to your enquiry or sales data.","three months minimum, then month to month.","Ad spend and outside production are quoted separately.") + '''
 <section class="b"><div class="w"><h2>Which one first?</h2><div class="sc"><table class="stack"><thead><tr><th>Where you are now</th><th>Start with</th><th>Why</th></tr></thead><tbody>
 <tr><th>Curious about Japan, no customers yet</th><td data-l="Start with">Japan Test</td><td data-l="Why">You learn the cost of an enquiry before any fixed cost</td></tr>
 <tr><th>Japanese companies have already contacted you</th><td data-l="Start with">Partner search</td><td data-l="Why">You can compare them with other candidates</td></tr>
 <tr><th>Head office has approved a Japan entity</th><td data-l="Start with">Setup coordination and Japan Test together</td><td data-l="Why">The page and enquiries are ready when registration finishes</td></tr>
-<tr><th>Already in Japan, sales are slow</th><td data-l="Start with">Monthly marketing</td><td data-l="Why">We begin by checking where enquiries drop off</td></tr></tbody></table></div></div></section>''' + CTA)
+<tr><th>Already in Japan, sales are slow</th><td data-l="Start with">FDM for Japan, monthly</td><td data-l="Why">We begin by checking where enquiries drop off</td></tr></tbody></table></div></div></section>''' + CTA)
 
 P["company-setup.html"] = ("Setting up a company in Japan: who does what | MICHINARI", "A short guide for overseas companies: office, branch or subsidiary, the steps to register, the visa rules since October 2025, and which licensed professional handles each part.", f'''
 <section class="ph"><div class="w"><h1>Setting up in Japan: who does what</h1><p class="lead">A short guide to the choices, the steps and the professionals involved. General information, checked on December 24, 2026. A licensed professional should confirm your own case.</p></div></section>
@@ -161,7 +172,7 @@ P["partners.html"] = ("Find Japanese partners | MICHINARI", "We look for distrib
 
 def form(ja):
     t = (dict(sub="[Japan entry site] 日本企業からのご相談", c="会社名", n="お名前", e="メールアドレス", w="ホームページ", wp="ない場合は「なし」", topics="ご相談の内容", d="詳しい内容", dp="扱いたい商品・サービス、販売している地域やお客さまなど", ok="これは営業のご連絡ではありません", s="同意して送信する", pv='送信により<a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>に同意したものとします。', o=["海外の商品を扱いたい","海外企業と共同で事業をしたい","海外企業の支援で協力したい（士業・支援会社）","まだ決まっていない"], opt="（任意）", lang="Japanese") if ja else
-         dict(sub="[Japan entry site] Japan Check request", c="Company", n="Your name", e="Work email", w="Website", wp="https://", topics="What would you like help with?", d="Tell us about your plan", dp="What you sell, where you sell it now, and when you would like to start in Japan", ok="This is not a sales pitch or a staffing offer", s="Request a Japan Check", pv='By sending, you agree to our <a href="privacy.html">privacy policy</a>.', o=["Japan Test","Partner search","Company setup coordination","Monthly marketing","Not sure yet"], opt="(optional)", lang="English"))
+         dict(sub="[Japan entry site] Japan Check request", c="Company", n="Your name", e="Work email", w="Website", wp="https://", topics="What would you like help with?", d="Tell us about your plan", dp="What you sell, where you sell it now, and when you would like to start in Japan", ok="This is not a sales pitch or a staffing offer", s="Request a Japan Check", pv='By sending, you agree to our <a href="privacy.html">privacy policy</a>.', o=["Japan Test","Partner search","Company setup coordination","FDM for Japan (monthly)","Not sure yet"], opt="(optional)", lang="English"))
     country = "" if ja else '<div><label for="f-country">Country or region</label><input id="f-country" name="Country" autocomplete="country-name" maxlength="80" required></div>'
     cks = "".join(f'<label class="ck"><input type="checkbox" id="t{i}" name="Topic" value="{o}">{o}</label>' for i,o in enumerate(t["o"]))
     return f'''<form id="form" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="{t["sub"]}"><input type="hidden" name="Language" value="{t["lang"]}">
