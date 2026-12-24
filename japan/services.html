@@ -23,12 +23,12 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Services for entering Japan | MICHINARI"><meta property="og:description" content="Japan Test, partner search, company setup coordination and a monthly Forward Deployed Marketer (FDM) for overseas companies. What each includes, how long it takes and what it does not cover.">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="p-services">
 <header class="hd"><div class="w">
-<a class="logo" href="./"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><span>Japan market entry</span></a>
+<a class="logo" href="./"><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><span>Japan market entry</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav"><a href="services.html" aria-current=page>Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="ja.html" lang="ja">日本企業の方へ</a><a class="btn" href="contact.html">Free Japan Check</a></nav>
 </div></header>
@@ -40,14 +40,15 @@
 <tr><th>Curious about Japan, no customers yet</th><td data-l="Start with">Japan Test</td><td data-l="Why">You learn the cost of an enquiry before any fixed cost</td></tr>
 <tr><th>Japanese companies have already contacted you</th><td data-l="Start with">Partner search</td><td data-l="Why">You can compare them with other candidates</td></tr>
 <tr><th>Head office has approved a Japan entity</th><td data-l="Start with">Setup coordination and Japan Test together</td><td data-l="Why">The page and enquiries are ready when registration finishes</td></tr>
-<tr><th>Already in Japan, sales are slow</th><td data-l="Start with">FDM for Japan, monthly</td><td data-l="Why">We begin by checking where enquiries drop off</td></tr></tbody></table></div></div></section><section class="b cream cta"><div class="w two"><div><h2>Start with a free Japan Check</h2><p class="lead">Tell us what you sell and who buys it at home. We meet online in English, then send a short written note on what to test first in Japan.</p></div><div class="acts"><a class="btn" href="contact.html">Request a Japan Check</a></div></div></section>
+<tr><th>Already in Japan, sales are slow</th><td data-l="Start with">FDM for Japan, monthly</td><td data-l="Why">We begin by checking where enquiries drop off</td></tr></tbody></table></div></div></section><section class="b red cta"><div class="w two"><div><h2>Start with a free Japan Check</h2><p class="lead">Tell us what you sell and who buys it at home. We meet online in English, then send a short written note on what to test first in Japan.</p></div><div class="acts"><a class="btn" href="contact.html">Request a Japan Check</a></div></div></section>
 </main>
 <footer class="ft"><div class="w">
 <div><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><p>MICHINARI Inc. (to be incorporated Dec 25, 2026)<br>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan</p></div>
 <div lang="en"><h3>For overseas companies</h3><a href="services.html">Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="contact.html">Free Japan Check</a></div>
 <div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI</span></div>
 </div></footer>
-<script>{const m=document.getElementById('menu'),n=document.getElementById('nav');m.addEventListener('click',()=>m.setAttribute('aria-expanded',n.classList.toggle('on')))}</script>
+<script>{const m=document.getElementById('menu'),n=document.getElementById('nav');m.addEventListener('click',()=>{m.setAttribute('aria-expanded',n.classList.toggle('on'));top()});
+const h=document.querySelector('.hd'),top=()=>h.classList.toggle('on',scrollY>60||n.classList.contains('on'));addEventListener('scroll',top,{passive:true});top()}</script>
 
 </body>
 </html>
