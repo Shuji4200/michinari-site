@@ -528,3 +528,8 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 /* メニュー：サービスを4つの事業ごとに */
 .dd li.dd__g{font-size:.75rem;font-weight:700;color:var(--red);letter-spacing:.08em;padding:.75rem 1rem .25rem;pointer-events:none}
 .dd li.dd__g:first-child{padding-top:.25rem}
+/* 準備中の事業（IP事業）：写真のかわりに COMING SOON の枠 */
+.bz__img--soon{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.55)}
+.bz__img--soon span{font-family:var(--en,inherit);letter-spacing:.2em;font-weight:700;font-size:clamp(1.1rem,2.2vw,1.8rem);color:#fff}
+.bz__soon{display:inline-block;margin-left:.6em;padding:.15em .7em;border:1px solid currentColor;border-radius:99px;font-size:.6em;vertical-align:middle;letter-spacing:.05em}
+.bz--soon:hover .bz__img img{transform:none}
