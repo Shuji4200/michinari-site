@@ -72,6 +72,10 @@ python3 tools/build_site.py
 
 プライバシーポリシーの文面は `tools/build_site.py` の `build_privacy()` にあります。
 
+## 海外企業向けサイト（/japan/）
+
+文章は `tools/japan/build.py`、見た目は `japan/style.css` を直し、`python3 tools/japan/build.py` で作り直します。`japan/*.html` は直接編集しません。更新日は `content/site.json` の `japan_updated`、サイトマップは `python3 tools/build_site.py` で更新されます。
+
 ## HPを止めないための仕組み
 
 - **公開前の点検**（`.github/workflows/site-check.yml` → `tools/check_site.py`）：プルリクエストと main への反映のたびに、独自ドメインの設定（`CNAME`）・主要ページの有無・途中切れ・サイト内のリンク切れを調べます。赤いときは main に入れないでください。手元では `python3 tools/check_site.py`。

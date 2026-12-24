@@ -611,6 +611,10 @@ def sitemap(items_ja, items_en):
         f = ROOT / u.strip('/') / 'index.html'
         if f.exists() and 'name="robots" content="noindex"' not in f.read_text(encoding='utf-8'):  # 非表示のサービス等は載せない
             add(u, u, None, upd)
+    # 海外企業向けサイト（tools/japan/build.py で作る）
+    for f in sorted((ROOT / 'japan').glob('*.html'), key=lambda f: (f.name != 'index.html', f.name)):
+        u = '/japan/' + ('' if f.name == 'index.html' else f.name)
+        add(u, None, None, SITE.get('japan_updated', upd))
     if SHINDAN:
         add('/shindan/', '/shindan/', None, upd)
     if COLUMNS:
