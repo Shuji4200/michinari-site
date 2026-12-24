@@ -80,7 +80,7 @@ def en_footer():
     <nav class="ft__nav" aria-label="Footer menu">
       <div><h4>Services<span class="en">SERVICES</span></h4><a href="/en/services/">All services &amp; pricing</a>{sv}</div>
       <div><h4>Company<span class="en">COMPANY</span></h4><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/about/">Business information</a></div>
-      <div><h4>More<span class="en">CONTENTS</span></h4><a href="/en/news/">News</a><a href="/en/contact/">Contact</a><a href="/column/" lang="ja">Column (Japanese)</a><a href="/" lang="ja">日本語サイト</a></div>
+      <div><h4>More<span class="en">CONTENTS</span></h4><a href="/en/news/">News</a><a href="/en/contact/">Contact</a><a href="/japan/">Entering Japan (for overseas companies)</a><a href="/column/" lang="ja">Column (Japanese)</a><a href="/" lang="ja">日本語サイト</a></div>
     </nav>
   </div>
   <div class="wrap ft__btm"><span><a href="/privacy/" lang="ja">Privacy policy (Japanese)</a>　<a href="/en/about/">Business information</a></span><span class="en">©2026 MICHINARI</span></div>
@@ -294,6 +294,8 @@ biz_en = ('''<section class="biz" id="business">
          "We combine your website, ads, LINE official account and Google Maps into one flow, from being found to inquiry and purchase, and improve it with data.", "/en/services/#homepage")
    + bz(3, "AI", "v2-dx.webp", "Working with AI tools", "AI for Operations", "Reduce | less busywork, more selling",
          "Documents, meeting minutes, replies to inquiries, customer management: we use AI to cut repetitive work so your people can spend the time on sales and proposals.", "/en/services/#ai")
+   + bz(4, "GLOBAL", "hero-tokyo.webp", "Tokyo skyline", "Japan Market Entry", "Connect | test, partner and sell in Japan",
+         "For overseas companies: test the Japanese market in 6 weeks before setting up a company, then find Japanese partners, set up with licensed specialists, and keep marketing in Japan with the same person.", "/japan/")
    + '''    <p class="biz__other rv"><b>ALL SERVICES</b>Website production, website operation, web advertising, LINE official account and new business support are also available.</p>
     <p class="rv" style="margin-top:30px"><a class="pb pb--c pb--ja" href="/en/services/">All services &amp; pricing<i></i></a></p>
   </div>

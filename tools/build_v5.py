@@ -271,6 +271,7 @@ OG_PAGES = {
   "/company/target/": ("TARGET", "私たちのお客さまは<br>誰か", "マーケティングの担当がいない、これから成長したい会社へ。", "biz-inhouse.webp"),
   "/company/price/": ("PRICE", "適正価格で<br>ご提供できる理由", "品質は下げずに、ムダなコストを下げる。", "v2-promo.webp"),
   "/company/online/": ("ONLINE", "オンラインで<br>進めるメリット", "打ち合わせはオンラインで、全国対応。", "v2-web.webp"),
+  "/service/ip/": ("IP｜COMING SOON", "IP事業（準備中）", "キャラクターや作品をつくり、SNSで育て、グッズやライセンスで広げる。", "about-street.webp"),
   "/contact/": ("CONTACT", "まずは、<br>無料相談から。", "今の状況を伺い、何から始めるとよいかをお伝えします。", "v2-cta.webp"),
   "/document/": ("DOCUMENT", "お役立ち資料<em>（無料）</em>", "かんたんな入力だけで、すぐにダウンロードできます。", "head-news.webp"),
   "/en/": ("Be the Light of Japan.", "Walk the path<br>with <em>people</em>, <em>companies</em><br>and society.", "Marketing support, web marketing and AI for growing companies in Japan.", "v2-cmo.webp"),
