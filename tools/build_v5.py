@@ -108,7 +108,7 @@ def footer(d):
     <nav class="ft__nav" aria-label="フッターメニュー">
       <div><h4>サービス<span class="en">SERVICE</span></h4><a href="{r}service/index.html">サービス一覧</a>{sv}</div>
       <div><h4>会社案内<span class="en">COMPANY</span></h4>{co}</div>
-      <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}service/terms/index.html">ご契約の条件</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a></div>
+      <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}service/terms/index.html">ご契約の条件</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a><a href="/japan/" lang="en">For overseas companies</a></div>
     </nav>
   </div>
   <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">事業者情報</a></span><span class="en">©2026 MICHINARI</span></div>
@@ -464,24 +464,21 @@ def fig(name, alt, w, h, cap=""):
 # HTMLの図解（tools/v5/diagrams.py）
 exec(open(os.path.join(HERE, "v5", "diagrams.py"), encoding="utf-8").read())
 
-# FDMの4つの入り口：最初に見るもの・つくるもの・社内に渡すもの
-FDM_ENTRY = [("日本の会社が、企業に売る", "今のお客さまと、商談が止まっている所", "狙う会社のリスト、提案資料、展示会の準備、商談後の連絡文", "会社ごとの進み具合の表と、連絡の手順書"),
-             ("日本の会社が、消費者に売る", "問い合わせの数と、見積もりのあとの連絡", "ホームページ・地図検索・広告・LINEの改善、連絡文のひな形", "毎月の数字の表と、返信・連絡の手順書"),
-             ("海外の会社が、日本の企業に売る", "日本で合う業種と、今ある資料", "日本語の資料、販売先・代理店の候補リスト、展示会の準備、商談の同席", "日本の取引先の一覧と、やり取りの記録"),
-             ("海外の会社が、日本の消費者に売る", "日本での反応と、問い合わせの内容", "日本語のページ、広告、LINE、Amazonの商品ページ", "広告やLINEの管理画面と、日本語での返信の型")]
+# FDMの2つの入り口（日本企業用）：最初に見るもの・つくるもの・社内に渡すもの
+FDM_ENTRY = [("企業に売る（BtoB）", "今のお客さまと、商談が止まっている所", "狙う会社のリスト、提案資料、展示会の準備、商談後の連絡文", "会社ごとの進み具合の表と、連絡の手順書"),
+             ("消費者に売る（BtoC）", "問い合わせの数と、見積もりのあとの連絡", "ホームページ・地図検索・広告・LINEの改善、連絡文のひな形", "毎月の数字の表と、返信・連絡の手順書")]
 
 def fdm_entry():
     hd = ["入り口", "最初に見るもの", "つくるもの", "社内に渡すもの"]
     rows = "".join(f'<tr id="entry-{i}"><th><span class="enr"><span class="eno">{i}</span><span>{t}</span></span></th>' + "".join(f'<td data-h="{h}">{x}</td>' for h, x in zip(hd[1:], xs)) + '</tr>'
                    for i, (t, *xs) in enumerate(FDM_ENTRY, 1))
-    return (DIAG["fdm-4iriguchi"]
+    return (DIAG["fdm-iriguchi"]
             + '<table class="sct sct--e rv"><thead><tr>' + "".join(f"<th>{h}</th>" for h in hd) + f'</tr></thead><tbody>{rows}</tbody></table>'
-            + '<p class="svtx rv">商品を売るのはお客さまの会社で、MICHINARIは売れる仕組みづくりを支援します。商品の仕入れ・輸入・販売は行いません。お酒や化粧品など、許可が必要な商品は、始める前に専門家や役所への確認をお願いしています。</p>'
-            + '<p class="svtx rv">海外の会社の支援は、6週間のお試しから始められます。費用は内容を伺ってお見積もりします（下の料金プランは、日本の会社向けです）。</p>'
-            + '<p class="rv fdm-links"><a class="pb pb--ja" href="/column/btob-strategy/">企業に売る会社の戦略<i></i></a><a class="pb pb--ja" href="/column/reform-followup/">リフォーム・工務店の進め方<i></i></a><a class="pb pb--ja" href="/japan/#sell">海外企業向けページ（英語）<i></i></a></p>')
+            + '<p class="rv fdm-links"><a class="pb pb--ja" href="/column/btob-strategy/">企業に売る会社の戦略<i></i></a><a class="pb pb--ja" href="/column/reform-followup/">リフォーム・工務店の進め方<i></i></a></p>'
+            + '<p class="fdm-ovs rv">海外の会社が日本で売るための支援は、専用のページでご案内しています。<a href="/japan/" lang="en">For overseas companies</a></p>')
 
 SV["fdm"] = dict(
-  who=("bg-w", "WHO YOU SELL TO", "国内も、海外から日本への進出も", fdm_entry()),
+  who=("bg-w", "WHO YOU SELL TO", "企業向けも、消費者向けも", fdm_entry()),
   catch="マーケの担当がいない会社に、<br><em>現場に入るマーケター</em>を。",
   lead="広告を増やす前に、届いた問い合わせの返信・見積もり・その後の連絡から直します。集客とAIの仕組みを一緒につくり、担当の方だけで回せるようになったら引き継ぎます。FDM（Forward Deployed Marketer）の支援を、月5万円から始められます。",
   worries=[("問い合わせは来るのに、返信や見積もりが追いつかない", "気づいたら、ほかの会社に決まっている"),
@@ -525,7 +522,6 @@ SV["fdm"] = dict(
        ("AIに詳しい人が社内にいなくても大丈夫ですか？", "はい。今の仕事を伺うところから始め、専門用語を使わずに説明します。使い方の手順書もお渡しします。"),
        ("社内では何を用意すればいいですか？", "窓口になる担当の方を1人決めていただき、アクセス解析などを見られるようにしてください。現場に入るプランでは、担当の方に週2時間ほどお時間をいただきます。"),
        ("企業向けの商売でも、個人のお客さま向けでも頼めますか？", "はい。どちらも対応します。企業向けは狙う会社選びと商談後の連絡、個人向けは検索・広告・LINEと見積もり後の連絡を中心に進めます。"),
-       ("海外の会社が日本で売るための支援もしていますか？", "はい。日本の企業に売る場合も、消費者に売る場合も支援します。6週間のお試しで日本での反応を確かめてから、続けるかを決められます。輸入や販売は、お客さまの会社か、許可を持つ会社に行っていただきます。"),
        ("地方の会社でも頼めますか？", "はい。全国からご依頼いただけます。進め方はご相談のうえで決めます。")])
 
 SV["marketing"] = dict(

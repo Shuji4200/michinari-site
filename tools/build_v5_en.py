@@ -80,7 +80,7 @@ def en_footer():
     <nav class="ft__nav" aria-label="Footer menu">
       <div><h4>Services<span class="en">SERVICES</span></h4><a href="/en/services/">All services &amp; pricing</a>{sv}</div>
       <div><h4>Company<span class="en">COMPANY</span></h4><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/about/">Business information</a></div>
-      <div><h4>More<span class="en">CONTENTS</span></h4><a href="/en/news/">News</a><a href="/en/contact/">Contact</a><a href="/column/" lang="ja">Column (Japanese)</a><a href="/" lang="ja">日本語サイト</a></div>
+      <div><h4>More<span class="en">CONTENTS</span></h4><a href="/japan/">Entering the Japanese market</a><a href="/en/news/">News</a><a href="/en/contact/">Contact</a><a href="/column/" lang="ja">Column (Japanese)</a><a href="/" lang="ja">日本語サイト</a></div>
     </nav>
   </div>
   <div class="wrap ft__btm"><span><a href="/privacy/" lang="ja">Privacy policy (Japanese)</a>　<a href="/en/about/">Business information</a></span><span class="en">©2026 MICHINARI</span></div>

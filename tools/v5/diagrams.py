@@ -118,15 +118,14 @@ DIAG["ai-nagare"] = _dg("ai-nagare", "くり返しの作業をAIで減らし、�
     + _foot("空いた時間を、営業や提案に使えるようになります。"),
     "※仕事の流れの考え方を示す図です。減らせる時間は業務によって変わります。")
 
-# FDMの4つの入り口（2026-12-24 本人決定）。リンク先は build_v5.py の FDM_ENTRY の表
-def _entry(no, to, eg):
-    return (f'<a class="mc-box mc-entry" href="#entry-{no}"><span class="mc-eno">{no}</span><div class="mc-h3">{to}</div><p>{eg}</p>'
+# FDMの2つの入り口（日本企業用）。海外企業用は /japan/ に分ける（2026-12-24 本人決定）
+def _entry(no, to, eg, does):
+    li = "".join(f"<li>{x}</li>" for x in does)
+    return (f'<a class="mc-box mc-entry" href="#entry-{no}"><span class="mc-eno">{no}</span><div class="mc-h3">{to}</div><p>{eg}</p><ul>{li}</ul>'
             '<span class="mc-more">進め方を見る</span></a>')
 
-DIAG["fdm-4iriguchi"] = _dg("fdm-4iriguchi", "どなたに売っていますか？",
-    '<div class="mc-entries">'
-    + '<div class="mc-side"><div class="mc-from"><b>日本の会社</b><span>国内で売る</span></div>' + DOWN + '<div class="mc-two">'
-    + _entry(1, "企業に売る", "製造業、専門商社、企業向けサービスなど") + _entry(2, "消費者に売る", "リフォーム・工務店、不動産、お店など") + '</div></div>'
-    + '<div class="mc-side"><div class="mc-from mc-from--r"><b>海外の会社</b><span>日本に進出して売る</span></div>' + DOWN + '<div class="mc-two">'
-    + _entry(3, "日本の企業に売る", "ソフトウェア、部品、業務用の商品など") + _entry(4, "日本の消費者に売る", "ブランド品、日用品、アプリなど") + '</div></div></div>'
-    + _foot("どの入り口でも、「現場に入る・一緒につくる・社内に渡す」という進め方は同じです。"))
+DIAG["fdm-iriguchi"] = _dg("fdm-iriguchi", "どなたに売っていますか？",
+    '<div class="mc-two">'
+    + _entry(1, "企業に売る（BtoB）", "製造業、専門商社、企業向けサービスなど", ["狙う会社を決める", "提案資料と展示会の準備", "商談後の連絡を続ける"])
+    + _entry(2, "消費者に売る（BtoC）", "リフォーム・工務店、不動産、お店など", ["検索・地図・広告で見つけてもらう", "LINEで相談を受ける", "見積もり後の連絡を続ける"]) + '</div>'
+    + _foot("どちらの入り口でも、「現場に入る・一緒につくる・社内に渡す」という進め方は同じです。"))
