@@ -201,7 +201,7 @@
   "out": "images/og/p-service-seo.jpg",
   "label": "SEO",
   "title": "SEO記事",
-  "sub": "検索で見つけてもらう記事を、設計から執筆・改善まで",
+  "sub": "検索とAIに見つけてもらう記事を、設計から執筆・改善まで（AIO・LLMO対策込み）",
   "price": "月5万円〜",
   "img": "images/head-news.webp",
   "lang": "ja"
@@ -311,6 +311,15 @@
   "title": "Web広告・SNS<br>媒体ユーザー早見表 2026",
   "sub": "LINE・YouTube・Instagram・X・TikTokなどの利用者数、よく使う年代、広告のお金のかかり方を1冊にまとめました。",
   "img": "document/media-guide/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-ai-search-guide.jpg",
+  "label": "無料PDF・AI SEARCH",
+  "title": "AIO・AEO・LLMOとは？<br>AI検索時代の見つけてもらい方",
+  "sub": "よく聞く3つの言葉のちがい、SEOとの関係、Googleの考え方、今日からできる10のチェックを12ページにまとめました。",
+  "img": "document/ai-search-guide/p01.jpg",
   "doc": true,
   "lang": "ja"
  },
