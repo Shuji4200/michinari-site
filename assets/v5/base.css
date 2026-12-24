@@ -517,3 +517,10 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 @media(max-width:768px){.svx{padding:5rem 0}.svx__hd{flex-direction:column;align-items:flex-start}.svx__c{padding:1.75rem 1.25rem;border-radius:1.25rem}.svx__sub{grid-template-columns:1fr}
 .nl a{grid-template-columns:1fr 1.75rem;gap:.25rem .75rem}.nl time,.nl__c{grid-column:1}.nl b{grid-column:1}.nl i{grid-row:1/4;grid-column:2}
 .fvsv a{font-size:.75rem;padding:.35rem .8rem}}
+
+/* 事業内容の中のサービス（ボタン） */
+.bz__sub{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.25rem 0 1.5rem;padding:0}
+.bz__sub a{display:inline-flex;align-items:center;gap:.6rem;min-height:2.5rem;padding:.3rem .45rem .3rem 1rem;border:1px solid rgba(255,255,255,.75);border-radius:62.4375rem;font-size:.8125rem;font-weight:700;color:#fff;transition:background .3s,color .3s}
+.bz__sub a i{width:1.5rem;height:1.5rem;border:1px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;flex:none}
+.bz__sub a i::after{content:"";border-left:.38rem solid #fff;border-top:.25rem solid transparent;border-bottom:.25rem solid transparent;margin-left:.12rem}
+.bz__sub a:hover{background:#fff;color:var(--red)}.bz__sub a:hover i{border-color:var(--red)}.bz__sub a:hover i::after{border-left-color:var(--red)}

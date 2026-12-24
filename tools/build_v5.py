@@ -1184,7 +1184,12 @@ def _news_list(html):
     return '<ul class="nl rv">' + "".join(f'<li><a href="{u}"><time>{d}</time><span class="nl__c">{c}</span><b>{t}</b><i></i></a></li>' for u, d, c, t in items) + '</ul>'
 topics = re.sub(r'<div class="hs" id="hsTopics">.*?<div class="bar" data-for="hsTopics"><span></span></div>', lambda m: _news_list(m.group(0)), secs["topics"], count=1, flags=re.S)
 # 並び：FV → MICHINARIについて → サービス一覧 → 強み → 無料で試す → コラム → お知らせ → 相談（お約束・逆算メソッド・代表メッセージは会社案内のページへ）
-top = secs["hero"] + "\n" + about + "\n" + svx + "\n" + secs["str"] + "\n" + entry + "\n" + secs["col"] + "\n" + topics + "\n" + secs["ct"]
+# ---- 事業内容：元の見た目（赤い地・番号つき）のまま、各事業の中のサービスをボタンで並べる ----
+biz = re.sub(r'<div class="alls rv">.*?</ul></div>', '', secs["biz"], count=1, flags=re.S)
+_subs = iter([sub for *_, sub in SVX])
+biz = re.sub(r'(<a class="pb pb--c" href="[^"]*">READ MORE<i></i></a>)',
+             lambda m: '<ul class="bz__sub">' + "".join(f'<li><a href="{su}">{st}<i></i></a></li>' for st, su in next(_subs)) + '</ul>' + m.group(1), biz, count=4)
+top = secs["hero"] + "\n" + about + "\n" + biz + "\n" + secs["str"] + "\n" + entry + "\n" + secs["col"] + "\n" + topics + "\n" + secs["ct"]
 top = splash() + top
 write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
 print("built")
