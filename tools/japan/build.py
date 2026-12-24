@@ -6,8 +6,8 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "japan"
 SITE_URL = "https://michinari-inc.jp/japan/"
-COMPANY = "MICHINARI Inc. (to be incorporated Dec 25, 2026)"
-COMPANY_JA = "株式会社MICHINARI（2026年12月25日設立予定）"
+COMPANY = "MICHINARI Inc."
+COMPANY_JA = "株式会社MICHINARI"
 FORM = "https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889"   # same destination as michinari-inc.jp
 JETRO = "https://www.jetro.go.jp/ext_images/_News/releases/2026/f40d8720121d8e2a/survey_v3.pdf"
 

@@ -108,7 +108,7 @@ def footer(d):
   <div class="wrap ft__g">
     <div>
       <div class="ft__logo"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></div>
-      <p class="ft__addr">人、企業、社会と。ともに道を歩む。<br>株式会社MICHINARI（2026年12月25日設立予定）<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F<br>オンラインで全国対応</p>
+      <p class="ft__addr">人、企業、社会と。ともに道を歩む。<br>株式会社MICHINARI<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F<br>オンラインで全国対応</p>
       <a class="pb" href="{r}contact/index.html">CONTACT<i></i></a>
     </div>
     <nav class="ft__nav" aria-label="フッターメニュー">
@@ -850,7 +850,7 @@ def cpage(slug, en, ja, catch, inner, lead=""):
 
 cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>ともに道を歩む。</em>",
   sec('''<table class="ctbl rv">
-<tr><th>名称</th><td>株式会社MICHINARI（ミチナリ）<br><small>※2026年12月25日設立予定</small></td></tr>
+<tr><th>名称</th><td>株式会社MICHINARI（ミチナリ）</td></tr>
 <tr><th>代表</th><td>河本 修司</td></tr>
 <tr><th>資本金</th><td>100万円</td></tr>
 <tr><th>所在地</th><td>〒150-0022<br>東京都渋谷区恵比寿南3-1-1 いちご恵比寿グリーングラス6F<br><small>※打ち合わせはオンラインで全国対応</small></td></tr>
@@ -860,13 +860,13 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
   sec('''<ul class="hist rv">
 <li><time>2026.11</time><p>MICHINARIとして活動を開始。ブランドロゴを公開</p></li>
 <li><time>2026.12</time><p>コラムを開始。マーケティング支援・Web集客・AI業務改善のサービスを整備</p></li>
-<li><time>2026.12.25</time><p>株式会社MICHINARIを設立（予定）</p></li>
+<li><time>2026.12.25</time><p>株式会社MICHINARIを設立</p></li>
 </ul>''', "bg-c", "HISTORY", "沿革"))
 
 cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "",
   sec('''<div class="mvv">
 <article class="rv"><p class="lb"><b>M</b>ISSION<small>使命</small></p><div><h3>AIとデジタルマーケティングで、<br>価値ある商品やサービスを、<br>必要としている人へ届ける。</h3><p>磨いてきた商品やサービスがあっても、伝え方や届け方が整っていないために知られていない。そんな会社を一社でも減らします。</p></div></article>
-<article class="rv"><p class="lb"><b>V</b>ISION<small>目指す未来</small></p><div><h3>人、企業、社会と。<br>ともに道を歩む。</h3><p>マーケティングの担当がいない会社でも、売れる流れを自分たちで回せる日本へ。一社一社の成長が、日本を明るくしていきます。</p></div></article>
+<article class="rv"><p class="lb"><b>V</b>ISION<small>目指す未来</small></p><div><h3>人、企業、社会と。<br>ともに道を歩む。</h3><p>マーケティングの担当がいない会社でも、事業成長の仕組みを自分たちで回せる日本へ。一社一社の成長が、日本を明るくしていきます。</p></div></article>
 <article class="rv"><p class="lb"><b>V</b>ALUE<small>大切にしていること</small></p><div><h3>5つのバリュー</h3>
 ''' + '<ul class="vals2">' + "".join(f'<li>{val_ic(k)}<b>{k}</b>{t}</li>' for k, t in VALS) + '</ul>' + '''</div></article>
 </div>''', "bg-w"))
@@ -1146,7 +1146,7 @@ secs = {m.group(2): m.group(1) for m in re.finditer(r'(<section class="(\w+)"[\s
 values = '<ul class="vals">' + "".join(f'<li>{val_ic(k)}<b>{k}</b>{t}</li>' for k, t in VALS) + '</ul>'
 about = secs["about"].replace('<b>A</b>BOUT US<span class="hh-ja">MICHINARIについて</span>', '<b>V</b>ISION<span class="hh-ja">ビジョンと価値観</span>')
 about = about.replace('<p class="about__ttl"><small>MISSION</small>', '<p class="about__ttl"><small>MISSION 使命</small>')
-about = about.replace('<p>一社一社の成長が、日本を明るくしていく。お客さまと同じ道を歩みます。</p>', '<p><b class="vis">VISION 目指す未来</b>人、企業、社会と。ともに道を歩む。マーケティングの担当がいない会社でも、売れる流れを自分たちで回せる日本へ。</p></div><div class="about__val"><b class="vis">VALUE 5つのバリュー</b>' + values)
+about = about.replace('<p>一社一社の成長が、日本を明るくしていく。お客さまと同じ道を歩みます。</p>', '<p><b class="vis">VISION 目指す未来</b>人、企業、社会と。ともに道を歩む。マーケティングの担当がいない会社でも、事業成長の仕組みを自分たちで回せる日本へ。</p></div><div class="about__val"><b class="vis">VALUE 5つのバリュー</b>' + values)
 promise = sec(feats([("目標を数字で決めてから始めます", "「何件の問い合わせが必要か」を先に決め、そこから逆算して進めます。"),
                      ("毎月、数字でご報告します", "何をして、何が変わったかを毎月お伝えします。"),
                      ("3か月ごとに続けるかを決めます", "成果を数字で確かめ、続けるかどうかを一緒に判断します。"),
@@ -1181,7 +1181,7 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
   <div class="wrap fv__in">
     <p class="fv__tag"><span><i>Be the Light of Japan.</i></span></p>
     <h1 class="hero__ttl"><span><i>人、企業、社会と。</i></span><span><i>ともに<em>道</em>を<em>歩む</em>。</i></span></h1>
-    <p class="hero__lead"><span><i>AI×デジタルマーケティングの会社です。<br>FDMとして現場に入り、<br class="only-pc">売れる流れを社内に残します。</i></span></p>
+    <p class="hero__lead"><span><i>AI×デジタルマーケティングの会社です。<br>FDMとして現場に入り、<br class="only-pc">事業成長の仕組みを社内に残します。</i></span></p>
     <nav class="fvsv" aria-label="サービス"><span><i>{"".join(f'<a href="{u}">{t}</a>' for t, u in FV_SVC)}</i></span></nav>
     <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
     <a class="fvdl" href="document/{DOC_TOP["slug"]}/index.html"><div class="fvdl__tx"><b>「売上につながる 集客・AI活用 チェックリスト」<br>無料ダウンロード</b><ul class="fvdl__ck"><li>集客もAIも30問で確認</li><li>始める順番がわかる</li><li>入力1分ですぐ受け取れる</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_TOP["slug"]}/p05.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_TOP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
@@ -1227,7 +1227,7 @@ biz = re.sub(r'(<a class="pb pb--c" href="[^"]*">READ MORE<i></i></a>)',
              lambda m: '<ul class="bz__sub">' + "".join(f'<li><a href="{su}">{st}<i></i></a></li>' for st, su in next(_subs)) + '</ul>' + m.group(1), biz, count=4)
 top = secs["hero"] + "\n" + about + "\n" + biz + "\n" + secs["str"] + "\n" + entry + "\n" + secs["col"] + "\n" + topics + "\n" + secs["ct"]
 top = splash() + top
-write("index.html", page(0, "MICHINARI（ミチナリ）｜AI×デジタルマーケティング・FDM（現場に入るマーケター）", "MICHINARIは、AI×デジタルマーケティングの会社です。FDM（現場に入るマーケター）として現場に入り、Web集客・AI活用・マーケティングの仕組みをつくって、売れる流れを社内に残します。", top))
+write("index.html", page(0, "MICHINARI（ミチナリ）｜AI×デジタルマーケティング・FDM（現場に入るマーケター）", "MICHINARIは、AI×デジタルマーケティングの会社です。FDM（現場に入るマーケター）として現場に入り、Web集客・AI活用・マーケティングの仕組みをつくって、事業成長の仕組みを社内に残します。", top))
 print("built")
 
 # 英語版（/en/）
