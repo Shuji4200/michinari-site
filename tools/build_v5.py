@@ -42,7 +42,12 @@ SERVICES = [s for s in SERVICES_ALL if s[0] not in HIDDEN_SERVICES]
 BIZ_GROUPS = [("01", "FDM", "FDM（現場に入るマーケター）", ["fdm"]),
               ("02", "MARKETING", "マーケティング支援", ["marketing", "newbiz"]),
               ("03", "WEB", "Web集客支援", ["homepage", "web-operation", "ads", "lp", "seo", "line", "video"]),
-              ("04", "AI", "AIによる業務改善", ["ai"])]
+              ("04", "AI", "AIによる業務改善", ["ai"]),
+              ("05", "GLOBAL", "海外企業の日本進出支援", []),
+              ("06", "IP", "IP事業（準備中）", [])]
+# サービスのページを持たない事業の行き先（海外は /japan/ のサイト）。IP事業は準備中なのでリンクなし
+BIZ_LINKS = {"05": [("海外企業の日本進出支援（英語）", "japan/index.html", "Japan Entry", "テスト販売・マッチング・設立の段取り・日本向けマーケティングまで", "hero-tokyo.webp"),
+                    ("海外企業と組みたい日本企業の方へ", "japan/ja.html", "Partner", "日本で販売先や協力先を探す海外企業と、日本の会社をおつなぎします", "about-street.webp")]}
 SV_BY = {s[0]: s for s in SERVICES}
 COMPANY = [
   ("",           "会社案内",               "COMPANY"),
@@ -68,7 +73,8 @@ def rel(depth):
 
 def header(d):
     r = rel(d)
-    sv = "".join(f'<li class="dd__g">{g[2]}</li>' + "".join(f'<li><a href="{r}service/{k}/index.html">{SV_BY[k][1]}</a></li>' for k in g[3] if k in SV_BY) for g in BIZ_GROUPS)
+    sv = "".join(f'<li class="dd__g">{g[2]}</li>' + "".join(f'<li><a href="{r}service/{k}/index.html">{SV_BY[k][1]}</a></li>' for k in g[3] if k in SV_BY)
+                 + "".join(f'<li><a href="{r}{u}">{t}</a></li>' for t, u, *_ in BIZ_LINKS.get(g[0], [])) for g in BIZ_GROUPS)
     co = "".join(f'<li><a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a></li>' for c in COMPANY)
     sv_sm = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
     co_sm = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
@@ -802,8 +808,12 @@ for no, gen, gname, keys in BIZ_GROUPS:
         if slug not in SV_BY: continue
         _, name, en, grp, one, img, frm = SV_BY[slug]
         cards += f'<a class="rv" href="{slug}/index.html"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}｜{grp}</small><h3>{name}</h3><p>{one}</p></div></a>'
+    for name, u, en, one, img in BIZ_LINKS.get(no, []):
+        cards += f'<a class="rv" href="/{u}"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}</small><h3>{name}</h3><p>{one}</p></div></a>'
+    if gen == "IP":
+        cards += '<div class="svl__soon rv"><div class="im"><span>COMING SOON</span></div><div class="tx"><small>IP｜準備中</small><h3>IP事業</h3><p>新しい事業を準備しています。くわしくは、決まりしだいお知らせします。</p></div></div>'
     cards += '</div>'
-body = ph_hero(1, [("サービス一覧", None)], "SERVICE", "サービス一覧", "4つの事業と、<br>その中の<em>サービス</em>。", "FDM・マーケティング支援・Web集客支援・AIによる業務改善の4つの事業に、それぞれのサービスがあります。必要なものだけでも、まとめてでもご依頼いただけます。料金は、それぞれのサービスのページでご案内しています。")
+body = ph_hero(1, [("サービス一覧", None)], "SERVICE", "サービス一覧", "6つの事業と、<br>その中の<em>サービス</em>。", "FDM・マーケティング支援・Web集客支援・AIによる業務改善・海外企業の日本進出支援の5つの事業に、それぞれのサービスがあります。必要なものだけでも、まとめてでもご依頼いただけます。料金は、それぞれのサービスのページでご案内しています。")
 body += sec(f'{cards}<p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="terms/index.html">ご契約の条件を見る<i></i></a></p>', "bg-c", "LINEUP", "サービス一覧", "月額のサービスは最低3か月からです。")
 body += sec(compare(["FDM・マーケティング支援", "ホームページ運用", "Web広告"], [
     ["向いている会社", "全体を見る人・進める人がいない", "HPから問い合わせを増やしたい", "すぐに問い合わせを増やしたい"],
@@ -1171,7 +1181,7 @@ def tri_cols():
     return out
 WORD = "WALK WITH YOU! BE THE LIGHT OF JAPAN! "
 # ファーストビューで、4つの事業にすぐ飛べるようにする（Lit株式会社のトップを型だけ参考、2026-12-24）
-FV_SVC = [("FDM", "#sv-fdm"), ("マーケティング支援", "#sv-marketing"), ("Web集客", "#sv-web"), ("AIで業務改善", "#sv-ai")]
+FV_SVC = [("FDM", "#sv-fdm"), ("マーケティング支援", "#sv-marketing"), ("Web集客", "#sv-web"), ("AIで業務改善", "#sv-ai"), ("海外企業の日本進出", "#sv-global")]
 hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル">
   <div class="fv__city" aria-hidden="true"><svg id="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">{CITY}</svg></div>
   <div class="fv__back" aria-hidden="true"><i class="b1">{TRI}</i><i class="b2">{TRI}</i><i class="b3">{TRI}</i><i class="b4">{TRI}</i></div>
@@ -1204,6 +1214,9 @@ SVX = [
   ("sv-ai", "AIによる業務改善", "AI Utilization Support", "v2-dx.webp", "AIを使った業務の様子",
    "資料づくり・議事録・問い合わせへの返信・顧客管理など、くり返しの作業をAIで減らし、空いた時間を営業や提案に使えるようにします。",
    "service/ai/index.html", [("AIによる業務改善", "service/ai/index.html"), ("AI業務の書き出しシート", "document/ai-task-sheet/index.html")]),
+  ("sv-global", "海外企業の日本進出支援", "Japan Entry Support", "hero-tokyo.webp", "東京の街並み",
+   "日本に進出したい海外企業に、テスト販売・日本企業とのマッチング・会社設立の段取り・日本向けのマーケティングまで一緒に進めます。",
+   "japan/index.html", [("日本進出支援（英語）", "japan/index.html"), ("日本の協力先を探す", "japan/partners.html"), ("日本企業の方へ", "japan/ja.html")]),
 ]
 svx = ('<section class="svx" id="business"><div class="wrap"><div class="svx__hd"><h2 class="hh rv"><b>S</b>ERVICE<span class="hh-ja">サービス一覧</span></h2>'
        '<a class="pb pb--ja rv" href="service/index.html">すべてのサービス<i></i></a></div>'
@@ -1224,7 +1237,7 @@ topics = re.sub(r'<div class="hs" id="hsTopics">.*?<div class="bar" data-for="hs
 biz = re.sub(r'<div class="alls rv">.*?</ul></div>', '', secs["biz"], count=1, flags=re.S)
 _subs = iter([sub for *_, sub in SVX])
 biz = re.sub(r'(<a class="pb pb--c" href="[^"]*">READ MORE<i></i></a>)',
-             lambda m: '<ul class="bz__sub">' + "".join(f'<li><a href="{su}">{st}<i></i></a></li>' for st, su in next(_subs)) + '</ul>' + m.group(1), biz, count=4)
+             lambda m: '<ul class="bz__sub">' + "".join(f'<li><a href="{su}">{st}<i></i></a></li>' for st, su in next(_subs)) + '</ul>' + m.group(1), biz, count=5)
 top = secs["hero"] + "\n" + about + "\n" + biz + "\n" + secs["str"] + "\n" + entry + "\n" + secs["col"] + "\n" + topics + "\n" + secs["ct"]
 top = splash() + top
 write("index.html", page(0, "MICHINARI（ミチナリ）｜AI×デジタルマーケティング・FDM（現場に入るマーケター）", "MICHINARIは、AI×デジタルマーケティングの会社です。FDM（現場に入るマーケター）として現場に入り、Web集客・AI活用・マーケティングの仕組みをつくって、事業成長の仕組みを社内に残します。", top))

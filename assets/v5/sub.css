@@ -576,3 +576,8 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 /* サービス一覧：4つの事業ごとの見出し */
 .svl__g{display:flex;align-items:baseline;gap:1rem;font-size:1.375rem;font-weight:700;margin:3.5rem 0 1.25rem;padding-bottom:.75rem;border-bottom:2px solid var(--red)}
 .svl__g:first-child{margin-top:0}.svl__g small{font-family:var(--en,inherit);font-size:.875rem;letter-spacing:.12em;color:var(--red)}
+/* サービス一覧：準備中の事業（リンクなし、ほかのカードと同じ形） */
+.svl__soon{display:grid;grid-template-columns:44% 1fr;background:#fff;border-radius:var(--r);overflow:hidden}
+.svl__soon .im{display:flex;align-items:center;justify-content:center;background:var(--navy,#0B1423);min-height:12.5rem}
+.svl__soon .im span{font-family:var(--en);color:#fff;letter-spacing:.2em;font-weight:700;font-size:.9rem}
+@media(max-width:900px){.svl__soon{grid-template-columns:1fr}.svl__soon .im{min-height:0;aspect-ratio:16/9}}
