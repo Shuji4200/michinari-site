@@ -40,7 +40,7 @@
 <div><h3>共同で事業をしたい会社</h3><p>海外の技術やサービスを、自社の事業と組み合わせたい会社</p></div>
 <div><h3>司法書士・行政書士・税理士などの専門家</h3><p>英語で、海外企業の設立や税務に対応できる方。お仕事は、お客さまと直接ご契約いただきます。紹介料はいただきません</p></div></div></div></section>
 <section class="b cream"><div class="w"><h2>ご相談からの流れ</h2><ol class="st"><li><h3>ご希望を伺う</h3><p>扱いたい商品、地域、取引の条件をオンラインで伺います。</p></li><li><h3>候補をお知らせする</h3><p>条件に合う海外企業が見つかったときに、ご連絡します。すぐにご紹介できない場合もあります。</p></li><li><h3>オンラインで面談する</h3><p>MICHINARIが同席し、日本語と英語のやり取りをお手伝いします。</p></li><li><h3>条件を決める</h3><p>契約は両社で直接結んでいただきます。契約書の確認は弁護士にご依頼ください。</p></li></ol><p class="src">日本企業の方のご登録とご相談は無料です。人材の紹介、不動産の仲介、投資の勧誘は行っていません。</p></div></section>
-<section class="b" id="form-area"><div class="w two top"><div><h2>ご相談フォーム</h2><p class="lead">2営業日以内にご返信します。</p></div><div><form id="form" action="https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889" method="POST"><input type="hidden" name="_subject" value="[Japan entry site] 日本企業からのご相談"><input type="hidden" name="Language" value="Japanese">
+<section class="b" id="form-area"><div class="w two top"><div><h2>ご相談フォーム</h2><p class="lead">内容を確認のうえ、ご返信します。</p></div><div><form id="form" action="https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889" method="POST"><input type="hidden" name="_subject" value="[Japan entry site] 日本企業からのご相談"><input type="hidden" name="Language" value="Japanese">
 <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <div><label for="f-company">会社名</label><input id="f-company" name="Company" autocomplete="organization" maxlength="100" required></div>
 <div><label for="f-name">お名前</label><input id="f-name" name="Name" autocomplete="name" maxlength="100" required></div>
@@ -52,7 +52,7 @@
 <p class="src" style="margin:0">送信により<a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>に同意したものとします。</p><div><button class="btn" type="submit">同意して送信する</button></div><p class="msg" id="msg" role="status" hidden></p></form></div></div></section>
 </main>
 <footer class="ft"><div class="w">
-<div><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><p>株式会社MICHINARI（2026年12月25日設立予定）<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F</p></div>
+<div><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><p>株式会社MICHINARI<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F</p></div>
 <div lang="en"><h3>For overseas companies</h3><a href="services.html">Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="contact.html">Free Japan Check</a></div>
 <div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI</span></div>
 </div></footer>
@@ -65,6 +65,6 @@ const say=s=>{g.textContent=s;g.hidden=false};
 f.addEventListener('submit',async e=>{e.preventDefault();if(f.elements._honey.value||Date.now()-t0<3000)return say('送信できませんでした。時間をおいて、もう一度お試しください。');
 if(window.mnFormCheck&&mnFormCheck(f.elements.Details.value,'ja'))return say('営業のご連絡と判断されたため、送信しませんでした。ご相談の場合は、文章を少し変えてお試しください。');
 const b=f.querySelector('button');b.disabled=true;
-try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();if(!r.ok||String(j.success)==='false')throw 0;f.reset();v();say('ありがとうございます。2営業日以内にご返信します。');if(window.gtag)gtag('event','generate_lead',{method:'japan_form',form_language:'ja'})}catch(_){say('送信できませんでした。時間をおいて、もう一度お試しください。')}b.disabled=false})}</script>
+try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();if(!r.ok||String(j.success)==='false')throw 0;f.reset();v();say('ありがとうございます。内容を確認のうえ、ご返信します。');if(window.gtag)gtag('event','generate_lead',{method:'japan_form',form_language:'ja'})}catch(_){say('送信できませんでした。時間をおいて、もう一度お試しください。')}b.disabled=false})}</script>
 </body>
 </html>

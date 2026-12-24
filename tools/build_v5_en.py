@@ -74,7 +74,7 @@ def en_footer():
   <div class="wrap ft__g">
     <div>
       <div class="ft__logo"><img src="/images/logo-wordmark.webp" alt="michinari" width="720" height="141"></div>
-      <p class="ft__addr">Walking the road together with people, companies and society.<br>MICHINARI Inc. (to be incorporated Dec 25, 2026)<br>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022<br>Online meetings, anywhere</p>
+      <p class="ft__addr">Walking the road together with people, companies and society.<br>MICHINARI Inc.<br>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022<br>Online meetings, anywhere</p>
       <a class="pb" href="/en/contact/">CONTACT<i></i></a>
     </div>
     <nav class="ft__nav" aria-label="Footer menu">
@@ -390,7 +390,7 @@ en_page("/en/services/", "Services & pricing | MICHINARI", "Marketing support, w
 #  会社案内
 # ======================================================================
 profile = '''<table class="ctbl rv">
-<tr><th>Name</th><td>MICHINARI Inc. (株式会社MICHINARI)<br><small>To be incorporated on December 25, 2026.</small></td></tr>
+<tr><th>Name</th><td>MICHINARI Inc. (株式会社MICHINARI)</td></tr>
 <tr><th>Founder</th><td>Shuji Kawamoto (河本 修司)</td></tr>
 <tr><th>Capital</th><td>¥1,000,000</td></tr>
 <tr><th>Location</th><td>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan<br><small>Meetings are held online, so we work with clients anywhere.</small></td></tr>
@@ -400,7 +400,7 @@ profile = '''<table class="ctbl rv">
 hist = '''<ul class="hist rv">
 <li><time>2026.11</time><p>MICHINARI starts operating and unveils its brand logo</p></li>
 <li><time>2026.12</time><p>Launches its column and organizes services: marketing support, web marketing and AI for operations</p></li>
-<li><time>2026.12.25</time><p>MICHINARI Inc. to be incorporated</p></li>
+<li><time>2026.12.25</time><p>MICHINARI Inc. incorporated</p></li>
 </ul>'''
 mvv = f'''<div class="mvv">
 <article class="rv"><p class="lb"><b>M</b>ISSION<small>Why we exist</small></p><div><h3>Deliver valuable products and services<br>to the people who need them.</h3><p>Good products and services often go unnoticed because the message and the channels are not in place. We want fewer companies to be in that position.</p></div></article>
