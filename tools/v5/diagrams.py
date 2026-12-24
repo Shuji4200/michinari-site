@@ -109,15 +109,6 @@ DIAG["hp-katachi"] = _dg("hp-katachi", "問い合わせにつながるホーム�
         ("公開してからの「型」", "数字を見て直す", "毎月の数字で、離れている所を直していく", "mc-accent")])
     + _foot("見た目だけでなく、裏側の設計と、公開してからの改善までつくります。"))
 
-DIAG["ai-nagare"] = _dg("ai-nagare", "くり返しの作業をAIで減らし、人は確かめて決める",
-    '<div class="mc-compareflow"><div class="mc-flowlabel">今</div><div class="mc-row">'
-    + _box("書き写す") + AR + _box("確かめる") + AR + _box("まとめる") + AR + _box("送る") + '</div>'
-    + '<div class="mc-flowlabel mc-accent">AIを入れたあと</div><div class="mc-row">'
-    + _box("AIが下書きまでつくる", "書き写し・集計・資料や議事録の下書き", "mc-process-auto") + AR
-    + _box("人が確かめて決める", "最後の確認と、いつもとちがう件の対応", "mc-accent") + '</div></div>'
-    + _foot("空いた時間を、営業や提案に使えるようになります。"),
-    "※仕事の流れの考え方を示す図です。減らせる時間は業務によって変わります。")
-
 # FDMの2つの入り口（日本企業用）。海外企業用は /japan/ に分ける（2026-12-24 本人決定）
 def _entry(no, to, eg, does):
     li = "".join(f"<li>{x}</li>" for x in does)
@@ -129,3 +120,28 @@ DIAG["fdm-iriguchi"] = _dg("fdm-iriguchi", "どなたに売っていますか？
     + _entry(1, "企業に売る（BtoB）", "製造業、専門商社、企業向けサービスなど", ["狙う会社を決める", "提案資料と展示会の準備", "商談後の連絡を続ける"])
     + _entry(2, "消費者に売る（BtoC）", "リフォーム・工務店、不動産、お店など", ["検索・地図・広告で見つけてもらう", "LINEで相談を受ける", "見積もり後の連絡を続ける"]) + '</div>'
     + _foot("どちらの入り口でも、「現場に入る・一緒につくる・社内に渡す」という進め方は同じです。"))
+
+DIAG["ai-nagare"] = _dg("ai-nagare", "くり返しの作業をAIで減らし、人は確かめて決める",
+    '<div class="mc-compareflow"><div class="mc-flowlabel">今</div><div class="mc-row">'
+    + _box("書き写す") + AR + _box("確かめる") + AR + _box("まとめる") + AR + _box("送る") + '</div>'
+    + '<div class="mc-flowlabel mc-accent">AIを入れたあと</div><div class="mc-row">'
+    + _box("AIが下書きまでつくる", "書き写し・集計・資料や議事録の下書き", "mc-process-auto") + AR
+    + _box("人が確かめて決める", "最後の確認と、いつもとちがう件の対応", "mc-accent") + '</div></div>'
+    + _foot("空いた時間を、営業や提案に使えるようになります。"),
+    "※仕事の流れの考え方を示す図です。減らせる時間は業務によって変わります。")
+
+# SEOページ：AI検索への対策（AIO・AEO・LLMO）。資料 ai-search-guide と同じ整理（2026-12-25）
+DIAG["seo-ai-words"] = _dg("seo-ai-words", "よく聞く3つの言葉は、ねらう場所が少しずつ違う",
+    '<div class="mc-missing">'
+    + _box("SEO（検索エンジン最適化）", "Googleなどの検索結果で、上位に出る")
+    + _box("AIO（AI検索の最適化）", "「AI による概要」「AI モード」やChatGPTの検索で、自社の情報が使われ、紹介される", "mc-accent")
+    + _box("AEO（回答エンジン最適化）", "「〜とは？」「いくら？」といった質問への答えとして、引用される")
+    + _box("LLMO（大規模言語モデル最適化）", "ChatGPTなどのAIに、会社名・サービス・強みを正しく知ってもらう") + '</div>'
+    + _foot("呼び方や範囲は、会社や記事によって少しずつ違います。GEOはAIOとほぼ同じ意味で使われます。"))
+DIAG["seo-ai-base"] = _dg("seo-ai-base", "どれも、SEOの土台の上に乗っている",
+    '<div class="mc-funnel">'
+    + '<div class="mc-funnel-shape">LLMO</div><div class="mc-funnel-text"><div class="mc-h3">会社の情報をそろえる</div><p>会社名・サービス名・所在地・強みを、どこでも同じ書き方にする</p></div>'
+    + '<div class="mc-funnel-shape mc-f2">AEO</div><div class="mc-funnel-text"><div class="mc-h3">質問に答える形で書く</div><p>質問の見出しと短い答え、よくある質問、比較表</p></div>'
+    + '<div class="mc-funnel-shape mc-f3">AIO</div><div class="mc-funnel-text"><div class="mc-h3">自社にしかない事実を入れる</div><p>自社の数字・事例・お客さまの声</p></div>'
+    + '<div class="mc-foundation"><strong>BASE｜SEO</strong><p>検索に正しく登録され、読みやすいページであること。ここが崩れると、上の3つは効きません</p></div></div>',
+    "※Googleは、AIの機能に表示されるために特別な最適化は要らず、SEOの基本がそのまま土台になるとしています（Google 検索セントラル「AI 機能とウェブサイト」）。")

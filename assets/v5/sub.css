@@ -604,3 +604,6 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 .soon{text-align:center;padding:1.5rem 0}
 .soon__en{font-family:var(--en);font-weight:700;letter-spacing:.24em;font-size:clamp(2rem,6vw,4.5rem);line-height:1;color:#fff}
 .soon__tx{margin-top:1rem;font-size:1rem;color:#fff;opacity:.85}
+/* 英語版のバリュー（アイコンなし）：見出しと説明を縦に並べ、重なりを防ぐ */
+.vals li:not(:has(.vic)),.vals2 li:not(:has(.vic)){display:block}
+.vals li:not(:has(.vic)) b,.vals2 li:not(:has(.vic)) b{display:block;margin:0 0 .25rem}
