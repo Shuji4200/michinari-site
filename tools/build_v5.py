@@ -271,7 +271,7 @@ OG_PAGES = {
   "/company/target/": ("TARGET", "私たちのお客さまは<br>誰か", "マーケティングの担当がいない、これから成長したい会社へ。", "biz-inhouse.webp"),
   "/company/price/": ("PRICE", "適正価格で<br>ご提供できる理由", "品質は下げずに、ムダなコストを下げる。", "v2-promo.webp"),
   "/company/online/": ("ONLINE", "オンラインで<br>進めるメリット", "打ち合わせはオンラインで、全国対応。", "v2-web.webp"),
-  "/service/ip/": ("IP｜COMING SOON", "IP事業（準備中）", "キャラクターや作品をつくり、SNSで育て、グッズやライセンスで広げる。", "about-street.webp"),
+  "/service/ip/": ("IP｜COMING SOON", "IP事業（準備中）", "新しい事業を準備しています。", "about-street.webp"),
   "/contact/": ("CONTACT", "まずは、<br>無料相談から。", "今の状況を伺い、何から始めるとよいかをお伝えします。", "v2-cta.webp"),
   "/document/": ("DOCUMENT", "お役立ち資料<em>（無料）</em>", "かんたんな入力だけで、すぐにダウンロードできます。", "head-news.webp"),
   "/en/": ("Be the Light of Japan.", "Walk the path<br>with <em>people</em>, <em>companies</em><br>and society.", "Marketing support, web marketing and AI for growing companies in Japan.", "v2-cmo.webp"),
@@ -828,23 +828,11 @@ for slug, name, en, grp, one, img, frm in SERVICES_ALL:
     body += cta(2)
     write(f"service/{slug}/index.html", page(2, f"{name}｜MICHINARI", one, body))
 
-# ---------- IP事業（準備中）----------
-IP_STEPS = [("つくる", "キャラクターや作品の性格・世界観・名前・見た目を決めます。"), ("育てる", "SNSの短いマンガやショート動画で、毎週少しずつ知ってもらいます。"),
-            ("好きになってもらう", "コメントや公式LINEで、ファンとの接点を続けます。"), ("広げる", "グッズ・スタンプ・コラボで、手に取れる形にします。"), ("資産にする", "ほかの会社に使ってもらうライセンスや、海外への展開を目指します。")]
-body = ph_hero(2, [("サービス", "../index.html"), ("IP事業", None)], "IP", "IP事業", "キャラクターを、<em>SNSで育てて</em>、<br>会社の資産にする。",
-               "MICHINARIは、オリジナルのキャラクターや作品（IP）をつくり、SNSで育て、グッズやライセンスで広げる事業を準備しています。くわしい内容は、決まりしだいこのページでお知らせします。")
+# ---------- IP事業（準備中）：本人の指示で中身は出さず COMING SOON だけ（12/24 23時）----------
+body = ph_hero(2, [("サービス", "../index.html"), ("IP事業", None)], "IP", "IP事業", "", "新しい事業を準備しています。くわしくは、決まりしだいこのページでお知らせします。", btns=False)
 body += sec('<div class="soon rv"><p class="soon__en">COMING SOON</p><p class="soon__tx">IP事業は、ただいま準備中です。</p></div>', "bg-n", white=True)
-body += sec(feats([("市場は約2.9兆円", "国内のキャラクタービジネスの市場は、2025年度に2兆8,767億円と見込まれています（矢野経済研究所、2026年調査）。"),
-                   ("ヒットはSNSから", "テレビや雑誌ではなく、SNSの短いマンガや動画からファンが広がるキャラクターが増えています。"),
-                   ("貸して稼ぐ", "人気が出たキャラクターは、ほかの会社に使ってもらうことで、在庫を持たずに収益にできます。")], n=3), "bg-c", "WHY NOW", "なぜ、今キャラクターなのか")
-body += sec(feats([("MICHINARIのオリジナルIP", "MICHINARIが自分でキャラクターや作品をつくり、SNSで育て、グッズやライセンスで広げます。"),
-                   ("会社の公式キャラクター", "お客さまの会社のキャラクターを一緒につくり、SNSで育て、集客や採用に使える形にします。")], n=2), "bg-w", "TWO WAYS", "準備している2つの形")
-body += sec(flow(IP_STEPS), "bg-c", "STEPS", "キャラクターの育て方", "マーケティングの会社として、フォロワー・保存・購入などの数字を見ながら育てます。")
-body += sec(faq([("いつ始まりますか？", "準備ができしだい、このページとお知らせでご案内します。"),
-                 ("会社の公式キャラクターについて、今から相談できますか？", "はい。ご興味があれば、無料相談からお気軽にお声がけください。"),
-                 ("グッズの販売や、ほかの会社とのコラボも考えていますか？", "はい。グッズ、LINEスタンプ、ほかの会社とのコラボやライセンスまで広げることを考えています。")]), "bg-w", "FAQ", "よくあるご質問")
-body += cta(2, "お知らせを受け取る・相談する", "IP事業の開始をお知らせします。会社の公式キャラクターのご相談もお受けしています。")
-write("service/ip/index.html", page(2, "IP事業（準備中）｜キャラクターをSNSで育てて資産にする｜MICHINARI", "MICHINARIは、オリジナルのキャラクターや作品（IP）をつくり、SNSで育て、グッズやライセンスで広げる事業を準備しています。", body))
+body += cta(2)
+write("service/ip/index.html", page(2, "IP事業（準備中）｜MICHINARI", "MICHINARIのIP事業は、ただいま準備中です。くわしくは、決まりしだいお知らせします。", body))
 
 # FDMの解説ページと施策一覧（tools/v5/fdm_pages.py）
 exec(open(os.path.join(HERE, "v5", "fdm_pages.py"), encoding="utf-8").read())
@@ -861,7 +849,7 @@ for no, gen, gname, keys in BIZ_GROUPS:
     for name, u, en, one, img in BIZ_LINKS.get(no, []):
         cards += f'<a class="rv" href="/{u}"><div class="im"><img src="../img/{img}" alt=""></div><div class="tx"><small>{en}</small><h3>{name}</h3><p>{one}</p></div></a>'
     if gen == "IP":
-        cards += '<a class="svl__soon rv" href="ip/index.html"><div class="im"><span>COMING SOON</span></div><div class="tx"><small>IP｜準備中</small><h3>IP事業</h3><p>オリジナルのキャラクターや作品をつくり、SNSで育て、グッズやライセンスで広げる事業を準備しています。</p></div></a>'
+        cards += '<a class="svl__soon rv" href="ip/index.html"><div class="im"><span>COMING SOON</span></div><div class="tx"><small>IP｜準備中</small><h3>IP事業</h3><p>新しい事業を準備しています。くわしくは、決まりしだいお知らせします。</p></div></a>'
     cards += '</div>'
 body = ph_hero(1, [("サービス一覧", None)], "SERVICE", "サービス一覧", "6つの事業と、<br>その中の<em>サービス</em>。", "FDM・マーケティング支援・Web集客支援・AIによる業務改善・海外企業の日本進出支援の5つの事業に、それぞれのサービスがあります。必要なものだけでも、まとめてでもご依頼いただけます。料金は、それぞれのサービスのページでご案内しています。")
 body += sec(f'{cards}<p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="terms/index.html">ご契約の条件を見る<i></i></a></p>', "bg-c", "LINEUP", "サービス一覧", "月額のサービスは最低3か月からです。")
@@ -1200,7 +1188,7 @@ top = re.sub(r'<p class="biz__other rv"><b>ALL SERVICES</b>.*?</p>', lambda m: A
 SEG = [(13, 152), (157, 190), (194, 273), (281, 368), (375, 408), (415, 501), (506, 600), (609, 667), (672, 705)]
 SHAPES = [("c", "#DC3F32", -18), ("s", "#2B323D", 22), ("t", "", -6), ("c", "#F2B8B0", 26), ("s", "#DC3F32", -24), ("c", "#2B323D", 14), ("t", "", -20), ("s", "#F2B8B0", 20)]
 def splash():
-    imgs = "".join(f'<img class="{"m" if i == 0 else ""}" src="img/logo-splash.webp" alt="" style="clip-path:inset(0 {(720-b+2)/7.2:.2f}% 0 {max(a-2,0)/7.2:.2f}%)">' for i, (a, b) in enumerate(SEG))
+    imgs = "".join(f'<img class="{"m" if i == 0 else ""}" src="img/logo-splash.svg" alt="" style="clip-path:inset(0 {(720-b+2)/7.2:.2f}% 0 {max(a-2,0)/7.2:.2f}%)">' for i, (a, b) in enumerate(SEG))
     dots = ""
     for (a, b), (k, col, dy) in zip(SEG[1:], SHAPES):
         x = (a + b) / 2 / 7.2
