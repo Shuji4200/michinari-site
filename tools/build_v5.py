@@ -1134,6 +1134,8 @@ def tri_cols():
         out += f'<div class="tc" style="left:{x}%;width:{w}vw;animation-duration:{mv}s;--o:{(i * 37) % 100}%">{it}{it}</div>'
     return out
 WORD = "WALK WITH YOU! BE THE LIGHT OF JAPAN! "
+# ファーストビューで、4つの事業にすぐ飛べるようにする（Lit株式会社のトップを型だけ参考、2026-12-24）
+FV_SVC = [("FDM", "#sv-fdm"), ("マーケティング支援", "#sv-marketing"), ("Web集客", "#sv-web"), ("AIで業務改善", "#sv-ai")]
 hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル">
   <div class="fv__city" aria-hidden="true"><svg id="city" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">{CITY}</svg></div>
   <div class="fv__back" aria-hidden="true"><i class="b1">{TRI}</i><i class="b2">{TRI}</i><i class="b3">{TRI}</i><i class="b4">{TRI}</i></div>
@@ -1143,8 +1145,8 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
   <div class="wrap fv__in">
     <p class="fv__tag"><span><i>Be the Light of Japan.</i></span></p>
     <h1 class="hero__ttl"><span><i>人、企業、社会と。</i></span><span><i>ともに<em>道</em>を<em>歩む</em>。</i></span></h1>
-    <p class="hero__lead"><span><i>売上から逆算するWeb集客と、<br class="only-sp">社内で回せる体制づくりを支援。</i></span></p>
-    <p class="hero__entxt"><span><i>We help companies turn their value into the reason customers choose them, from strategy to execution, and into a team that keeps it going.</i></span></p>
+    <p class="hero__lead"><span><i>AI×デジタルマーケティングの会社です。<br>FDMとして現場に入り、<br class="only-pc">売れる流れを社内に残します。</i></span></p>
+    <nav class="fvsv" aria-label="サービス"><span><i>{"".join(f'<a href="{u}">{t}</a>' for t, u in FV_SVC)}</i></span></nav>
     <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
     <a class="fvdl" href="document/{DOC_TOP["slug"]}/index.html"><div class="fvdl__tx"><b>「売上につながる 集客・AI活用 チェックリスト」<br>無料ダウンロード</b><ul class="fvdl__ck"><li>集客もAIも30問で確認</li><li>始める順番がわかる</li><li>入力1分ですぐ受け取れる</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_TOP["slug"]}/p05.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_TOP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
   </div>
@@ -1152,7 +1154,42 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
 </section>"""
 secs["hero"] = hero
 entry = sec('<div class="ent">' + "".join(f'<a class="ent__c rv d{i}" href="{u}"{' target="_blank" rel="noopener"' if u.startswith("http") else ''}><small>{e}</small><b>{t}</b><p>{d}</p><span class="ent__go">{g}<i></i></span></a>' for i, (e, t, d, u, g) in enumerate(ENTRY)) + "</div>", "bg-n", "FREE START", "まずは、無料で試す", "実績の数字より、まずは一緒に仕事をして確かめてください。月額のサービスは、最低3か月からご契約いただけます。", white=True)
-top = secs["hero"] + "\n" + about + "\n" + secs["str"] + "\n" + promise + "\n" + method + "\n" + secs["biz"] + "\n" + entry + "\n" + secs["col"] + "\n" + secs["topics"] + "\n" + secs["msg"] + "\n" + secs["ct"]
+# ---- サービス一覧（Lit株式会社のトップの型：カテゴリ名・英語の見出し・説明1〜2行・VIEW MORE・中のサービスのボタン・写真）----
+SVX = [
+  ("sv-fdm", "FDM（現場に入るマーケター）", "Forward Deployed Marketer", "biz-inhouse.webp", "お客さまの会社で一緒に仕事を進める様子",
+   "マーケの担当がいない会社に入り、届いた問い合わせの返信や見積もりから直します。集客とAIの仕組みを一緒につくり、社内で回せるようになったら引き継ぎます。企業向けの商売にも、消費者向けの商売にも対応します。",
+   "service/fdm/index.html", [("FDMとは", "fdm/index.html"), ("FDMの施策一覧", "fdm/shisaku/index.html"), ("FDMのサービス資料", "document/fdm-guide/index.html")]),
+  ("sv-marketing", "マーケティング支援", "Marketing Support", "v2-cmo.webp", "マーケティング支援の打ち合わせ",
+   "マーケティングの責任者として加わり、目標・予算・やることの順番を決めて、社内外のメンバーと実行まで進めます。",
+   "service/marketing/index.html", [("マーケティング支援", "service/marketing/index.html"), ("新規事業支援", "service/newbiz/index.html")]),
+  ("sv-web", "Web集客支援", "Web Marketing", "v2-web.webp", "Web集客の作業",
+   "ホームページ・広告・公式LINE・検索を組み合わせ、見つけてもらってから問い合わせまでの流れを、数字を見ながらつくります。",
+   "service/index.html", [(n, f"service/{k}/index.html") for k, n in [("homepage", "ホームページ制作"), ("web-operation", "ホームページ運用"), ("ads", "Web広告"), ("lp", "LP制作"), ("seo", "SEO記事"), ("line", "公式LINE運用"), ("video", "ショート動画")]]),
+  ("sv-ai", "AIによる業務改善", "AI Utilization Support", "v2-dx.webp", "AIを使った業務の様子",
+   "資料づくり・議事録・問い合わせへの返信・顧客管理など、くり返しの作業をAIで減らし、空いた時間を営業や提案に使えるようにします。",
+   "service/ai/index.html", [("AIによる業務改善", "service/ai/index.html"), ("AI業務の書き出しシート", "document/ai-task-sheet/index.html")]),
+]
+svx = ('<section class="svx" id="business"><div class="wrap"><div class="svx__hd"><h2 class="hh rv"><b>S</b>ERVICE<span class="hh-ja">サービス一覧</span></h2>'
+       '<a class="pb pb--ja rv" href="service/index.html">すべてのサービス<i></i></a></div>'
+       + "".join(f'<article class="svx__c rv" id="{i}"><div class="svx__tx"><p class="svx__cat">{ja}</p><h3 class="en">{en}</h3><p class="svx__d">{d}</p>'
+                 f'<a class="svx__more en" href="{u}">VIEW MORE<i></i></a><ul class="svx__sub">' + "".join(f'<li><a href="{lu}">{lt}<i></i></a></li>' for lt, lu in sub)
+                 + f'</ul></div><figure class="svx__ph"><img src="img/{im}" alt="{alt}" loading="lazy"></figure></article>' for i, ja, en, im, alt, d, u, sub in SVX)
+       + '</div></section>')
+# ---- MICHINARIについて：写真と3つのリンクを外し、1つのボタンに（Lit型）----
+about = re.sub(r'<div class="about__ph rv">.*?</div>\s*', '', about, count=1, flags=re.S)
+about = re.sub(r'<div class="al">.*?</div>\s*</div>', '<p class="about__go"><a class="pb pb--ja" href="company/index.html">MICHINARIについて<i></i></a></p></div>', about, count=1, flags=re.S)
+# ---- お知らせ：写真つきのカードをやめ、日付とタイトルの1行の一覧に（Lit型）----
+def _news_list(html):
+    items = re.findall(r'<a class="tc[^"]*" href="([^"]+)">.*?<div class="tc__m"><span>([\d.]+)</span>.*?<span class="cat">([^<]+)</span></div><h3>([^<]+)</h3></a>', html, flags=re.S)
+    return '<ul class="nl rv">' + "".join(f'<li><a href="{u}"><time>{d}</time><span class="nl__c">{c}</span><b>{t}</b><i></i></a></li>' for u, d, c, t in items) + '</ul>'
+topics = re.sub(r'<div class="hs" id="hsTopics">.*?<div class="bar" data-for="hsTopics"><span></span></div>', lambda m: _news_list(m.group(0)), secs["topics"], count=1, flags=re.S)
+# 並び：FV → MICHINARIについて → サービス一覧 → 強み → 無料で試す → コラム → お知らせ → 相談（お約束・逆算メソッド・代表メッセージは会社案内のページへ）
+# ---- 事業内容：元の見た目（赤い地・番号つき）のまま、各事業の中のサービスをボタンで並べる ----
+biz = re.sub(r'<div class="alls rv">.*?</ul></div>', '', secs["biz"], count=1, flags=re.S)
+_subs = iter([sub for *_, sub in SVX])
+biz = re.sub(r'(<a class="pb pb--c" href="[^"]*">READ MORE<i></i></a>)',
+             lambda m: '<ul class="bz__sub">' + "".join(f'<li><a href="{su}">{st}<i></i></a></li>' for st, su in next(_subs)) + '</ul>' + m.group(1), biz, count=4)
+top = secs["hero"] + "\n" + about + "\n" + biz + "\n" + secs["str"] + "\n" + entry + "\n" + secs["col"] + "\n" + topics + "\n" + secs["ct"]
 top = splash() + top
 write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
 print("built")
