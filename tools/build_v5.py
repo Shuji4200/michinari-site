@@ -108,7 +108,7 @@ def footer(d):
   <div class="wrap ft__g">
     <div>
       <div class="ft__logo"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></div>
-      <p class="ft__addr">人、企業、社会と。ともに道を歩む。<br>株式会社MICHINARI（2026年12月25日設立予定）<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F<br>オンラインで全国対応</p>
+      <p class="ft__addr">人、企業、社会と。ともに道を歩む。<br>株式会社MICHINARI<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F<br>オンラインで全国対応</p>
       <a class="pb" href="{r}contact/index.html">CONTACT<i></i></a>
     </div>
     <nav class="ft__nav" aria-label="フッターメニュー">
@@ -850,7 +850,7 @@ def cpage(slug, en, ja, catch, inner, lead=""):
 
 cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>ともに道を歩む。</em>",
   sec('''<table class="ctbl rv">
-<tr><th>名称</th><td>株式会社MICHINARI（ミチナリ）<br><small>※2026年12月25日設立予定</small></td></tr>
+<tr><th>名称</th><td>株式会社MICHINARI（ミチナリ）</td></tr>
 <tr><th>代表</th><td>河本 修司</td></tr>
 <tr><th>資本金</th><td>100万円</td></tr>
 <tr><th>所在地</th><td>〒150-0022<br>東京都渋谷区恵比寿南3-1-1 いちご恵比寿グリーングラス6F<br><small>※打ち合わせはオンラインで全国対応</small></td></tr>
@@ -860,7 +860,7 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
   sec('''<ul class="hist rv">
 <li><time>2026.11</time><p>MICHINARIとして活動を開始。ブランドロゴを公開</p></li>
 <li><time>2026.12</time><p>コラムを開始。マーケティング支援・Web集客・AI業務改善のサービスを整備</p></li>
-<li><time>2026.12.25</time><p>株式会社MICHINARIを設立（予定）</p></li>
+<li><time>2026.12.25</time><p>株式会社MICHINARIを設立</p></li>
 </ul>''', "bg-c", "HISTORY", "沿革"))
 
 cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "",
