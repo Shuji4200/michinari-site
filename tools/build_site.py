@@ -60,6 +60,8 @@ def org_person(lang):
          "url": O + '/', "logo": {"@type": "ImageObject", "url": org['logo']},
          "description": org['description_ja' if lang == 'ja' else 'description_en'],
          "founder": {"@id": PERSON_ID}}
+    if org.get('legalName_ja'): o["legalName"] = org['legalName_ja' if lang == 'ja' else 'legalName_en']
+    if org.get('knowsAbout'): o["knowsAbout"] = org['knowsAbout']
     if same: o["sameAs"] = same
     if org.get('foundingDate'): o["foundingDate"] = org['foundingDate']
     if org.get('email'): o["email"] = org['email']

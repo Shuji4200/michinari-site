@@ -733,7 +733,8 @@ SV["seo"] = dict(
          ("記事の構成と執筆", "見出しだけ読んでも話が通る構成をつくり、専門用語を使わずに書きます。"),
          ("公開後の改善", "サーチコンソールの数字を見て、順位が上がりきらない記事を直します。")],
   extra=("bg-c", "AI SEARCH", "AI検索への対策（AIO・AEO・LLMO）", DIAG["seo-ai-words"] + DIAG["seo-ai-base"]
-         + '<p class="rv" style="text-align:center;margin-top:2rem"><a class="pb pb--ja" href="/document/ai-search-guide/index.html">AIO・AEO・LLMOの解説資料を見る（無料）<i></i></a></p>'),
+         + '<p class="rv" style="text-align:center;margin-top:2rem"><a class="pb pb--ja" href="/document/ai-search-guide/index.html">AIO・AEO・LLMOの解説資料を見る（無料）<i></i></a></p>'
+         + '<p class="rv" style="text-align:center;margin-top:.875rem"><a class="pb pb--c pb--ja" href="/column/aio-aeo-llmo/">記事で読む：AIO・AEO・LLMOとは？<i></i></a></p>'),
   flow=[("無料の初期解析", "サーチコンソールの閲覧権限をいただき、今の状態を調べます。"), ("キーワード設計", "狙う言葉と書く順番を決めます。"), ("構成・執筆", "記事の構成をつくり、書きます。"), ("公開", "記事からサービスへの流れも整えます。"), ("改善", "毎月の数字を見て、記事を直します。")],
   plans=[dict(name="お試しプラン", tag="まずは月1本から", yen=50000, per="/月",
               items=["キーワードの設計（検索とAIへの質問）", "記事の構成と執筆（月1本）", "公開後の数字の確認", "-一次情報の聞き取り", "-毎月の振り返り会"]),
