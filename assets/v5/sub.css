@@ -581,3 +581,7 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 .svl__soon .im{display:flex;align-items:center;justify-content:center;background:var(--navy,#0B1423);min-height:12.5rem}
 .svl__soon .im span{font-family:var(--en);color:#fff;letter-spacing:.2em;font-weight:700;font-size:.9rem}
 @media(max-width:900px){.svl__soon{grid-template-columns:1fr}.svl__soon .im{min-height:0;aspect-ratio:16/9}}
+/* IP事業（準備中）の COMING SOON 帯 */
+.soon{text-align:center;padding:1.5rem 0}
+.soon__en{font-family:var(--en);font-weight:700;letter-spacing:.24em;font-size:clamp(2rem,6vw,4.5rem);line-height:1;color:#fff}
+.soon__tx{margin-top:1rem;font-size:1rem;color:#fff;opacity:.85}

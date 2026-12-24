@@ -226,6 +226,15 @@
   "lang": "ja"
  },
  {
+  "out": "images/og/p-service-global.jpg",
+  "label": "JAPAN ENTRY",
+  "title": "海外企業の日本進出支援",
+  "sub": "会社をつくる前に日本で小さく試し、協力先探し・設立の段取り・集客まで続けて進める",
+  "price": "お見積り",
+  "img": "images/hero-tokyo.webp",
+  "lang": "ja"
+ },
+ {
   "out": "images/og/p-service-newbiz.jpg",
   "label": "NEW BUSINESS",
   "title": "新規事業支援",
@@ -294,6 +303,15 @@
   "title": "Web広告・SNS<br>媒体ユーザー早見表 2026",
   "sub": "LINE・YouTube・Instagram・X・TikTokなどの利用者数、よく使う年代、広告のお金のかかり方を1冊にまとめました。",
   "img": "document/media-guide/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-japan-entry-guide.jpg",
+  "label": "無料PDF・JAPAN ENTRY",
+  "title": "海外企業の<br>日本進出支援 サービス資料",
+  "sub": "会社をつくる前に日本で試す6週間のテスト、協力先探し、設立の段取り、日本での集客までを14ページにまとめました。",
+  "img": "document/japan-entry-guide/p01.jpg",
   "doc": true,
   "lang": "ja"
  },
