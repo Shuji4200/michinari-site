@@ -41,7 +41,7 @@
 <div><h3>司法書士・行政書士・税理士などの専門家</h3><p>英語で、海外企業の設立や税務に対応できる方。お仕事は、お客さまと直接ご契約いただきます。紹介料はいただきません</p></div></div></div></section>
 <section class="b cream"><div class="w"><h2>ご相談からの流れ</h2><ol class="st"><li><h3>ご希望を伺う</h3><p>扱いたい商品、地域、取引の条件をオンラインで伺います。</p></li><li><h3>候補をお知らせする</h3><p>条件に合う海外企業が見つかったときに、ご連絡します。すぐにご紹介できない場合もあります。</p></li><li><h3>オンラインで面談する</h3><p>MICHINARIが同席し、日本語と英語のやり取りをお手伝いします。</p></li><li><h3>条件を決める</h3><p>契約は両社で直接結んでいただきます。契約書の確認は弁護士にご依頼ください。</p></li></ol><p class="src">日本企業の方のご登録とご相談は無料です。人材の紹介、不動産の仲介、投資の勧誘、お酒の買い手の紹介や注文の取り次ぎは行っていません。</p></div></section>
 <section class="b"><div class="w two"><div><h2>日本国内での集客をお考えの方へ</h2><p class="lead">国内の企業向け・消費者向けのマーケティングは、日本語のページでご案内しています。</p></div><div class="acts"><a class="btn o" href="https://michinari-inc.jp/fdm/">FDMについて見る</a></div></div></section>
-<section class="b" id="form-area"><div class="w two top"><div><h2>ご相談フォーム</h2><p class="lead">2営業日以内にご返信します。</p></div><div><form id="form" action="https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889" method="POST"><input type="hidden" name="_subject" value="[Japan entry site] 日本企業からのご相談"><input type="hidden" name="Language" value="Japanese">
+<section class="b" id="form-area"><div class="w two top"><div><h2>ご相談フォーム</h2><p class="lead">内容を確認のうえ、ご返信します。</p></div><div><form id="form" action="https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889" method="POST"><input type="hidden" name="_subject" value="[Japan entry site] 日本企業からのご相談"><input type="hidden" name="Language" value="Japanese">
 <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <div><label for="f-company">会社名</label><input id="f-company" name="Company" autocomplete="organization" maxlength="100" required></div>
 <div><label for="f-name">お名前</label><input id="f-name" name="Name" autocomplete="name" maxlength="100" required></div>
@@ -66,6 +66,6 @@ const say=s=>{g.textContent=s;g.hidden=false};
 f.addEventListener('submit',async e=>{e.preventDefault();if(f.elements._honey.value||Date.now()-t0<3000)return say('送信できませんでした。時間をおいて、もう一度お試しください。');
 if(window.mnFormCheck&&mnFormCheck(f.elements.Details.value,'ja'))return say('営業のご連絡と判断されたため、送信しませんでした。ご相談の場合は、文章を少し変えてお試しください。');
 const b=f.querySelector('button');b.disabled=true;
-try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();if(!r.ok||String(j.success)==='false')throw 0;f.reset();v();say('ありがとうございます。2営業日以内にご返信します。');if(window.gtag)gtag('event','generate_lead',{method:'japan_form',form_language:'ja'})}catch(_){say('送信できませんでした。時間をおいて、もう一度お試しください。')}b.disabled=false})}</script>
+try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)}),j=await r.json();if(!r.ok||String(j.success)==='false')throw 0;f.reset();v();say('ありがとうございます。内容を確認のうえ、ご返信します。');if(window.gtag)gtag('event','generate_lead',{method:'japan_form',form_language:'ja'})}catch(_){say('送信できませんでした。時間をおいて、もう一度お試しください。')}b.disabled=false})}</script>
 </body>
 </html>
