@@ -120,7 +120,7 @@ def last_page(title="迷ったら、MICHINARIにご相談ください。", lead=
 <h2>{title}</h2>
 <p class="lead">{lead}</p>
 <div class="offer">
-<div><small>FREE</small><b>無料初期解析</b><p>今のホームページと数字を拝見し、直す場所と費用の見積もりを3営業日でお出しします。</p></div>
+<div><small>FREE</small><b>無料初期解析</b><p>今のホームページと数字を拝見し、直す場所と費用の見積もりをお出しします。</p></div>
 <div><small>FREE</small><b>無料相談</b><p>オンラインで、今のお悩みを伺います。売り込みはしません。</p></div>
 <div><small>LINE</small><b>LINEで相談</b><p>まずは気軽に聞いてみたい方は、公式LINEからどうぞ。</p></div>
 </div>

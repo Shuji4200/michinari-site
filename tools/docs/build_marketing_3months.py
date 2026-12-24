@@ -102,7 +102,7 @@ pages.append(f'''<section class="pg">
 <div class="tl">
 <div><span class="m">MONTH 1</span><b>決める・計る</b><span class="w">1〜4週目</span><ul><li>売上の目標から、必要な問い合わせ数を出す</li><li>今の数字を5つだけ計る</li><li>やらないことを決める</li></ul></div>
 <div><span class="m">MONTH 2</span><b>1つ試す</b><span class="w">5〜8週目</span><ul><li>試す方法を1つに絞る</li><li>4週間、毎週同じ曜日に記録する</li><li>変えるのは1回に1か所だけ</li></ul></div>
-<div><span class="m">MONTH 3</span><b>仕組みにする</b><span class="w">9〜12週目</span><ul><li>週30分の定例をつくる</li><li>社内・外注・AIの役割を分ける</li><li>次の3か月の計画を立てる</li></ul></div>
+<div><span class="m">MONTH 3</span><b>仕組みにする</b><span class="w">9〜12週目</span><ul><li>毎週の短い定例をつくる</li><li>社内・外注・AIの役割を分ける</li><li>次の3か月の計画を立てる</li></ul></div>
 </div>
 {foot(3)}
 </section>''')
@@ -164,10 +164,10 @@ pages.append(f'''<section class="pg">
 
 pages.append(f'''<section class="pg">
 {head("MONTH 3 ／ WEEK 9–12")}
-<h2>週30分の<em>定例</em>で、回る形にする。</h2>
+<h2>毎週の短い<em>定例</em>で、回る形にする。</h2>
 <p class="lead">担当がいなくても、決まった時間に決まったことを話すだけで、マーケティングは続きます。</p>
 <div class="agenda">
-<div><h3><small>WEEKLY</small>毎週の定例（30分）</h3><ol><li>先週の5つの数字を見る<span>5分</span></li><li>うまくいったこと・いかなかったこと<span>10分</span></li><li>今週やることを3つまで決める<span>10分</span></li><li>誰が・いつまでに、を決める<span>5分</span></li></ol></div>
+<div><h3><small>WEEKLY</small>毎週の短い定例</h3><ol><li>先週の5つの数字を見る<span>5分</span></li><li>うまくいったこと・いかなかったこと<span>10分</span></li><li>今週やることを3つまで決める<span>10分</span></li><li>誰が・いつまでに、を決める<span>5分</span></li></ol></div>
 <div><h3><small>MONTHLY</small>毎月の振り返り（60分）</h3><ol><li>目標の問い合わせ数と比べる<span>15分</span></li><li>試している方法を続けるか決める<span>20分</span></li><li>来月の予算と時間を決める<span>15分</span></li><li>記録を残して共有する<span>10分</span></li></ol></div>
 </div>
 {foot(8)}
@@ -199,7 +199,7 @@ pages.append(f'''<section class="pg">
 </section>''')
 
 CK = ["売上の目標から、毎月の問い合わせ数を出した", "5つの数字を、毎月同じ表に記録している", "試す方法を1つに絞り、4週間続けた",
-      "続ける・直す・やめるを、数字で決めた", "週30分の定例が、予定に入っている", "社内・外注・AIの役割が決まっている",
+      "続ける・直す・やめるを、数字で決めた", "毎週の短い定例が、予定に入っている", "社内・外注・AIの役割が決まっている",
       "やり方と記録が、社内に残っている", "次の3か月の目標と方法が決まっている"]
 ck = "".join(f'<li><span class="bx"></span><span class="n">{i+1:02d}</span><div><b>{t}</b></div></li>' for i, t in enumerate(CK))
 pages.append(f'''<section class="pg ch">
