@@ -1,0 +1,18 @@
+# 公開前の点検。HPが開けなくなる・崩れる原因（ドメイン設定の消失、ページの途中切れ、リンク切れなど）を見つける。
+name: 公開前の点検
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_site.py

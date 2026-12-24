@@ -71,3 +71,10 @@ python3 tools/build_site.py
 - `index.html` / `en/index.html` の `NEWS:BEGIN〜END` と `SEO:HEAD:BEGIN〜END` の間
 
 プライバシーポリシーの文面は `tools/build_site.py` の `build_privacy()` にあります。
+
+## HPを止めないための仕組み
+
+- **公開前の点検**（`.github/workflows/site-check.yml` → `tools/check_site.py`）：プルリクエストと main への反映のたびに、独自ドメインの設定（`CNAME`）・主要ページの有無・途中切れ・サイト内のリンク切れを調べます。赤いときは main に入れないでください。手元では `python3 tools/check_site.py`。
+- **HPの見張り**（`.github/workflows/uptime.yml` → `tools/uptime_check.py`）：約15分おきに外からHPを開き、だめなら Issue「【自動】HPが開けません」を立てて知らせます。直ると自動で閉じます。知らせの練習は Actions →「HPの見張り」→ Run workflow で `test_alert` にチェック。
+- **更新が原因で崩れたとき**：直前のプルリクエストの Revert ボタンで元に戻すと、数分で前の状態に戻ります。
+- 公開（main への反映）は1時間に10回までが目安です（GitHub Pages の上限の目安）。細かい直しはまとめて反映します。

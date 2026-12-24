@@ -1,0 +1,71 @@
+# HPが開けるかを約15分おきに外から確認する。
+# 開けないときは Issue を1件立てて知らせ（GitHubからメールが届く）、直ったら自動で閉じる。
+# 60日間リポジトリに動きがないと GitHub が定期実行を止める。止まったら Actions の画面で有効に戻す。
+name: HPの見張り
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: 知らせが届くかの練習（HPが正常でも、異常として知らせる）
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      TITLE: 【自動】HPが開けません
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TEST_ALERT: ${{ inputs.test_alert || false }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: HPを開いてみる
+        id: check
+        run: |
+          code=0
+          python3 tools/uptime_check.py > result.txt || code=$?
+          if [ "$TEST_ALERT" = "true" ]; then echo "- これは練習の知らせです。HPは止まっていません" >> result.txt; code=1; fi
+          cat result.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: 知らせる・閉じる
+        env:
+          CODE: ${{ steps.check.outputs.code }}
+        run: |
+          # この見張り自身が立てた Issue だけを探す（公開リポジトリなので、他人の同名 Issue は無視する）
+          open=$(gh api -X GET "repos/$GH_REPO/issues" -f state=open -f "creator=github-actions[bot]" -f per_page=100 \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ "$CODE" != "0" ]; then
+            # 知らせ済みなら、止まっている間に何通も送らない
+            if [ -n "$open" ]; then echo "知らせ済み: #$open"; exit 0; fi
+            {
+              echo "@$OWNER HPの見張りが異常を見つけました。"
+              echo
+              cat result.txt
+              echo
+              echo "**まず見るところ**"
+              echo "1. [GitHubの障害情報](https://www.githubstatus.com/)（Pages が赤・黄なら、復旧を待てば直ります）"
+              echo "2. [直前の更新](https://github.com/$GH_REPO/commits/main)（更新の直後なら、その更新を元に戻します）"
+              echo "3. Xserver のドメインの期限とDNSの設定"
+              echo
+              echo "Claude に「HPが開けない」と伝えれば、調べて直します。直ったらこの知らせは自動で閉じます。"
+              echo "[確認の記録]($RUN_URL)"
+            } > body.md
+            gh issue create --title "$TITLE" --body-file body.md --assignee "$OWNER"
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "HPが開けるようになりました。$(grep 確認した時刻 result.txt)"
+          fi
