@@ -1143,9 +1143,9 @@ hero = f"""<section class="hero fv" id="fv" aria-label="メインビジュアル
   <div class="fv__tri" aria-hidden="true">{tri_cols()}</div>
   <div class="fv__word" aria-hidden="true"><div class="fw"><span>{WORD}</span><span>{WORD}</span></div></div>
   <div class="wrap fv__in">
-    <p class="fv__tag"><span><i>Be the Light of Japan.</i></span></p>
-    <h1 class="hero__ttl"><span><i>人、企業、社会と。</i></span><span><i>ともに<em>道</em>を<em>歩む</em>。</i></span></h1>
-    <p class="hero__lead"><span><i>売上から逆算するWeb集客と、<br class="only-sp">社内で回せる体制づくりを支援。</i></span></p>
+    <p class="fv__tag"><span><i>AI × Digital Marketing</i></span></p>
+    <h1 class="hero__ttl"><span><i>AIとWebで、</i></span><span><i>売れる<em>道</em>を<em>つくる</em>。</i></span></h1>
+    <p class="hero__lead"><span><i>AI×デジタルマーケティングの会社です。<br>FDMとして現場に入り、<br class="only-pc">売れる流れを社内に残します。</i></span></p>
     <nav class="fvsv" aria-label="サービス"><span><i>{"".join(f'<a href="{u}">{t}</a>' for t, u in FV_SVC)}</i></span></nav>
     <div class="hero__btns"><a class="pb pb--r pb--ja" href="contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja only-pc" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div>
     <a class="fvdl" href="document/{DOC_TOP["slug"]}/index.html"><div class="fvdl__tx"><b>「売上につながる 集客・AI活用 チェックリスト」<br>無料ダウンロード</b><ul class="fvdl__ck"><li>集客もAIも30問で確認</li><li>始める順番がわかる</li><li>入力1分ですぐ受け取れる</li></ul><div class="fvdl__go">無料でダウンロード<em></em></div></div><div class="fvdl__im"><img src="/document/{DOC_TOP["slug"]}/p05.jpg" alt="" width="1280" height="720"><img src="/document/{DOC_TOP["slug"]}/p01.jpg" alt="" width="1280" height="720"></div></a>
@@ -1186,7 +1186,7 @@ topics = re.sub(r'<div class="hs" id="hsTopics">.*?<div class="bar" data-for="hs
 # 並び：FV → MICHINARIについて → サービス一覧 → 強み → 無料で試す → コラム → お知らせ → 相談（お約束・逆算メソッド・代表メッセージは会社案内のページへ）
 top = secs["hero"] + "\n" + about + "\n" + svx + "\n" + secs["str"] + "\n" + entry + "\n" + secs["col"] + "\n" + topics + "\n" + secs["ct"]
 top = splash() + top
-write("index.html", page(0, "MICHINARI（ミチナリ）｜人、企業、社会と。ともに道を歩む。", "MICHINARIは、マーケティング支援・Web集客支援・AIによる業務改善・新規事業支援で、企業の価値を選ばれる理由に変えるチームです。", top))
+write("index.html", page(0, "MICHINARI（ミチナリ）｜AI×デジタルマーケティング", "MICHINARIは、AI×デジタルマーケティングの会社です。FDM（現場に入るマーケター）として御社に入り、Web集客・AI活用・マーケティングの仕組みをつくって社内に残します。", top))
 print("built")
 
 # 英語版（/en/）
