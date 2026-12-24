@@ -581,3 +581,13 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 .fdm-ovs{text-align:center;margin-top:2rem;word-break:auto-phrase}
 .fdm-ovs a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 @media(max-width:600px){.mc-diagram .mc-two{grid-template-columns:1fr}}
+/* 制作例（tools/v5/works_pages.py） */
+.wks{position:relative;display:block;max-width:62rem;margin:0 auto 3rem;padding-bottom:2.5rem}
+.wks img{display:block;height:auto;box-shadow:0 1.25rem 3rem rgba(11,20,35,.2)}
+.wks__pc{width:92%;border-radius:.75rem}
+.wks__sp{position:absolute;right:0;bottom:0;width:20%;border-radius:1rem;border:.3rem solid #0B1423}
+.wks-b{display:flex;flex-wrap:wrap;gap:.875rem;justify-content:center;margin-top:1.75rem}
+.wkp{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 2rem}
+.wkp img{width:100%;height:auto;display:block;border-radius:.75rem;box-shadow:0 .5rem 1.5rem rgba(11,20,35,.12)}
+.wkp h3{margin:1.125rem 0 .375rem;font-size:1.25rem;line-height:1.5}
+@media(max-width:640px){.wks{padding-bottom:1.5rem;margin-bottom:2rem}.wks__pc{width:94%}.wks__sp{width:26%;border-width:.2rem;border-radius:.625rem}.wkp{grid-template-columns:1fr}}
