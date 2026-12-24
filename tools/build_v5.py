@@ -1270,7 +1270,8 @@ SVX = [
    "service/marketing/index.html", [("マーケティング支援", "service/marketing/index.html"), ("新規事業支援", "service/newbiz/index.html")]),
   ("sv-web", "Web集客支援", "Web Marketing", "v2-web.webp", "Web集客の作業",
    "ホームページ・広告・公式LINE・検索を組み合わせ、見つけてもらってから問い合わせまでの流れを、数字を見ながらつくります。",
-   "service/index.html", [(n, f"service/{k}/index.html") for k, n in [("homepage", "ホームページ制作"), ("web-operation", "ホームページ運用"), ("ads", "Web広告"), ("lp", "LP制作"), ("seo", "SEO記事"), ("line", "公式LINE運用"), ("video", "ショート動画")]]),
+   "service/index.html", [(n, f"service/{k}/index.html") for k, n in [("homepage", "ホームページ制作"), ("web-operation", "ホームページ運用"), ("ads", "Web広告"), ("lp", "LP制作"), ("seo", "SEO記事")]] + [("AI検索対策（AIO・AEO）", "service/seo/index.html#dg-seo-ai-words")]
+                                      + [(n, f"service/{k}/index.html") for k, n in [("line", "公式LINE運用"), ("video", "ショート動画")]]),
   ("sv-ai", "AIによる業務改善", "AI Utilization Support", "v2-dx.webp", "AIを使った業務の様子",
    "資料づくり・議事録・問い合わせへの返信・顧客管理など、くり返しの作業をAIで減らし、空いた時間を営業や提案に使えるようにします。",
    "service/ai/index.html", [("AIによる業務改善", "service/ai/index.html"), ("AI業務の書き出しシート", "document/ai-task-sheet/index.html")]),
