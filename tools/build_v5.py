@@ -84,6 +84,15 @@ def mega(en, ja, top, items):
     return (f'<div class="mega"><div class="mega__in"><a class="mega__h" href="{top}"><b>{en}</b><span>{ja}</span></a>'
             f'<ul class="mega__g">{li}</ul></div></div>')
 
+def mega_cols(en, ja, top, cols):
+    # cols = [[(英字, 日本語, [(名前, URL)]), ...], ...]：列ごとに、カテゴリの見出しとその中のサービス
+    def grp(g):
+        li = "".join(f'<li><a href="{u}"><span>{t}</span></a></li>' for t, u in g[2])
+        return f'<div class="mega__cat"><p class="mega__ch"><b>{g[0]}</b><span>{g[1]}</span></p><ul class="mega__g mega__g--1">{li}</ul></div>'
+    body = "".join('<div class="mega__col">' + "".join(grp(g) for g in c) + "</div>" for c in cols)
+    return (f'<div class="mega"><div class="mega__in"><a class="mega__h" href="{top}"><b>{en}</b><span>{ja}</span></a>'
+            f'<div class="mega__cols">{body}</div></div></div>')
+
 def header(d):
     r = rel(d)
     sv = "".join(f'<li class="dd__g">{g[2]}</li>' + "".join(f'<li><a href="{r}service/{k}/index.html">{SV_BY[k][1]}</a></li>' for k in g[3] if k in SV_BY)
@@ -97,6 +106,12 @@ def header(d):
         m_sv += [(SV_BY[k][1], f"{r}service/{k}/index.html", g[1]) for k in g[3] if k in SV_BY]
         m_sv += [({"japan/index.html": "英語のサイト（海外企業の方へ）"}.get(u, t), f"{r}{u}", g[1]) for t, u, *_ in BIZ_LINKS.get(g[0], [])]
         if g[1] == "IP": m_sv.append(("IP事業について", f"{r}service/ip/index.html", "IP"))
+    def _sv(keys): return [(SV_BY[k][1], f"{r}service/{k}/index.html") for k in keys if k in SV_BY]
+    sv_cols = [[("MARKETING", "マーケティング", _sv(["fdm", "marketing", "newbiz"]))],
+               [("WEB", "Web集客", _sv(["homepage", "web-operation", "ads", "lp", "seo", "line", "video"]))],
+               [("AI", "AI活用", _sv(["ai"])),
+                ("GLOBAL", "海外", _sv(["global"]) + [("英語のサイト（海外企業の方へ）", f"{r}japan/index.html"), ("海外企業と組みたい日本企業の方へ", f"{r}japan/ja.html")]),
+                ("IP", "IP事業", [("IP事業について（準備中）", f"{r}service/ip/index.html")])]]
     m_co = [(c[1], f'{r}company/{c[0] + "/" if c[0] else ""}index.html', "") for c in COMPANY] + [("会社情報", "https://michinari-inc.jp/about/", "")]
     m_fdm = [("FDMとは", f"{r}fdm/index.html", ""), ("FDMの施策一覧", f"{r}fdm/shisaku/index.html", ""), ("FDMのサービス・料金", f"{r}service/fdm/index.html", ""),
              ("FDM サービス資料（無料）", f"{r}document/fdm-guide/index.html", "")]
@@ -105,7 +120,7 @@ def header(d):
   <a class="hd__logo" href="{r}index.html" aria-label="MICHINARI トップ"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></a>
   <nav class="gnav" aria-label="メインメニュー">
     <ul>
-      <li class="mm"><a href="{r}service/index.html">サービス</a>{mega("Service", "サービス", f"{r}service/index.html", m_sv)}</li>
+      <li class="mm"><a href="{r}service/index.html">サービス</a>{mega_cols("Service", "サービス", f"{r}service/index.html", sv_cols)}</li>
       <li class="mm"><a href="{r}company/index.html">会社案内</a>{mega("Company", "会社案内", f"{r}company/index.html", m_co)}</li>
       <li class="mm"><a href="{r}fdm/index.html">FDMとは</a>{mega("FDM", "現場に入るマーケター", f"{r}fdm/index.html", m_fdm)}</li>
       <li><a href="https://michinari-inc.jp/column/">コラム</a></li>
