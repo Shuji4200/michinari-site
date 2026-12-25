@@ -35,6 +35,13 @@
         [
           "p",
           "名刺や資料、Webサイトなど、これから順次このロゴに切り替えてまいります。"
+        ],
+        [
+          "link",
+          [
+            "ロゴの意味を図で見る（ロゴガイド）",
+            "/news/2026-12-25-logo-guide/"
+          ]
         ]
       ]
     },
@@ -70,10 +77,17 @@
         [
           "p",
           "We will gradually switch our business cards, materials, website and more to this logo."
+        ],
+        [
+          "link",
+          [
+            "See what the logo means, with diagrams",
+            "/en/news/2026-12-25-logo-guide/"
+          ]
         ]
       ]
     },
-    "updated": "2026-11-01"
+    "updated": "2026-12-25"
   },
   {
     "id": "site-open",
@@ -349,6 +363,226 @@
         [
           "p",
           "Plans start at ¥50,000 per month online, with monthly visits (¥150,000) and a weekly on-site day (¥250,000) available when you need them. Prices exclude tax, and contracts are month to month."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "logo-guide",
+    "slug": "2026-12-25-logo-guide",
+    "date": "2026-12-25",
+    "updated": "2026-12-25",
+    "ja": {
+      "cat": "お知らせ",
+      "title": "ロゴをアップデートし、ロゴガイドを公開しました",
+      "description": "MICHINARI（ミチナリ）のロゴを、拡大や印刷でもぼやけないデータに整え直しました。2本の道を表すシンボルと赤い点の意味を図で紹介し、使い方をまとめたロゴガイド（PDF）を公開します。",
+      "thumb": {
+        "img": "images/news-logo-guide.webp"
+      },
+      "body": [
+        [
+          "p",
+          "MICHINARIのロゴを、拡大しても印刷してもぼやけないデータに整え直しました。あわせて、ロゴの意味と使い方をまとめた「ロゴガイド」を公開します。"
+        ],
+        [
+          "h",
+          "ロゴの出発点は「道なり」"
+        ],
+        [
+          "p",
+          "MICHINARIという名前は「道なり」から来ています。道に沿って、お客さまと一緒に進んでいく。その姿勢を「人、企業、社会と。ともに道を歩む。」という言葉とロゴの形に込めました。"
+        ],
+        [
+          "h",
+          "シンボルは、並んで進む2本の道"
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-symbol.webp",
+            "シンボルの図解。左のアーチがお客さまの道、右のアーチがMICHINARIの道、間に切れ目がある",
+            1560,
+            820
+          ]
+        ],
+        [
+          "p",
+          "シンボルは「道なり」の頭文字「m」をもとにしています。2つのアーチは、お客さまの道とMICHINARIの道です。"
+        ],
+        [
+          "p",
+          "2本の道は重ならず、間に切れ目があります。お客さまが主役のまま、すぐ隣で支える距離感を表しています。"
+        ],
+        [
+          "h",
+          "赤い点は、道の先に灯る明かり"
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-dot.webp",
+            "ロゴタイプmichinariの図解。最後のiの赤い点が、日本を明るく照らす灯りを表す",
+            1560,
+            660
+          ]
+        ],
+        [
+          "p",
+          "最後の「i」の点だけを赤にしました。中小企業が日本を明るく照らす存在になる、という「Be the Light of Japan.」の思いを込めています。"
+        ],
+        [
+          "p",
+          "先頭の「m」には、シンボルと同じ切れ目を入れました。文字だけで使うときも、2本の道が残ります。"
+        ],
+        [
+          "h",
+          "今回のアップデート"
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-sharp.webp",
+            "ロゴを拡大した比較。これまでは輪郭がぼやけ、これからはくっきり見える",
+            1560,
+            780
+          ]
+        ],
+        [
+          "p",
+          "ロゴの形と意味は変えずに、輪郭を線のデータで描き直しました。ホームページのロゴとアイコンも、新しいデータに切り替えています。"
+        ],
+        [
+          "ul",
+          [
+            "拡大や印刷をしても、輪郭がくっきり見える",
+            "アイコンの色を、ロゴと同じ紺にそろえた",
+            "基本ロゴ・縦型ロゴ・アイコンの3つに整理した"
+          ]
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-set.webp",
+            "基本ロゴ、縦型ロゴ、アイコンの3種類",
+            1560,
+            1100
+          ]
+        ],
+        [
+          "h",
+          "ロゴガイドを公開しました"
+        ],
+        [
+          "p",
+          "ロゴの意味、色、余白、最小サイズ、使用例を6ページにまとめています。"
+        ],
+        [
+          "link",
+          [
+            "ロゴガイドを見る（PDF）",
+            "/document/logo-guide/michinari-logo-guide.pdf"
+          ]
+        ]
+      ]
+    },
+    "en": {
+      "cat": "News",
+      "title": "We’ve refined our logo and published a logo guide",
+      "description": "MICHINARI has redrawn its logo to stay sharp at any size. See what the two roads and the red dot mean, and read our logo guide.",
+      "thumb": {
+        "img": "images/news-logo-guide.webp"
+      },
+      "body": [
+        [
+          "p",
+          "We have redrawn the MICHINARI logo so that it stays sharp at any size, on screen and in print. We are also publishing a logo guide that explains what the logo means and how it is used."
+        ],
+        [
+          "h",
+          "It starts with the road"
+        ],
+        [
+          "p",
+          "The name MICHINARI comes from “michinari,” Japanese for “along the road.” We follow the road together with our clients, and the logo gives that idea a shape."
+        ],
+        [
+          "h",
+          "The symbol: two roads, side by side"
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-symbol-en.webp",
+            "The symbol: the left arch is the client’s road, the right arch is ours, with a gap between them",
+            1560,
+            820
+          ]
+        ],
+        [
+          "p",
+          "The symbol is based on the letter “m.” One arch is our client’s road and the other is ours."
+        ],
+        [
+          "p",
+          "The two roads never overlap. The gap between them shows how we work: the client stays in the lead, and we support them from right beside."
+        ],
+        [
+          "h",
+          "The red dot: a light ahead"
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-dot-en.webp",
+            "The michinari wordmark: the red dot on the last i is a light for Japan",
+            1560,
+            660
+          ]
+        ],
+        [
+          "p",
+          "Only the dot on the last “i” is red. It stands for our motto, “Be the Light of Japan.”: small and mid-sized businesses brightening the whole country."
+        ],
+        [
+          "h",
+          "What has changed"
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-sharp-en.webp",
+            "An enlarged comparison: soft edges before, sharp edges after",
+            1560,
+            780
+          ]
+        ],
+        [
+          "p",
+          "The shape and the meaning stay the same. We redrew the outlines as vector data and replaced the logo and icons on this website."
+        ],
+        [
+          "img",
+          [
+            "/images/logo-guide-set-en.webp",
+            "The primary logo, the vertical logo and the icon",
+            1560,
+            1100
+          ]
+        ],
+        [
+          "h",
+          "Read the logo guide"
+        ],
+        [
+          "p",
+          "The guide covers meaning, colors, clear space, minimum sizes and examples. It is in Japanese."
+        ],
+        [
+          "link",
+          [
+            "View the logo guide (PDF, 6 pages, Japanese)",
+            "/document/logo-guide/michinari-logo-guide.pdf"
+          ]
         ]
       ]
     }

@@ -307,6 +307,7 @@ def body_html(blocks):
         if k == 'h': out.append('<h2>%s</h2>' % e(v))
         elif k == 'ul': out.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in v))
         elif k == 'memo': out.append('<p class="memo">%s</p>' % e(v))
+        elif k == 'img': out.append('<p class="nfig"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy"></p>' % (e(v[0]), e(v[1]), v[2], v[3]))
         elif k == 'link': out.append('<p class="nlink"><a href="%s">%s →</a></p>' % (e(v[1]), e(v[0])))
         else: out.append('<p>%s</p>' % e(v))
     return '\n'.join(out)
