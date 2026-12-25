@@ -80,6 +80,14 @@
   "lang": "ja"
  },
  {
+  "out": "images/og/p-service-ip.jpg",
+  "label": "IP｜COMING SOON",
+  "title": "IP事業（準備中）",
+  "sub": "新しい事業を準備しています。",
+  "img": "images/about-street.webp",
+  "lang": "ja"
+ },
+ {
   "out": "images/og/p-contact.jpg",
   "label": "CONTACT",
   "title": "まずは、<br>無料相談から。",
@@ -193,7 +201,7 @@
   "out": "images/og/p-service-seo.jpg",
   "label": "SEO",
   "title": "SEO記事",
-  "sub": "検索で見つけてもらう記事を、設計から執筆・改善まで",
+  "sub": "検索とAIに見つけてもらう記事を、設計から執筆・改善まで（AIO・LLMO対策込み）",
   "price": "月5万円〜",
   "img": "images/head-news.webp",
   "lang": "ja"
@@ -223,6 +231,15 @@
   "sub": "資料・議事録・顧客管理の手間をAIで減らす",
   "price": "月5万円〜",
   "img": "images/v2-dx.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-global.jpg",
+  "label": "JAPAN ENTRY",
+  "title": "海外企業の日本進出支援",
+  "sub": "会社をつくる前に日本で小さく試し、協力先探し・設立の段取り・集客まで続けて進める",
+  "price": "お見積り",
+  "img": "images/hero-tokyo.webp",
   "lang": "ja"
  },
  {
@@ -295,6 +312,33 @@
   "sub": "LINE・YouTube・Instagram・X・TikTokなどの利用者数、よく使う年代、広告のお金のかかり方を1冊にまとめました。",
   "img": "document/media-guide/p01.jpg",
   "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-ai-search-guide.jpg",
+  "label": "無料PDF・AI SEARCH",
+  "title": "AIO・AEO・LLMOとは？<br>AI検索時代の見つけてもらい方",
+  "sub": "よく聞く3つの言葉のちがい、SEOとの関係、Googleの考え方、今日からできる10のチェックを12ページにまとめました。",
+  "img": "document/ai-search-guide/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-document-japan-entry-guide.jpg",
+  "label": "無料PDF・JAPAN ENTRY",
+  "title": "海外企業の<br>日本進出支援 サービス資料",
+  "sub": "会社をつくる前に日本で試す6週間のテスト、協力先探し、設立の段取り、日本での集客までを14ページにまとめました。",
+  "img": "document/japan-entry-guide/p01.jpg",
+  "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-aio-aeo-llmo.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "AIO・AEO・LLMOとは？違いとSEOとの関係、今日からできる対策をわかりやすく解説",
+  "sub": "",
+  "img": "images/head-news.webp",
+  "col": true,
   "lang": "ja"
  },
  {

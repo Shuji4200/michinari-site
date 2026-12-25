@@ -56,7 +56,7 @@ def page(name, title, desc, body, lang="en", script=""):
 <footer class="ft"><div class="w">
 <div><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><p>{COMPANY_JA if ja else COMPANY}<br>{"〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F" if ja else "6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan"}</p></div>
 <div lang="en"><h3>For overseas companies</h3><a href="services.html">Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="contact.html">Free Japan Check</a></div>
-<div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/fdm/" lang="ja" hreflang="ja">FDMについて（日本語）</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI</span></div>
+<div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/fdm/" lang="ja" hreflang="ja">FDMについて（日本語）</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI Inc.</span></div>
 </div></footer>
 <script>{{const m=document.getElementById('menu'),n=document.getElementById('nav');m.addEventListener('click',()=>{{m.setAttribute('aria-expanded',n.classList.toggle('on'));top()}});
 const h=document.querySelector('.hd'),top=()=>h.classList.toggle('on',scrollY>60||n.classList.contains('on'));addEventListener('scroll',top,{{passive:true}});top()}}</script>
