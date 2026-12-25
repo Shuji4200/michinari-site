@@ -226,5 +226,9 @@ P["privacy.html"] = ("Privacy policy | MICHINARI", "How MICHINARI handles person
 
 for n,(t,d,b) in P.items():
     ja = n == "ja.html"
-    (OUT/n).write_text(page(n,t,d,b,"ja" if ja else "en", fscript(ja) if n in("contact.html","ja.html") else ""), encoding="utf-8")
+    if ja:
+        # 日本企業の方へは別デザイン（tools/japan/ja_page.py・japan/ja.css）
+        import sys; sys.path.insert(0, str(pathlib.Path(__file__).parent)); import ja_page
+        (OUT/n).write_text(ja_page.build(SHARED, form(True), fscript(True)), encoding="utf-8"); continue
+    (OUT/n).write_text(page(n,t,d,b,"en", fscript(False) if n=="contact.html" else ""), encoding="utf-8")
 print("built", len(P))
