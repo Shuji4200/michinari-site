@@ -64,9 +64,8 @@ def build(shared, form_html, script):
   <div class="hero__pics">
     <figure class="p1"><img src="img/ja-tokyo.webp" width="1400" height="787" alt="東京タワーが見える東京の街並み" fetchpriority="high"></figure>
     <figure class="p2"><img src="img/ja-hand.webp" width="1000" height="505" alt="会議室で握手をする2人のビジネスパーソン"></figure>
-    <i class="tri t1" aria-hidden="true"></i><i class="tri t2" aria-hidden="true"></i>
+    <div class="hero__deco" aria-hidden="true"><i class="tri t1"></i><i class="tri t2"></i></div>
   </div>
-  <p class="hero__big" aria-hidden="true">BRIDGE</p>
 </section>
 
 <div class="frame">
@@ -121,7 +120,7 @@ def build(shared, form_html, script):
 </section>
 
 <section class="sec about">
-  <figure><img src="img/ja-street.webp" width="1200" height="605" alt="小さなお店が並ぶ日本の商店街" loading="lazy">{TRI}</figure>
+  <figure><img src="img/ja-street.webp" width="1200" height="605" alt="小さなお店が並ぶ日本の商店街" loading="lazy"></figure>
   <div>
     <p class="big big--s" aria-hidden="true">ABOUT US</p>
     <h2 class="hh hh--s">AIとWebで、<br>マーケティングを<wbr>支援する会社です。</h2>
@@ -167,6 +166,7 @@ def build(shared, form_html, script):
 <ul><li><a href="./" lang="en">For overseas companies（英語）</a></li><li><a href="https://michinari-inc.jp/">会社サイト</a></li><li><a href="https://michinari-inc.jp/about/">会社情報</a></li><li><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a></li></ul>
 <small>© 2026 MICHINARI Inc.</small></div></footer>
 <div class="fix"><a href="#form">ご相談はこちら</a><a href="./" lang="en">English</a></div>
+<script>{{const f=document.querySelector('.fix'),v=new Set();const io=new IntersectionObserver(es=>{{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('off',v.size>0)}});document.querySelectorAll('.hero,#form,.jf').forEach(e=>io.observe(e))}}</script>
 {script}
 </body>
 </html>
