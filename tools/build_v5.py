@@ -914,7 +914,7 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
   sec('''<ul class="hist rv">
 <li><time>2026.11</time><p>MICHINARIとして活動を開始。ブランドロゴを公開</p></li>
 <li><time>2026.12</time><p>コラムを開始。マーケティング支援・Web集客・AI業務改善のサービスを整備</p></li>
-<li><time>2026.12.25</time><p>株式会社MICHINARIを設立</p></li>
+<li><time>2026.12.25</time><p>株式会社MICHINARIを設立（法務局へ設立の登記を申請）</p></li>
 </ul>''', "bg-c", "HISTORY", "沿革"))
 
 cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "",
