@@ -402,7 +402,7 @@ profile = '''<table class="ctbl rv">
 hist = '''<ul class="hist rv">
 <li><time>2026.11</time><p>MICHINARI starts operating and unveils its brand logo</p></li>
 <li><time>2026.12</time><p>Launches its column and organizes services: marketing support, web marketing and AI for operations</p></li>
-<li><time>2026.12.25</time><p>MICHINARI Inc. incorporated</p></li>
+<li><time>2026.12.25</time><p>MICHINARI Inc. incorporated (registration filed with the Legal Affairs Bureau)</p></li>
 </ul>'''
 mvv = f'''<div class="mvv">
 <article class="rv"><p class="lb"><b>M</b>ISSION<small>Why we exist</small></p><div><h3>Deliver valuable products and services<br>to the people who need them.</h3><p>Good products and services often go unnoticed because the message and the channels are not in place. We want fewer companies to be in that position.</p></div></article>

@@ -47,3 +47,7 @@ body.v5::before{display:none}
 .tplbox{margin:1.5rem 0;border:1px solid #d9dbd2;border-radius:1rem;overflow:hidden;background:#fff}
 .tplbox-t{margin:0!important;padding:.75rem 1.25rem;background:#2B323D;color:#fff!important;font-weight:700;font-size:.9375rem}
 .tplbox pre{margin:0;padding:1.25rem;font-family:inherit;font-size:.9375rem;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#2b323d}
+
+/* お知らせ本文の図 */
+.lg .article .body .nfig{margin-top:22px}
+.lg .article .body .nfig img{display:block;width:100%;height:auto;border-radius:12px}

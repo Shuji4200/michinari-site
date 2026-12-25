@@ -307,6 +307,7 @@ def body_html(blocks):
         if k == 'h': out.append('<h2>%s</h2>' % e(v))
         elif k == 'ul': out.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in v))
         elif k == 'memo': out.append('<p class="memo">%s</p>' % e(v))
+        elif k == 'img': out.append('<p class="nfig"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy"></p>' % (e(v[0]), e(v[1]), v[2], v[3]))
         elif k == 'link': out.append('<p class="nlink"><a href="%s">%s →</a></p>' % (e(v[1]), e(v[0])))
         else: out.append('<p>%s</p>' % e(v))
     return '\n'.join(out)
@@ -436,26 +437,26 @@ def build_about(lang):
     org = SITE['org']; home = '/' if lang == 'ja' else '/en/'
     path = home + 'about/'
     if lang == 'ja':
-        rows = [('屋号', 'MICHINARI（ミチナリ）'), ('代表者', '河本修司（Shuji Kawamoto）'), ('資本金', '100万円'),
+        rows = [('名称', '株式会社MICHINARI（ミチナリ）'), ('代表者', '代表取締役　河本修司（Shuji Kawamoto）'), ('設立', '2026年12月25日（同日、法務局へ設立の登記を申請）'), ('資本金', '100万円'),
                 ('事業内容', '<ul><li>マーケティング支援・内製化支援（担当者の育成を含む）</li><li>Web集客支援（ホームページ・広告・LINEの制作と運用）</li><li>AIによる業務改善</li><li>新規事業支援</li></ul>'),
                 ('所在地', e(org['address_ja']) if org.get('address_ja') else todo('【所在地：公開する範囲を記入】')),
                 ('対応地域', '東京・広島・福岡を中心に、全国に対応（打ち合わせはオンラインでも行います）'),
-                ('開業', fmt_date_ja(org['foundingDate']) if org.get('foundingDate') else todo('【開業年月を記入】')),
+                ('開業（個人事業）', fmt_date_ja(org['soleStartDate']) if org.get('soleStartDate') else todo('【開業年月を記入】')),
                 ('お問い合わせ', '<a href="/#contact">お問い合わせフォーム</a>／<a href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINE ↗</a>' + (('／<a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else '')),
                 ('関連リンク', '<a href="https://note.com/shuji2000_jp" target="_blank" rel="noopener">note ↗</a>／<a href="https://x.com/shuji2000_jp" target="_blank" rel="noopener">X ↗</a>／<a href="https://www.threads.com/@michinari_cmo" target="_blank" rel="noopener">Threads ↗</a>')]
         title = '事業者情報｜MICHINARI（ミチナリ）'
-        desc = 'MICHINARI（ミチナリ）の事業者情報。代表・河本修司（Shuji Kawamoto）。マーケティング支援、Web集客支援（ホームページ・広告・LINE）、AIによる業務改善、新規事業支援を行っています。'
-        h1, sm, lead, crumb = '事業者情報', 'Company', 'MICHINARI（ミチナリ）代表・河本修司（Shuji Kawamoto）', 'TOP'
+        desc = '株式会社MICHINARI（ミチナリ）の事業者情報。代表・河本修司（Shuji Kawamoto）。マーケティング支援、Web集客支援（ホームページ・広告・LINE）、AIによる業務改善、新規事業支援を行っています。'
+        h1, sm, lead, crumb = '事業者情報', 'Company', '株式会社MICHINARI（ミチナリ）代表取締役・河本修司（Shuji Kawamoto）', 'TOP'
     else:
-        rows = [('Business name', 'MICHINARI (ミチナリ)'), ('Representative', 'Shuji Kawamoto (河本修司), Founder &amp; Representative'), ('Capital', '¥1,000,000'),
+        rows = [('Company name', 'MICHINARI Inc. (株式会社MICHINARI)'), ('Representative', 'Shuji Kawamoto (河本修司), Representative Director'), ('Incorporated', 'December 25, 2026 (registration filed with the Legal Affairs Bureau the same day)'), ('Capital', '¥1,000,000'),
                 ('Services', '<ul><li>Marketing support and in-house team building</li><li>Web marketing (website production and operation, web advertising, LINE official account)</li><li>AI for operations</li><li>New business support</li></ul>'),
                 ('Location', e(org['address_en']) if org.get('address_en') else todo('[Location: enter what you want to publish]')),
                 ('Service area', 'Tokyo, Hiroshima and Fukuoka, and anywhere in Japan (meetings online as well)'),
-                ('Founded', fmt_date_en(org['foundingDate']) if org.get('foundingDate') else todo('[Enter month and year]')),
+                ('Started (sole proprietorship)', fmt_date_en(org['soleStartDate']) if org.get('soleStartDate') else todo('[Enter month and year]')),
                 ('Contact', '<a href="/en/contact/">Contact form</a>' + ((' / <a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else ''))]
         title = 'Business information | MICHINARI (ミチナリ)'
-        desc = 'Business information for MICHINARI (ミチナリ), led by founder Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
-        h1, sm, lead, crumb = 'Business information', 'About', 'MICHINARI (ミチナリ) — Founder &amp; Representative: Shuji Kawamoto (河本修司)', 'TOP'
+        desc = 'Business information for MICHINARI Inc. (株式会社MICHINARI), led by Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
+        h1, sm, lead, crumb = 'Business information', 'About', 'MICHINARI Inc. — Representative Director: Shuji Kawamoto (河本修司)', 'TOP'
     dl = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
     body = """  <div class="ax-top bleed">
     <section class="ax-head">
@@ -485,20 +486,20 @@ def build_privacy():
     <section class="ax-head">
       <div class="ax-wrap ax-head-in">
         <div><p class="crumb"><a href="/">TOP</a> / プライバシーポリシー</p><h1>プライバシーポリシー<span>/</span><small>Privacy Policy</small></h1></div>
-        <p>MICHINARI（ミチナリ）における個人情報の取り扱いについて</p>
+        <p>株式会社MICHINARI（ミチナリ）における個人情報の取り扱いについて</p>
       </div>
     </section>
   </div>
   <section class="panel block"><div class="article legal">
-<p>MICHINARI（ミチナリ）（以下「当方」）は、個人情報の保護に関する法律（以下「個人情報保護法」）その他の関係法令を守り、お客さまの個人情報を次のとおり取り扱います。</p>
+<p>株式会社MICHINARI（ミチナリ）（以下「当社」）は、個人情報の保護に関する法律（以下「個人情報保護法」）その他の関係法令を守り、お客さまの個人情報を次のとおり取り扱います。</p>
 
 <h2>1. 事業者の名称・代表者・所在地</h2>
-<p>屋号：MICHINARI（ミチナリ）<br>代表者：河本修司（Shuji Kawamoto）<br>所在地：{addr}</p>
+<p>名称：株式会社MICHINARI（ミチナリ）<br>代表者：代表取締役　河本修司（Shuji Kawamoto）<br>所在地：{addr}</p>
 
 <h2>2. 取得する個人情報</h2>
-<p>当方は、次の個人情報を取得します。</p>
+<p>当社は、次の個人情報を取得します。</p>
 <ul>
-<li>お問い合わせフォームでご入力いただく情報：会社名・屋号、お名前、メールアドレス、電話番号、ホームページURL、ご相談の種類、ご相談内容、当方を知ったきっかけ</li>
+<li>お問い合わせフォームでご入力いただく情報：会社名・屋号、お名前、メールアドレス、電話番号、ホームページURL、ご相談の種類、ご相談内容、当社を知ったきっかけ</li>
 <li>お役立ち資料のダウンロード時にご入力いただく情報：会社名、ホームページURL、担当者名、役職、メールアドレス、興味を持ったきっかけ、知りたいこと、ダウンロードした資料</li>
 <li>公式LINEアカウントでのやりとりで取得する情報：LINEの表示名、メッセージの内容</li>
 <li>打ち合わせやメールなど、ご相談・お取引の中でご提供いただく情報</li>
@@ -512,16 +513,16 @@ def build_privacy():
 <li>ご提案資料・お見積もりの作成と、ご契約に関するご連絡</li>
 <li>ご契約いただいたサービスの提供と、それに伴うご連絡</li>
 <li>ダウンロードいただいた資料に関するご連絡</li>
-<li>当方のサービスやセミナー・相談会などのご案内（ご希望されない場合は停止します）</li>
+<li>当社のサービスやセミナー・相談会などのご案内（ご希望されない場合は停止します）</li>
 <li>当サイトとサービスの改善、利用状況の分析</li>
 <li>法令にもとづく対応</li>
 </ol>
 
 <h2>4. 外部サービスの利用（業務の委託）</h2>
-<p>当方は、上記の利用目的のために、次の外部サービスを利用しています。各サービスの提供者に対しては、個人情報の安全な管理が行われるよう、必要な確認を行います。</p>
+<p>当社は、上記の利用目的のために、次の外部サービスを利用しています。各サービスの提供者に対しては、個人情報の安全な管理が行われるよう、必要な確認を行います。</p>
 <ul>
-<li>お問い合わせフォームの送信：FormSubmit（formsubmit.co）。フォームに入力された内容は、このサービスを経由して当方にメールで届きます。{fs}</li>
-<li>お役立ち資料のダウンロードの記録：Googleスプレッドシート（Google LLC）。資料のダウンロード時に入力された内容（会社名・ホームページURL・担当者名・役職・メールアドレス・興味を持ったきっかけ等）を、当方が管理するスプレッドシートに記録します。</li>
+<li>お問い合わせフォームの送信：FormSubmit（formsubmit.co）。フォームに入力された内容は、このサービスを経由して当社にメールで届きます。{fs}</li>
+<li>お役立ち資料のダウンロードの記録：Googleスプレッドシート（Google LLC）。資料のダウンロード時に入力された内容（会社名・ホームページURL・担当者名・役職・メールアドレス・興味を持ったきっかけ等）を、当社が管理するスプレッドシートに記録します。</li>
 <li>公式LINEアカウント：LINEヤフー株式会社が提供するLINE公式アカウント</li>
 <li>メールの受信・保管：{mail}</li>
 </ul>
@@ -531,7 +532,7 @@ def build_privacy():
 <p>データの取り扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー ↗</a>をご覧ください。データの収集を止めたい場合は、ブラウザの設定でCookieを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Googleアナリティクス オプトアウト アドオン ↗</a>をご利用ください。</p>
 
 <h2>6. 第三者への提供</h2>
-<p>当方は、次の場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p>
+<p>当社は、次の場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p>
 <ul>
 <li>法令にもとづく場合</li>
 <li>人の生命・身体・財産の保護のために必要で、ご本人の同意を得ることが難しい場合</li>
@@ -539,20 +540,20 @@ def build_privacy():
 <li>国の機関や地方公共団体などが法令で定める事務を行うことに協力する必要があり、ご本人の同意を得ることで支障が出るおそれがある場合</li>
 <li>利用目的の達成に必要な範囲で、個人情報の取り扱いを委託する場合（「4. 外部サービスの利用」）</li>
 </ul>
-<p>なお、ご支援にあたり当方のチームメンバー（業務委託先）と情報を共有する場合は、事前にお客さまにお知らせします。</p>
+<p>なお、ご支援にあたり当社のチームメンバー（業務委託先）と情報を共有する場合は、事前にお客さまにお知らせします。</p>
 
 <h2>7. 安全管理</h2>
-<p>当方は、個人情報への不正アクセス、紛失、漏えいなどを防ぐため、アクセスできる人の限定、パスワードの管理、端末のセキュリティ対策など、必要かつ適切な措置をとります。</p>
+<p>当社は、個人情報への不正アクセス、紛失、漏えいなどを防ぐため、アクセスできる人の限定、パスワードの管理、端末のセキュリティ対策など、必要かつ適切な措置をとります。</p>
 
 <h2>8. 開示・訂正・利用停止などのご請求</h2>
 <p>ご本人から、保有する個人情報の利用目的の通知、開示、訂正・追加・削除、利用の停止・消去、第三者提供の停止、第三者提供記録の開示を求められた場合は、ご本人であることを確認したうえで、法令にもとづき遅滞なく対応します。</p>
 <p>ご請求は、下記の窓口までご連絡ください。手数料をいただく場合は、事前に金額をお知らせします。</p>
 
 <h2>9. お問い合わせ窓口</h2>
-<p>MICHINARI（ミチナリ） 個人情報のお問い合わせ窓口<br>担当：河本修司<br>{contact}<br>お問い合わせフォーム：<a href="/#contact">https://michinari-inc.jp/#contact</a></p>
+<p>株式会社MICHINARI（ミチナリ） 個人情報のお問い合わせ窓口<br>担当：河本修司<br>{contact}<br>お問い合わせフォーム：<a href="/#contact">https://michinari-inc.jp/#contact</a></p>
 
 <h2>10. このポリシーの変更</h2>
-<p>当方は、法令の変更やサービス内容の変更にあわせて、このポリシーを変更することがあります。変更した場合は、このページでお知らせします。</p>
+<p>当社は、法令の変更やサービス内容の変更にあわせて、このポリシーを変更することがあります。変更した場合は、このページでお知らせします。</p>
 
 <p style="margin-top:32px">制定日：2026年12月2日<br>最終改定日：2026年12月23日</p>
   </div></section>""".format(addr=addr, contact=contact,
