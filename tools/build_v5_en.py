@@ -1,6 +1,6 @@
 # MICHINARI HP 英語版（/en/）：トップ・サービス・会社案内・お問い合わせを書き出す
 # tools/build_v5.py の最後から呼ばれる（部品 sec・feats・flow・faq・splash・CITY などは build_v5.py のものを使う）。
-# 文章はこのファイルで直す。お知らせ（/en/news/）と事業者情報（/en/about/）は tools/build_site.py が作る。
+# 文章はこのファイルで直す。お知らせ（/en/news/）と会社情報（/en/about/）は tools/build_site.py が作る。
 import os, re, json, html
 
 EN_SERVICES = [
@@ -79,11 +79,11 @@ def en_footer():
     </div>
     <nav class="ft__nav" aria-label="Footer menu">
       <div><h4>Services<span class="en">SERVICES</span></h4><a href="/en/services/">All services &amp; pricing</a>{sv}</div>
-      <div><h4>Company<span class="en">COMPANY</span></h4><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/about/">Business information</a></div>
+      <div><h4>Company<span class="en">COMPANY</span></h4><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/about/">Company information</a></div>
       <div><h4>More<span class="en">CONTENTS</span></h4><a href="/en/news/">News</a><a href="/en/contact/">Contact</a><a href="/japan/">Entering Japan (for overseas companies)</a><a href="/column/" lang="ja">Column (Japanese)</a><a href="/" lang="ja">日本語サイト</a></div>
     </nav>
   </div>
-  <div class="wrap ft__btm"><span><a href="/privacy/" lang="ja">Privacy policy (Japanese)</a>　<a href="/en/about/">Business information</a></span><span class="en">©2026 MICHINARI</span></div>
+  <div class="wrap ft__btm"><span><a href="/privacy/" lang="ja">Privacy policy (Japanese)</a>　<a href="/en/about/">Company information</a></span><span class="en">© 2026 MICHINARI Inc.</span></div>
 </footer>
 <div class="fx fx--en" id="fx"><a class="r" href="/en/contact/">Free consultation</a></div>'''
 

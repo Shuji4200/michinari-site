@@ -3,7 +3,7 @@
 
 content/news.json（お知らせ）と content/site.json（会社・代表の情報）から、次を作り直します。
   - /news/ と /news/<slug>/（日本語）、/en/news/ と /en/news/<slug>/（英語）
-  - /about/・/en/about/（事業者情報）、/privacy/（プライバシーポリシー）
+  - /about/・/en/about/（会社情報）、/privacy/（プライバシーポリシー）
   - assets/site.css・assets/site-en.css（index.html の <style> をそのまま書き出したもの）
   - images/og/news-<slug>.jpg（SNSで共有したときの画像 1200x630）
   - index.html・en/index.html の NEWS 配列と、<head> の hreflang・構造化データ
@@ -239,12 +239,12 @@ def page(lang, title, desc, path, ja_url, en_url, body, ld_objs, og_image, og_ty
 
 
 # ---------- 日本語ページを新デザイン（tools/build_v5.py のトップと同じヘッダー・フッター・色）にそろえる ----------
-SECTION_EN = [('/column/', 'COLUMN', 'コラム'), ('/news/', 'NEWS', 'お知らせ'), ('/about/', 'COMPANY', '事業者情報'),
+SECTION_EN = [('/column/', 'COLUMN', 'コラム'), ('/news/', 'NEWS', 'お知らせ'), ('/about/', 'COMPANY', '会社情報'),
               ('/privacy/', 'PRIVACY', 'プライバシーポリシー'), ('/shindan/', 'CHECK', '無料診断')]
 TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
 
 
-SECTION_EN_EN = [('/en/news/', 'NEWS', 'News'), ('/en/about/', 'COMPANY', 'Business information')]
+SECTION_EN_EN = [('/en/news/', 'NEWS', 'News'), ('/en/about/', 'COMPANY', 'Company information')]
 # 旧英語トップ（1ページ型）の #リンク → 新しい英語ページ（tools/build_v5_en.py の EN_OLD_HASH と同じ考え方）
 EN_HASH = {"top": "/en/", "services": "/en/services/", "contact": "/en/contact/", "contact-form": "/en/contact/",
            "about": "/en/company/", "sec-company": "/en/company/", "sec-message": "/en/company/#message", "all-news": "/en/news/"}
@@ -268,7 +268,7 @@ def v5_skin(out, path, lang='ja'):
         return out
     head, foot = v5_chrome(lang)
     en, ja = next(((e2, j) for pre, e2, j in (SECTION_EN if lang == 'ja' else SECTION_EN_EN) if path.startswith(pre)), ('MICHINARI', ''))
-    # 一覧ページ（お知らせ・コラム・事業者情報など）は帯の見出しと本文の見出しが同じになるので、本文側を消して帯を h1 にする
+    # 一覧ページ（お知らせ・コラム・会社情報など）は帯の見出しと本文の見出しが同じになるので、本文側を消して帯を h1 にする
     lst = path in [pre for pre, _, _ in (SECTION_EN if lang == 'ja' else SECTION_EN_EN)]
     if lst:
         out = re.sub(r'<h1[^>]*>.*?</h1>', '', out, count=1, flags=re.S)
@@ -418,7 +418,7 @@ def build_news(lang):
     return items
 
 
-# ---------- 事業者情報・プライバシーポリシー ----------
+# ---------- 会社情報・プライバシーポリシー ----------
 def fmt_date_ja(iso):
     y, m, d = (int(x) for x in iso.split('-'))
     return '%d年%d月%d日' % (y, m, d)
@@ -444,9 +444,9 @@ def build_about(lang):
                 ('開業（個人事業）', fmt_date_ja(org['soleStartDate']) if org.get('soleStartDate') else todo('【開業年月を記入】')),
                 ('お問い合わせ', '<a href="/#contact">お問い合わせフォーム</a>／<a href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINE ↗</a>' + (('／<a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else '')),
                 ('関連リンク', '<a href="https://note.com/shuji2000_jp" target="_blank" rel="noopener">note ↗</a>／<a href="https://x.com/shuji2000_jp" target="_blank" rel="noopener">X ↗</a>／<a href="https://www.threads.com/@michinari_cmo" target="_blank" rel="noopener">Threads ↗</a>')]
-        title = '事業者情報｜MICHINARI（ミチナリ）'
-        desc = '株式会社MICHINARI（ミチナリ）の事業者情報。代表・河本修司（Shuji Kawamoto）。マーケティング支援、Web集客支援（ホームページ・広告・LINE）、AIによる業務改善、新規事業支援を行っています。'
-        h1, sm, lead, crumb = '事業者情報', 'Company', '株式会社MICHINARI（ミチナリ）代表取締役・河本修司（Shuji Kawamoto）', 'TOP'
+        title = '会社情報｜MICHINARI（ミチナリ）'
+        desc = '株式会社MICHINARI（ミチナリ）の会社情報。代表・河本修司（Shuji Kawamoto）。マーケティング支援、Web集客支援（ホームページ・広告・LINE）、AIによる業務改善、新規事業支援を行っています。'
+        h1, sm, lead, crumb = '会社情報', 'Company', '株式会社MICHINARI（ミチナリ）代表取締役・河本修司（Shuji Kawamoto）', 'TOP'
     else:
         rows = [('Company name', 'MICHINARI Inc. (株式会社MICHINARI)'), ('Representative', 'Shuji Kawamoto (河本修司), Representative Director'), ('Incorporated', 'December 25, 2026 (registration filed with the Legal Affairs Bureau the same day)'), ('Capital', '¥1,000,000'),
                 ('Services', '<ul><li>Marketing support and in-house team building</li><li>Web marketing (website production and operation, web advertising, LINE official account)</li><li>AI for operations</li><li>New business support</li></ul>'),
@@ -454,9 +454,9 @@ def build_about(lang):
                 ('Service area', 'Tokyo, Hiroshima and Fukuoka, and anywhere in Japan (meetings online as well)'),
                 ('Started (sole proprietorship)', fmt_date_en(org['soleStartDate']) if org.get('soleStartDate') else todo('[Enter month and year]')),
                 ('Contact', '<a href="/en/contact/">Contact form</a>' + ((' / <a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else ''))]
-        title = 'Business information | MICHINARI (ミチナリ)'
-        desc = 'Business information for MICHINARI Inc. (株式会社MICHINARI), led by Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
-        h1, sm, lead, crumb = 'Business information', 'About', 'MICHINARI Inc. — Representative Director: Shuji Kawamoto (河本修司)', 'TOP'
+        title = 'Company information | MICHINARI (ミチナリ)'
+        desc = 'Company information for MICHINARI Inc. (株式会社MICHINARI), led by Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
+        h1, sm, lead, crumb = 'Company information', 'About', 'MICHINARI Inc. — Representative Director: Shuji Kawamoto (河本修司)', 'TOP'
     dl = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
     body = """  <div class="ax-top bleed">
     <section class="ax-head">
