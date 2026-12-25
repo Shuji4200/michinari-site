@@ -1,13 +1,16 @@
 """日本企業の方へ（/japan/ja.html）。tools/japan/build.py から呼ぶ。見た目は japan/ja.css。
 型（クリーム地の斜めストライプ・枠で囲んだ白い面・大きな英字見出し・番号つきの色ブロック・丸いボタン）だけを参考にし、
 文章・写真・線画はすべて自作。色はMICHINARIの紺と赤。"""
-import html
+import html, re
 
 
-def _bridge():
+def _bridge(label="東京と海外の街を橋がつなぐ線画"):
     # 線画：左に東京（タワーだけ赤）、中央に橋、右に海外の街
     s = []
-    L = lambda d, c="n": s.append(f'<path class="{c}" d="{d}"/>')
+    def L(d, c="n"):
+        x = re.search(r"-?\d+(\.\d+)?", d[1:]) if d[0] in "Mm" else None
+        x0 = float(re.match(r"M\s*(-?[\d.]+)", d).group(1)) if d.startswith("M") else 0
+        s.append(f'<path class="{c}" d="{d}" pathLength="1" style="--d:{x0/1200*2.2:.2f}s"/>')
     # 地面
     L("M0 238H1200")
     # 東京側のビル
@@ -35,7 +38,7 @@ def _bridge():
     L("M400 226q10-6 20 0t20 0t20 0M560 230q10-6 20 0t20 0t20 0M700 226q10-6 20 0t20 0t20 0", "t")
     # 海外の街（時計台・ドーム・ビル）
     L("M850 238V140H880V238M850 140L865 112L880 140")
-    s.append('<circle class="n" cx="865" cy="158" r="8"/>')
+    s.append('<circle class="n" cx="865" cy="158" r="8" pathLength="1" style="--d:1.6s"/>')
     L("M900 238V170H970V238M900 170Q935 118 970 170M935 132V116")
     for x, w, h in [(990, 44, 150), (1040, 60, 96), (1108, 38, 124), (1152, 44, 74)]:
         L(f"M{x} 238V{238-h}H{x+w}V238")
@@ -45,7 +48,7 @@ def _bridge():
     L("M560 40q8-8 16 0q8-8 16 0M620 62q6-6 12 0q6-6 12 0", "t")
     L("M250 50h60a14 14 0 0 0-28-10a12 12 0 0 0-24 6", "t")
     L("M960 60h70a16 16 0 0 0-32-12a14 14 0 0 0-28 8", "t")
-    return '<svg class="line" viewBox="0 0 1200 250" role="img" aria-label="東京と海外の街を橋がつなぐ線画">' + "".join(s) + "</svg>"
+    return '<svg class="line" viewBox="0 0 1200 250" role="img" aria-label="' + label + '">' + "".join(s) + "</svg>"
 
 
 TRI = '<i class="tri" aria-hidden="true"></i>'
@@ -64,9 +67,8 @@ def build(shared, form_html, script):
   <div class="hero__pics">
     <figure class="p1"><img src="img/ja-tokyo.webp" width="1400" height="787" alt="東京タワーが見える東京の街並み" fetchpriority="high"></figure>
     <figure class="p2"><img src="img/ja-hand.webp" width="1000" height="505" alt="会議室で握手をする2人のビジネスパーソン"></figure>
-    <i class="tri t1" aria-hidden="true"></i><i class="tri t2" aria-hidden="true"></i>
+    <div class="hero__deco" aria-hidden="true"><i class="tri t1"></i><i class="tri t2"></i></div>
   </div>
-  <p class="hero__big" aria-hidden="true">BRIDGE</p>
 </section>
 
 <div class="frame">
@@ -121,7 +123,7 @@ def build(shared, form_html, script):
 </section>
 
 <section class="sec about">
-  <figure><img src="img/ja-street.webp" width="1200" height="605" alt="小さなお店が並ぶ日本の商店街" loading="lazy">{TRI}</figure>
+  <figure><img src="img/ja-street.webp" width="1200" height="605" alt="小さなお店が並ぶ日本の商店街" loading="lazy"></figure>
   <div>
     <p class="big big--s" aria-hidden="true">ABOUT US</p>
     <h2 class="hh hh--s">AIとWebで、<br>マーケティングを<wbr>支援する会社です。</h2>
@@ -167,6 +169,8 @@ def build(shared, form_html, script):
 <ul><li><a href="./" lang="en">For overseas companies（英語）</a></li><li><a href="https://michinari-inc.jp/">会社サイト</a></li><li><a href="https://michinari-inc.jp/fdm/">FDMについて</a></li><li><a href="https://michinari-inc.jp/about/">会社情報</a></li><li><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a></li></ul>
 <small>© 2026 MICHINARI Inc.</small></div></footer>
 <div class="fix"><a href="#form">ご相談はこちら</a><a href="./" lang="en">English</a></div>
+<script>{{const f=document.querySelector('.fix'),v=new Set();const io=new IntersectionObserver(es=>{{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('off',v.size>0)}});document.querySelectorAll('.hero,#form,.jf').forEach(e=>io.observe(e));
+const ln=document.querySelector('.line');if(ln&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){{ln.classList.add('anim');const o2=new IntersectionObserver(es=>{{if(es[0].isIntersecting){{ln.classList.add('go');o2.disconnect()}}}},{{threshold:.35}});o2.observe(ln)}}}}</script>
 {script}
 </body>
 </html>
