@@ -223,8 +223,7 @@ P["ja.html"] = ("海外企業と組みたい日本企業の方へ | MICHINARI", 
 <div><h3>販売店・商社</h3><p>海外の商品を新しく扱い、今のお客さまへの提案を増やしたい会社</p></div>
 <div><h3>共同で事業をしたい会社</h3><p>海外の技術やサービスを、自社の事業と組み合わせたい会社</p></div>
 <div><h3>司法書士・行政書士・税理士などの専門家</h3><p>英語で、海外企業の設立や税務に対応できる方。お仕事は、お客さまと直接ご契約いただきます。紹介料はいただきません</p></div></div></div></section>
-<section class="b cream"><div class="w"><h2>ご相談からの流れ</h2><ol class="st"><li><h3>ご希望を伺う</h3><p>扱いたい商品、地域、取引の条件をオンラインで伺います。</p></li><li><h3>候補をお知らせする</h3><p>条件に合う海外企業が見つかったときに、ご連絡します。すぐにご紹介できない場合もあります。</p></li><li><h3>オンラインで面談する</h3><p>MICHINARIが同席し、日本語と英語のやり取りをお手伝いします。</p></li><li><h3>条件を決める</h3><p>契約は両社で直接結んでいただきます。契約書の確認は弁護士にご依頼ください。</p></li></ol><p class="src">日本企業の方のご登録とご相談は無料です。人材の紹介、不動産の仲介、投資の勧誘、お酒の買い手の紹介や注文の取り次ぎは行っていません。</p></div></section>
-<section class="b"><div class="w two"><div><h2>日本国内での集客をお考えの方へ</h2><p class="lead">国内の企業向け・消費者向けのマーケティングは、日本語のページでご案内しています。</p></div><div class="acts"><a class="btn o" href="https://michinari-inc.jp/fdm/">FDMについて見る</a></div></div></section>
+<section class="b cream"><div class="w"><h2>ご相談からの流れ</h2><ol class="st"><li><h3>ご希望を伺う</h3><p>扱いたい商品、地域、取引の条件をオンラインで伺います。</p></li><li><h3>候補をお知らせする</h3><p>条件に合う海外企業が見つかったときに、ご連絡します。すぐにご紹介できない場合もあります。</p></li><li><h3>オンラインで面談する</h3><p>MICHINARIが同席し、日本語と英語のやり取りをお手伝いします。</p></li><li><h3>条件を決める</h3><p>契約は両社で直接結んでいただきます。契約書の確認は弁護士にご依頼ください。</p></li></ol><p class="src">日本企業の方のご登録とご相談は無料です。人材の紹介、不動産の仲介、投資の勧誘は行っていません。</p></div></section>
 <section class="b" id="form-area"><div class="w two top"><div><h2>ご相談フォーム</h2><p class="lead">内容を確認のうえ、ご返信します。</p></div><div>{form(True)}</div></div></section>''')
 
 P["privacy.html"] = ("Privacy policy | MICHINARI", "How MICHINARI handles personal information sent through this website.", f'''
@@ -241,5 +240,9 @@ P["privacy.html"] = ("Privacy policy | MICHINARI", "How MICHINARI handles person
 
 for n,(t,d,b) in P.items():
     ja = n == "ja.html"
-    (OUT/n).write_text(page(n,t,d,b,"ja" if ja else "en", fscript(ja) if n in("contact.html","ja.html") else ""), encoding="utf-8")
+    if ja:
+        # 日本企業の方へは別デザイン（tools/japan/ja_page.py・japan/ja.css）
+        import sys; sys.path.insert(0, str(pathlib.Path(__file__).parent)); import ja_page
+        (OUT/n).write_text(ja_page.build(SHARED, form(True), fscript(True)), encoding="utf-8"); continue
+    (OUT/n).write_text(page(n,t,d,b,"en", fscript(False) if n=="contact.html" else ""), encoding="utf-8")
 print("built", len(P))
