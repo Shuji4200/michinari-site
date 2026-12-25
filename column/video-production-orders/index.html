@@ -274,9 +274,10 @@
 .article .dg-grid .cell span{display:block;font-size:13.5px;line-height:1.75;margin-top:4px}
 /* コンサル型の図解（図1・図2…の番号つき。白地・紺・赤は1か所。文字は少なく、アイコンと記号で見せる） */
 .article{counter-reset:zk}
-.article .zk{margin:26px 0 0;border:1px solid #d9d6cf;border-radius:14px;padding:20px 20px 18px;background:#fff;color:#0B1423}
+.article .zk{margin:26px 0 0;border:1px solid #d9d6cf;border-radius:14px;padding:20px 20px 18px;background:#fff;color:#0B1423;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
 .article .zk-t{counter-increment:zk;display:flex;gap:10px;align-items:baseline;font-weight:900;font-size:17px;line-height:1.55;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #0B1423}
 .article .zk-t::before{content:"図" counter(zk);flex:none;font:700 12.5px var(--mono);letter-spacing:.06em;color:#fff;background:#0B1423;border-radius:4px;padding:3px 8px;transform:translateY(-2px)}
+.article .zk .nw{white-space:nowrap}
 .article .zk-note{margin:14px 0 0!important;font-size:12.5px!important;line-height:1.7!important;color:#5b6170}
 .article .zk ul,.article .zk ol{margin:0;padding:0;list-style:none}.article .zk li{padding:0}.article .zk li::before{display:none}
 .article .zk .ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:#F3F0E8;color:#0B1423}
@@ -360,7 +361,7 @@
 /* 横棒（大きな数字） */
 .article .zk-bar{display:grid;gap:12px}
 .article .zk-bar li{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center}
-.article .zk-bar li strong{grid-row:1/3;font:900 24px/1 var(--mono);color:#0B1423;text-align:right}
+.article .zk-bar li strong{grid-row:1/3;white-space:nowrap;font:900 24px/1 var(--mono);color:#0B1423;text-align:right}
 .article .zk-bar li strong small{font-size:13px;margin-left:1px}
 .article .zk-bar li span{font-size:13.5px;font-weight:700;line-height:1.4}
 .article .zk-bar .tr{height:14px;background:#EFEDE7;border-radius:999px;overflow:hidden}
@@ -372,7 +373,7 @@
 .article .zk-tree .root{flex-direction:row;justify-content:center}
 .article .zk-tree .root::after{right:auto;left:50%;top:100%;width:0;height:16px;border-top:0;border-left:2px solid #0B1423}
 .article .zk-tree .br>li::before,.article .zk-tree .br>li::after{display:none!important}
-.article .zk-mx{grid-template-columns:46px 1fr 1fr;gap:5px}.article .zk-mx .ax{font-size:10px}
+.article .zk-mx{grid-template-columns:1fr 1fr;gap:6px}.article .zk-mx .ax{display:none}.article .zk-mx .yh{grid-column:1/-1;justify-content:flex-start;padding:5px 10px;margin-top:4px}.article .zk-mx .yh::before{content:"▼ ";font-size:10px;margin-right:2px}
 .article .zk-mx .xh,.article .zk-mx .yh{font-size:11.5px;padding:6px 3px}
 .article .zk-mx .q{padding:10px 6px;min-height:128px;gap:6px}.article .zk-mx .q b{font-size:13px}.article .zk-mx .q span{font-size:11.5px}
 .article .zk-mx .q .ic{width:36px;height:36px}.article .zk-mx .q .ic svg{width:20px;height:20px}
@@ -477,7 +478,7 @@
 </div>
 <p>直接の受注を増やしたいときも、いきなり新しいお客さまに向かわず、真ん中の「以前のお客さま」から始めるのがおすすめです。営業の時間が少なくて済みます。</p>
 
-<!--zk:video-production-orders-1--><figure class="zk"><figcaption class="zk-t">受注の入り方は3つ。まず真ん中から</figcaption><div class="zk-tree"><div class="root"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><span>去年の売上</span></div><ul class="br"><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4"/></svg></span><div><b>代理店・制作会社から</b><span>1社にかたよっていないか</span></div></li><li class=hl><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 9V4a1.5 1.5 0 0 1 3 0v5M13 9V5a1.5 1.5 0 0 1 3 0v5M16 10V7.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg></span><div><b>以前のお客さまから</b><span>納品後に連絡する日を決める</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>新しいお客さまから直接</b><span>実績の見せ方と最初の返信</span></div></li></ul></div></figure><!--/zk--><h2 id="after">納品のあとの動き方</h2>
+<!--zk:video-production-orders-1--><figure class="zk"><figcaption class="zk-t">受注の<wbr>入り方は<wbr>3つ。<wbr>まず真ん中から</figcaption><div class="zk-tree"><div class="root"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><span>去年の<wbr>売上</span></div><ul class="br"><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4"/></svg></span><div><b>代理店・<wbr>制作会社から</b><span>1社に<wbr>かたよっていないか</span></div></li><li class=hl><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 9V4a1.5 1.5 0 0 1 3 0v5M13 9V5a1.5 1.5 0 0 1 3 0v5M16 10V7.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg></span><div><b>以前のお客さまから</b><span>納品後に<wbr>連絡する日を<wbr>決める</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><div><b>新しいお客さまから<wbr>直接</b><span>実績の<wbr>見せ方と<wbr>最初の<wbr>返信</span></div></li></ul></div></figure><!--/zk--><h2 id="after">納品のあとの動き方</h2>
 <figure class="col-fig"><picture><source media="(max-width:640px)" srcset="/images/column/fdm-video-after-sp.webp"><img src="/images/column/fdm-video-after.webp" alt="動画を納品したあとの動き方の例。納品の日に使う場所を決める、2週間後に使えているか確認、2か月後に数字を見る、半年後に次の動画を提案する" width="1600" height="675" loading="lazy"></picture><figcaption>納品の日に、次に会う日を決めておく</figcaption></figure>
 <p>納品のときに「2か月後に、見られた数を一緒に確認しませんか」と伝えておくと、売り込みではなく約束として連絡できます。次の3つを聞けば、次の提案の材料になります。</p>
 <ul>
@@ -501,7 +502,7 @@
 ・〇月〇日（〇）〇時から
 ・〇月〇日（〇）〇時から</pre></div>
 
-<!--zk:video-production-orders-2--><figure class="zk"><figcaption class="zk-t">納品から2か月後に聞く3つのこと</figcaption><div class="zk-tri"><div class="ring"></div><div class="c">次の提案<br>の材料</div><div class="n n1"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>どこで<br>使ったか</div><div class="n n2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>相手の<br>反応</div><div class="n n3 hl"><span class="ic hl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>使えな<br>かった場面</div></div><ul class="zk-legend"><li><b>どこで使ったか</b>HP・商談・展示会・採用・SNS</li><li><b>相手の反応</b>見た人の反応はどうだったか</li><li><b>使えなかった場面</b>使えなかった場面と理由</li></ul></figure><!--/zk--><h2 id="proposal">「使い方」まで入れた提案書にする</h2>
+<!--zk:video-production-orders-2--><figure class="zk"><figcaption class="zk-t">納品から<wbr>2か月後に<wbr>聞く3つのこと</figcaption><div class="zk-tri"><div class="ring"></div><div class="c">次の<wbr>提案<br>の材料</div><div class="n n1"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>どこで<wbr>使ったか</div><div class="n n2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>相手の<wbr>反応</div><div class="n n3 hl"><span class="ic hl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>困った場面</div></div><ul class="zk-legend"><li><b>どこで<wbr>使ったか</b>HP・<wbr>商談・<wbr>展示会・<wbr>採用・<wbr>SNS</li><li><b>相手の<wbr>反応</b>見た人の<wbr>反応は<wbr>どうだったか</li><li><b>困った場面</b>使えなかった場面と、<wbr>その<wbr>理由</li></ul></figure><!--/zk--><h2 id="proposal">「使い方」まで入れた提案書にする</h2>
 <p>「会社紹介動画　3分　〇〇万円」という見積もりは、ほかの会社と金額で比べられます。提案書の最初の1枚を、次の形に変えます。</p>
 <div class="tplbox"><p class="tplbox-t">ひな形2：提案書の1枚目</p>
 <pre>■ 動画で変えたいこと

@@ -274,9 +274,10 @@
 .article .dg-grid .cell span{display:block;font-size:13.5px;line-height:1.75;margin-top:4px}
 /* コンサル型の図解（図1・図2…の番号つき。白地・紺・赤は1か所。文字は少なく、アイコンと記号で見せる） */
 .article{counter-reset:zk}
-.article .zk{margin:26px 0 0;border:1px solid #d9d6cf;border-radius:14px;padding:20px 20px 18px;background:#fff;color:#0B1423}
+.article .zk{margin:26px 0 0;border:1px solid #d9d6cf;border-radius:14px;padding:20px 20px 18px;background:#fff;color:#0B1423;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
 .article .zk-t{counter-increment:zk;display:flex;gap:10px;align-items:baseline;font-weight:900;font-size:17px;line-height:1.55;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #0B1423}
 .article .zk-t::before{content:"図" counter(zk);flex:none;font:700 12.5px var(--mono);letter-spacing:.06em;color:#fff;background:#0B1423;border-radius:4px;padding:3px 8px;transform:translateY(-2px)}
+.article .zk .nw{white-space:nowrap}
 .article .zk-note{margin:14px 0 0!important;font-size:12.5px!important;line-height:1.7!important;color:#5b6170}
 .article .zk ul,.article .zk ol{margin:0;padding:0;list-style:none}.article .zk li{padding:0}.article .zk li::before{display:none}
 .article .zk .ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:#F3F0E8;color:#0B1423}
@@ -360,7 +361,7 @@
 /* 横棒（大きな数字） */
 .article .zk-bar{display:grid;gap:12px}
 .article .zk-bar li{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center}
-.article .zk-bar li strong{grid-row:1/3;font:900 24px/1 var(--mono);color:#0B1423;text-align:right}
+.article .zk-bar li strong{grid-row:1/3;white-space:nowrap;font:900 24px/1 var(--mono);color:#0B1423;text-align:right}
 .article .zk-bar li strong small{font-size:13px;margin-left:1px}
 .article .zk-bar li span{font-size:13.5px;font-weight:700;line-height:1.4}
 .article .zk-bar .tr{height:14px;background:#EFEDE7;border-radius:999px;overflow:hidden}
@@ -372,7 +373,7 @@
 .article .zk-tree .root{flex-direction:row;justify-content:center}
 .article .zk-tree .root::after{right:auto;left:50%;top:100%;width:0;height:16px;border-top:0;border-left:2px solid #0B1423}
 .article .zk-tree .br>li::before,.article .zk-tree .br>li::after{display:none!important}
-.article .zk-mx{grid-template-columns:46px 1fr 1fr;gap:5px}.article .zk-mx .ax{font-size:10px}
+.article .zk-mx{grid-template-columns:1fr 1fr;gap:6px}.article .zk-mx .ax{display:none}.article .zk-mx .yh{grid-column:1/-1;justify-content:flex-start;padding:5px 10px;margin-top:4px}.article .zk-mx .yh::before{content:"▼ ";font-size:10px;margin-right:2px}
 .article .zk-mx .xh,.article .zk-mx .yh{font-size:11.5px;padding:6px 3px}
 .article .zk-mx .q{padding:10px 6px;min-height:128px;gap:6px}.article .zk-mx .q b{font-size:13px}.article .zk-mx .q span{font-size:11.5px}
 .article .zk-mx .q .ic{width:36px;height:36px}.article .zk-mx .q .ic svg{width:20px;height:20px}
@@ -491,12 +492,12 @@
 </div>
 <p>安さのほかに、特典、情報の正確さ、要望の伝えやすさも理由になっています。値下げをしなくても、用意できることがあります。</p>
 
-<!--zk:ryokan-direct-booking-1--><figure class="zk"><figcaption class="zk-t">公式サイトで予約する理由（本文の調査より、上位4つ）</figcaption><ul class="zk-bar"><li><strong>43.8<small>%</small></strong><span>公式がいちばん安い</span><div class="tr" style="--w:100.0%"><i></i></div></li><li class=hl><strong>38.4<small>%</small></strong><span>公式限定の特典</span><div class="tr" style="--w:87.7%"><i></i></div></li><li><strong>31.5<small>%</small></strong><span>空き状況や情報が正確</span><div class="tr" style="--w:71.9%"><i></i></div></li><li><strong>27.4<small>%</small></strong><span>直接要望を伝えやすい</span><div class="tr" style="--w:62.6%"><i></i></div></li></ul><p class="zk-note">出どころは本文に記載の調査。値下げをしなくても、特典・正確さ・要望の伝えやすさは用意できます。</p></figure><!--/zk--><h2 id="calc">1割動くと、いくら変わるかを計算する</h2>
+<!--zk:ryokan-direct-booking-1--><figure class="zk"><figcaption class="zk-t">公式サイトで<wbr>予約する理由<wbr>（本文の<wbr>調査より、<wbr>上位4つ）</figcaption><ul class="zk-bar"><li><strong>43.8<small>%</small></strong><span>公式が<wbr>いちばん安い</span><div class="tr" style="--w:100.0%"><i></i></div></li><li class=hl><strong>38.4<small>%</small></strong><span>公式限定の<wbr>特典</span><div class="tr" style="--w:87.7%"><i></i></div></li><li><strong>31.5<small>%</small></strong><span>空き状況や<wbr>情報が<wbr>正確</span><div class="tr" style="--w:71.9%"><i></i></div></li><li><strong>27.4<small>%</small></strong><span>直接要望を<wbr>伝えやすい</span><div class="tr" style="--w:62.6%"><i></i></div></li></ul><p class="zk-note">出どころは<wbr>本文に<wbr>記載の<wbr>調査。<wbr>値下げをしなくても、<wbr>特典・<wbr>正確さ・<wbr>要望の<wbr>伝えやすさは<wbr>用意できます。</p></figure><!--/zk--><h2 id="calc">1割動くと、いくら変わるかを計算する</h2>
 <figure class="col-fig"><picture><source media="(max-width:640px)" srcset="/images/column/fdm-ryokan-calc-sp.webp"><img src="/images/column/fdm-ryokan-calc.webp" alt="月の宿泊売上500万円の宿で、予約サイト経由の割合を60%から50%に変えたときの計算例。手数料を10%とすると、月の手数料は30万円から25万円になり、年に60万円の差が出る" width="1600" height="623" loading="lazy"></picture><figcaption>手数料の割合は契約によって違うので、自分の宿の数字に置きかえる</figcaption></figure>
 <p>差額が分かると、公式サイトの特典や改善にいくらまで使えるかを決められます。公式サイトの予約システムにも月額や手数料がかかる場合があるので、忘れずに引いて計算します。</p>
 
 <h2 id="reason">手順1：公式で予約する理由を1つ決める</h2>
-<p>特典は、費用が小さく、準備する人の手間が増えないものを1つだけ選びます。</p><!--zk:ryokan-direct-booking-2--><figure class="zk"><figcaption class="zk-t">直接予約は4つの手順で増やす</figcaption><ol class="zk-st" style="--n:4"><li style="--i:0"><em>1</em><div><b>理由を1つ決める</b><span>公式で予約する理由</span></div></li><li style="--i:1"><em>2</em><div><b>迷う所をなくす</b><span>スマホで5つを点検</span></div></li><li style="--i:2"><em>3</em><div><b>地図と検索</b><span>Googleを整える</span></div></li><li style="--i:3" class=hl><span class=goal>GOAL</span><em>4</em><div><b>次の理由を届ける</b><span>泊まった方に</span></div></li></ol></figure><!--/zk-->
+<p>特典は、費用が小さく、準備する人の手間が増えないものを1つだけ選びます。</p><!--zk:ryokan-direct-booking-2--><figure class="zk"><figcaption class="zk-t">直接予約は<wbr>4つの<wbr>手順で<wbr>増やす</figcaption><ol class="zk-st" style="--n:4"><li style="--i:0"><em>1</em><div><b>理由を<wbr>1つ決める</b><span>公式で<wbr>予約する理由</span></div></li><li style="--i:1"><em>2</em><div><b>迷う所を<wbr>なくす</b><span>スマホで<wbr>5つを<wbr>点検</span></div></li><li style="--i:2"><em>3</em><div><b>地図と<wbr>検索</b><span>Googleを整える</span></div></li><li style="--i:3" class=hl><span class=goal>GOAL</span><em>4</em><div><b>次の<wbr>理由を<wbr>届ける</b><span>泊まった方に</span></div></li></ol></figure><!--/zk-->
 <div class="tbl-wrap">
 <table class="col-table">
 <caption>公式予約の特典の例</caption>

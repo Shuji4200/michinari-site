@@ -52,9 +52,28 @@ def ic(name, cls=""):
     return f'<span class="ic{" " + cls if cls else ""}"><svg viewBox="0 0 24 24" aria-hidden="true">{IC[name]}</svg></span>'
 
 
+_HIRA = "ぁ-ゖー"
+_PART = r"(?:から|まで|より|ので|[のをにはがでとへもや])"
+_NEXT = r"(?=[一-龥々ァ-ヴA-Za-z0-9０-９「（〇])"
+
+
+def _phrase(text):
+    """日本語の文節の切れ目に <wbr> を入れる（CSSの keep-all と組み合わせ、1〜2文字だけ次の行に落ちるのを防ぐ）。"""
+    t = re.sub(r"([、。・：？！）」])(?=[^、。・：？！）」<])", r"\1<wbr>", text)
+    t = re.sub(rf"(?<=[{_HIRA}一-龥々ァ-ヴ]){_PART}{_NEXT}", lambda m: m.group(0) + "<wbr>", t)
+    t = re.sub(r"(?<=[一-龥々ァ-ヴ])([がをはに])(?=[ぁ-ゖ]{2,})", r"\1<wbr>", t)
+    t = re.sub(r"(?<=[^\s<>])(?=[「（])", "<wbr>", t)
+    return t
+
+
+def _wbr(html):
+    parts = re.split(r"(<[^>]+>)", html)
+    return "".join(s if s.startswith("<") else _phrase(s) for s in parts)
+
+
 def _fig(title, body, note=""):
     n = f'<p class="zk-note">{note}</p>' if note else ""
-    return f'<figure class="zk"><figcaption class="zk-t">{title}</figcaption>{body}{n}</figure>'
+    return _wbr(f'<figure class="zk"><figcaption class="zk-t">{title}</figcaption>{body}{n}</figure>')
 
 
 def matrix(title, y, x, cells, hl=None, note=""):
@@ -143,7 +162,7 @@ Z["web-ad-types"] = [
         ("いま探している", "まだ探していない", "状態"), ("個人（BtoC）", "会社（BtoB）", "相手"),
         [("search", "検索広告・地図・LINE", "今すぐ必要な人が検索している"),
          ("doc", "検索広告＋記事・資料", "決める人が多いので比べる材料も"),
-         ("heart", "Instagram・TikTok・YouTube・X", "まず知ってもらう"),
+         ("heart", "Instagram・TikTok・<span class=nw>YouTube・X</span>", "まず知ってもらう"),
          ("people", "LinkedIn・Facebook・note", "情報を集めている人に届ける")],
         hl=1, note="本文の「選び方の目安」を2×2に並べたもの。")),
 ]
@@ -155,7 +174,7 @@ Z["sns-marketing"] = [
         [("heart", "Instagram・TikTok・X", "若い世代に、話題をつくる"),
          ("chat", "LINE", "お客さまとの関係づくり"),
          ("people", "LinkedIn・Facebook", "経営者・担当者とつながる"),
-         ("mail", "LINE・メール・資料", "比べる材料を届け続ける")],
+         ("mail", "LINE・メール", "比べる材料を届け続ける")],
         note="本文の目安を2×2に並べたもの。右下は、SNSだけで完結させずホームページや公式LINEと組み合わせる、という本文の考え方を表しています。")),
     ("よくある失敗", "top", stairs(
         "SNSは3つの順番で決めると続く",
@@ -184,7 +203,7 @@ Z["construction-direct-orders"] = [
     ("3か月の進め方", "top", stairs(
         "直接の受注は4つの手順で増やす",
         [("工事を1つ決める", "得意で利益の出る工事"), ("実績を書く", "最初は3件で十分"),
-         ("受け方を整える", "フォームは6項目まで"), ("知っている会社へ", "取引のある会社から声をかける")])),
+         ("受け方を整える", "フォームは6項目まで"), ("取引先に声をかける", "まずは知り合いの会社に")])),
 ]
 
 Z["staffing-application-response"] = [
@@ -207,9 +226,9 @@ Z["video-production-orders"] = [
          ("search", "新しいお客さまから直接", "実績の見せ方と最初の返信")], hl=1)),
     ("納品のあとの動き方", "end", triad(
         "納品から2か月後に聞く3つのこと", "次の提案<br>の材料",
-        [("map", "どこで<br>使ったか", "HP・商談・展示会・採用・SNS"),
-         ("eye", "相手の<br>反応", "見た人の反応はどうだったか"),
-         ("lock", "使えな<br>かった場面", "使えなかった場面と理由")], hl=2)),
+        [("map", "どこで使ったか", "HP・商談・展示会・採用・SNS"),
+         ("eye", "相手の反応", "見た人の反応はどうだったか"),
+         ("lock", "困った場面", "使えなかった場面と、その理由")], hl=2)),
 ]
 
 Z["factory-inquiry"] = [
@@ -261,9 +280,9 @@ Z["car-inspection-repeat"] = [
 Z["fdm-work-example"] = [
     ("FDMの一般的な進め方", "end", triad(
         "公開されている進め方に共通する3つ", "FDMの<br>進め方",
-        [("target", "1つに<br>絞る", "くり返している仕事を1つ選ぶ"),
-         ("gear", "早く<br>試す", "早い段階で実際に使う"),
-         ("hand", "使えるまで<br>付き添う", "社内で使えるまで教え、渡す")], hl=2)),
+        [("target", "1つに絞る", "くり返している仕事を1つ選ぶ"),
+         ("gear", "早く試す", "早い段階で実際に使う"),
+         ("hand", "使えるまで付き添う", "社内で使えるまで教え、渡す")], hl=2)),
     ("FDMがしないこと", "top", compare(
         "FDMがすること・しないこと",
         ("check", "すること", ["仕事を表にする", "連絡文とAIの指示文をつくる", "使って直す", "手順書にして渡す"]),
@@ -274,7 +293,7 @@ Z["fdm-work-example"] = [
 Z["abm-pmf"] = [
     ("PMFとABMのちがい", "top", compare(
         "PMFは「続けて買われるか」、ABMは「どの会社に届けるか」",
-        ("cycle", "PMF", ["続けて必要とされている状態", "見る数字：続いた割合・2回目・紹介"]),
+        ("cycle", "PMF", ["続けて必要とされている状態", "見る数字：続いた割合・<span class=nw>2回目・紹介</span>"]),
         ("target", "ABM", ["会社を決めて1社ずつ深く関わる", "見る数字：返事・商談・契約"]),
         mid="⇔", kind=("navy", "navy"))),
     ("ABMが合わない会社", "end", matrix(

@@ -274,9 +274,10 @@
 .article .dg-grid .cell span{display:block;font-size:13.5px;line-height:1.75;margin-top:4px}
 /* コンサル型の図解（図1・図2…の番号つき。白地・紺・赤は1か所。文字は少なく、アイコンと記号で見せる） */
 .article{counter-reset:zk}
-.article .zk{margin:26px 0 0;border:1px solid #d9d6cf;border-radius:14px;padding:20px 20px 18px;background:#fff;color:#0B1423}
+.article .zk{margin:26px 0 0;border:1px solid #d9d6cf;border-radius:14px;padding:20px 20px 18px;background:#fff;color:#0B1423;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
 .article .zk-t{counter-increment:zk;display:flex;gap:10px;align-items:baseline;font-weight:900;font-size:17px;line-height:1.55;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #0B1423}
 .article .zk-t::before{content:"図" counter(zk);flex:none;font:700 12.5px var(--mono);letter-spacing:.06em;color:#fff;background:#0B1423;border-radius:4px;padding:3px 8px;transform:translateY(-2px)}
+.article .zk .nw{white-space:nowrap}
 .article .zk-note{margin:14px 0 0!important;font-size:12.5px!important;line-height:1.7!important;color:#5b6170}
 .article .zk ul,.article .zk ol{margin:0;padding:0;list-style:none}.article .zk li{padding:0}.article .zk li::before{display:none}
 .article .zk .ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:#F3F0E8;color:#0B1423}
@@ -360,7 +361,7 @@
 /* 横棒（大きな数字） */
 .article .zk-bar{display:grid;gap:12px}
 .article .zk-bar li{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center}
-.article .zk-bar li strong{grid-row:1/3;font:900 24px/1 var(--mono);color:#0B1423;text-align:right}
+.article .zk-bar li strong{grid-row:1/3;white-space:nowrap;font:900 24px/1 var(--mono);color:#0B1423;text-align:right}
 .article .zk-bar li strong small{font-size:13px;margin-left:1px}
 .article .zk-bar li span{font-size:13.5px;font-weight:700;line-height:1.4}
 .article .zk-bar .tr{height:14px;background:#EFEDE7;border-radius:999px;overflow:hidden}
@@ -372,7 +373,7 @@
 .article .zk-tree .root{flex-direction:row;justify-content:center}
 .article .zk-tree .root::after{right:auto;left:50%;top:100%;width:0;height:16px;border-top:0;border-left:2px solid #0B1423}
 .article .zk-tree .br>li::before,.article .zk-tree .br>li::after{display:none!important}
-.article .zk-mx{grid-template-columns:46px 1fr 1fr;gap:5px}.article .zk-mx .ax{font-size:10px}
+.article .zk-mx{grid-template-columns:1fr 1fr;gap:6px}.article .zk-mx .ax{display:none}.article .zk-mx .yh{grid-column:1/-1;justify-content:flex-start;padding:5px 10px;margin-top:4px}.article .zk-mx .yh::before{content:"▼ ";font-size:10px;margin-right:2px}
 .article .zk-mx .xh,.article .zk-mx .yh{font-size:11.5px;padding:6px 3px}
 .article .zk-mx .q{padding:10px 6px;min-height:128px;gap:6px}.article .zk-mx .q b{font-size:13px}.article .zk-mx .q span{font-size:11.5px}
 .article .zk-mx .q .ic{width:36px;height:36px}.article .zk-mx .q .ic svg{width:20px;height:20px}
@@ -474,7 +475,7 @@
 </div>
 <p>共通しているのは、仕事を1つに絞ること、早い段階で実際に試すこと、社内の人が使えるまで付き添うことです。MICHINARIのFDMも同じ順番で進めます。</p>
 
-<!--zk:fdm-work-example-1--><figure class="zk"><figcaption class="zk-t">公開されている進め方に共通する3つ</figcaption><div class="zk-tri"><div class="ring"></div><div class="c">FDMの<br>進め方</div><div class="n n1"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>1つに<br>絞る</div><div class="n n2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>早く<br>試す</div><div class="n n3 hl"><span class="ic hl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 9V4a1.5 1.5 0 0 1 3 0v5M13 9V5a1.5 1.5 0 0 1 3 0v5M16 10V7.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg></span>使えるまで<br>付き添う</div></div><ul class="zk-legend"><li><b>1つに絞る</b>くり返している仕事を1つ選ぶ</li><li><b>早く試す</b>早い段階で実際に使う</li><li><b>使えるまで付き添う</b>社内で使えるまで教え、渡す</li></ul></figure><!--/zk--><h2 id="month">1か月、12時間の使い道</h2>
+<!--zk:fdm-work-example-1--><figure class="zk"><figcaption class="zk-t">公開されている進め方に<wbr>共通する3つ</figcaption><div class="zk-tri"><div class="ring"></div><div class="c">FDMの<br>進め方</div><div class="n n1"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>1つに<wbr>絞る</div><div class="n n2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span>早く試す</div><div class="n n3 hl"><span class="ic hl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 9V4a1.5 1.5 0 0 1 3 0v5M13 9V5a1.5 1.5 0 0 1 3 0v5M16 10V7.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg></span>使えるまで<wbr>付き添う</div></div><ul class="zk-legend"><li><b>1つに<wbr>絞る</b>くり返している仕事を<wbr>1つ選ぶ</li><li><b>早く試す</b>早い段階で<wbr>実際に<wbr>使う</li><li><b>使えるまで<wbr>付き添う</b>社内で<wbr>使えるまで<wbr>教え、<wbr>渡す</li></ul></figure><!--/zk--><h2 id="month">1か月、12時間の使い道</h2>
 <figure class="col-fig"><picture><source media="(max-width:640px)" srcset="/images/column/fdm-work-month-sp.webp"><img src="/images/column/fdm-work-month.webp" alt="月12時間の使い道の例。1週目は問い合わせを表にする2時間、2週目は見る・決める・試す4時間、3週目は仕組みをつくり使って直す4時間、4週目は手順書と会議の2時間" width="1600" height="915" loading="lazy"></picture><figcaption>一緒に進めるプラン（月12時間まで）の例</figcaption></figure>
 <p>1か月で直すのは1つだけです。たくさんの改善案を並べるより、1つを毎日使える形にするほうが、社内に残ります。</p>
 
@@ -596,7 +597,7 @@
 <li>広告の配信や、記事、動画、ホームページの制作を続けて行うこと</li>
 <li>基幹システムやアプリを開発すること</li>
 </ul>
-<p>これらが必要なときは、別のプランや、いまの代理店、制作会社と分けて進めます。頼む内容を整理するところまでは、FDMが手伝います。</p><!--zk:fdm-work-example-2--><figure class="zk"><figcaption class="zk-t">FDMがすること・しないこと</figcaption><div class="zk-cmp"><div class="s good"><h4><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>すること</h4><ul><li><i>○</i><span>仕事を表にする</span></li><li><i>○</i><span>連絡文とAIの指示文をつくる</span></li><li><i>○</i><span>使って直す</span></li><li><i>○</i><span>手順書にして渡す</span></li></ul></div><div class="mid">／</div><div class="s bad"><h4><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>しないこと</h4><ul><li><i>×</i><span>代わりに電話・商談</span></li><li><i>×</i><span>広告や制作を続けて行う</span></li><li><i>×</i><span>システム・アプリの開発</span></li></ul></div></div><p class="zk-note">しないことが必要なときは、別のプランや、いまの代理店・制作会社と分けて進めます。</p></figure><!--/zk-->
+<p>これらが必要なときは、別のプランや、いまの代理店、制作会社と分けて進めます。頼む内容を整理するところまでは、FDMが手伝います。</p><!--zk:fdm-work-example-2--><figure class="zk"><figcaption class="zk-t">FDMがすること・<wbr>しないこと</figcaption><div class="zk-cmp"><div class="s good"><h4><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>すること</h4><ul><li><i>○</i><span>仕事を<wbr>表に<wbr>する</span></li><li><i>○</i><span>連絡文と<wbr>AIの指示文を<wbr>つくる</span></li><li><i>○</i><span>使って直す</span></li><li><i>○</i><span>手順書に<wbr>して渡す</span></li></ul></div><div class="mid">／</div><div class="s bad"><h4><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>しないこと</h4><ul><li><i>×</i><span>代わりに<wbr>電話・<wbr>商談</span></li><li><i>×</i><span>広告や<wbr>制作を<wbr>続けて行う</span></li><li><i>×</i><span>システム・<wbr>アプリの<wbr>開発</span></li></ul></div></div><p class="zk-note">しないことが<wbr>必要なときは、<wbr>別の<wbr>プランや、<wbr>いまの<wbr>代理店・<wbr>制作会社と<wbr>分けて進めます。</p></figure><!--/zk-->
 <div class="mid-cta">
 <p class="mid-cta-t">自分の会社では何をするかを知りたいときは</p>
 <p>無料相談で、いちばん時間のかかっている仕事を1つ教えてください。最初の1か月で見るものと、つくるものをお伝えします。月5万円（税抜）から始められます。</p>
