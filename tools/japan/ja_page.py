@@ -4,7 +4,7 @@
 import html, re
 
 
-def _bridge():
+def _bridge(label="東京と海外の街を橋がつなぐ線画"):
     # 線画：左に東京（タワーだけ赤）、中央に橋、右に海外の街
     s = []
     def L(d, c="n"):
@@ -48,7 +48,7 @@ def _bridge():
     L("M560 40q8-8 16 0q8-8 16 0M620 62q6-6 12 0q6-6 12 0", "t")
     L("M250 50h60a14 14 0 0 0-28-10a12 12 0 0 0-24 6", "t")
     L("M960 60h70a16 16 0 0 0-32-12a14 14 0 0 0-28 8", "t")
-    return '<svg class="line" viewBox="0 0 1200 250" role="img" aria-label="東京と海外の街を橋がつなぐ線画">' + "".join(s) + "</svg>"
+    return '<svg class="line" viewBox="0 0 1200 250" role="img" aria-label="' + label + '">' + "".join(s) + "</svg>"
 
 
 TRI = '<i class="tri" aria-hidden="true"></i>'

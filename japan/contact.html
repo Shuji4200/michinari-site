@@ -28,13 +28,14 @@
 </head>
 <body class="p-contact">
 <header class="hd"><div class="w">
-<a class="logo" href="./"><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><span>Japan market entry</span></a>
+<a class="logo" href="./"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><span>Japan market entry</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav"><a href="services.html">Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="ja.html" lang="ja">日本企業の方へ</a><a class="btn" href="contact.html">Free Japan Check</a></nav>
 </div></header>
 <main>
 
 <section class="ph"><div class="w"><h1>Request a free Japan Check</h1><p class="lead">We reply within two business days, Japan time.</p></div></section>
+<div class="frame">
 <section class="b"><div class="w two top"><div><form id="form" action="https://formsubmit.co/ajax/6352b40cd9ae72bd79ac8326445ec889" method="POST"><input type="hidden" name="_subject" value="[Japan entry site] Japan Check request"><input type="hidden" name="Language" value="English">
 <div class="hp" aria-hidden="true"><label>Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <div><label for="f-company">Company</label><input id="f-company" name="Company" autocomplete="organization" maxlength="100" required></div>
@@ -44,15 +45,18 @@
 <div role="group" aria-labelledby="tl"><span class="lb" id="tl">What would you like help with?</span><label class="ck"><input type="checkbox" id="t0" name="Topic" value="Japan Test">Japan Test</label><label class="ck"><input type="checkbox" id="t1" name="Topic" value="Partner search">Partner search</label><label class="ck"><input type="checkbox" id="t2" name="Topic" value="Company setup coordination">Company setup coordination</label><label class="ck"><input type="checkbox" id="t3" name="Topic" value="FDM for Japan (monthly)">FDM for Japan (monthly)</label><label class="ck"><input type="checkbox" id="t4" name="Topic" value="Not sure yet">Not sure yet</label></div>
 <div><label for="f-msg">Tell us about your plan <small>(optional)</small></label><textarea id="f-msg" name="Details" rows="6" maxlength="3000" placeholder="What you sell, where you sell it now, and when you would like to start in Japan"></textarea></div>
 <label class="ck"><input type="checkbox" id="nosales" required>This is not a sales pitch or a staffing offer</label>
-<p class="src" style="margin:0">By sending, you agree to our <a href="privacy.html">privacy policy</a>.</p><div><button class="btn" type="submit">Request a Japan Check</button></div><p class="msg" id="msg" role="status" hidden></p></form></div><div><h2>What happens next</h2><ol class="st" style="border-top-width:0;margin-top:16px"><li style="grid-template-columns:36px 1fr"><p>We read your site and reply with a few questions and possible times.</p></li><li style="grid-template-columns:36px 1fr"><p>We meet online, in English.</p></li><li style="grid-template-columns:36px 1fr"><p>You get a short written note: likely buyers, open licence questions, and what to test first.</p></li><li style="grid-template-columns:36px 1fr"><p>If you want to go on, we send a fixed quote.</p></li></ol></div></div></section>
+<p class="src" style="margin:0">By sending, you agree to our <a href="privacy.html">privacy policy</a>.</p><div><button class="btn" type="submit">Request a Japan Check</button></div><p class="msg" id="msg" role="status" hidden></p></form></div><div><h2>What happens next</h2><ol class="st" style="border-top-width:0;margin-top:16px"><li style="grid-template-columns:36px 1fr"><p>We read your site and reply with a few questions and possible times.</p></li><li style="grid-template-columns:36px 1fr"><p>We meet online, in English.</p></li><li style="grid-template-columns:36px 1fr"><p>You get a short written note: likely buyers, open licence questions, and what to test first.</p></li><li style="grid-template-columns:36px 1fr"><p>If you want to go on, we send a fixed quote.</p></li></ol></div></div></section></div>
 </main>
 <footer class="ft"><div class="w">
-<div><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><p>MICHINARI Inc.<br>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan</p></div>
+<div><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><p>MICHINARI Inc.<br>6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan</p></div>
 <div lang="en"><h3>For overseas companies</h3><a href="services.html">Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="contact.html">Free Japan Check</a></div>
 <div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI Inc.</span></div>
 </div></footer>
 <script>{const m=document.getElementById('menu'),n=document.getElementById('nav');m.addEventListener('click',()=>{m.setAttribute('aria-expanded',n.classList.toggle('on'));top()});
 const h=document.querySelector('.hd'),top=()=>h.classList.toggle('on',scrollY>60||n.classList.contains('on'));addEventListener('scroll',top,{passive:true});top()}</script>
+<div class="fix" lang="en"><a href="contact.html">Free Japan Check</a><a href="ja.html" lang="ja">日本企業の方へ</a></div>
+<script>{const f=document.querySelector('.fix'),v=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('off',v.size>0)});document.querySelectorAll('.hero,.ph,#form,.cta,.ft').forEach(e=>io.observe(e));
+const ln=document.querySelector('.line');if(ln&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ln.classList.add('anim');const o2=new IntersectionObserver(es=>{if(es[0].isIntersecting){ln.classList.add('go');o2.disconnect()}},{threshold:.35});o2.observe(ln)}}</script>
 <script src="/assets/v5/form-guard.js"></script>
 <script>{const t0=Date.now(),f=document.getElementById('form'),g=document.getElementById('msg'),c=[...f.querySelectorAll('[name=Topic]')];
 const v=()=>c[0].setCustomValidity(c.some(x=>x.checked)?'':'Please choose at least one.');c.forEach(x=>x.addEventListener('change',v));v();
