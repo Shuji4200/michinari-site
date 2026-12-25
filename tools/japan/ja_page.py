@@ -1,13 +1,16 @@
 """日本企業の方へ（/japan/ja.html）。tools/japan/build.py から呼ぶ。見た目は japan/ja.css。
 型（クリーム地の斜めストライプ・枠で囲んだ白い面・大きな英字見出し・番号つきの色ブロック・丸いボタン）だけを参考にし、
 文章・写真・線画はすべて自作。色はMICHINARIの紺と赤。"""
-import html
+import html, re
 
 
 def _bridge():
     # 線画：左に東京（タワーだけ赤）、中央に橋、右に海外の街
     s = []
-    L = lambda d, c="n": s.append(f'<path class="{c}" d="{d}"/>')
+    def L(d, c="n"):
+        x = re.search(r"-?\d+(\.\d+)?", d[1:]) if d[0] in "Mm" else None
+        x0 = float(re.match(r"M\s*(-?[\d.]+)", d).group(1)) if d.startswith("M") else 0
+        s.append(f'<path class="{c}" d="{d}" pathLength="1" style="--d:{x0/1200*2.2:.2f}s"/>')
     # 地面
     L("M0 238H1200")
     # 東京側のビル
@@ -35,7 +38,7 @@ def _bridge():
     L("M400 226q10-6 20 0t20 0t20 0M560 230q10-6 20 0t20 0t20 0M700 226q10-6 20 0t20 0t20 0", "t")
     # 海外の街（時計台・ドーム・ビル）
     L("M850 238V140H880V238M850 140L865 112L880 140")
-    s.append('<circle class="n" cx="865" cy="158" r="8"/>')
+    s.append('<circle class="n" cx="865" cy="158" r="8" pathLength="1" style="--d:1.6s"/>')
     L("M900 238V170H970V238M900 170Q935 118 970 170M935 132V116")
     for x, w, h in [(990, 44, 150), (1040, 60, 96), (1108, 38, 124), (1152, 44, 74)]:
         L(f"M{x} 238V{238-h}H{x+w}V238")
@@ -166,7 +169,8 @@ def build(shared, form_html, script):
 <ul><li><a href="./" lang="en">For overseas companies（英語）</a></li><li><a href="https://michinari-inc.jp/">会社サイト</a></li><li><a href="https://michinari-inc.jp/about/">会社情報</a></li><li><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a></li></ul>
 <small>© 2026 MICHINARI Inc.</small></div></footer>
 <div class="fix"><a href="#form">ご相談はこちら</a><a href="./" lang="en">English</a></div>
-<script>{{const f=document.querySelector('.fix'),v=new Set();const io=new IntersectionObserver(es=>{{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('off',v.size>0)}});document.querySelectorAll('.hero,#form,.jf').forEach(e=>io.observe(e))}}</script>
+<script>{{const f=document.querySelector('.fix'),v=new Set();const io=new IntersectionObserver(es=>{{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('off',v.size>0)}});document.querySelectorAll('.hero,#form,.jf').forEach(e=>io.observe(e));
+const ln=document.querySelector('.line');if(ln&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){{ln.classList.add('anim');const o2=new IntersectionObserver(es=>{{if(es[0].isIntersecting){{ln.classList.add('go');o2.disconnect()}}}},{{threshold:.35}});o2.observe(ln)}}}}</script>
 {script}
 </body>
 </html>

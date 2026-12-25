@@ -69,6 +69,11 @@ h1,h2,h3,.tag{word-break:keep-all;overflow-wrap:anywhere}
 .line .t{stroke-width:1;opacity:.55}
 .line .r{stroke:var(--r);stroke-width:2}
 .line .rt{stroke:var(--r);stroke-width:1;opacity:.7}
+/* 線画：見えたら左から順に描かれる */
+.line.anim path,.line.anim circle{stroke-dasharray:1;stroke-dashoffset:1}
+.line.go path,.line.go circle{animation:jdraw 1.4s cubic-bezier(.45,.05,.3,1) forwards;animation-delay:var(--d,0s)}
+.line.go .t{animation-duration:1s}
+@keyframes jdraw{to{stroke-dashoffset:0}}
 
 /* FOR YOU（紺のブロック） */
 .navy{background:var(--n);color:#fff}
