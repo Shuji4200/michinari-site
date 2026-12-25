@@ -72,6 +72,18 @@ def val_ic(k):
 def rel(depth):
     return "/"  # 本番では絶対パス
 
+# メガメニュー（大項目にマウスを乗せると、横に広いパネルで中項目が並ぶ）
+DOC_MENU = [("growth-checklist", "集客・AI活用 チェックリスト", "集客・AI"), ("fdm-guide", "FDM サービス資料", "サービス資料"),
+            ("btob-strategy-sheet", "狙う会社を決める BtoB戦略シート", "戦略づくり"), ("hp-checklist", "問い合わせが来るHP チェックリスト", "HP改善"),
+            ("marketing-3months", "最初の3か月ガイド", "進め方"), ("ai-task-sheet", "AIで減らせる業務 書き出しシート", "AI活用"),
+            ("media-guide", "Web広告・SNS 媒体ユーザー早見表", "広告・SNS"), ("ai-search-guide", "AI検索（AIO・AEO・LLMO）ガイド", "集客の基本"),
+            ("japan-entry-guide", "日本進出支援 サービス資料", "サービス資料")]
+
+def mega(en, ja, top, items):
+    li = "".join(f'<li><a href="{u}">{"<small>" + c + "</small>" if c else ""}<span>{t}</span></a></li>' for t, u, c in items)
+    return (f'<div class="mega"><div class="mega__in"><a class="mega__h" href="{top}"><b>{en}</b><span>{ja}</span></a>'
+            f'<ul class="mega__g">{li}</ul></div></div>')
+
 def header(d):
     r = rel(d)
     sv = "".join(f'<li class="dd__g">{g[2]}</li>' + "".join(f'<li><a href="{r}service/{k}/index.html">{SV_BY[k][1]}</a></li>' for k in g[3] if k in SV_BY)
@@ -80,16 +92,25 @@ def header(d):
     co = "".join(f'<li><a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a></li>' for c in COMPANY)
     sv_sm = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
     co_sm = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
+    m_sv = [("サービス一覧", f"{r}service/index.html", "")]
+    for g in BIZ_GROUPS:
+        m_sv += [(SV_BY[k][1], f"{r}service/{k}/index.html", g[1]) for k in g[3] if k in SV_BY]
+        m_sv += [({"japan/index.html": "英語のサイト（海外企業の方へ）"}.get(u, t), f"{r}{u}", g[1]) for t, u, *_ in BIZ_LINKS.get(g[0], [])]
+        if g[1] == "IP": m_sv.append(("IP事業について", f"{r}service/ip/index.html", "IP"))
+    m_co = [(c[1], f'{r}company/{c[0] + "/" if c[0] else ""}index.html', "") for c in COMPANY] + [("会社情報", "https://michinari-inc.jp/about/", "")]
+    m_fdm = [("FDMとは", f"{r}fdm/index.html", ""), ("FDMの施策一覧", f"{r}fdm/shisaku/index.html", ""), ("FDMのサービス・料金", f"{r}service/fdm/index.html", ""),
+             ("FDM サービス資料（無料）", f"{r}document/fdm-guide/index.html", "")]
+    m_doc = [("資料一覧", f"{r}document/index.html", "")] + [(t, f"{r}document/{k}/index.html", c) for k, t, c in DOC_MENU]
     return f'''<header class="hd" id="hd">
   <a class="hd__logo" href="{r}index.html" aria-label="MICHINARI トップ"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></a>
   <nav class="gnav" aria-label="メインメニュー">
     <ul>
-      <li class="has"><a href="{r}service/index.html">サービス</a><div class="dd"><ul><li><a href="{r}service/index.html">サービス一覧</a></li>{sv}</ul></div></li>
-      <li class="has"><a href="{r}company/index.html">会社案内</a><div class="dd"><ul>{co}</ul></div></li>
-      <li><a href="{r}fdm/index.html">FDMとは</a></li>
+      <li class="mm"><a href="{r}service/index.html">サービス</a>{mega("Service", "サービス", f"{r}service/index.html", m_sv)}</li>
+      <li class="mm"><a href="{r}company/index.html">会社案内</a>{mega("Company", "会社案内", f"{r}company/index.html", m_co)}</li>
+      <li class="mm"><a href="{r}fdm/index.html">FDMとは</a>{mega("FDM", "現場に入るマーケター", f"{r}fdm/index.html", m_fdm)}</li>
       <li><a href="https://michinari-inc.jp/column/">コラム</a></li>
       <li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>
-      <li><a href="{r}document/index.html">お役立ち資料</a></li>
+      <li class="mm"><a href="{r}document/index.html">お役立ち資料</a>{mega("Document", "お役立ち資料（無料）", f"{r}document/index.html", m_doc)}</li>
     </ul>
     <a class="lng" href="/en/" lang="en" hreflang="en" aria-label="English site">EN</a>
     <a class="pb pb--r" href="{r}contact/index.html">CONTACT<i></i></a>

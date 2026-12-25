@@ -533,3 +533,25 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .bz__img--soon span{font-family:var(--en,inherit);letter-spacing:.2em;font-weight:700;font-size:clamp(1.1rem,2.2vw,1.8rem);color:#fff}
 .bz__soon{display:inline-block;margin-left:.6em;padding:.15em .7em;border:1px solid currentColor;border-radius:99px;font-size:.6em;vertical-align:middle;letter-spacing:.05em}
 .bz--soon:hover .bz__img img{transform:none}
+/* メガメニュー：大項目にマウスを乗せると、ヘッダーの下に横に広いパネルで中項目が並ぶ */
+.gnav .mm{position:static}
+.mega{position:absolute;left:0;right:0;top:100%;padding-top:0.625rem;opacity:0;visibility:hidden;transform:translateY(0.5rem);transition:opacity .25s var(--ease),transform .25s var(--ease),visibility 0s .25s;z-index:61}
+.gnav .mm:hover>.mega,.gnav .mm:focus-within>.mega{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease) .08s,transform .25s var(--ease) .08s,visibility 0s .08s}
+.mega__in{background:#fff;border-radius:1rem;box-shadow:0 1.25rem 3rem rgba(11,20,35,.14);padding:2.25rem clamp(2rem,5vw,5rem) 2.75rem;max-height:calc(100vh - 7rem);overflow:auto}
+.gnav .mega__h{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:max-content;margin:0 auto 1.75rem;text-align:center}
+.gnav .mega__h b{font-family:var(--en);font-weight:700;font-size:2.75rem;line-height:1;letter-spacing:.01em;color:var(--navy);display:flex;align-items:center;gap:.75rem}
+.gnav .mega__h b::after{content:"";width:.5rem;height:.5rem;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg);transition:transform .25s}
+.gnav .mega__h:hover b::after{transform:translateX(4px) rotate(-45deg)}
+.gnav .mega__h span{font-size:.875rem;font-weight:700;letter-spacing:.12em}
+.gnav .mega__h::after,.gnav .mega__g a::after{display:none}
+.gnav ul.mega__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem}
+.gnav .mega__g a{display:flex;align-items:center;gap:.75rem;padding:1.05rem .75rem 1.05rem .5rem;border-bottom:1px solid #e6e2d8;font-size:.9375rem;font-weight:700;transition:background .2s,color .2s}
+.gnav .mega__g a span{flex:1}
+.gnav .mega__g a small{font-family:var(--en);font-size:.625rem;font-weight:700;letter-spacing:.1em;color:var(--red);border:1px solid currentColor;border-radius:99px;padding:.05rem .5rem;white-space:nowrap}
+.gnav .mega__g a::before{content:"";order:3;width:.4375rem;height:.4375rem;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg);flex:none;transition:transform .2s}
+.gnav .mega__g a:hover{background:var(--cream);color:var(--red)}.gnav .mega__g a:hover::before{transform:translateX(3px) rotate(-45deg)}
+.gnav .mm>a::before{content:"";position:absolute;right:-12px;top:50%;width:.3125rem;height:.3125rem;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:translateY(-70%) rotate(45deg)}
+.gnav ul{gap:1.75rem}
+@media(max-width:1200px){.gnav ul.mega__g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gnav>ul>li.mm{margin-right:.625rem}
+.gnav .mega__g a{min-height:3.5rem}
