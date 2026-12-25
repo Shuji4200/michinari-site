@@ -134,3 +134,92 @@ input:not([type=checkbox]),textarea{width:100%;margin-top:6px;padding:12px 14px;
  .split>img{animation:reveal both linear;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes reveal{from{clip-path:inset(12% 12% 12% 12%)}to{clip-path:inset(0)}}
 }}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img{animation:none}*{transition:none!important}}
+/* ===== 2026-12-26 トーン変更：クリーム地の斜めストライプ・枠で囲んだ白い面・丸いボタン（日本企業の方へと共通の型） ===== */
+body{background:#F3F0E8 repeating-linear-gradient(-45deg,rgba(255,255,255,.7) 0 14px,transparent 14px 28px);color:var(--navy)}
+/* ヘッダー：白い角丸の帯が浮く */
+.hd,.home .hd,.home .hd.on{position:fixed;inset:14px 14px auto;background:#fff;color:var(--navy);border-radius:14px;box-shadow:0 2px 14px rgba(11,20,35,.07)}
+.hd .w{width:auto;padding:0 14px 0 20px;min-height:64px}
+.logo{color:var(--navy)}.logo img{width:124px}.logo span{border-left-color:#d9d4c6;font-size:13px;letter-spacing:.06em}
+.hd nav{gap:6px}.hd nav a{font-size:15px;padding:8px 14px;border-radius:99px;background:none}.hd nav a:hover,.hd nav a[aria-current]{background:#F3F0E8}
+.hd nav a.btn,.hd nav a.btn:hover{min-height:0;padding:8px 8px 8px 18px;font-size:15px;background:var(--navy)}.hd nav a.btn:hover{background:var(--red)}
+.menu{border-color:var(--navy);color:var(--navy);border-radius:99px}
+html{scroll-padding-top:100px}
+/* 丸いボタン（右に赤い丸） */
+.btn{border-radius:99px;background:var(--navy);min-height:56px;padding:10px 10px 10px 28px;gap:18px}
+.btn::after{width:34px;height:34px;border-radius:50%;flex:none;clip-path:none;background:var(--red) no-repeat center/9px 11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M0 0l9 5.5L0 11z' fill='%23fff'/%3E%3C/svg%3E")}
+.btn:hover{background:var(--red)}.btn:hover::after{background-color:var(--navy);transform:none}
+.btn.o,.hero .btn.o{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.btn.o:hover,.hero .btn.o:hover{background:var(--navy);color:#fff}
+.red .btn{background:#fff;color:var(--navy)}.red .btn.o{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.cta .btn{min-height:68px;padding-left:34px}
+/* ファーストビュー（トップ） */
+.hero{min-height:0;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;background:none;color:var(--navy);max-width:1400px;margin:0 auto;padding:150px 56px 80px;overflow:visible}
+.hero::after{display:none}
+.tag{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-weight:700}
+.tag span{background:var(--navy);color:#fff;font-size:18px;letter-spacing:.08em;padding:4px 14px;line-height:1.5}.tag span+span{background:var(--red)}
+.hero h1{color:var(--navy);max-width:none;font-size:clamp(50px,6vw,96px);margin-top:22px}.hero h1 em{font-style:normal;color:var(--red)}
+.hero .lead{margin-top:22px}.hero .acts{margin-top:30px}
+.hero__pics{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.hero__pics figure{margin:0;overflow:hidden;border-radius:18px}.hero__pics img{width:100%;height:100%;object-fit:cover}
+.hero__pics .p1{grid-column:1/3;aspect-ratio:16/8.4}.hero__pics .p2{aspect-ratio:16/9}
+.hero__deco{display:flex;align-items:flex-end;justify-content:flex-end;gap:18px;padding:0 6px 6px}
+.tri{display:block;width:0;height:0;border-style:solid;flex:none}
+.t1{border-width:0 0 70px 70px;border-color:transparent transparent var(--red) transparent}
+.t2{border-width:26px 0 26px 40px;border-color:transparent transparent transparent var(--navy);margin-bottom:9px}
+/* 下層ページの見出し帯：写真をやめてクリーム地に紺の大きな英字 */
+.ph,.p-services .ph,.p-company-setup .ph,.p-partners .ph,.p-contact .ph{background:none}.ph::before{display:none}
+.ph .w{padding-block:150px 56px}.ph h1{color:var(--navy);max-width:14em}.ph .lead{color:var(--navy)}
+.ph h1::before{content:"";display:block;width:56px;height:8px;background:var(--red);margin-bottom:26px}
+/* 枠で囲んだ白い面 */
+.frame{max-width:1300px;margin:0 auto 80px;background:#fff;border:1.5px solid var(--navy);border-radius:28px;overflow:hidden}
+.frame .w{width:min(1180px,100% - clamp(40px,8vw,128px))}
+.frame>section+section{border-top:1.5px solid var(--navy)}
+.frame>.red,.frame>.navy,.frame>.cream,.frame>.split{border-top:0}
+.kick{font:700 15px/1 var(--en);letter-spacing:.18em;color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kick::before{content:"";width:28px;height:2px;background:currentColor}
+.red .kick,.navy .kick{color:#fff}
+/* カード・帯を角丸に */
+.vs>div{border-radius:18px}.vs{gap:14px}.vs>div+div{border-left:0}.vs>div.us{box-shadow:inset 0 0 0 0;border-top:8px solid var(--red)}
+.roles>div{border-radius:18px;border-width:1.5px}.direct{border-radius:14px}
+.wk i{border-radius:99px;padding:14px 20px}
+ol.st{border-top:0;gap:12px}ol.st li{background:#F3F0E8;border-radius:18px;border:0;padding:26px 28px}
+.cream ol.st li{background:#fff}
+.rows{border-top:1.5px solid var(--navy)}
+details{border-bottom-color:#e6e2d8}summary{list-style:none;position:relative;padding-right:40px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:18px;line-height:1}
+details[open] summary::after{content:"−";background:var(--red)}
+.split>img{border-radius:0}
+input:not([type=checkbox]),textarea{border-radius:10px;border-color:#cfc9b8}
+.msg{border-radius:10px}
+/* 線画（描くように動く） */
+.line{width:100%;margin-top:56px}
+.line path,.line circle{fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.line .t{stroke-width:1;opacity:.55}.line .r{stroke:var(--red);stroke-width:2}.line .rt{stroke:var(--red);stroke-width:1;opacity:.7}
+.line.anim path,.line.anim circle{stroke-dasharray:1;stroke-dashoffset:1}
+.line.go path,.line.go circle{animation:jdraw 1.4s cubic-bezier(.45,.05,.3,1) forwards;animation-delay:var(--d,0s)}
+.line.go .t{animation-duration:1s}
+@keyframes jdraw{to{stroke-dashoffset:0}}
+/* フッター：枠で囲んだ白い面 */
+.ft{background:none;color:var(--navy);padding:0 14px 40px}
+.ft .w{width:auto;max-width:1300px;background:#fff;border:1.5px solid var(--navy);border-radius:28px;padding:56px clamp(24px,5vw,64px)}
+.ft img{width:170px}.ft h3{color:var(--navy)}.ft a:hover{color:var(--red);text-decoration:none}
+/* 固定ボタン（最初の画面・フォーム・フッターでは隠す。広い画面は右端の縦のタブ、スマホは出さない） */
+.fix{position:fixed;z-index:8;right:16px;bottom:16px;display:flex;gap:8px;transition:opacity .25s,transform .25s}
+.fix a{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;color:#fff;background:var(--red);padding:13px 22px;border-radius:10px;box-shadow:0 4px 14px rgba(11,20,35,.18)}
+.fix a+a{background:var(--navy);font-family:var(--ja)}
+.fix.off{opacity:0;transform:translateY(16px);pointer-events:none}
+@media (min-width:1400px){.fix{flex-direction:column;right:0;bottom:auto;top:40%;gap:6px}.fix.off{transform:translateX(16px)}
+.fix a{writing-mode:vertical-rl;padding:20px 12px;border-radius:10px 0 0 10px;letter-spacing:.1em}}
+@media(max-width:960px){
+ .hd nav{inset:calc(100% + 8px) 0 auto;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(11,20,35,.12)}
+ .hero{grid-template-columns:1fr;padding:120px 28px 56px}
+ .fix{display:none}
+}
+@media(max-width:760px){
+ .hd{inset:10px 10px auto}.hd .w{padding:0 10px 0 14px;min-height:56px}.logo img{width:100px}
+ .hero{padding:96px 18px 44px;gap:28px}.hero h1{font-size:46px}.tag span{font-size:15px}
+ .hero__pics{gap:10px}.t1{border-width:0 0 46px 46px}.t2{border-width:18px 0 18px 28px;margin-bottom:6px}
+ .ph .w{padding-block:104px 36px}
+ .frame{margin:0 10px 40px;border-radius:20px}
+ .ft{padding:0 10px 24px}.ft .w{border-radius:20px;padding:40px 22px}
+ ol.st li{padding:20px 18px}
+}
