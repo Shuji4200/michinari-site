@@ -1,4 +1,4 @@
-/* コラム・お知らせ・事業者情報・プライバシー（tools/build_site.py で作るページ）を新デザインのトーンにそろえる */
+/* コラム・お知らせ・会社情報・プライバシー（tools/build_site.py で作るページ）を新デザインのトーンにそろえる */
 html{background:var(--cream)!important}
 body.v5{background:var(--cream);font-family:var(--ja);color:var(--ink)}
 body.v5::before{display:none}

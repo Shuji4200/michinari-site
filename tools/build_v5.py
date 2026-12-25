@@ -1,7 +1,7 @@
 # MICHINARI HP（2026-12 リニューアル）：トップ・サービス・会社情報・お役立ち資料・お問い合わせを書き出す
 # 使い方：リポジトリのルートで  python3 tools/build_v5.py && python3 tools/build_site.py
 # 文章・料金はこのファイル、トップの中身は tools/v5/top_main.html、見た目は assets/v5/ で直す。
-# コラム・お知らせ・事業者情報・プライバシーは今まで通り tools/build_site.py（ヘッダー等は tools/legacy_top.html から）
+# コラム・お知らせ・会社情報・プライバシーは今まで通り tools/build_site.py（ヘッダー等は tools/legacy_top.html から）
 import os, re, html, json
 from urllib.parse import urljoin
 
@@ -125,7 +125,7 @@ def footer(d):
       <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}service/terms/index.html">ご契約の条件</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a></div>
     </nav>
   </div>
-  <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">事業者情報</a></span><span class="en">©2026 MICHINARI</span></div>
+  <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">会社情報</a></span><span class="en">© 2026 MICHINARI Inc.</span></div>
 </footer>
 <div class="fx" id="fx"><a class="l" href="{LINE}" target="_blank" rel="noopener">LINEで相談</a><a class="r" href="{r}contact/index.html">無料相談</a></div>'''
 

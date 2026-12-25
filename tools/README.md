@@ -1,6 +1,6 @@
 # HPの更新手順（お知らせ・SEO）
 
-お知らせのページ、事業者情報、プライバシーポリシー、sitemap.xml、トップの構造化データは
+お知らせのページ、会社情報、プライバシーポリシー、sitemap.xml、トップの構造化データは
 `tools/build_site.py` がまとめて作ります。**生成されたHTMLは直接編集しないでください。**
 元データ（`content/`）を直して、スクリプトを実行します。
 
@@ -59,9 +59,9 @@ python3 tools/build_site.py
 `content/site.json` を編集して、同じく `python3 tools/build_site.py` を実行します。
 
 - `sameAs`：構造化データに入れるSNS・外部ページのURL（Wantedly・LinkedIn・YouTube・PR TIMES など）
-- `org.foundingDate`（例 `2025-11`）、`org.address_ja` / `address_en`、`org.email`：入れると事業者情報・プライバシーポリシー・構造化データに反映されます
+- `org.foundingDate`（例 `2025-11`）、`org.address_ja` / `address_en`、`org.email`：入れると会社情報・プライバシーポリシー・構造化データに反映されます
 - `verification.google` / `verification.bing`：Search Console・Bing の所有権確認コード（`content="…"` の中身だけ）。入れるとトップの `<head>` に確認用の meta タグが出ます
-- `updated`：トップ・事業者情報などの sitemap の lastmod
+- `updated`：トップ・会社情報などの sitemap の lastmod
 
 ## 生成されるもの（直接編集しない）
 
