@@ -3,7 +3,7 @@
 
 content/news.json（お知らせ）と content/site.json（会社・代表の情報）から、次を作り直します。
   - /news/ と /news/<slug>/（日本語）、/en/news/ と /en/news/<slug>/（英語）
-  - /about/・/en/about/（事業者情報）、/privacy/（プライバシーポリシー）
+  - /about/・/en/about/（会社情報）、/privacy/（プライバシーポリシー）
   - assets/site.css・assets/site-en.css（index.html の <style> をそのまま書き出したもの）
   - images/og/news-<slug>.jpg（SNSで共有したときの画像 1200x630）
   - index.html・en/index.html の NEWS 配列と、<head> の hreflang・構造化データ
@@ -60,6 +60,8 @@ def org_person(lang):
          "url": O + '/', "logo": {"@type": "ImageObject", "url": org['logo']},
          "description": org['description_ja' if lang == 'ja' else 'description_en'],
          "founder": {"@id": PERSON_ID}}
+    if org.get('legalName_ja'): o["legalName"] = org['legalName_ja' if lang == 'ja' else 'legalName_en']
+    if org.get('knowsAbout'): o["knowsAbout"] = org['knowsAbout']
     if same: o["sameAs"] = same
     if org.get('foundingDate'): o["foundingDate"] = org['foundingDate']
     if org.get('email'): o["email"] = org['email']
@@ -237,12 +239,12 @@ def page(lang, title, desc, path, ja_url, en_url, body, ld_objs, og_image, og_ty
 
 
 # ---------- 日本語ページを新デザイン（tools/build_v5.py のトップと同じヘッダー・フッター・色）にそろえる ----------
-SECTION_EN = [('/column/', 'COLUMN', 'コラム'), ('/news/', 'NEWS', 'お知らせ'), ('/about/', 'COMPANY', '事業者情報'),
+SECTION_EN = [('/column/', 'COLUMN', 'コラム'), ('/news/', 'NEWS', 'お知らせ'), ('/about/', 'COMPANY', '会社情報'),
               ('/privacy/', 'PRIVACY', 'プライバシーポリシー'), ('/shindan/', 'CHECK', '無料診断')]
 TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
 
 
-SECTION_EN_EN = [('/en/news/', 'NEWS', 'News'), ('/en/about/', 'COMPANY', 'Business information')]
+SECTION_EN_EN = [('/en/news/', 'NEWS', 'News'), ('/en/about/', 'COMPANY', 'Company information')]
 # 旧英語トップ（1ページ型）の #リンク → 新しい英語ページ（tools/build_v5_en.py の EN_OLD_HASH と同じ考え方）
 EN_HASH = {"top": "/en/", "services": "/en/services/", "contact": "/en/contact/", "contact-form": "/en/contact/",
            "about": "/en/company/", "sec-company": "/en/company/", "sec-message": "/en/company/#message", "all-news": "/en/news/"}
@@ -266,7 +268,7 @@ def v5_skin(out, path, lang='ja'):
         return out
     head, foot = v5_chrome(lang)
     en, ja = next(((e2, j) for pre, e2, j in (SECTION_EN if lang == 'ja' else SECTION_EN_EN) if path.startswith(pre)), ('MICHINARI', ''))
-    # 一覧ページ（お知らせ・コラム・事業者情報など）は帯の見出しと本文の見出しが同じになるので、本文側を消して帯を h1 にする
+    # 一覧ページ（お知らせ・コラム・会社情報など）は帯の見出しと本文の見出しが同じになるので、本文側を消して帯を h1 にする
     lst = path in [pre for pre, _, _ in (SECTION_EN if lang == 'ja' else SECTION_EN_EN)]
     if lst:
         out = re.sub(r'<h1[^>]*>.*?</h1>', '', out, count=1, flags=re.S)
@@ -305,6 +307,7 @@ def body_html(blocks):
         if k == 'h': out.append('<h2>%s</h2>' % e(v))
         elif k == 'ul': out.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % e(x) for x in v))
         elif k == 'memo': out.append('<p class="memo">%s</p>' % e(v))
+        elif k == 'img': out.append('<p class="nfig"><img src="%s" alt="%s" width="%d" height="%d" loading="lazy"></p>' % (e(v[0]), e(v[1]), v[2], v[3]))
         elif k == 'link': out.append('<p class="nlink"><a href="%s">%s →</a></p>' % (e(v[1]), e(v[0])))
         else: out.append('<p>%s</p>' % e(v))
     return '\n'.join(out)
@@ -415,7 +418,7 @@ def build_news(lang):
     return items
 
 
-# ---------- 事業者情報・プライバシーポリシー ----------
+# ---------- 会社情報・プライバシーポリシー ----------
 def fmt_date_ja(iso):
     y, m, d = (int(x) for x in iso.split('-'))
     return '%d年%d月%d日' % (y, m, d)
@@ -434,26 +437,26 @@ def build_about(lang):
     org = SITE['org']; home = '/' if lang == 'ja' else '/en/'
     path = home + 'about/'
     if lang == 'ja':
-        rows = [('屋号', 'MICHINARI（ミチナリ）'), ('代表者', '河本修司（Shuji Kawamoto）'), ('資本金', '100万円'),
+        rows = [('名称', '株式会社MICHINARI（ミチナリ）'), ('代表者', '代表取締役　河本修司（Shuji Kawamoto）'), ('設立', '2026年12月25日（同日、法務局へ設立の登記を申請）'), ('資本金', '100万円'),
                 ('事業内容', '<ul><li>マーケティング支援・内製化支援（担当者の育成を含む）</li><li>Web集客支援（ホームページ・広告・LINEの制作と運用）</li><li>AIによる業務改善</li><li>新規事業支援</li></ul>'),
                 ('所在地', e(org['address_ja']) if org.get('address_ja') else todo('【所在地：公開する範囲を記入】')),
                 ('対応地域', '東京・広島・福岡を中心に、全国に対応（打ち合わせはオンラインでも行います）'),
-                ('開業', fmt_date_ja(org['foundingDate']) if org.get('foundingDate') else todo('【開業年月を記入】')),
+                ('開業（個人事業）', fmt_date_ja(org['soleStartDate']) if org.get('soleStartDate') else todo('【開業年月を記入】')),
                 ('お問い合わせ', '<a href="/#contact">お問い合わせフォーム</a>／<a href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">公式LINE ↗</a>' + (('／<a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else '')),
                 ('関連リンク', '<a href="https://note.com/shuji2000_jp" target="_blank" rel="noopener">note ↗</a>／<a href="https://x.com/shuji2000_jp" target="_blank" rel="noopener">X ↗</a>／<a href="https://www.threads.com/@michinari_cmo" target="_blank" rel="noopener">Threads ↗</a>')]
-        title = '事業者情報｜MICHINARI（ミチナリ）'
-        desc = 'MICHINARI（ミチナリ）の事業者情報。代表・河本修司（Shuji Kawamoto）。マーケティング支援、Web集客支援（ホームページ・広告・LINE）、AIによる業務改善、新規事業支援を行っています。'
-        h1, sm, lead, crumb = '事業者情報', 'Company', 'MICHINARI（ミチナリ）代表・河本修司（Shuji Kawamoto）', 'TOP'
+        title = '会社情報｜MICHINARI（ミチナリ）'
+        desc = '株式会社MICHINARI（ミチナリ）の会社情報。代表・河本修司（Shuji Kawamoto）。マーケティング支援、Web集客支援（ホームページ・広告・LINE）、AIによる業務改善、新規事業支援を行っています。'
+        h1, sm, lead, crumb = '会社情報', 'Company', '株式会社MICHINARI（ミチナリ）代表取締役・河本修司（Shuji Kawamoto）', 'TOP'
     else:
-        rows = [('Business name', 'MICHINARI (ミチナリ)'), ('Representative', 'Shuji Kawamoto (河本修司), Founder &amp; Representative'), ('Capital', '¥1,000,000'),
+        rows = [('Company name', 'MICHINARI Inc. (株式会社MICHINARI)'), ('Representative', 'Shuji Kawamoto (河本修司), Representative Director'), ('Incorporated', 'December 25, 2026 (registration filed with the Legal Affairs Bureau the same day)'), ('Capital', '¥1,000,000'),
                 ('Services', '<ul><li>Marketing support and in-house team building</li><li>Web marketing (website production and operation, web advertising, LINE official account)</li><li>AI for operations</li><li>New business support</li></ul>'),
                 ('Location', e(org['address_en']) if org.get('address_en') else todo('[Location: enter what you want to publish]')),
                 ('Service area', 'Tokyo, Hiroshima and Fukuoka, and anywhere in Japan (meetings online as well)'),
-                ('Founded', fmt_date_en(org['foundingDate']) if org.get('foundingDate') else todo('[Enter month and year]')),
+                ('Started (sole proprietorship)', fmt_date_en(org['soleStartDate']) if org.get('soleStartDate') else todo('[Enter month and year]')),
                 ('Contact', '<a href="/en/contact/">Contact form</a>' + ((' / <a href="mailto:%s">%s</a>' % (e(org['email']), e(org['email']))) if org.get('email') else ''))]
-        title = 'Business information | MICHINARI (ミチナリ)'
-        desc = 'Business information for MICHINARI (ミチナリ), led by founder Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
-        h1, sm, lead, crumb = 'Business information', 'About', 'MICHINARI (ミチナリ) — Founder &amp; Representative: Shuji Kawamoto (河本修司)', 'TOP'
+        title = 'Company information | MICHINARI (ミチナリ)'
+        desc = 'Company information for MICHINARI Inc. (株式会社MICHINARI), led by Shuji Kawamoto (河本修司): marketing support, web marketing, AI for operations and new business support.'
+        h1, sm, lead, crumb = 'Company information', 'About', 'MICHINARI Inc. — Representative Director: Shuji Kawamoto (河本修司)', 'TOP'
     dl = '\n'.join('        <div><dt>%s</dt><dd>%s</dd></div>' % r for r in rows)
     body = """  <div class="ax-top bleed">
     <section class="ax-head">
@@ -483,20 +486,20 @@ def build_privacy():
     <section class="ax-head">
       <div class="ax-wrap ax-head-in">
         <div><p class="crumb"><a href="/">TOP</a> / プライバシーポリシー</p><h1>プライバシーポリシー<span>/</span><small>Privacy Policy</small></h1></div>
-        <p>MICHINARI（ミチナリ）における個人情報の取り扱いについて</p>
+        <p>株式会社MICHINARI（ミチナリ）における個人情報の取り扱いについて</p>
       </div>
     </section>
   </div>
   <section class="panel block"><div class="article legal">
-<p>MICHINARI（ミチナリ）（以下「当方」）は、個人情報の保護に関する法律（以下「個人情報保護法」）その他の関係法令を守り、お客さまの個人情報を次のとおり取り扱います。</p>
+<p>株式会社MICHINARI（ミチナリ）（以下「当社」）は、個人情報の保護に関する法律（以下「個人情報保護法」）その他の関係法令を守り、お客さまの個人情報を次のとおり取り扱います。</p>
 
 <h2>1. 事業者の名称・代表者・所在地</h2>
-<p>屋号：MICHINARI（ミチナリ）<br>代表者：河本修司（Shuji Kawamoto）<br>所在地：{addr}</p>
+<p>名称：株式会社MICHINARI（ミチナリ）<br>代表者：代表取締役　河本修司（Shuji Kawamoto）<br>所在地：{addr}</p>
 
 <h2>2. 取得する個人情報</h2>
-<p>当方は、次の個人情報を取得します。</p>
+<p>当社は、次の個人情報を取得します。</p>
 <ul>
-<li>お問い合わせフォームでご入力いただく情報：会社名・屋号、お名前、メールアドレス、電話番号、ホームページURL、ご相談の種類、ご相談内容、当方を知ったきっかけ</li>
+<li>お問い合わせフォームでご入力いただく情報：会社名・屋号、お名前、メールアドレス、電話番号、ホームページURL、ご相談の種類、ご相談内容、当社を知ったきっかけ</li>
 <li>お役立ち資料のダウンロード時にご入力いただく情報：会社名、ホームページURL、担当者名、役職、メールアドレス、興味を持ったきっかけ、知りたいこと、ダウンロードした資料</li>
 <li>公式LINEアカウントでのやりとりで取得する情報：LINEの表示名、メッセージの内容</li>
 <li>打ち合わせやメールなど、ご相談・お取引の中でご提供いただく情報</li>
@@ -510,16 +513,16 @@ def build_privacy():
 <li>ご提案資料・お見積もりの作成と、ご契約に関するご連絡</li>
 <li>ご契約いただいたサービスの提供と、それに伴うご連絡</li>
 <li>ダウンロードいただいた資料に関するご連絡</li>
-<li>当方のサービスやセミナー・相談会などのご案内（ご希望されない場合は停止します）</li>
+<li>当社のサービスやセミナー・相談会などのご案内（ご希望されない場合は停止します）</li>
 <li>当サイトとサービスの改善、利用状況の分析</li>
 <li>法令にもとづく対応</li>
 </ol>
 
 <h2>4. 外部サービスの利用（業務の委託）</h2>
-<p>当方は、上記の利用目的のために、次の外部サービスを利用しています。各サービスの提供者に対しては、個人情報の安全な管理が行われるよう、必要な確認を行います。</p>
+<p>当社は、上記の利用目的のために、次の外部サービスを利用しています。各サービスの提供者に対しては、個人情報の安全な管理が行われるよう、必要な確認を行います。</p>
 <ul>
-<li>お問い合わせフォームの送信：FormSubmit（formsubmit.co）。フォームに入力された内容は、このサービスを経由して当方にメールで届きます。{fs}</li>
-<li>お役立ち資料のダウンロードの記録：Googleスプレッドシート（Google LLC）。資料のダウンロード時に入力された内容（会社名・ホームページURL・担当者名・役職・メールアドレス・興味を持ったきっかけ等）を、当方が管理するスプレッドシートに記録します。</li>
+<li>お問い合わせフォームの送信：FormSubmit（formsubmit.co）。フォームに入力された内容は、このサービスを経由して当社にメールで届きます。{fs}</li>
+<li>お役立ち資料のダウンロードの記録：Googleスプレッドシート（Google LLC）。資料のダウンロード時に入力された内容（会社名・ホームページURL・担当者名・役職・メールアドレス・興味を持ったきっかけ等）を、当社が管理するスプレッドシートに記録します。</li>
 <li>公式LINEアカウント：LINEヤフー株式会社が提供するLINE公式アカウント</li>
 <li>メールの受信・保管：{mail}</li>
 </ul>
@@ -529,7 +532,7 @@ def build_privacy():
 <p>データの取り扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのポリシー ↗</a>をご覧ください。データの収集を止めたい場合は、ブラウザの設定でCookieを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Googleアナリティクス オプトアウト アドオン ↗</a>をご利用ください。</p>
 
 <h2>6. 第三者への提供</h2>
-<p>当方は、次の場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p>
+<p>当社は、次の場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p>
 <ul>
 <li>法令にもとづく場合</li>
 <li>人の生命・身体・財産の保護のために必要で、ご本人の同意を得ることが難しい場合</li>
@@ -537,20 +540,20 @@ def build_privacy():
 <li>国の機関や地方公共団体などが法令で定める事務を行うことに協力する必要があり、ご本人の同意を得ることで支障が出るおそれがある場合</li>
 <li>利用目的の達成に必要な範囲で、個人情報の取り扱いを委託する場合（「4. 外部サービスの利用」）</li>
 </ul>
-<p>なお、ご支援にあたり当方のチームメンバー（業務委託先）と情報を共有する場合は、事前にお客さまにお知らせします。</p>
+<p>なお、ご支援にあたり当社のチームメンバー（業務委託先）と情報を共有する場合は、事前にお客さまにお知らせします。</p>
 
 <h2>7. 安全管理</h2>
-<p>当方は、個人情報への不正アクセス、紛失、漏えいなどを防ぐため、アクセスできる人の限定、パスワードの管理、端末のセキュリティ対策など、必要かつ適切な措置をとります。</p>
+<p>当社は、個人情報への不正アクセス、紛失、漏えいなどを防ぐため、アクセスできる人の限定、パスワードの管理、端末のセキュリティ対策など、必要かつ適切な措置をとります。</p>
 
 <h2>8. 開示・訂正・利用停止などのご請求</h2>
 <p>ご本人から、保有する個人情報の利用目的の通知、開示、訂正・追加・削除、利用の停止・消去、第三者提供の停止、第三者提供記録の開示を求められた場合は、ご本人であることを確認したうえで、法令にもとづき遅滞なく対応します。</p>
 <p>ご請求は、下記の窓口までご連絡ください。手数料をいただく場合は、事前に金額をお知らせします。</p>
 
 <h2>9. お問い合わせ窓口</h2>
-<p>MICHINARI（ミチナリ） 個人情報のお問い合わせ窓口<br>担当：河本修司<br>{contact}<br>お問い合わせフォーム：<a href="/#contact">https://michinari-inc.jp/#contact</a></p>
+<p>株式会社MICHINARI（ミチナリ） 個人情報のお問い合わせ窓口<br>担当：河本修司<br>{contact}<br>お問い合わせフォーム：<a href="/#contact">https://michinari-inc.jp/#contact</a></p>
 
 <h2>10. このポリシーの変更</h2>
-<p>当方は、法令の変更やサービス内容の変更にあわせて、このポリシーを変更することがあります。変更した場合は、このページでお知らせします。</p>
+<p>当社は、法令の変更やサービス内容の変更にあわせて、このポリシーを変更することがあります。変更した場合は、このページでお知らせします。</p>
 
 <p style="margin-top:32px">制定日：2026年12月2日<br>最終改定日：2026年12月23日</p>
   </div></section>""".format(addr=addr, contact=contact,
@@ -748,6 +751,123 @@ COL_CSS = """<style>
 .article .dg-grid .cell{border-radius:10px;padding:12px 14px;background:#f4f6f9;border-top:4px solid var(--c,#1D2352)}
 .article .dg-grid .cell b{display:block;font-size:15px;color:var(--c,#1D2352)}
 .article .dg-grid .cell span{display:block;font-size:13.5px;line-height:1.75;margin-top:4px}
+/* コンサル型の図解（図1・図2…の番号つき。白地・紺・赤は1か所。文字は少なく、アイコンと記号で見せる） */
+.article{counter-reset:zk}
+.article .zk{margin:26px 0 0;border:1px solid #d9d6cf;border-radius:14px;padding:20px 20px 18px;background:#fff;color:#0B1423;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:pretty}
+.article .zk-t{counter-increment:zk;display:flex;gap:10px;align-items:baseline;font-weight:900;font-size:17px;line-height:1.55;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #0B1423}
+.article .zk-t::before{content:"図" counter(zk);flex:none;font:700 12.5px var(--mono);letter-spacing:.06em;color:#fff;background:#0B1423;border-radius:4px;padding:3px 8px;transform:translateY(-2px)}
+.article .zk .nw{white-space:nowrap}
+.article .zk-note{margin:14px 0 0!important;font-size:12.5px!important;line-height:1.7!important;color:#5b6170}
+.article .zk ul,.article .zk ol{margin:0;padding:0;list-style:none}.article .zk li{padding:0}.article .zk li::before{display:none}
+.article .zk .ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:50%;background:#F3F0E8;color:#0B1423}
+.article .zk .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.article .zk .hl .ic,.article .zk .ic.hl{background:#DC3F32;color:#fff}
+.article .zk .badge{display:inline-block;font:700 11px var(--mono);letter-spacing:.06em;color:#fff;background:#DC3F32;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+/* 2×2 */
+.article .zk-mx{display:grid;grid-template-columns:76px 1fr 1fr;gap:8px}
+.article .zk-mx .ax{font-size:11.5px;font-weight:700;line-height:1.4;color:#8a8f9b;display:flex;align-items:flex-end;padding:0 2px 4px}
+.article .zk-mx .xh,.article .zk-mx .yh{background:#0B1423;color:#fff;border-radius:8px;font-size:13px;font-weight:900;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px}
+.article .zk-mx .q{border:1px solid #e3e0d8;border-radius:10px;padding:14px 12px;background:#F7F5F0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-height:150px;justify-content:center}
+.article .zk-mx .q.hl{background:#fff;border:3px solid #DC3F32}
+.article .zk-mx .q b{font-size:15px;line-height:1.45}
+.article .zk-mx .q.hl b{color:#DC3F32}
+.article .zk-mx .q span{font-size:12.5px;line-height:1.6;color:#454b59}
+/* ツリー */
+.article .zk-tree{display:grid;grid-template-columns:150px 1fr;column-gap:30px;align-items:center}
+.article .zk-tree .root{background:#0B1423;color:#fff;border-radius:12px;padding:16px 10px;text-align:center;font-weight:900;font-size:16px;line-height:1.45;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
+.article .zk-tree .root .ic{background:#fff}
+.article .zk-tree .root::after{content:"";position:absolute;right:-16px;top:50%;width:16px;border-top:2px solid #0B1423}
+.article .zk-tree .br{display:grid;gap:10px}
+.article .zk-tree .br>li{position:relative;display:flex;align-items:center;gap:12px;border:2px solid #0B1423;border-radius:12px;padding:10px 14px;background:#fff}
+.article .zk-tree .br>li::before{display:block!important;content:"";position:absolute;left:-16px;top:50%;width:14px;border-top:2px solid #0B1423}
+.article .zk-tree .br>li::after{content:"";position:absolute;left:-16px;top:-7px;bottom:-7px;border-left:2px solid #0B1423}
+.article .zk-tree .br>li:first-child::after{top:50%}.article .zk-tree .br>li:last-child::after{bottom:50%}
+.article .zk-tree .br>li.hl{border-color:#DC3F32;border-width:3px}
+.article .zk-tree .br b{display:block;font-size:15px;line-height:1.45}
+.article .zk-tree .br>li.hl b{color:#DC3F32}
+.article .zk-tree .br span{display:block;font-size:13px;line-height:1.6;color:#454b59;margin-top:2px}
+/* 3つの輪 */
+.article .zk-tri{position:relative;width:min(100%,440px);aspect-ratio:1/0.95;margin:0 auto}
+.article .zk-tri .ring{position:absolute;left:19%;top:13%;width:62%;aspect-ratio:1;border:2px dashed #0B1423;border-radius:50%}
+.article .zk-tri .c{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:32%;aspect-ratio:1;border-radius:50%;background:#0B1423;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:clamp(12.5px,3.4vw,16px);line-height:1.4;padding:6px}
+.article .zk-tri .n{position:absolute;width:31%;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #0B1423;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:clamp(11.5px,3.1vw,14.5px);line-height:1.35;padding:6px;gap:4px;transform:translate(-50%,-50%)}
+.article .zk-tri .n .ic{width:34px;height:34px}.article .zk-tri .n .ic svg{width:19px;height:19px}
+.article .zk-tri .n1{left:50%;top:14%}.article .zk-tri .n2{left:19%;top:72%}.article .zk-tri .n3{left:81%;top:72%}
+.article .zk-tri .n.hl{border:3px solid #DC3F32;color:#DC3F32}
+.article .zk-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px!important}
+.article .zk-legend li{font-size:12.5px;line-height:1.6;background:#F7F5F0;border-radius:8px;padding:8px 10px!important;color:#454b59}
+.article .zk-legend b{display:block;font-weight:900;color:#0B1423;font-size:13px}
+/* くらべる（×と○） */
+.article .zk-cmp{display:grid;grid-template-columns:1fr 44px 1fr;align-items:stretch}
+.article .zk-cmp .s{border:2px solid #b9bcc4;border-radius:12px;overflow:hidden;background:#F7F5F0}
+.article .zk-cmp .s h4{margin:0;background:#8a8f9b;color:#fff;padding:10px 12px;font-size:15px;line-height:1.45;display:flex;align-items:center;justify-content:center;gap:8px}
+.article .zk-cmp .s.good{border-color:#DC3F32;background:#fff}.article .zk-cmp .s.good h4{background:#DC3F32}
+.article .zk-cmp .s.navy{border-color:#0B1423;background:#fff}.article .zk-cmp .s.navy h4{background:#0B1423}
+.article .zk-cmp .s ul{padding:12px 14px!important;display:grid;gap:8px}
+.article .zk-cmp .s li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;font-weight:700}
+.article .zk-cmp .s li i{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 13px/1 var(--mono);font-style:normal;margin-top:1px;background:#8a8f9b;color:#fff}
+.article .zk-cmp .s.good li i{background:#DC3F32}.article .zk-cmp .s.navy li i{background:#0B1423}
+.article .zk-cmp .mid{align-self:center;justify-self:center;width:36px;height:36px;border-radius:50%;background:#0B1423;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+/* 式（丸いトークン） */
+.article .zk-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 8px}
+.article .zk-eq .t{width:118px;min-height:118px;border-radius:50%;border:2px solid #0B1423;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;gap:4px;background:#fff}
+.article .zk-eq .t .ic{width:34px;height:34px}.article .zk-eq .t .ic svg{width:19px;height:19px}
+.article .zk-eq .t b{font-size:13.5px;line-height:1.35}
+.article .zk-eq .t small{font-size:11px;line-height:1.4;color:#5b6170}
+.article .zk-eq .t.ans{background:#0B1423;color:#fff;border-color:#0B1423}.article .zk-eq .t.ans small{color:#cfd3dc}.article .zk-eq .t.ans .ic{background:#fff;color:#0B1423}
+.article .zk-eq .t.hl{border:3px solid #DC3F32}.article .zk-eq .t.hl b{color:#DC3F32}
+.article .zk-eq .op{font:900 24px var(--mono);color:#0B1423}
+/* 階段 */
+.article .zk-st{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0;align-items:end;border-bottom:3px solid #0B1423}
+.article .zk-st li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;background:#F3F0E8;border-top:3px solid #0B1423;border-right:2px solid #fff;height:calc(120px + var(--i)*46px);justify-content:flex-start}
+.article .zk-st li em{font:900 26px/1 var(--mono);font-style:normal;color:#0B1423}
+.article .zk-st li b{font-size:14px;line-height:1.4}
+.article .zk-st li span{font-size:12px;line-height:1.55;color:#454b59}
+.article .zk-st li.hl{background:#0B1423;color:#fff}.article .zk-st li.hl em{color:#fff}.article .zk-st li.hl span{color:#cfd3dc}
+.article .zk-st li>div{display:flex;flex-direction:column;gap:4px}
+.article .zk-st li b,.article .zk-st li span{display:block}
+.article .zk-st .goal{font:700 10.5px var(--mono);letter-spacing:.1em;background:#DC3F32;color:#fff;border-radius:999px;padding:2px 9px}
+/* 手順（横の矢羽根） */
+.article .zk-pr{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:4px}
+.article .zk-pr li{display:flex;flex-direction:column}
+.article .zk-pr .k{background:#0B1423;color:#fff;font-weight:900;font-size:15px;line-height:1.4;padding:12px 22px 12px 14px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);display:flex;align-items:center;gap:8px;min-height:62px}
+.article .zk-pr li:first-child .k{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%)}
+.article .zk-pr .k em{font:900 22px/1 var(--mono);font-style:normal;opacity:.55}
+.article .zk-pr li.hl .k{background:#DC3F32}
+.article .zk-pr .v{margin:8px 4px 0;font-size:12.5px;line-height:1.6;color:#454b59;border-top:2px dotted #b9bcc4;padding-top:8px}
+.article .zk-pr .v b{display:block;color:#0B1423;font-size:13px}
+.article .zk-pr li.hl .v b{color:#DC3F32}
+/* 横棒（大きな数字） */
+.article .zk-bar{display:grid;gap:12px}
+.article .zk-bar li{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center}
+.article .zk-bar li strong{grid-row:1/3;white-space:nowrap;font:900 24px/1 var(--mono);color:#0B1423;text-align:right}
+.article .zk-bar li strong small{font-size:13px;margin-left:1px}
+.article .zk-bar li span{font-size:13.5px;font-weight:700;line-height:1.4}
+.article .zk-bar .tr{height:14px;background:#EFEDE7;border-radius:999px;overflow:hidden}
+.article .zk-bar .tr i{display:block;height:100%;width:var(--w);background:#0B1423;border-radius:999px}
+.article .zk-bar li.hl strong,.article .zk-bar li.hl span{color:#DC3F32}.article .zk-bar li.hl .tr i{background:#DC3F32}
+@media (max-width:640px){
+.article .zk{padding:16px 12px}.article .zk-t{font-size:15.5px}
+.article .zk-tree{grid-template-columns:1fr;row-gap:16px}
+.article .zk-tree .root{flex-direction:row;justify-content:center}
+.article .zk-tree .root::after{right:auto;left:50%;top:100%;width:0;height:16px;border-top:0;border-left:2px solid #0B1423}
+.article .zk-tree .br>li::before,.article .zk-tree .br>li::after{display:none!important}
+.article .zk-mx{grid-template-columns:1fr 1fr;gap:6px}.article .zk-mx .ax{display:none}.article .zk-mx .yh{grid-column:1/-1;justify-content:flex-start;padding:5px 10px;margin-top:4px}.article .zk-mx .yh::before{content:"▼ ";font-size:10px;margin-right:2px}
+.article .zk-mx .xh,.article .zk-mx .yh{font-size:11.5px;padding:6px 3px}
+.article .zk-mx .q{padding:10px 6px;min-height:128px;gap:6px}.article .zk-mx .q b{font-size:13px}.article .zk-mx .q span{font-size:11.5px}
+.article .zk-mx .q .ic{width:36px;height:36px}.article .zk-mx .q .ic svg{width:20px;height:20px}
+.article .zk-legend{grid-template-columns:1fr}
+.article .zk-cmp{grid-template-columns:1fr}.article .zk-cmp .mid{transform:rotate(90deg);margin:8px 0}
+.article .zk-st{grid-template-columns:1fr;border-bottom:0;gap:6px}
+.article .zk-st li{height:auto;flex-direction:row;text-align:left;margin-left:calc(var(--i)*16px);border:2px solid #0B1423;border-radius:10px;align-items:center;gap:12px}
+.article .zk-st li>div{flex:1}.article .zk-st .goal{order:9}
+.article .zk-pr{grid-template-columns:1fr;gap:8px}
+.article .zk-pr li{display:grid;grid-template-columns:118px 1fr;gap:10px}
+.article .zk-pr .k,.article .zk-pr li:first-child .k{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),50% 100%,0 calc(100% - 10px));padding:10px 8px 18px;justify-content:center;font-size:14px}
+.article .zk-pr .v{margin:0;border-top:0;border-bottom:2px dotted #b9bcc4;padding:4px 0 8px}
+.article .zk-eq .t{width:96px;min-height:96px}.article .zk-eq .t b{font-size:12.5px}.article .zk-eq .t small{display:none}
+.article .zk-bar li{grid-template-columns:70px 1fr}.article .zk-bar li strong{font-size:20px}
+}
 @media (max-width:640px){
 .article .dg-flow{flex-direction:column;gap:4px}
 .article .dg-flow li,.article .dg-flow li:first-child{clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),50% 100%,0 calc(100% - 12px));padding:12px 16px 22px;text-align:center}

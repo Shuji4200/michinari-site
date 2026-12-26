@@ -1,791 +1,819 @@
 [
-  {
-    "slug": "external-cmo",
-    "date": "2026-12-03",
-    "updated": "2026-12-12",
-    "cat": "マーケティング支援・内製化支援",
-    "title": "外部CMOとは？役割・費用相場・社員を採用する場合との比較【中小企業向け】",
-    "description": "外部CMOは、社外のマーケティング責任者が月額で戦略づくりから実行・進行管理までを担う形です。役割、費用の決まり方、社員を採用する場合との年間コストの比較、選び方を、中小企業の支援の現場からまとめました。",
-    "keywords": [
-      "外部CMO",
-      "CMO代行",
-      "マーケティング責任者 外注",
-      "外部CMO 費用"
-    ],
-    "image": "images/v2-cmo.webp",
-    "image_alt": "打ち合わせをするマーケティング責任者のイメージ",
-    "body": "content/columns/external-cmo.html",
-    "related": [],
-    "publish": true,
-    "shindan": "マーケティング支援の無料相談",
-    "cta_title": "マーケティングの責任者がいない。まずは話してみませんか"
-  },
-  {
-    "updated": "2026-12-12",
-    "body": "content/columns/cmo-vs-agency.html",
-    "slug": "cmo-vs-agency",
-    "date": "2026-12-03",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "外部CMO・マーケ顧問・広告代理店の違いと選び方｜向いている会社・向いていない会社",
-    "description": "外部CMO・マーケティング顧問・広告代理店は、どこからどこまでを持つかが違います。役割・費用・社内に残るものを比較し、自社に合う選び方を3つの質問で整理しました。",
-    "keywords": [
-      "外部CMO 広告代理店 違い",
-      "マーケティング顧問 外部CMO",
-      "マーケティング 外注 選び方"
-    ],
-    "image": "images/biz-cmo.webp",
-    "image_alt": "打ち合わせのイメージ",
-    "related": [
-      "external-cmo",
-      "btob-shodan"
-    ],
-    "cta_title": "自社にはどれが合う？無料診断・相談で一緒に整理しましょう",
-    "shindan": "マーケティング支援の無料相談"
-  },
-  {
-    "updated": "2027-05-27",
-    "body": "content/columns/btob-shodan.html",
-    "slug": "btob-shodan",
-    "date": "2027-05-27",
-    "cat": "Web集客支援",
-    "publish": false,
-    "title": "BtoBの商談を増やす方法｜問い合わせから商談化までの設計と90日の進め方",
-    "description": "BtoBで商談を増やすには、問い合わせ→商談→受注のどこで止まっているかを数字で確かめることが近道です。集客・商談化・フォローの3つに分けて、すぐに使える型と90日の進め方をまとめました。",
-    "keywords": [
-      "BtoB 商談 増やす",
-      "商談化率",
-      "BtoB 集客",
-      "問い合わせ 商談化"
-    ],
-    "image": "images/biz-web.webp",
-    "image_alt": "商談数のグラフを見るイメージ",
-    "related": [
-      "external-cmo",
-      "first-3-months"
-    ],
-    "cta_title": "自社の商談、どこで止まっている？無料相談で一緒に確かめませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "updated": "2026-12-12",
-    "body": "content/columns/first-3-months.html",
-    "slug": "first-3-months",
-    "date": "2026-12-12",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "マーケティングの担当がいない中小企業が、最初の3か月でやること",
-    "description": "マーケティングの担当がいない中小企業が最初の3か月でやるべきことは「目標を数字にする」「今を計る」「ひとつに絞って試す」の3つです。1か月ごとにやることと、手元に残るもの、誰が進めるかの決め方をまとめました。",
-    "keywords": [
-      "マーケティング 担当 いない",
-      "マーケティング 責任者 いない",
-      "中小企業 マーケティング 何から",
-      "マーケティング 始め方 中小企業"
-    ],
-    "image": "images/biz-inhouse.webp",
-    "image_alt": "計画を立てるイメージ",
-    "related": [
-      "external-cmo",
-      "btob-shodan"
-    ],
-    "cta_title": "最初の3か月、何から始める？無料診断・相談で一緒に決めましょう",
-    "shindan": "マーケティング支援の無料相談"
-  },
-  {
-    "slug": "inhouse-marketing",
-    "date": "2026-12-12",
-    "updated": "2026-12-12",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "マーケティング担当を社内で育てる6か月の進め方｜外注との分け方と内製化のロードマップ",
-    "description": "マーケティングの内製化は、判断と大事な作業を社内に残し、手間のかかる作業を外に任せる状態をつくることです。社内に残す仕事と任せる仕事の分け方、担当者1人を育てる6か月のロードマップをまとめました。",
-    "keywords": [
-      "マーケティング 担当 育成",
-      "マーケティング 内製化 進め方",
-      "Web担当 育成",
-      "マーケティング 内製 外注 分け方"
-    ],
-    "image": "images/v2-inhouse.webp",
-    "image_alt": "研修で学ぶチームのイメージ",
-    "body": "content/columns/inhouse-marketing.html",
-    "related": [
-      "external-cmo",
-      "first-3-months"
-    ],
-    "cta_title": "内製化、どこから始める？無料診断・相談で一緒に整理しましょう",
-    "shindan": "無料の社内マーケ体制チェック"
-  },
-  {
-    "slug": "agency-not-working",
-    "date": "2026-12-12",
-    "updated": "2026-12-12",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "広告代理店に任せきりの会社が確かめたい5つの数字｜売上が伸びないときの見直し方",
-    "description": "広告代理店に任せているのに売上が伸びないときは、代理店を変える前に「受注数」「問い合わせ率」「商談になった割合」「受注1件の費用」「前月から変えたこと」の5つの数字を確かめましょう。見方と、どこで止まっているかの見分け方をまとめました。",
-    "keywords": [
-      "広告代理店 任せきり",
-      "広告代理店 成果が出ない",
-      "広告 売上 伸びない",
-      "広告代理店 見直し"
-    ],
-    "image": "images/biz-promo.webp",
-    "image_alt": "広告の数字を確認するイメージ",
-    "body": "content/columns/agency-not-working.html",
-    "related": [
-      "cmo-vs-agency",
-      "btob-shodan"
-    ],
-    "cta_title": "代理店に任せているのに伸びない…まずは数字を一緒に見てみませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "cmo-roi",
-    "date": "2027-04-01",
-    "updated": "2027-04-01",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": false,
-    "title": "外部CMOの費用対効果の考え方｜投資回収で判断する方法と計算例",
-    "description": "外部CMOの費用対効果は「毎月の費用を、何件の受注で取り戻せるか」で考えると判断しやすくなります。投資回収の4つのステップと計算例、回収までの時間、契約前に確かめたいことをまとめました。",
-    "keywords": [
-      "外部CMO 費用対効果",
-      "マーケティング 投資回収",
-      "CMO代行 費用"
-    ],
-    "image": "images/v2-dx.webp",
-    "image_alt": "費用対効果を計算するイメージ",
-    "body": "content/columns/cmo-roi.html",
-    "related": [
-      "external-cmo",
-      "cmo-vs-agency"
-    ],
-    "cta_title": "自社の数字で、投資回収を一緒に計算しませんか",
-    "shindan": "マーケティング支援の無料相談"
-  },
-  {
-    "slug": "referral-partner",
-    "date": "2027-06-10",
-    "updated": "2027-06-10",
-    "cat": "Web集客支援",
-    "publish": false,
-    "title": "紹介だけに頼らないBtoB集客｜税理士・コンサルとの紹介パートナーの作り方",
-    "description": "紹介だけに頼らないBtoB集客をつくるには、紹介を「仕組みで増やすもの」に変え、同時にWebの入口を育てることが大切です。紹介パートナーとの関係のつくり方と、紹介とWebを組み合わせる考え方をまとめました。",
-    "keywords": [
-      "BtoB 紹介 集客",
-      "紹介パートナー",
-      "税理士 紹介 集客"
-    ],
-    "image": "images/head-works.webp",
-    "image_alt": "握手をするビジネスパートナーのイメージ",
-    "body": "content/columns/referral-partner.html",
-    "related": [
-      "btob-shodan",
-      "external-cmo"
-    ],
-    "cta_title": "紹介以外の柱をつくりたい方へ。無料診断・相談で一緒に考えます",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "ai-marketing",
-    "date": "2027-06-24",
-    "updated": "2027-06-24",
-    "cat": "AIによる業務改善",
-    "publish": false,
-    "title": "中小企業のAI活用｜マーケ担当1人で回すための業務の分け方",
-    "description": "マーケティング担当が1人の中小企業では、AIを「作業を減らして考える時間を増やす道具」として使うのが効果的です。AIに任せる作業と人がやる仕事の分け方、すぐに始められる4つの使い方、注意点をまとめました。",
-    "keywords": [
-      "中小企業 AI活用 マーケティング",
-      "マーケティング AI 業務効率化",
-      "AI 議事録 SNS 投稿"
-    ],
-    "image": "images/biz-dx.webp",
-    "image_alt": "AIを使って作業するイメージ",
-    "body": "content/columns/ai-marketing.html",
-    "related": [
-      "inhouse-marketing",
-      "external-cmo"
-    ],
-    "cta_title": "AIで回せる体制を、無料診断・相談で一緒に考えませんか",
-    "shindan": "無料の業務の棚卸し診断"
-  },
-  {
-    "slug": "seo-to-ai-search",
-    "date": "2027-05-13",
-    "updated": "2027-05-13",
-    "cat": "Web集客支援",
-    "publish": false,
-    "title": "SEOからAI検索へ｜中小企業のWeb集客でいまやるべきこと",
-    "description": "AI検索が広がっても、Web集客の土台は「自社にしかない情報を、正しく分かりやすく書くこと」です。AI検索で変わったこと、中小企業がいまやるべき5つのこと、MICHINARIのホームページで実際に行った対応をまとめました。",
-    "keywords": [
-      "AI検索 SEO 対策",
-      "AIO 対策 中小企業",
-      "SEO AI Overview 中小企業"
-    ],
-    "image": "images/head-news.webp",
-    "image_alt": "窓辺のデスクに置かれたノートPC",
-    "body": "content/columns/seo-to-ai-search.html",
-    "related": [
-      "external-cmo",
-      "btob-shodan"
-    ],
-    "cta_title": "自社のホームページ、AI検索に対応できている？無料相談で一緒に確かめましょう",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "line-btob",
-    "date": "2027-04-29",
-    "updated": "2027-04-29",
-    "cat": "Web集客支援",
-    "publish": false,
-    "title": "公式LINEでBtoBの商談につなげる運用のコツ",
-    "description": "BtoBで公式LINEを商談につなげるコツは、「売り込む場」ではなく「気軽に相談できる場」として使うことです。公式LINEの3つの役割、登録の入口のつくり方、商談につなげる配信と対応の型をまとめました。",
-    "keywords": [
-      "公式LINE BtoB",
-      "LINE 商談",
-      "LINE公式アカウント 運用 BtoB"
-    ],
-    "image": "images/v2-web.webp",
-    "image_alt": "Web集客の作業をするデスクのイメージ",
-    "body": "content/columns/line-btob.html",
-    "related": [
-      "btob-shodan",
-      "referral-partner"
-    ],
-    "cta_title": "LINEも含めた集客の流れを、無料診断・相談で一緒に設計しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "hp-no-inquiry",
-    "date": "2026-12-12",
-    "updated": "2026-12-12",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "ホームページから問い合わせが来ない理由と直す順番｜7つの原因とチェック方法",
-    "description": "ホームページから問い合わせが来ない原因は「見られていない」「伝わっていない」「問い合わせしにくい」の3つの段階に分かれます。よくある7つの原因と、GA4・Search Consoleで確かめる方法、直す順番をまとめました。",
-    "keywords": [
-      "ホームページ 問い合わせ 来ない",
-      "ホームページ 問い合わせ 増やす",
-      "HP 改善 問い合わせ"
-    ],
-    "image": "images/v2-subsidy.webp",
-    "image_alt": "画面のグラフを見ながら話すイメージ",
-    "body": "content/columns/hp-no-inquiry.html",
-    "related": [
-      "btob-shodan",
-      "seo-to-ai-search"
-    ],
-    "cta_title": "自社のホームページ、どこで止まっている？無料相談で一緒に確かめましょう",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "ai-gyomu",
-    "cat": "AIによる業務改善",
-    "publish": true,
-    "title": "中小企業がAIで減らせる業務｜資料作成・議事録・問い合わせ対応・顧客管理から始める",
-    "description": "中小企業がAIで最初に減らしやすいのは、資料作成、議事録、問い合わせへの返信、顧客情報の整理の4つです。それぞれの減らし方と、始める前に決めておく3つのこと、浮いた時間の使い方をまとめました。",
-    "keywords": [
-      "中小企業 AI 業務効率化",
-      "議事録 AI 自動化",
-      "AI 資料作成",
-      "AI 問い合わせ対応",
-      "顧客管理 AI"
-    ],
-    "image": "images/v2-dx.webp",
-    "image_alt": "AIを使って作業するイメージ",
-    "body": "content/columns/ai-gyomu.html",
-    "related": [
-      "inhouse-marketing",
-      "first-3-months"
-    ],
-    "cta_title": "自社で減らせる業務はどれ？無料相談で一緒に洗い出しませんか",
-    "shindan": "無料の業務の棚卸し診断",
-    "date": "2026-12-12",
-    "updated": "2026-12-12"
-  },
-  {
-    "slug": "new-service",
-    "cat": "新規事業支援",
-    "publish": true,
-    "title": "今の事業に一本足す｜Web・AIで新しいサービスをつくる5つの手順",
-    "description": "今の事業に新しいサービスを足すときは、今のお客さま・強み・実績を棚卸しし、Web・AIと組み合わせて案を出すのが近道です。案の出し方から、LP1枚と少額の広告で小さく試し、続けるか決めるまでの5つの手順をまとめました。",
-    "keywords": [
-      "既存事業 新サービス 作り方",
-      "新規事業 中小企業 進め方",
-      "新サービス 立ち上げ 手順",
-      "研修 オンライン化"
-    ],
-    "image": "images/v2-promo.webp",
-    "image_alt": "新しいサービスを考える打ち合わせのイメージ",
-    "body": "content/columns/new-service.html",
-    "related": [
-      "ai-gyomu",
-      "first-3-months"
-    ],
-    "cta_title": "自社の強みから、どんなサービスがつくれる？無料相談で一緒に考えませんか",
-    "shindan": "無料の新サービス発掘診断",
-    "date": "2026-12-12",
-    "updated": "2026-12-12"
-  },
-  {
-    "slug": "before-hiring-marketer",
-    "date": "2026-12-12",
-    "updated": "2026-12-12",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "マーケティングの担当がいない会社が、採用か外注かを決める前に確かめたい5つのこと",
-    "description": "マーケティングの担当がいない会社が人を採用する前に、「何を任せたいか」「判断の材料が社内にあるか」「採用以外の方法と比べたか」などを確かめておくと、採用の失敗を減らせます。5つの確認ポイントと、採用か外注かの判断の目安をまとめました。",
-    "keywords": [
-      "マーケティング 担当 いない",
-      "マーケティング 採用 外注",
-      "マーケティング担当 採用",
-      "マーケティング 外注 判断"
-    ],
-    "image": "images/head-services.webp",
-    "image_alt": "会議をするチームのイメージ",
-    "body": "content/columns/before-hiring-marketer.html",
-    "related": [
-      "external-cmo",
-      "inhouse-marketing"
-    ],
-    "cta_title": "採用か外注か、無料診断・相談で一緒に整理しませんか",
-    "shindan": "無料の社内マーケ体制チェック"
-  },
-  {
-    "slug": "web-ad-types",
-    "date": "2026-12-22",
-    "updated": "2026-12-22",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "Web広告の種類と選び方：検索広告・SNS広告・動画広告のちがい【図解】",
-    "description": "Web広告は検索広告・SNS広告・動画広告の3つに分けると選びやすくなります。媒体ごとの利用者数とよく使う年代、6つの課金パターン、アプリ広告（Apple Ads・Googleアプリキャンペーン）とAppsFlyer・Adjustでの計測、BtoB・BtoCでの選び方を、図と公表データでまとめました。",
-    "keywords": [
-      "Web広告 種類",
-      "Web広告 選び方",
-      "SNS広告 違い",
-      "広告 課金方式",
-      "検索広告 SNS広告",
-      "アプリ広告",
-      "アプリ広告 計測",
-      "AppsFlyer Adjust"
-    ],
-    "image": "images/column/web-ad-types.webp",
-    "image_alt": "広告の課金方式6パターンの図",
-    "body": "content/columns/web-ad-types.html",
-    "related": [
-      "sns-marketing",
-      "hp-no-inquiry"
-    ],
-    "cta_title": "自社に合う広告と予算の分け方を、無料で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "sns-marketing",
-    "date": "2026-12-22",
-    "updated": "2026-12-22",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "SNSマーケティングとは？会社に合うSNSの選び方（Instagram・X・TikTok・LinkedIn・Threads）",
-    "description": "SNSマーケティングは、SNSで会社を知ってもらい、お客さまとの関係を続けるための取り組みです。LINE・YouTube・X・Instagram・TikTok・Facebook・Threads・LinkedInの利用者数と年代、使われ方を比べ、会社に合うSNSの選び方を図でまとめました。",
-    "keywords": [
-      "SNSマーケティング とは",
-      "SNS 選び方",
-      "SNS 利用者数 年代",
-      "BtoB SNS",
-      "SNS 運用 始め方"
-    ],
-    "image": "images/column/sns-marketing.webp",
-    "image_alt": "マーケティングファネルと媒体の図",
-    "body": "content/columns/sns-marketing.html",
-    "related": [
-      "web-ad-types",
-      "first-3-months"
-    ],
-    "cta_title": "自社に合うSNSを、無料で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "fdm",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": false,
-    "title": "FDM（Forward Deployed Marketer）とは？FDE・代理店・顧問とのちがいと、向いている会社【図解】",
-    "description": "FDM（Forward Deployed Marketer）とは、会社の現場に入り、集客とAIの仕組みを一緒につくって社内に渡すマーケターのことです。FDE・代理店・顧問とのちがい、最初に直す場所、終わり方の決め方を、担当がいない会社の目線で図解します。",
-    "keywords": [
-      "FDM マーケティング",
-      "FDMとは マーケター",
-      "Forward Deployed Marketer",
-      "フォワードデプロイドマーケター",
-      "FDM FDE 違い"
-    ],
-    "image": "images/biz-inhouse.webp",
-    "image_alt": "会議室で画面のグラフを見ながら一緒に仕事を進める様子",
-    "body": "content/columns/fdm.html",
-    "related": [
-      "fdm-work-example",
-      "fdm-companies"
-    ],
-    "cta_title": "自社の現場に合う始め方を、無料相談で一緒に整理しませんか",
-    "shindan": "無料の業務の棚卸し診断"
-  },
-  {
-    "slug": "fdm-cost",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "FDMの費用相場と選び方｜公開されている10社の月額を比較【2026年12月】",
-    "description": "FDM・FDEの支援は、公開されている料金では月20万〜66万円からが目安です。料金を公開している10社の月額と時間を一覧にし、1時間あたりで比べる方法、社員を採用する場合との比較、頼む前に聞きたい7つのことをまとめました。",
-    "keywords": [
-      "FDM 費用",
-      "FDM 料金 相場",
-      "FDE 費用",
-      "マーケティング支援 月5万円",
-      "マーケティング 外注 費用 比較"
-    ],
-    "image": "images/v2-promo.webp",
-    "image_alt": "費用を比べながら相談する打ち合わせのイメージ",
-    "body": "content/columns/fdm-cost.html",
-    "related": [
-      "fdm-companies",
-      "fdm-work-example"
-    ],
-    "cta_title": "自社の予算で何から始められるか、無料相談でお伝えします",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "fdm-companies",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "FDM（現場に入るマーケター）の会社を比較｜国内8社の得意な相手・料金と選び方【2026年12月】",
-    "description": "FDM（Forward Deployed Marketer）を名乗る、または同じ考え方の国内8社を、得意な相手・特徴・公開料金で比べました。4つのタイプ別の合う会社、名前だけのFDMを見分ける3つの質問、頼まないほうがよい場合もまとめています。",
-    "keywords": [
-      "FDM 会社 比較",
-      "FDM 支援会社",
-      "FDM マーケティング おすすめ",
-      "フォワードデプロイドマーケター 会社"
-    ],
-    "image": "images/biz-cmo.webp",
-    "image_alt": "資料を見比べながら打ち合わせをする様子",
-    "body": "content/columns/fdm-companies.html",
-    "related": [
-      "fdm-cost",
-      "fdm-handover"
-    ],
-    "cta_title": "自社に合う頼み先のタイプを、無料相談で一緒に整理しませんか",
-    "shindan": "無料の業務の棚卸し診断"
-  },
-  {
-    "slug": "inquiry-response",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "AIによる業務改善",
-    "publish": true,
-    "title": "問い合わせ対応を早くする仕組みの作り方｜返信のひな形3つとAIへの指示文つき",
-    "description": "問い合わせへの返信が遅れる原因の見つけ方と、管理表、返信のひな形3つ、AIへの指示文、返信のあとの連絡の決め方をまとめました。マーケティングや営業の担当がいない会社でも、2週間で始められる手順です。",
-    "keywords": [
-      "問い合わせ対応 仕組み化",
-      "問い合わせ 返信 テンプレート",
-      "問い合わせ 返信 AI",
-      "見積もり 追いかけ メール"
-    ],
-    "image": "images/v2-dx.webp",
-    "image_alt": "パソコンで問い合わせの対応を進める様子",
-    "body": "content/columns/inquiry-response.html",
-    "related": [
-      "hp-no-inquiry",
-      "fdm-handover"
-    ],
-    "cta_title": "問い合わせのあと、どこで止まっているかを一緒に確かめませんか",
-    "shindan": "無料の業務の棚卸し診断"
-  },
-  {
-    "slug": "fdm-handover",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "外注を「社内に渡して終わる」ための引き継ぎ5つの条件｜1ページ手順書のひな形つき",
-    "description": "外部のマーケティング支援やAIの仕組みを、社内だけで回せるようにするための5つの条件と確かめ方をまとめました。そのまま使える1ページ手順書のひな形、3か月の進め方、契約の前に確かめることも紹介します。",
-    "keywords": [
-      "マーケティング 引き継ぎ",
-      "内製化 手順書 テンプレート",
-      "外注 内製化 引き継ぎ",
-      "FDM 内製化"
-    ],
-    "image": "images/v2-inhouse.webp",
-    "image_alt": "担当者に手順を説明しながら引き継ぐ様子",
-    "body": "content/columns/fdm-handover.html",
-    "related": [
-      "inhouse-marketing",
-      "inquiry-response"
-    ],
-    "cta_title": "今の外注を社内に渡す進め方を、無料相談で一緒に整理しませんか",
-    "shindan": "無料の業務の棚卸し診断"
-  },
-  {
-    "slug": "reform-followup",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "リフォーム会社・工務店の集客は「見積もりのあと」から直す｜返信・見積もり・連絡のひな形つき",
-    "description": "リフォームで会社を選んだ理由の1位は「担当者の対応・人柄」でした。問い合わせから現地調査、見積もり、その後の連絡まで、止まりやすい所の見つけ方と直し方を、ひな形3つと一緒にまとめました。",
-    "keywords": [
-      "リフォーム会社 集客",
-      "工務店 集客",
-      "リフォーム 見積もり 追客",
-      "リフォーム 成約率"
-    ],
-    "image": "images/v2-cta.webp",
-    "image_alt": "明るい外壁と植栽のある建物",
-    "body": "content/columns/reform-followup.html",
-    "related": [
-      "inquiry-response",
-      "construction-direct-orders"
-    ],
-    "cta_title": "問い合わせから契約まで、どこで止まっているかを一緒に確かめませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "construction-direct-orders",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "建設会社が紹介・元請け以外の受注を増やす4つの手順｜施工実績のひな形つき",
-    "description": "建設会社が直接の受注を増やすには、受けたい工事を1つ決め、施工実績を発注する側の言葉で見せ、見積もり依頼に早く答えることが大切です。担当者がいない会社でも進められる3か月の手順をまとめました。",
-    "keywords": [
-      "建設会社 集客",
-      "建設業 受注 増やす",
-      "建設業 直接受注",
-      "施工実績 書き方"
-    ],
-    "image": "images/hero-city.webp",
-    "image_alt": "川と山に囲まれた地方の街並み",
-    "body": "content/columns/construction-direct-orders.html",
-    "related": [
-      "reform-followup",
-      "hp-no-inquiry"
-    ],
-    "cta_title": "受けたい工事を増やす進め方を、無料相談で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "staffing-application-response",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "AIによる業務改善",
-    "publish": true,
-    "title": "人材派遣会社の応募対応｜応募から3日間の動き方と連絡文のひな形で登録を増やす",
-    "description": "派遣で働く人の74%は複数の派遣会社に登録しています。求人広告を増やす前に、応募が届いてから登録が終わるまでを見直す手順、連絡文のひな形、毎週見る数字をまとめました。",
-    "keywords": [
-      "人材派遣 集客",
-      "派遣会社 登録者 増やす",
-      "応募対応 早さ",
-      "派遣会社 応募 連絡"
-    ],
-    "image": "images/biz-dx.webp",
-    "image_alt": "画面を見ながら連絡の進め方を相談する様子",
-    "body": "content/columns/staffing-application-response.html",
-    "related": [
-      "inquiry-response",
-      "ai-gyomu"
-    ],
-    "cta_title": "応募のあと、どこで減っているかを一緒に確かめませんか",
-    "shindan": "無料の業務の棚卸し診断"
-  },
-  {
-    "slug": "video-production-orders",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "動画制作会社が直接の受注を増やす方法｜納品のあとの提案と、提案書のひな形",
-    "description": "動画制作会社が直接の受注を増やすには、納品したお客さまへの次の提案と、動画の使い方まで入れた見積もりが近道です。納品のあとの動き方、提案書や返信のひな形、組む相手との決めごとをまとめました。",
-    "keywords": [
-      "動画制作会社 集客",
-      "動画制作 営業",
-      "映像制作会社 直接受注",
-      "動画制作 提案書"
-    ],
-    "image": "images/v2-promo.webp",
-    "image_alt": "撮影用のカメラと、動画の画面が映ったタブレット",
-    "body": "content/columns/video-production-orders.html",
-    "related": [
-      "inquiry-response",
-      "cmo-vs-agency"
-    ],
-    "cta_title": "納品のあとの提案づくりを、無料相談で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "factory-inquiry",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "町工場・部品加工の会社が新しい取引先からの問い合わせを増やす4つの手順｜加工事例のひな形つき",
-    "description": "町工場が新しい取引先を増やすには、得意な加工を1文で伝え、加工事例を5件載せ、図面が届いた日に返事をすることが大切です。発注担当者への調査をもとに、ひな形と3か月の進め方をまとめました。",
-    "keywords": [
-      "町工場 集客",
-      "製造業 新規開拓",
-      "製造業 ホームページ 問い合わせ",
-      "加工事例 書き方"
-    ],
-    "image": "images/biz-web.webp",
-    "image_alt": "ノートパソコンでホームページの数字を見ている様子",
-    "body": "content/columns/factory-inquiry.html",
-    "related": [
-      "inquiry-response",
-      "hp-no-inquiry"
-    ],
-    "cta_title": "加工事例と問い合わせの整え方を、無料相談で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "ryokan-direct-booking",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "旅館・ホテルが公式サイトの直接予約を増やす4つの手順｜予約の入り方の平均つき",
-    "description": "旅館や小さなホテルが直接予約を増やすには、公式で予約する理由を1つ決め、公式サイトの迷う所をなくし、泊まった方に次の理由を届けます。予約経路の全国平均と、お礼のひな形をまとめました。",
-    "keywords": [
-      "旅館 直接予約",
-      "ホテル 公式サイト 予約 増やす",
-      "旅館 集客",
-      "予約サイト 手数料"
-    ],
-    "image": "images/head-philosophy.webp",
-    "image_alt": "朝日が差す、山と川に囲まれた地方の町並み",
-    "body": "content/columns/ryokan-direct-booking.html",
-    "related": [
-      "hp-no-inquiry",
-      "inquiry-response"
-    ],
-    "cta_title": "公式サイトからの予約の増やし方を、無料相談で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "vacant-house-consultation",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "不動産会社が空き家の売却相談を増やす方法｜返信と査定説明書のひな形つき",
-    "description": "空き家の持ち主の約4割は「空き家のまま持つ」と考えています。売ると決める前の相談の入り口をつくり、査定の理由を伝え、半年ごとに連絡する進め方を、国の調査とひな形つきでまとめました。",
-    "keywords": [
-      "不動産会社 集客",
-      "空き家 売却 相談",
-      "売却 反響 増やす",
-      "査定 説明"
-    ],
-    "image": "images/head-works.webp",
-    "image_alt": "商談のあとに握手をする2人",
-    "body": "content/columns/vacant-house-consultation.html",
-    "related": [
-      "reform-followup",
-      "inquiry-response"
-    ],
-    "cta_title": "売却相談の増やし方を、無料相談で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "car-inspection-repeat",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "Web集客支援",
-    "publish": true,
-    "title": "自動車整備工場が車検の入庫を増やす方法｜案内の時期とはがき・LINEの文面つき",
-    "description": "自動車整備工場が車検を増やすには、新しいお客さまを値引きで集める前に、一度来た方へ3か月前・2か月前・1か月前に案内を届けます。2か月前から受けられる新しい決まりに合わせた文面をまとめました。",
-    "keywords": [
-      "自動車整備 集客",
-      "車検 入庫 増やす",
-      "車検 案内 はがき",
-      "整備工場 リピート"
-    ],
-    "image": "images/about-street.webp",
-    "image_alt": "晴れた日の地方の商店街",
-    "body": "content/columns/car-inspection-repeat.html",
-    "related": [
-      "inquiry-response",
-      "reform-followup"
-    ],
-    "cta_title": "車検のご案内の仕組みづくりを、無料相談で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "fdm-work-example",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "FDMは具体的に何をする？1か月の作業と、つくるものの実物を公開",
-    "description": "FDM（現場に入るマーケター）が実際にすることを、リフォーム会社の例で公開します。問い合わせ10件の表、一緒に試す日の4時間、連絡文、AIへの指示文、手順書の実物と、8業種で最初の1か月にすることをまとめました。",
-    "keywords": [
-      "FDM 仕事内容",
-      "FDM マーケター 具体的",
-      "Forward Deployed Marketer 仕事",
-      "FDM 支援内容"
-    ],
-    "image": "images/head-services.webp",
-    "image_alt": "会議の机を囲んで、資料を見ながら話し合う人たち",
-    "body": "content/columns/fdm-work-example.html",
-    "related": [
-      "fdm-handover"
-    ],
-    "cta_title": "最初の1か月で何をするか、無料相談で一緒に決めませんか",
-    "shindan": "無料の業務の棚卸し診断"
-  },
-  {
-    "slug": "abm-pmf",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "PMFとABMのちがいと使い分け｜中小企業はどちらから始める？2つの質問で決める方法【図解】",
-    "description": "PMFは商品が必要とされ続けている状態、ABMは取引したい会社を決めて深く関わる進め方です。中小企業がどちらから始めるかを2つの質問で決める方法と、狙う会社の点数表、1社1枚シートのひな形をまとめました。",
-    "keywords": [
-      "PMF ABM 違い",
-      "ABM 中小企業",
-      "ABM やり方",
-      "PMF とは"
-    ],
-    "image": "images/head-services.webp",
-    "image_alt": "会議の机を囲んで、資料を見ながら話し合う人たち",
-    "body": "content/columns/abm-pmf.html",
-    "related": [
-      "btob-strategy",
-      "factory-inquiry"
-    ],
-    "cta_title": "どの会社から声をかけるか、無料相談で一緒に整理しませんか",
-    "shindan": "無料のWeb集客診断"
-  },
-  {
-    "slug": "btob-strategy",
-    "date": "2026-12-23",
-    "updated": "2026-12-23",
-    "cat": "マーケティング支援・内製化支援",
-    "publish": true,
-    "title": "BtoBマーケティングの戦略の立て方｜施策の前に決める4つと、1枚で書けるひな形",
-    "description": "BtoBマーケティングの戦略は、だれに・どんな価値を・どう届けるか・どの数字を見るかの4つを決めることです。担当がいない会社でも半日で書ける手順を、記入例、逆算の式、コピーして使える戦略シートつきで紹介します。",
-    "keywords": [
-      "BtoBマーケティング 戦略",
-      "BtoB 戦略 立て方",
-      "BtoB ターゲット 決め方",
-      "マーケティング戦略 テンプレート"
-    ],
-    "image": "images/v2-cmo.webp",
-    "image_alt": "打ち合わせをする人たち",
-    "body": "content/columns/btob-strategy.html",
-    "related": [
-      "abm-pmf",
-      "first-3-months"
-    ],
-    "cta_title": "戦略の1枚を、無料相談で一緒に書いてみませんか",
-    "shindan": "無料のWeb集客診断"
-  }
+ {
+  "slug": "aio-aeo-llmo",
+  "date": "2026-12-25",
+  "updated": "2026-12-25",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "AIO・AEO・LLMOとは？違いとSEOとの関係、今日からできる対策をわかりやすく解説",
+  "description": "AIO・AEO・LLMOは、AIの答えの中で自社の情報が使われ、紹介されるようにする取り組みです。3つの言葉のちがい、SEOとの関係、Googleの考え方、今日からできる10のチェックと結果の確かめ方を、図と表でまとめました。",
+  "keywords": [
+   "AIO",
+   "AEO",
+   "LLMO",
+   "AIO 対策",
+   "LLMO 対策",
+   "AEO とは",
+   "GEO",
+   "AI検索 対策"
+  ],
+  "image": "images/head-news.webp",
+  "image_alt": "検索とAIで調べるイメージ",
+  "body": "content/columns/aio-aeo-llmo.html",
+  "related": [
+   "sns-marketing",
+   "hp-no-inquiry"
+  ],
+  "shindan": "無料のWeb集客診断",
+  "cta_title": "検索とAIに見つけてもらう。今の記事を点検してみませんか"
+ },
+ {
+  "slug": "external-cmo",
+  "date": "2026-12-03",
+  "updated": "2026-12-12",
+  "cat": "マーケティング支援・内製化支援",
+  "title": "外部CMOとは？役割・費用相場・社員を採用する場合との比較【中小企業向け】",
+  "description": "外部CMOは、社外のマーケティング責任者が月額で戦略づくりから実行・進行管理までを担う形です。役割、費用の決まり方、社員を採用する場合との年間コストの比較、選び方を、中小企業の支援の現場からまとめました。",
+  "keywords": [
+   "外部CMO",
+   "CMO代行",
+   "マーケティング責任者 外注",
+   "外部CMO 費用"
+  ],
+  "image": "images/v2-cmo.webp",
+  "image_alt": "打ち合わせをするマーケティング責任者のイメージ",
+  "body": "content/columns/external-cmo.html",
+  "related": [],
+  "publish": true,
+  "shindan": "マーケティング支援の無料相談",
+  "cta_title": "マーケティングの責任者がいない。まずは話してみませんか"
+ },
+ {
+  "updated": "2026-12-12",
+  "body": "content/columns/cmo-vs-agency.html",
+  "slug": "cmo-vs-agency",
+  "date": "2026-12-03",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "外部CMO・マーケ顧問・広告代理店の違いと選び方｜向いている会社・向いていない会社",
+  "description": "外部CMO・マーケティング顧問・広告代理店は、どこからどこまでを持つかが違います。役割・費用・社内に残るものを比較し、自社に合う選び方を3つの質問で整理しました。",
+  "keywords": [
+   "外部CMO 広告代理店 違い",
+   "マーケティング顧問 外部CMO",
+   "マーケティング 外注 選び方"
+  ],
+  "image": "images/biz-cmo.webp",
+  "image_alt": "打ち合わせのイメージ",
+  "related": [
+   "external-cmo",
+   "btob-shodan"
+  ],
+  "cta_title": "自社にはどれが合う？無料診断・相談で一緒に整理しましょう",
+  "shindan": "マーケティング支援の無料相談"
+ },
+ {
+  "updated": "2027-05-27",
+  "body": "content/columns/btob-shodan.html",
+  "slug": "btob-shodan",
+  "date": "2027-05-27",
+  "cat": "Web集客支援",
+  "publish": false,
+  "title": "BtoBの商談を増やす方法｜問い合わせから商談化までの設計と90日の進め方",
+  "description": "BtoBで商談を増やすには、問い合わせ→商談→受注のどこで止まっているかを数字で確かめることが近道です。集客・商談化・フォローの3つに分けて、すぐに使える型と90日の進め方をまとめました。",
+  "keywords": [
+   "BtoB 商談 増やす",
+   "商談化率",
+   "BtoB 集客",
+   "問い合わせ 商談化"
+  ],
+  "image": "images/biz-web.webp",
+  "image_alt": "商談数のグラフを見るイメージ",
+  "related": [
+   "external-cmo",
+   "first-3-months"
+  ],
+  "cta_title": "自社の商談、どこで止まっている？無料相談で一緒に確かめませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "updated": "2026-12-12",
+  "body": "content/columns/first-3-months.html",
+  "slug": "first-3-months",
+  "date": "2026-12-12",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "マーケティングの担当がいない中小企業が、最初の3か月でやること",
+  "description": "マーケティングの担当がいない中小企業が最初の3か月でやるべきことは「目標を数字にする」「今を計る」「ひとつに絞って試す」の3つです。1か月ごとにやることと、手元に残るもの、誰が進めるかの決め方をまとめました。",
+  "keywords": [
+   "マーケティング 担当 いない",
+   "マーケティング 責任者 いない",
+   "中小企業 マーケティング 何から",
+   "マーケティング 始め方 中小企業"
+  ],
+  "image": "images/biz-inhouse.webp",
+  "image_alt": "計画を立てるイメージ",
+  "related": [
+   "external-cmo",
+   "btob-shodan"
+  ],
+  "cta_title": "最初の3か月、何から始める？無料診断・相談で一緒に決めましょう",
+  "shindan": "マーケティング支援の無料相談"
+ },
+ {
+  "slug": "inhouse-marketing",
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "マーケティング担当を社内で育てる6か月の進め方｜外注との分け方と内製化のロードマップ",
+  "description": "マーケティングの内製化は、判断と大事な作業を社内に残し、手間のかかる作業を外に任せる状態をつくることです。社内に残す仕事と任せる仕事の分け方、担当者1人を育てる6か月のロードマップをまとめました。",
+  "keywords": [
+   "マーケティング 担当 育成",
+   "マーケティング 内製化 進め方",
+   "Web担当 育成",
+   "マーケティング 内製 外注 分け方"
+  ],
+  "image": "images/v2-inhouse.webp",
+  "image_alt": "研修で学ぶチームのイメージ",
+  "body": "content/columns/inhouse-marketing.html",
+  "related": [
+   "external-cmo",
+   "first-3-months"
+  ],
+  "cta_title": "内製化、どこから始める？無料診断・相談で一緒に整理しましょう",
+  "shindan": "無料の社内マーケ体制チェック"
+ },
+ {
+  "slug": "agency-not-working",
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "広告代理店に任せきりの会社が確かめたい5つの数字｜売上が伸びないときの見直し方",
+  "description": "広告代理店に任せているのに売上が伸びないときは、代理店を変える前に「受注数」「問い合わせ率」「商談になった割合」「受注1件の費用」「前月から変えたこと」の5つの数字を確かめましょう。見方と、どこで止まっているかの見分け方をまとめました。",
+  "keywords": [
+   "広告代理店 任せきり",
+   "広告代理店 成果が出ない",
+   "広告 売上 伸びない",
+   "広告代理店 見直し"
+  ],
+  "image": "images/biz-promo.webp",
+  "image_alt": "広告の数字を確認するイメージ",
+  "body": "content/columns/agency-not-working.html",
+  "related": [
+   "cmo-vs-agency",
+   "btob-shodan"
+  ],
+  "cta_title": "代理店に任せているのに伸びない…まずは数字を一緒に見てみませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "cmo-roi",
+  "date": "2027-04-01",
+  "updated": "2027-04-01",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": false,
+  "title": "外部CMOの費用対効果の考え方｜投資回収で判断する方法と計算例",
+  "description": "外部CMOの費用対効果は「毎月の費用を、何件の受注で取り戻せるか」で考えると判断しやすくなります。投資回収の4つのステップと計算例、回収までの時間、契約前に確かめたいことをまとめました。",
+  "keywords": [
+   "外部CMO 費用対効果",
+   "マーケティング 投資回収",
+   "CMO代行 費用"
+  ],
+  "image": "images/v2-dx.webp",
+  "image_alt": "費用対効果を計算するイメージ",
+  "body": "content/columns/cmo-roi.html",
+  "related": [
+   "external-cmo",
+   "cmo-vs-agency"
+  ],
+  "cta_title": "自社の数字で、投資回収を一緒に計算しませんか",
+  "shindan": "マーケティング支援の無料相談"
+ },
+ {
+  "slug": "referral-partner",
+  "date": "2027-06-10",
+  "updated": "2027-06-10",
+  "cat": "Web集客支援",
+  "publish": false,
+  "title": "紹介だけに頼らないBtoB集客｜税理士・コンサルとの紹介パートナーの作り方",
+  "description": "紹介だけに頼らないBtoB集客をつくるには、紹介を「仕組みで増やすもの」に変え、同時にWebの入口を育てることが大切です。紹介パートナーとの関係のつくり方と、紹介とWebを組み合わせる考え方をまとめました。",
+  "keywords": [
+   "BtoB 紹介 集客",
+   "紹介パートナー",
+   "税理士 紹介 集客"
+  ],
+  "image": "images/head-works.webp",
+  "image_alt": "握手をするビジネスパートナーのイメージ",
+  "body": "content/columns/referral-partner.html",
+  "related": [
+   "btob-shodan",
+   "external-cmo"
+  ],
+  "cta_title": "紹介以外の柱をつくりたい方へ。無料診断・相談で一緒に考えます",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "ai-marketing",
+  "date": "2027-06-24",
+  "updated": "2027-06-24",
+  "cat": "AIによる業務改善",
+  "publish": false,
+  "title": "中小企業のAI活用｜マーケ担当1人で回すための業務の分け方",
+  "description": "マーケティング担当が1人の中小企業では、AIを「作業を減らして考える時間を増やす道具」として使うのが効果的です。AIに任せる作業と人がやる仕事の分け方、すぐに始められる4つの使い方、注意点をまとめました。",
+  "keywords": [
+   "中小企業 AI活用 マーケティング",
+   "マーケティング AI 業務効率化",
+   "AI 議事録 SNS 投稿"
+  ],
+  "image": "images/biz-dx.webp",
+  "image_alt": "AIを使って作業するイメージ",
+  "body": "content/columns/ai-marketing.html",
+  "related": [
+   "inhouse-marketing",
+   "external-cmo"
+  ],
+  "cta_title": "AIで回せる体制を、無料診断・相談で一緒に考えませんか",
+  "shindan": "無料の業務の棚卸し診断"
+ },
+ {
+  "slug": "seo-to-ai-search",
+  "date": "2027-05-13",
+  "updated": "2027-05-13",
+  "cat": "Web集客支援",
+  "publish": false,
+  "title": "SEOからAI検索へ｜中小企業のWeb集客でいまやるべきこと",
+  "description": "AI検索が広がっても、Web集客の土台は「自社にしかない情報を、正しく分かりやすく書くこと」です。AI検索で変わったこと、中小企業がいまやるべき5つのこと、MICHINARIのホームページで実際に行った対応をまとめました。",
+  "keywords": [
+   "AI検索 SEO 対策",
+   "AIO 対策 中小企業",
+   "SEO AI Overview 中小企業"
+  ],
+  "image": "images/head-news.webp",
+  "image_alt": "窓辺のデスクに置かれたノートPC",
+  "body": "content/columns/seo-to-ai-search.html",
+  "related": [
+   "external-cmo",
+   "btob-shodan"
+  ],
+  "cta_title": "自社のホームページ、AI検索に対応できている？無料相談で一緒に確かめましょう",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "line-btob",
+  "date": "2027-04-29",
+  "updated": "2027-04-29",
+  "cat": "Web集客支援",
+  "publish": false,
+  "title": "公式LINEでBtoBの商談につなげる運用のコツ",
+  "description": "BtoBで公式LINEを商談につなげるコツは、「売り込む場」ではなく「気軽に相談できる場」として使うことです。公式LINEの3つの役割、登録の入口のつくり方、商談につなげる配信と対応の型をまとめました。",
+  "keywords": [
+   "公式LINE BtoB",
+   "LINE 商談",
+   "LINE公式アカウント 運用 BtoB"
+  ],
+  "image": "images/v2-web.webp",
+  "image_alt": "Web集客の作業をするデスクのイメージ",
+  "body": "content/columns/line-btob.html",
+  "related": [
+   "btob-shodan",
+   "referral-partner"
+  ],
+  "cta_title": "LINEも含めた集客の流れを、無料診断・相談で一緒に設計しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "hp-no-inquiry",
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "ホームページから問い合わせが来ない理由と直す順番｜7つの原因とチェック方法",
+  "description": "ホームページから問い合わせが来ない原因は「見られていない」「伝わっていない」「問い合わせしにくい」の3つの段階に分かれます。よくある7つの原因と、GA4・Search Consoleで確かめる方法、直す順番をまとめました。",
+  "keywords": [
+   "ホームページ 問い合わせ 来ない",
+   "ホームページ 問い合わせ 増やす",
+   "HP 改善 問い合わせ"
+  ],
+  "image": "images/v2-subsidy.webp",
+  "image_alt": "画面のグラフを見ながら話すイメージ",
+  "body": "content/columns/hp-no-inquiry.html",
+  "related": [
+   "btob-shodan",
+   "seo-to-ai-search"
+  ],
+  "cta_title": "自社のホームページ、どこで止まっている？無料相談で一緒に確かめましょう",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "ai-gyomu",
+  "cat": "AIによる業務改善",
+  "publish": true,
+  "title": "中小企業がAIで減らせる業務｜資料作成・議事録・問い合わせ対応・顧客管理から始める",
+  "description": "中小企業がAIで最初に減らしやすいのは、資料作成、議事録、問い合わせへの返信、顧客情報の整理の4つです。それぞれの減らし方と、始める前に決めておく3つのこと、浮いた時間の使い方をまとめました。",
+  "keywords": [
+   "中小企業 AI 業務効率化",
+   "議事録 AI 自動化",
+   "AI 資料作成",
+   "AI 問い合わせ対応",
+   "顧客管理 AI"
+  ],
+  "image": "images/v2-dx.webp",
+  "image_alt": "AIを使って作業するイメージ",
+  "body": "content/columns/ai-gyomu.html",
+  "related": [
+   "inhouse-marketing",
+   "first-3-months"
+  ],
+  "cta_title": "自社で減らせる業務はどれ？無料相談で一緒に洗い出しませんか",
+  "shindan": "無料の業務の棚卸し診断",
+  "date": "2026-12-12",
+  "updated": "2026-12-12"
+ },
+ {
+  "slug": "new-service",
+  "cat": "新規事業支援",
+  "publish": true,
+  "title": "今の事業に一本足す｜Web・AIで新しいサービスをつくる5つの手順",
+  "description": "今の事業に新しいサービスを足すときは、今のお客さま・強み・実績を棚卸しし、Web・AIと組み合わせて案を出すのが近道です。案の出し方から、LP1枚と少額の広告で小さく試し、続けるか決めるまでの5つの手順をまとめました。",
+  "keywords": [
+   "既存事業 新サービス 作り方",
+   "新規事業 中小企業 進め方",
+   "新サービス 立ち上げ 手順",
+   "研修 オンライン化"
+  ],
+  "image": "images/v2-promo.webp",
+  "image_alt": "新しいサービスを考える打ち合わせのイメージ",
+  "body": "content/columns/new-service.html",
+  "related": [
+   "ai-gyomu",
+   "first-3-months"
+  ],
+  "cta_title": "自社の強みから、どんなサービスがつくれる？無料相談で一緒に考えませんか",
+  "shindan": "無料の新サービス発掘診断",
+  "date": "2026-12-12",
+  "updated": "2026-12-12"
+ },
+ {
+  "slug": "before-hiring-marketer",
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "マーケティングの担当がいない会社が、採用か外注かを決める前に確かめたい5つのこと",
+  "description": "マーケティングの担当がいない会社が人を採用する前に、「何を任せたいか」「判断の材料が社内にあるか」「採用以外の方法と比べたか」などを確かめておくと、採用の失敗を減らせます。5つの確認ポイントと、採用か外注かの判断の目安をまとめました。",
+  "keywords": [
+   "マーケティング 担当 いない",
+   "マーケティング 採用 外注",
+   "マーケティング担当 採用",
+   "マーケティング 外注 判断"
+  ],
+  "image": "images/head-services.webp",
+  "image_alt": "会議をするチームのイメージ",
+  "body": "content/columns/before-hiring-marketer.html",
+  "related": [
+   "external-cmo",
+   "inhouse-marketing"
+  ],
+  "cta_title": "採用か外注か、無料診断・相談で一緒に整理しませんか",
+  "shindan": "無料の社内マーケ体制チェック"
+ },
+ {
+  "slug": "web-ad-types",
+  "date": "2026-12-22",
+  "updated": "2026-12-22",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "Web広告の種類と選び方：検索広告・SNS広告・動画広告のちがい【図解】",
+  "description": "Web広告は検索広告・SNS広告・動画広告の3つに分けると選びやすくなります。媒体ごとの利用者数とよく使う年代、6つの課金パターン、アプリ広告（Apple Ads・Googleアプリキャンペーン）とAppsFlyer・Adjustでの計測、BtoB・BtoCでの選び方を、図と公表データでまとめました。",
+  "keywords": [
+   "Web広告 種類",
+   "Web広告 選び方",
+   "SNS広告 違い",
+   "広告 課金方式",
+   "検索広告 SNS広告",
+   "アプリ広告",
+   "アプリ広告 計測",
+   "AppsFlyer Adjust"
+  ],
+  "image": "images/column/web-ad-types.webp",
+  "image_alt": "広告の課金方式6パターンの図",
+  "body": "content/columns/web-ad-types.html",
+  "related": [
+   "sns-marketing",
+   "hp-no-inquiry"
+  ],
+  "cta_title": "自社に合う広告と予算の分け方を、無料で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "sns-marketing",
+  "date": "2026-12-22",
+  "updated": "2026-12-22",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "SNSマーケティングとは？会社に合うSNSの選び方（Instagram・X・TikTok・LinkedIn・Threads）",
+  "description": "SNSマーケティングは、SNSで会社を知ってもらい、お客さまとの関係を続けるための取り組みです。LINE・YouTube・X・Instagram・TikTok・Facebook・Threads・LinkedInの利用者数と年代、使われ方を比べ、会社に合うSNSの選び方を図でまとめました。",
+  "keywords": [
+   "SNSマーケティング とは",
+   "SNS 選び方",
+   "SNS 利用者数 年代",
+   "BtoB SNS",
+   "SNS 運用 始め方"
+  ],
+  "image": "images/column/sns-marketing.webp",
+  "image_alt": "マーケティングファネルと媒体の図",
+  "body": "content/columns/sns-marketing.html",
+  "related": [
+   "web-ad-types",
+   "first-3-months"
+  ],
+  "cta_title": "自社に合うSNSを、無料で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "fdm",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": false,
+  "title": "FDM（Forward Deployed Marketer）とは？FDE・代理店・顧問とのちがいと、向いている会社【図解】",
+  "description": "FDM（Forward Deployed Marketer）とは、会社の現場に入り、集客とAIの仕組みを一緒につくって社内に渡すマーケターのことです。FDE・代理店・顧問とのちがい、最初に直す場所、終わり方の決め方を、担当がいない会社の目線で図解します。",
+  "keywords": [
+   "FDM マーケティング",
+   "FDMとは マーケター",
+   "Forward Deployed Marketer",
+   "フォワードデプロイドマーケター",
+   "FDM FDE 違い"
+  ],
+  "image": "images/biz-inhouse.webp",
+  "image_alt": "会議室で画面のグラフを見ながら一緒に仕事を進める様子",
+  "body": "content/columns/fdm.html",
+  "related": [
+   "fdm-work-example",
+   "fdm-companies"
+  ],
+  "cta_title": "自社の現場に合う始め方を、無料相談で一緒に整理しませんか",
+  "shindan": "無料の業務の棚卸し診断"
+ },
+ {
+  "slug": "fdm-cost",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "FDMの費用相場と選び方｜公開されている10社の月額を比較【2026年12月】",
+  "description": "FDM・FDEの支援は、公開されている料金では月20万〜66万円からが目安です。料金を公開している10社の月額と時間を一覧にし、1時間あたりで比べる方法、社員を採用する場合との比較、頼む前に聞きたい7つのことをまとめました。",
+  "keywords": [
+   "FDM 費用",
+   "FDM 料金 相場",
+   "FDE 費用",
+   "マーケティング支援 月5万円",
+   "マーケティング 外注 費用 比較"
+  ],
+  "image": "images/v2-promo.webp",
+  "image_alt": "費用を比べながら相談する打ち合わせのイメージ",
+  "body": "content/columns/fdm-cost.html",
+  "related": [
+   "fdm-companies",
+   "fdm-work-example"
+  ],
+  "cta_title": "自社の予算で何から始められるか、無料相談でお伝えします",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "fdm-companies",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "FDM（現場に入るマーケター）の会社を比較｜国内8社の得意な相手・料金と選び方【2026年12月】",
+  "description": "FDM（Forward Deployed Marketer）を名乗る、または同じ考え方の国内8社を、得意な相手・特徴・公開料金で比べました。4つのタイプ別の合う会社、名前だけのFDMを見分ける3つの質問、頼まないほうがよい場合もまとめています。",
+  "keywords": [
+   "FDM 会社 比較",
+   "FDM 支援会社",
+   "FDM マーケティング おすすめ",
+   "フォワードデプロイドマーケター 会社"
+  ],
+  "image": "images/biz-cmo.webp",
+  "image_alt": "資料を見比べながら打ち合わせをする様子",
+  "body": "content/columns/fdm-companies.html",
+  "related": [
+   "fdm-cost",
+   "fdm-handover"
+  ],
+  "cta_title": "自社に合う頼み先のタイプを、無料相談で一緒に整理しませんか",
+  "shindan": "無料の業務の棚卸し診断"
+ },
+ {
+  "slug": "inquiry-response",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "AIによる業務改善",
+  "publish": true,
+  "title": "問い合わせ対応を早くする仕組みの作り方｜返信のひな形3つとAIへの指示文つき",
+  "description": "問い合わせへの返信が遅れる原因の見つけ方と、管理表、返信のひな形3つ、AIへの指示文、返信のあとの連絡の決め方をまとめました。マーケティングや営業の担当がいない会社でも、2週間で始められる手順です。",
+  "keywords": [
+   "問い合わせ対応 仕組み化",
+   "問い合わせ 返信 テンプレート",
+   "問い合わせ 返信 AI",
+   "見積もり 追いかけ メール"
+  ],
+  "image": "images/v2-dx.webp",
+  "image_alt": "パソコンで問い合わせの対応を進める様子",
+  "body": "content/columns/inquiry-response.html",
+  "related": [
+   "hp-no-inquiry",
+   "fdm-handover"
+  ],
+  "cta_title": "問い合わせのあと、どこで止まっているかを一緒に確かめませんか",
+  "shindan": "無料の業務の棚卸し診断"
+ },
+ {
+  "slug": "fdm-handover",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "外注を「社内に渡して終わる」ための引き継ぎ5つの条件｜1ページ手順書のひな形つき",
+  "description": "外部のマーケティング支援やAIの仕組みを、社内だけで回せるようにするための5つの条件と確かめ方をまとめました。そのまま使える1ページ手順書のひな形、3か月の進め方、契約の前に確かめることも紹介します。",
+  "keywords": [
+   "マーケティング 引き継ぎ",
+   "内製化 手順書 テンプレート",
+   "外注 内製化 引き継ぎ",
+   "FDM 内製化"
+  ],
+  "image": "images/v2-inhouse.webp",
+  "image_alt": "担当者に手順を説明しながら引き継ぐ様子",
+  "body": "content/columns/fdm-handover.html",
+  "related": [
+   "inhouse-marketing",
+   "inquiry-response"
+  ],
+  "cta_title": "今の外注を社内に渡す進め方を、無料相談で一緒に整理しませんか",
+  "shindan": "無料の業務の棚卸し診断"
+ },
+ {
+  "slug": "reform-followup",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "リフォーム会社・工務店の集客は「見積もりのあと」から直す｜返信・見積もり・連絡のひな形つき",
+  "description": "リフォームで会社を選んだ理由の1位は「担当者の対応・人柄」でした。問い合わせから現地調査、見積もり、その後の連絡まで、止まりやすい所の見つけ方と直し方を、ひな形3つと一緒にまとめました。",
+  "keywords": [
+   "リフォーム会社 集客",
+   "工務店 集客",
+   "リフォーム 見積もり 追客",
+   "リフォーム 成約率"
+  ],
+  "image": "images/v2-cta.webp",
+  "image_alt": "明るい外壁と植栽のある建物",
+  "body": "content/columns/reform-followup.html",
+  "related": [
+   "inquiry-response",
+   "construction-direct-orders"
+  ],
+  "cta_title": "問い合わせから契約まで、どこで止まっているかを一緒に確かめませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "construction-direct-orders",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "建設会社が紹介・元請け以外の受注を増やす4つの手順｜施工実績のひな形つき",
+  "description": "建設会社が直接の受注を増やすには、受けたい工事を1つ決め、施工実績を発注する側の言葉で見せ、見積もり依頼に早く答えることが大切です。担当者がいない会社でも進められる3か月の手順をまとめました。",
+  "keywords": [
+   "建設会社 集客",
+   "建設業 受注 増やす",
+   "建設業 直接受注",
+   "施工実績 書き方"
+  ],
+  "image": "images/hero-city.webp",
+  "image_alt": "川と山に囲まれた地方の街並み",
+  "body": "content/columns/construction-direct-orders.html",
+  "related": [
+   "reform-followup",
+   "hp-no-inquiry"
+  ],
+  "cta_title": "受けたい工事を増やす進め方を、無料相談で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "staffing-application-response",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "AIによる業務改善",
+  "publish": true,
+  "title": "人材派遣会社の応募対応｜応募から3日間の動き方と連絡文のひな形で登録を増やす",
+  "description": "派遣で働く人の74%は複数の派遣会社に登録しています。求人広告を増やす前に、応募が届いてから登録が終わるまでを見直す手順、連絡文のひな形、毎週見る数字をまとめました。",
+  "keywords": [
+   "人材派遣 集客",
+   "派遣会社 登録者 増やす",
+   "応募対応 早さ",
+   "派遣会社 応募 連絡"
+  ],
+  "image": "images/biz-dx.webp",
+  "image_alt": "画面を見ながら連絡の進め方を相談する様子",
+  "body": "content/columns/staffing-application-response.html",
+  "related": [
+   "inquiry-response",
+   "ai-gyomu"
+  ],
+  "cta_title": "応募のあと、どこで減っているかを一緒に確かめませんか",
+  "shindan": "無料の業務の棚卸し診断"
+ },
+ {
+  "slug": "video-production-orders",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "動画制作会社が直接の受注を増やす方法｜納品のあとの提案と、提案書のひな形",
+  "description": "動画制作会社が直接の受注を増やすには、納品したお客さまへの次の提案と、動画の使い方まで入れた見積もりが近道です。納品のあとの動き方、提案書や返信のひな形、組む相手との決めごとをまとめました。",
+  "keywords": [
+   "動画制作会社 集客",
+   "動画制作 営業",
+   "映像制作会社 直接受注",
+   "動画制作 提案書"
+  ],
+  "image": "images/v2-promo.webp",
+  "image_alt": "撮影用のカメラと、動画の画面が映ったタブレット",
+  "body": "content/columns/video-production-orders.html",
+  "related": [
+   "inquiry-response",
+   "cmo-vs-agency"
+  ],
+  "cta_title": "納品のあとの提案づくりを、無料相談で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "factory-inquiry",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "町工場・部品加工の会社が新しい取引先からの問い合わせを増やす4つの手順｜加工事例のひな形つき",
+  "description": "町工場が新しい取引先を増やすには、得意な加工を1文で伝え、加工事例を5件載せ、図面が届いた日に返事をすることが大切です。発注担当者への調査をもとに、ひな形と3か月の進め方をまとめました。",
+  "keywords": [
+   "町工場 集客",
+   "製造業 新規開拓",
+   "製造業 ホームページ 問い合わせ",
+   "加工事例 書き方"
+  ],
+  "image": "images/biz-web.webp",
+  "image_alt": "ノートパソコンでホームページの数字を見ている様子",
+  "body": "content/columns/factory-inquiry.html",
+  "related": [
+   "inquiry-response",
+   "hp-no-inquiry"
+  ],
+  "cta_title": "加工事例と問い合わせの整え方を、無料相談で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "ryokan-direct-booking",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "旅館・ホテルが公式サイトの直接予約を増やす4つの手順｜予約の入り方の平均つき",
+  "description": "旅館や小さなホテルが直接予約を増やすには、公式で予約する理由を1つ決め、公式サイトの迷う所をなくし、泊まった方に次の理由を届けます。予約経路の全国平均と、お礼のひな形をまとめました。",
+  "keywords": [
+   "旅館 直接予約",
+   "ホテル 公式サイト 予約 増やす",
+   "旅館 集客",
+   "予約サイト 手数料"
+  ],
+  "image": "images/head-philosophy.webp",
+  "image_alt": "朝日が差す、山と川に囲まれた地方の町並み",
+  "body": "content/columns/ryokan-direct-booking.html",
+  "related": [
+   "hp-no-inquiry",
+   "inquiry-response"
+  ],
+  "cta_title": "公式サイトからの予約の増やし方を、無料相談で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "vacant-house-consultation",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "不動産会社が空き家の売却相談を増やす方法｜返信と査定説明書のひな形つき",
+  "description": "空き家の持ち主の約4割は「空き家のまま持つ」と考えています。売ると決める前の相談の入り口をつくり、査定の理由を伝え、半年ごとに連絡する進め方を、国の調査とひな形つきでまとめました。",
+  "keywords": [
+   "不動産会社 集客",
+   "空き家 売却 相談",
+   "売却 反響 増やす",
+   "査定 説明"
+  ],
+  "image": "images/head-works.webp",
+  "image_alt": "商談のあとに握手をする2人",
+  "body": "content/columns/vacant-house-consultation.html",
+  "related": [
+   "reform-followup",
+   "inquiry-response"
+  ],
+  "cta_title": "売却相談の増やし方を、無料相談で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "car-inspection-repeat",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "Web集客支援",
+  "publish": true,
+  "title": "自動車整備工場が車検の入庫を増やす方法｜案内の時期とはがき・LINEの文面つき",
+  "description": "自動車整備工場が車検を増やすには、新しいお客さまを値引きで集める前に、一度来た方へ3か月前・2か月前・1か月前に案内を届けます。2か月前から受けられる新しい決まりに合わせた文面をまとめました。",
+  "keywords": [
+   "自動車整備 集客",
+   "車検 入庫 増やす",
+   "車検 案内 はがき",
+   "整備工場 リピート"
+  ],
+  "image": "images/about-street.webp",
+  "image_alt": "晴れた日の地方の商店街",
+  "body": "content/columns/car-inspection-repeat.html",
+  "related": [
+   "inquiry-response",
+   "reform-followup"
+  ],
+  "cta_title": "車検のご案内の仕組みづくりを、無料相談で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "fdm-work-example",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "FDMは具体的に何をする？1か月の作業と、つくるものの実物を公開",
+  "description": "FDM（現場に入るマーケター）が実際にすることを、リフォーム会社の例で公開します。問い合わせ10件の表、一緒に試す日の4時間、連絡文、AIへの指示文、手順書の実物と、8業種で最初の1か月にすることをまとめました。",
+  "keywords": [
+   "FDM 仕事内容",
+   "FDM マーケター 具体的",
+   "Forward Deployed Marketer 仕事",
+   "FDM 支援内容"
+  ],
+  "image": "images/head-services.webp",
+  "image_alt": "会議の机を囲んで、資料を見ながら話し合う人たち",
+  "body": "content/columns/fdm-work-example.html",
+  "related": [
+   "fdm-handover"
+  ],
+  "cta_title": "最初の1か月で何をするか、無料相談で一緒に決めませんか",
+  "shindan": "無料の業務の棚卸し診断"
+ },
+ {
+  "slug": "abm-pmf",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "PMFとABMのちがいと使い分け｜中小企業はどちらから始める？2つの質問で決める方法【図解】",
+  "description": "PMFは商品が必要とされ続けている状態、ABMは取引したい会社を決めて深く関わる進め方です。中小企業がどちらから始めるかを2つの質問で決める方法と、狙う会社の点数表、1社1枚シートのひな形をまとめました。",
+  "keywords": [
+   "PMF ABM 違い",
+   "ABM 中小企業",
+   "ABM やり方",
+   "PMF とは"
+  ],
+  "image": "images/head-services.webp",
+  "image_alt": "会議の机を囲んで、資料を見ながら話し合う人たち",
+  "body": "content/columns/abm-pmf.html",
+  "related": [
+   "btob-strategy",
+   "factory-inquiry"
+  ],
+  "cta_title": "どの会社から声をかけるか、無料相談で一緒に整理しませんか",
+  "shindan": "無料のWeb集客診断"
+ },
+ {
+  "slug": "btob-strategy",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "cat": "マーケティング支援・内製化支援",
+  "publish": true,
+  "title": "BtoBマーケティングの戦略の立て方｜施策の前に決める4つと、1枚で書けるひな形",
+  "description": "BtoBマーケティングの戦略は、だれに・どんな価値を・どう届けるか・どの数字を見るかの4つを決めることです。担当がいない会社でも半日で書ける手順を、記入例、逆算の式、コピーして使える戦略シートつきで紹介します。",
+  "keywords": [
+   "BtoBマーケティング 戦略",
+   "BtoB 戦略 立て方",
+   "BtoB ターゲット 決め方",
+   "マーケティング戦略 テンプレート"
+  ],
+  "image": "images/v2-cmo.webp",
+  "image_alt": "打ち合わせをする人たち",
+  "body": "content/columns/btob-strategy.html",
+  "related": [
+   "abm-pmf",
+   "first-3-months"
+  ],
+  "cta_title": "戦略の1枚を、無料相談で一緒に書いてみませんか",
+  "shindan": "無料のWeb集客診断"
+ }
 ]

@@ -1,7 +1,7 @@
 # MICHINARI HP（2026-12 リニューアル）：トップ・サービス・会社情報・お役立ち資料・お問い合わせを書き出す
 # 使い方：リポジトリのルートで  python3 tools/build_v5.py && python3 tools/build_site.py
 # 文章・料金はこのファイル、トップの中身は tools/v5/top_main.html、見た目は assets/v5/ で直す。
-# コラム・お知らせ・事業者情報・プライバシーは今まで通り tools/build_site.py（ヘッダー等は tools/legacy_top.html から）
+# コラム・お知らせ・会社情報・プライバシーは今まで通り tools/build_site.py（ヘッダー等は tools/legacy_top.html から）
 import os, re, html, json
 from urllib.parse import urljoin
 
@@ -21,7 +21,7 @@ SERVICES = [
   # (slug, 名前, 英字, グループ, 一言, 画像, 「〜から」表示)
   ("fdm",           "FDM（現場に入るマーケター）", "FDM",      "現場でつくる",  "会社の中に入り、集客とAIの仕組みを一緒につくって、社内に渡す",     "biz-inhouse.webp", "月5万円〜"),
   ("marketing",     "マーケティング支援", "MARKETING",     "考える・決める", "社外のマーケティング責任者として、外から計画と判断を支える", "v2-cmo.webp",     "月5万円〜"),
-  ("homepage",      "ホームページ制作",   "WEBSITE",       "つくる",       "問い合わせにつながる「型」で、企画から公開まで",             "v2-web.webp",     "50万円〜"),
+  ("homepage",      "ホームページ制作",   "WEBSITE",       "つくる",       "問い合わせにつながる「型」で、企画から公開まで",             "v2-web.webp",     "30万円〜"),
   ("web-operation", "ホームページ運用",   "OPERATION",     "育てる",       "数字を見て直し続け、問い合わせを増やす",                       "v2-subsidy.webp", "月2万円〜"),
   ("ads",           "Web広告",            "ADVERTISING",   "集める",       "Google・Yahoo!・Instagramなど。最低出稿額なし",       "biz-promo.webp",  "広告費の20%〜"),
   ("line",          "公式LINE運用",       "LINE",          "つなぐ",       "友だち集めから配信・分析まで、売上につながるLINEに",           "biz-web.webp",    "月5万円〜"),
@@ -72,6 +72,27 @@ def val_ic(k):
 def rel(depth):
     return "/"  # 本番では絶対パス
 
+# メガメニュー（大項目にマウスを乗せると、横に広いパネルで中項目が並ぶ）
+DOC_MENU = [("growth-checklist", "集客・AI活用 チェックリスト", "集客・AI"), ("fdm-guide", "FDM サービス資料", "サービス資料"),
+            ("btob-strategy-sheet", "狙う会社を決める BtoB戦略シート", "戦略づくり"), ("hp-checklist", "問い合わせが来るHP チェックリスト", "HP改善"),
+            ("marketing-3months", "最初の3か月ガイド", "進め方"), ("ai-task-sheet", "AIで減らせる業務 書き出しシート", "AI活用"),
+            ("media-guide", "Web広告・SNS 媒体ユーザー早見表", "広告・SNS"), ("ai-search-guide", "AI検索（AIO・AEO・LLMO）ガイド", "集客の基本"),
+            ("japan-entry-guide", "日本進出支援 サービス資料", "サービス資料")]
+
+def mega(en, ja, top, items):
+    li = "".join(f'<li><a href="{u}">{"<small>" + c + "</small>" if c else ""}<span>{t}</span></a></li>' for t, u, c in items)
+    return (f'<div class="mega"><div class="mega__in"><a class="mega__h" href="{top}"><b>{en}</b><span>{ja}</span></a>'
+            f'<ul class="mega__g">{li}</ul></div></div>')
+
+def mega_cols(en, ja, top, cols):
+    # cols = [[(英字, 日本語, [(名前, URL)]), ...], ...]：列ごとに、カテゴリの見出しとその中のサービス
+    def grp(g):
+        li = "".join(f'<li><a href="{u}"><span>{t}</span></a></li>' for t, u in g[2])
+        return f'<div class="mega__cat"><p class="mega__ch"><b>{g[0]}</b><span>{g[1]}</span></p><ul class="mega__g mega__g--1">{li}</ul></div>'
+    body = "".join('<div class="mega__col">' + "".join(grp(g) for g in c) + "</div>" for c in cols)
+    return (f'<div class="mega"><div class="mega__in"><a class="mega__h" href="{top}"><b>{en}</b><span>{ja}</span></a>'
+            f'<div class="mega__cols">{body}</div></div></div>')
+
 def header(d):
     r = rel(d)
     sv = "".join(f'<li class="dd__g">{g[2]}</li>' + "".join(f'<li><a href="{r}service/{k}/index.html">{SV_BY[k][1]}</a></li>' for k in g[3] if k in SV_BY)
@@ -80,33 +101,61 @@ def header(d):
     co = "".join(f'<li><a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a></li>' for c in COMPANY)
     sv_sm = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
     co_sm = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
+    m_sv = [("サービス一覧", f"{r}service/index.html", "")]
+    for g in BIZ_GROUPS:
+        m_sv += [(SV_BY[k][1], f"{r}service/{k}/index.html", g[1]) for k in g[3] if k in SV_BY]
+        m_sv += [({"japan/index.html": "英語のサイト（海外企業の方へ）"}.get(u, t), f"{r}{u}", g[1]) for t, u, *_ in BIZ_LINKS.get(g[0], [])]
+        if g[1] == "IP": m_sv.append(("IP事業について", f"{r}service/ip/index.html", "IP"))
+    def _sv(keys): return [(SV_BY[k][1], f"{r}service/{k}/index.html") for k in keys if k in SV_BY]
+    sv_cols = [[("MARKETING", "マーケティング", _sv(["fdm", "marketing", "newbiz"]))],
+               [("WEB", "Web集客", _sv(["homepage", "web-operation", "ads", "lp", "seo", "line", "video"]))],
+               [("AI", "AI活用", _sv(["ai"])),
+                ("GLOBAL", "海外", _sv(["global"]) + [("英語のサイト（海外企業の方へ）", f"{r}japan/index.html"), ("海外企業と組みたい日本企業の方へ", f"{r}japan/ja.html")]),
+                ("IP", "IP事業", [("IP事業について（準備中）", f"{r}service/ip/index.html")])]]
+    m_co = [(c[1], f'{r}company/{c[0] + "/" if c[0] else ""}index.html', "") for c in COMPANY] + [("会社情報", "https://michinari-inc.jp/about/", "")]
+    m_fdm = [("FDMとは", f"{r}fdm/index.html", ""), ("FDMの施策一覧", f"{r}fdm/shisaku/index.html", ""), ("FDMのサービス・料金", f"{r}service/fdm/index.html", ""),
+             ("FDM サービス資料（無料）", f"{r}document/fdm-guide/index.html", "")]
+    m_doc = [("資料一覧", f"{r}document/index.html", "")] + [(t, f"{r}document/{k}/index.html", c) for k, t, c in DOC_MENU]
+    # スマホのメニュー：最初は大項目の一覧、押すとその中の一覧に切り替わる（「← メニュートップ」で戻る）
+    def _dl(items): return "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items)
+    def _sub(pid, en, ja, top_t, top_u, body, back=("top", "メニュートップ"), lv=1):
+        head = f'<li><a href="{top_u}">{top_t}</a></li>' if top_t else ""
+        return (f'<div class="dw__p" id="dw-{pid}" data-lv="{lv}" aria-hidden="true"><button class="dw__back" type="button" data-dw="{back[0]}">{back[1]}</button>'
+                f'<p class="dw__h"><b>{en}</b><span>{ja}</span></p><ul class="dw__l">{head}{body}</ul></div>')
+    # サービスはもう1段：マーケティング・WEB・AIなどを押すと、その中のサービスが出る
+    sv_groups = [g for c in sv_cols for g in c]
+    _ttl = lambda e: e if len(e) <= 2 else e.title()
+    sv_body = "".join(f'<li><button type="button" data-dw="sv{i}"><span class="dw__cat"><em>{_ttl(g[0])}</em>{g[1]}</span></button></li>' for i, g in enumerate(sv_groups))
+    sv_panels = "".join(_sub(f"sv{i}", _ttl(g[0]), g[1], "", "", _dl(g[2]), back=("sv", "サービス"), lv=2) for i, g in enumerate(sv_groups))
+    drawer_html = (
+        '<div class="dw__p is-on" id="dw-top" data-lv="0"><p class="dw__h"><b>Menu</b><span>メニュー</span></p><ul class="dw__l">'
+        '<li><button type="button" data-dw="sv">サービス</button></li><li><button type="button" data-dw="co">会社案内</button></li>'
+        '<li><button type="button" data-dw="fdm">FDMとは</button></li><li><button type="button" data-dw="doc">お役立ち資料</button></li>'
+        f'<li><a href="https://michinari-inc.jp/column/">コラム</a></li><li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>'
+        f'<li><a href="/en/" lang="en" hreflang="en">English</a></li></ul>'
+        f'<div class="dw__cta"><a class="pb pb--r pb--ja" href="{r}contact/index.html">無料相談を申し込む<i></i></a>'
+        f'<a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div></div>'
+        + _sub("sv", "Service", "サービス", "サービス一覧", f"{r}service/index.html", sv_body) + sv_panels
+        + _sub("co", "Company", "会社案内", "会社案内トップ", f"{r}company/index.html", _dl([(t, u) for t, u, _ in m_co[1:]]))
+        + _sub("fdm", "FDM", "現場に入るマーケター", "FDMとは", f"{r}fdm/index.html", _dl([(t, u) for t, u, _ in m_fdm[1:]]))
+        + _sub("doc", "Document", "お役立ち資料（無料）", "資料一覧", f"{r}document/index.html", _dl([(t, u) for t, u, _ in m_doc[1:]])))
     return f'''<header class="hd" id="hd">
   <a class="hd__logo" href="{r}index.html" aria-label="MICHINARI トップ"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></a>
   <nav class="gnav" aria-label="メインメニュー">
     <ul>
-      <li class="has"><a href="{r}service/index.html">サービス</a><div class="dd"><ul><li><a href="{r}service/index.html">サービス一覧</a></li>{sv}</ul></div></li>
-      <li class="has"><a href="{r}company/index.html">会社案内</a><div class="dd"><ul>{co}</ul></div></li>
-      <li><a href="{r}fdm/index.html">FDMとは</a></li>
+      <li class="mm"><a href="{r}service/index.html">サービス</a>{mega_cols("Service", "サービス", f"{r}service/index.html", sv_cols)}</li>
+      <li class="mm"><a href="{r}company/index.html">会社案内</a>{mega("Company", "会社案内", f"{r}company/index.html", m_co)}</li>
+      <li class="mm"><a href="{r}fdm/index.html">FDMとは</a>{mega("FDM", "現場に入るマーケター", f"{r}fdm/index.html", m_fdm)}</li>
       <li><a href="https://michinari-inc.jp/column/">コラム</a></li>
       <li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>
-      <li><a href="{r}document/index.html">お役立ち資料</a></li>
+      <li class="mm"><a href="{r}document/index.html">お役立ち資料</a>{mega("Document", "お役立ち資料（無料）", f"{r}document/index.html", m_doc)}</li>
     </ul>
     <a class="lng" href="/en/" lang="en" hreflang="en" aria-label="English site">EN</a>
     <a class="pb pb--r" href="{r}contact/index.html">CONTACT<i></i></a>
     <button class="burger" id="burger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   </nav>
 </header>
-<div class="drawer" id="drawer">
-  <ul>
-    <li><a href="{r}index.html">ホーム<span class="en">HOME</span></a></li>
-    <li><a href="/en/" lang="en" hreflang="en">English<span class="en">ENGLISH</span></a></li>
-  </ul>
-  <h5>SERVICE</h5><div class="sm"><a href="{r}service/index.html">サービス一覧</a>{sv_sm}</div>
-  <h5>COMPANY</h5><div class="sm">{co_sm}</div>
-  <h5>CONTENTS</h5><div class="sm"><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a></div>
-  <a class="pb pb--r pb--ja" style="margin-top:24px" href="{r}contact/index.html">無料相談を申し込む<i></i></a>
-  <a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a>
-</div>'''
+<div class="drawer" id="drawer">{drawer_html}</div>'''
 
 def footer(d):
     r = rel(d)
@@ -125,7 +174,7 @@ def footer(d):
       <div><h4>コンテンツ<span class="en">CONTENTS</span></h4><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a><a href="{r}service/terms/index.html">ご契約の条件</a><a href="{r}contact/index.html">お問い合わせ</a><a href="{LINE}" target="_blank" rel="noopener">公式LINE</a><a href="/en/" lang="en">English</a></div>
     </nav>
   </div>
-  <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">事業者情報</a></span><span class="en">©2026 MICHINARI</span></div>
+  <div class="wrap ft__btm"><span><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a>　<a href="https://michinari-inc.jp/about/">会社情報</a></span><span class="en">© 2026 MICHINARI Inc.</span></div>
 </footer>
 <div class="fx" id="fx"><a class="l" href="{LINE}" target="_blank" rel="noopener">LINEで相談</a><a class="r" href="{r}contact/index.html">無料相談</a></div>'''
 
@@ -219,7 +268,7 @@ def ptable(title, rows):
 def faq(items):
     return '<div class="faq">' + "".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in items) + "</div>"
 
-def cta(d, title="まずは、無料相談から。", text="今の状況を伺い、何から始めるとよいかをお伝えします。<br>ご提案とお見積りまでは無料です。"):
+def cta(d, title="まずは、無料相談から。", text="今の状況を伺い、MICHINARIで何ができるか、何から始めるとよいかをその場でお伝えします。<br>ご提案とお見積りまでは無料で、契約の義務はありません。"):
     r = rel(d)
     return f'''<section class="cta">
   <div class="pl bob" style="left:-60px;top:-40px;width:260px;height:260px;--c:#fff;--rot:20deg" aria-hidden="true">{TRI}</div>
@@ -455,17 +504,18 @@ def write(path, content):
 # ======================================================================
 # FDM・マーケティング支援で共通の3段階（2026-12-23 本人決定。初月無料は終了）
 FDM_PLANS = [
-  dict(name="はじめるプラン", tag="まず相談相手がほしい・何から直すか決めたい", yen=50000, per="/月", meta=["月5時間まで"],
-       items=["集客の数字の確認と改善案（月1回）", "毎月の打ち合わせ（60分）", "チャットでの相談", "提案・見積りの確認", "手間の多い仕事の書き出し", "-制作・配信などの実作業"]),
-  dict(name="一緒に進めるプラン", tag="やることは決まったが、手が足りない", yen=150000, per="/月", meta=["月12時間まで"],
-       items=["はじめるプランの内容すべて", "集客の改善を一緒に実行", "AIを使った仕組みを1つつくる", "外注先への依頼内容の整理", "社内への使い方の説明と手順書"]),
-  dict(name="現場に入るプラン", tag="仕組みを広げて、社内で回せるようにしたい", yen=250000, per="/月", meta=["月25時間まで"],
-       items=["一緒に進めるプランの内容すべて", "2つ目以降の仕組みづくり", "外注先・社内の進行のとりまとめ", "社内のマーケティング会議に参加", "担当の方への引き継ぎ"]),
+  dict(name="はじめるプラン", tag="まず相談相手がほしい・何から直すか決めたい", yen=50000, per="/月", meta=["手に入るもの：戦略シート1枚"],
+       items=["戦略シート1枚（狙う相手・直す順番・数字の目標）", "毎月の数字レポートと改善案", "毎月の打ち合わせ（60分）", "チャットでの相談"]),
+  dict(name="一緒に進めるプラン", tag="やることは決まったが、手が足りない", yen=150000, per="/月", meta=["手に入るもの：AIの仕組み1つ＋手順書"],
+       items=["はじめるプランの内容すべて", "AIを使った仕組みを1つつくって渡す（例：問い合わせへの返信の下書き、見積もり後の連絡文）", "手順書とAIへの指示文集", "外注先への依頼内容の整理"]),
+  dict(name="現場に入るプラン", tag="仕組みを広げて、社内で回せるようにしたい", yen=250000, per="/月", meta=["手に入るもの：社内で回せる仕組み"],
+       items=["一緒に進めるプランの内容すべて", "仕組みづくりを続けて進める（同時に進めるのは1つまで。終わったら次へ）", "社内のマーケティング会議への参加と進行のとりまとめ", "担当の方への引き継ぎ完了まで"]),
 ]
 FDM_NOTES = ["表示は税抜価格です。最低契約期間は3か月で、4か月目からは1か月ごとの更新です（終了は1か月前までにご連絡ください）。",
-             "「現場に入るプラン」は、引き継ぎまで進めるため3か月を一区切りにおすすめしています。時間をしっかり取るため、同時にお受けできるのは2社までです。",
+             "「現場に入るプラン」は、引き継ぎまで進めるため3か月を一区切りにおすすめしています。一社ずつ丁寧に進めるため、同時にお受けできるのは2社までです。",
              "ツールの利用料・広告費・交通費などは実費です。",
              "ホームページ制作、広告の運用、記事や動画の制作は、各サービスのプランを組み合わせます。"]
+FDM_NOTES_PAGE = FDM_NOTES + ["料金は、作業の時間ではなく、手に入るもので決めています。AIで作業を短くできるぶん、時間ではなく「何が社内に残るか」でお約束します。"]
 # マーケティング支援は「外から見て決める右腕」。料金の段階はFDMと同じで、プランの名前と中身を役割に合わせる
 MKT_PLANS = [
   dict(name="相談プラン", tag="まず相談相手がほしい・何から直すか決めたい", yen=50000, per="/月", meta=["月5時間まで"],
@@ -519,6 +569,10 @@ def fdm_entry():
             + '<p class="rv fdm-links"><a class="pb pb--ja" href="/column/btob-strategy/">企業に売る会社の戦略<i></i></a><a class="pb pb--ja" href="/column/reform-followup/">リフォーム・工務店の進め方<i></i></a></p>'
             + '<p class="fdm-ovs rv">海外の会社が日本で売るための支援は、専用のページでご案内しています。<a href="/service/global/">海外企業の日本進出支援</a></p>')
 
+# 無料相談でわかること（料金の下に置き、無料相談へつなぐ）
+FREE_TALK = ('<div class="ftalk rv"><p class="ftalk__en">FREE CONSULTATION</p><h3>まずは無料相談で、<em>何ができるか</em>を聞いてみてください。</h3>'
+  '<ol><li><b>伺うこと</b>今の集客の数字と、手間のかかっている仕事</li><li><b>その場でお伝えすること</b>どこから直すと効くか、MICHINARIで何ができるか</li><li><b>そのあと</b>ご提案とお見積りまで無料。契約の義務はありません</li></ol>'
+  '<p class="ftalk__btn"><a class="pb pb--r pb--ja" href="/contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja" href="' + LINE + '" target="_blank" rel="noopener">LINEで相談する<i></i></a></p><p class="ftalk__nt">オンラインで伺います。どのプランが合うかも、相談の中で一緒に決めます。</p></div>')
 SV["fdm"] = dict(
   who=("bg-w", "WHO YOU SELL TO", "企業向けも、消費者向けも", fdm_entry()),
   catch="マーケの担当がいない会社に、<br><em>現場に入るマーケター</em>を。",
@@ -541,21 +595,19 @@ SV["fdm"] = dict(
          + '<p class="svtx rv">届いた問い合わせを受注につなげるほうが、広告費をかけずに早く試せます。返信のひな形やAIへの指示文は<a href="/column/inquiry-response/">コラム</a>でも公開しています。問い合わせ自体が少ない場合は、ホームページや広告から直します。</p>'
          + '<h3 class="svh3 rv"><span>2</span>終わり方を、始める前に決める</h3>' + DIAG["fdm-hikitsugi"] + fig("fdm-handover", "社内に渡せたと言える5つの条件。一人で1か月使えた、別の人もできる、名義が自社にある、やめる基準がある、自分たちで直せる", 1600, 545)
          + '<p class="svtx rv">ずっと頼り続けていただくためではなく、社内に渡すための支援です。5つの条件の確かめ方は<a href="/column/fdm-handover/">コラム</a>にまとめました。</p>'
-         + '<h3 class="svh3 rv"><span>3</span>月5万円から、必要な分だけ広げる</h3>' + fig("fdm-steps", "はじめる月5万円、一緒に進める月15万円、現場に入る月25万円、引き継ぎ後の見守り月5万円の4段階", 1600, 865)
+         + '<h3 class="svh3 rv"><span>3</span>月5万円から、必要な分だけ広げる</h3>' + fig("fdm-steps", "はじめる月5万円で戦略シート1枚、一緒に進める月15万円でAIの仕組み1つと手順書、現場に入る月25万円で社内で回せる仕組みと引き継ぎ、の3段階", 1600, 865)
          + fig("fdm-day", "現場に入る1日の例。10時に数字を見る、10時半に仕事を横で見る、11時半に仕組みをつくる、14時に使ってもらう、15時半に手順を残す", 1600, 810)
-         + '<h3 class="svh3 rv"><span>例</span>1か月で、1つの仕事を使える形にする</h3>' + fig("fdm-work-month", "月12時間の使い道の例。1週目に問い合わせを表にし、2週目に一緒に試し、3週目に仕組みにして直し、4週目に手順書にする", 1600, 915)
+         + '<h3 class="svh3 rv"><span>例</span>業種ごとに、最初にすること</h3>'
          + sctable(["業種", "最初に見るもの", "つくるもの"], FDM_IND)
          + '<p class="svtx rv">問い合わせの表、連絡文、AIへの指示文、手順書の実物は、<a href="/column/fdm-work-example/">コラム「FDMは具体的に何をする？」</a>で公開しています。</p>'),
   extra2=("bg-w", "SCOPE & CARE", "支援の範囲と、引き継いだあと", '<h3 class="svh3 rv"><span>1</span>考える・つくる・教えるまでがFDMです</h3>'
          + sctable(["仕事", "FDMに入るもの", "別料金・行わないこと"], FDM_SCOPE)
          + '<h3 class="svh3 rv"><span>2</span>窓口は、お互いに1人ずつ</h3><p class="svtx rv">お客さまには、つくったものを最後に受け取る担当の方を1人決めていただきます。MICHINARIは責任者が窓口になり、やり取りはチャットと月1回の会議で進めます。今の代理店や制作会社との契約は、そのままで大丈夫です。</p>'
-         + '<h3 class="svh3 rv"><span>3</span>引き継いだあとも、動き続けるように見ます</h3><p class="svtx rv">引き継いでから1か月は、つくったものの不具合を無料で直します。その後も続けて見てほしい場合は、月5万円の見守りプランをお選びいただけます。直すことがなくなれば、終えて大丈夫です。</p>'
-         + sctable(["見守りプラン", "月5万円に入るもの", "別見積もり"], FDM_CARE)
+         + '<h3 class="svh3 rv"><span>3</span>引き継いだあとも、動き続けるように</h3><p class="svtx rv">引き継いでから1か月は、つくったものの不具合を無料で直します。担当の方だけで回せるようになったら、そこで終えて大丈夫です。</p>'
          + '<p class="svtx rv" style="margin-top:2.5rem"><b>業種別の進め方：</b><a href="/column/reform-followup/">リフォーム会社・工務店</a>、<a href="/column/construction-direct-orders/">建設会社</a>、<a href="/column/staffing-application-response/">人材派遣会社</a>、<a href="/column/video-production-orders/">動画制作会社</a>、<a href="/column/factory-inquiry/">町工場・部品加工</a>、<a href="/column/ryokan-direct-booking/">旅館・ホテル</a>、<a href="/column/vacant-house-consultation/">不動産会社</a>、<a href="/column/car-inspection-repeat/">自動車整備工場</a>のコラムで、直す順番とひな形を紹介しています。</p>'),
-  flow=[("無料相談", "オンラインで、集客の状況と手間のかかる仕事を伺います。"), ("数字と仕事の確認", "最初の1か月で、問い合わせの数字と仕事の流れを確認します。"), ("改善を試す", "効きそうなところから1つずつ試します。"), ("3か月の振り返り", "数字を見て、続ける・広げる・終えるを一緒に決めます。"), ("引き継ぎ", "社内で回せる形にして、必要なら見守りに切り替えます。")],
-  plans=FDM_PLANS, notes=FDM_NOTES,
-  table=("引き継いだあと", [("見守りプラン（不具合の対応・数字の確認・小さな改善）", "<b>50,000</b>円/月（税込55,000円）")]),
-  after='<p class="rv" style="text-align:center;margin-top:2.5rem;display:flex;gap:.875rem;justify-content:center;flex-wrap:wrap"><a class="pb pb--ja" href="/document/fdm-guide/index.html">FDMのサービス資料を見る<i></i></a><a class="pb pb--ja" href="/fdm/shisaku/index.html">FDMの施策一覧を見る<i></i></a><a class="pb pb--ja" href="/fdm/index.html">FDMとは（くわしい解説）<i></i></a></p>',
+  flow=[("無料相談", "オンラインで、集客の状況と手間のかかる仕事を伺います。"), ("数字と仕事の確認", "最初の1か月で、問い合わせの数字と仕事の流れを確認します。"), ("改善を試す", "効きそうなところから1つずつ試します。"), ("3か月の振り返り", "数字を見て、続ける・広げる・終えるを一緒に決めます。"), ("引き継ぎ", "担当の方だけで回せる形にして、引き継ぎます。")],
+  plans=FDM_PLANS, notes=FDM_NOTES_PAGE,
+  after=FREE_TALK + '<p class="rv" style="text-align:center;margin-top:2.5rem;display:flex;gap:.875rem;justify-content:center;flex-wrap:wrap"><a class="pb pb--ja" href="/document/fdm-guide/index.html">FDMのサービス資料を見る<i></i></a><a class="pb pb--ja" href="/fdm/shisaku/index.html">FDMの施策一覧を見る<i></i></a><a class="pb pb--ja" href="/fdm/index.html">FDMとは（くわしい解説）<i></i></a></p>',
   faq=[("ほかのFDMの会社とは、何がちがいますか？", "マーケティングの担当がいない会社に向けて、問い合わせのあとの返信や見積もりから直すこと、引き継ぎの条件を先に決めること、月5万円から始められることが特徴です。大きなシステムの開発や常駐が必要な場合は、ほかの会社が合います。国内8社の比較はコラム「FDMの会社を比較」にまとめています。"),
        ("FDMとは何の略ですか？", "Forward Deployed Marketer（フォワード・デプロイド・マーケター）の略です。会社の現場に入り、集客やAIの仕組みを一緒につくって、社内に渡すマーケターを指します。"),
        ("FDEとのちがいは何ですか？", "FDEはお客さまの現場でシステムをつくるエンジニア、FDMは現場で集客とマーケティングの仕組みをつくるマーケターです。MICHINARIのFDMは、大きなシステムの開発は行いません。"),
@@ -606,14 +658,12 @@ SV["homepage"] = dict(
          ("公開してからの「型」", "公開して終わりにせず、数字を見て直していく仕組みまでつくります。運用プランとセットにできます。",
           ["毎月の数字のレポート", "改善の提案", "更新しやすい仕組み"])],
   flow=[("無料相談", "目的・ターゲット・今の課題を伺います。"), ("ご提案・お見積り", "ページ構成と費用、スケジュールをご提案します。"), ("設計", "伝える内容と導線、ページ構成を決めます。"), ("デザイン・制作", "デザインを確認いただきながら制作します。"), ("公開・運用", "公開後は数字を見て改善を続けます。")],
-  plans=[dict(name="ミニ", tag="名刺代わりに最低限のページを", yen=500000, per="〜", meta=["約5ページ", "約8週"],
-              items=["会社・事業の紹介", "文章づくり（お話を伺ってつくります）", "お問い合わせフォーム", "スマホ対応", "計測の設定", "補助金の活用もご相談可"]),
-         dict(name="スタンダード", tag="問い合わせを増やしたい・広告を出したい", yen=1500000, pop=True, meta=["約10ページ", "約12週"],
-              items=["ミニの内容すべて", "サービスごとのページ", "一部ページの更新機能", "問い合わせまでの導線設計", "広告用ページとしても使える作り"]),
-         dict(name="プロ", tag="採用ページや検索対策もまとめて", yen=2500000, meta=["約20ページ", "約26週"],
-              items=["スタンダードの内容すべて", "採用ページ", "検索対策を意識した設計", "コラム（ブログ）機能", "お客さまの声・事例ページ"]),
-         dict(name="エキスパート", tag="大きなサイト・公開後の運用重視", yen=3500000, meta=["約30ページ", "約32週"],
-              items=["プロの内容すべて", "大規模サイトの設計", "専門性の高いページ設計", "公開後の運用設計", "社内向けの更新マニュアル"])],
+  plans=[dict(name="ライト", tag="まずは会社の紹介ページを", yen=300000, per="〜", meta=["5ページまで", "約8週"],
+              items=["会社・事業の紹介", "文章はお客さまにご用意いただき、当社で読みやすく整えます", "お問い合わせフォーム", "スマホ対応", "計測の設定", "補助金の活用もご相談可"]),
+         dict(name="スタンダード", tag="問い合わせを増やしたい・広告を出したい", yen=500000, per="〜", pop=True, meta=["8ページまで", "約12週"],
+              items=["ライトの内容すべて", "文章づくり（お話を伺ってつくります）", "サービスごとのページ", "問い合わせまでの導線設計", "一部ページの更新機能", "広告用ページとしても使える作り"]),
+         dict(name="プロ", tag="採用ページや検索対策もまとめて", label="個別お見積り", meta=["9ページ以上"],
+              items=["スタンダードの内容すべて", "採用ページ", "コラム（ブログ）機能", "検索対策を意識した設計", "大きなサイトの設計・公開後の運用設計"])],
   notes=["表示は税抜価格のお見積り例です。ページ数や機能により変わります。", "サーバー・ドメイン・SSLの費用は別途です。", "公開後の運用は「ホームページ運用」の月額プランをご用意しています。"],
   faq=[("費用はどれくらいかかりますか？", "上のお見積り例が目安です。ページ数や機能をお伺いし、無料でお見積りします。"),
        ("文章や写真がなくても頼めますか？", "はい。ヒアリングをもとに文章をつくり、写真の撮り方や素材選びもご相談に乗ります。"),
@@ -748,7 +798,8 @@ SV["seo"] = dict(
          ("記事の構成と執筆", "見出しだけ読んでも話が通る構成をつくり、専門用語を使わずに書きます。"),
          ("公開後の改善", "サーチコンソールの数字を見て、順位が上がりきらない記事を直します。")],
   extra=("bg-c", "AI SEARCH", "AI検索への対策（AIO・AEO・LLMO）", DIAG["seo-ai-words"] + DIAG["seo-ai-base"]
-         + '<p class="rv" style="text-align:center;margin-top:2rem"><a class="pb pb--ja" href="/document/ai-search-guide/index.html">AIO・AEO・LLMOの解説資料を見る（無料）<i></i></a></p>'),
+         + '<p class="rv" style="text-align:center;margin-top:2rem"><a class="pb pb--ja" href="/document/ai-search-guide/index.html">AIO・AEO・LLMOの解説資料を見る（無料）<i></i></a></p>'
+         + '<p class="rv" style="text-align:center;margin-top:.875rem"><a class="pb pb--c pb--ja" href="/column/aio-aeo-llmo/">記事で読む：AIO・AEO・LLMOとは？<i></i></a></p>'),
   flow=[("無料の初期解析", "サーチコンソールの閲覧権限をいただき、今の状態を調べます。"), ("キーワード設計", "狙う言葉と書く順番を決めます。"), ("構成・執筆", "記事の構成をつくり、書きます。"), ("公開", "記事からサービスへの流れも整えます。"), ("改善", "毎月の数字を見て、記事を直します。")],
   plans=[dict(name="お試しプラン", tag="まずは月1本から", yen=50000, per="/月",
               items=["キーワードの設計（検索とAIへの質問）", "記事の構成と執筆（月1本）", "公開後の数字の確認", "-一次情報の聞き取り", "-毎月の振り返り会"]),
@@ -930,7 +981,7 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
   sec('''<ul class="hist rv">
 <li><time>2026.11</time><p>MICHINARIとして活動を開始。ブランドロゴを公開</p></li>
 <li><time>2026.12</time><p>コラムを開始。マーケティング支援・Web集客・AI業務改善のサービスを整備</p></li>
-<li><time>2026.12.25</time><p>株式会社MICHINARIを設立</p></li>
+<li><time>2026.12.25</time><p>株式会社MICHINARIを設立（法務局へ設立の登記を申請）</p></li>
 </ul>''', "bg-c", "HISTORY", "沿革"))
 
 cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "",
@@ -1286,7 +1337,8 @@ SVX = [
    "service/marketing/index.html", [("マーケティング支援", "service/marketing/index.html"), ("新規事業支援", "service/newbiz/index.html")]),
   ("sv-web", "Web集客支援", "Web Marketing", "v2-web.webp", "Web集客の作業",
    "ホームページ・広告・公式LINE・検索を組み合わせ、見つけてもらってから問い合わせまでの流れを、数字を見ながらつくります。",
-   "service/index.html", [(n, f"service/{k}/index.html") for k, n in [("homepage", "ホームページ制作"), ("web-operation", "ホームページ運用"), ("ads", "Web広告"), ("lp", "LP制作"), ("seo", "SEO記事"), ("line", "公式LINE運用"), ("video", "ショート動画")]]),
+   "service/index.html", [(n, f"service/{k}/index.html") for k, n in [("homepage", "ホームページ制作"), ("web-operation", "ホームページ運用"), ("ads", "Web広告"), ("lp", "LP制作"), ("seo", "SEO記事")]] + [("AI検索対策（AIO・AEO）", "service/seo/index.html#dg-seo-ai-words")]
+                                      + [(n, f"service/{k}/index.html") for k, n in [("line", "公式LINE運用"), ("video", "ショート動画")]]),
   ("sv-ai", "AIによる業務改善", "AI Utilization Support", "v2-dx.webp", "AIを使った業務の様子",
    "資料づくり・議事録・問い合わせへの返信・顧客管理など、くり返しの作業をAIで減らし、空いた時間を営業や提案に使えるようにします。",
    "service/ai/index.html", [("AIによる業務改善", "service/ai/index.html"), ("AI業務の書き出しシート", "document/ai-task-sheet/index.html")]),

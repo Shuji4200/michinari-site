@@ -1,0 +1,34 @@
+# 株式会社MICHINARI（ミチナリ）
+
+> 東京都渋谷区のAI×デジタルマーケティングの会社です。FDM（Forward Deployed Marketer：現場に入るマーケター）として会社の中に入り、ホームページ・Web広告・公式LINE・SEO記事・AI検索への対策（AIO・AEO・LLMO）・AIによる業務改善までを進め、事業成長の仕組みを社内に残します。
+
+- 正式名称：株式会社MICHINARI（英語：MICHINARI Inc.）
+- 所在地：〒150-0022 東京都渋谷区恵比寿南3-1-1 いちご恵比寿グリーングラス6F
+- 代表：河本修司
+- 打ち合わせはオンラインで、全国に対応しています。
+
+## サービス
+
+- [FDM（現場に入るマーケター）](https://michinari-inc.jp/service/fdm/)：会社の中に入り、集客とAIの仕組みを一緒につくって社内に渡す
+- [マーケティング支援](https://michinari-inc.jp/service/marketing/)：外から計画と判断を支える
+- [ホームページ制作](https://michinari-inc.jp/service/homepage/)・[ホームページ運用](https://michinari-inc.jp/service/web-operation/)
+- [Web広告](https://michinari-inc.jp/service/ads/)・[LP制作](https://michinari-inc.jp/service/lp/)
+- [SEO記事・AI検索対策（AIO・AEO・LLMO）](https://michinari-inc.jp/service/seo/)
+- [公式LINE運用](https://michinari-inc.jp/service/line/)・[ショート動画](https://michinari-inc.jp/service/video/)
+- [AIによる業務改善](https://michinari-inc.jp/service/ai/)
+- [海外企業の日本進出支援](https://michinari-inc.jp/service/global/)（英語：[Japan Market Entry](https://michinari-inc.jp/japan/)）
+- [新規事業支援](https://michinari-inc.jp/service/newbiz/)
+
+## 解説
+
+- [AIO・AEO・LLMOとは？違いとSEOとの関係](https://michinari-inc.jp/column/aio-aeo-llmo/)
+- [AIO・AEO・LLMOの解説資料（無料PDF）](https://michinari-inc.jp/document/ai-search-guide/)
+- [FDMとは](https://michinari-inc.jp/fdm/)
+- [コラム一覧](https://michinari-inc.jp/column/)
+
+## 会社
+
+- [会社案内](https://michinari-inc.jp/company/)
+- [ミッション・ビジョン・バリュー](https://michinari-inc.jp/company/vision/)
+- [お問い合わせ](https://michinari-inc.jp/contact/)
+- [English](https://michinari-inc.jp/en/)

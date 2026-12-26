@@ -18,6 +18,11 @@ SHARED = _src[_src.index('<meta http-equiv="Content-Security-Policy"'):_src.inde
 
 NAV = [("services.html","Services"),("company-setup.html","Company setup"),("partners.html","Japanese partners")]
 
+def _frame(body):
+    # 最初の見出しの帯（.hero / .ph）以外を、枠で囲んだ白い面に入れる
+    i = body.index("</section>") + len("</section>")
+    return body[:i] + '\n<div class="frame">' + body[i:] + "</div>"
+
 def page(name, title, desc, body, lang="en", script=""):
     ja = lang == "ja"
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h==name else ""}>{t}</a>' for h,t in NAV)
@@ -46,20 +51,23 @@ def page(name, title, desc, body, lang="en", script=""):
 </head>
 <body class="{"home" if name == "index.html" else "p-" + name[:-5]}">
 <header class="hd"><div class="w">
-<a class="logo" href="./"><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><span>Japan market entry</span></a>
+<a class="logo" href="./"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><span>Japan market entry</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">{"メニュー" if ja else "Menu"}</button>
 <nav id="nav">{nav}{btn}</nav>
 </div></header>
 <main>
-{body}
+{_frame(body)}
 </main>
 <footer class="ft"><div class="w">
-<div><img src="img/logo-wordmark-white.webp" width="720" height="141" alt="michinari"><p>{COMPANY_JA if ja else COMPANY}<br>{"〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F" if ja else "6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan"}</p></div>
+<div><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><p>{COMPANY_JA if ja else COMPANY}<br>{"〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F" if ja else "6F Ichigo Ebisu Green Glass, 3-1-1 Ebisu-Minami,<br>Shibuya-ku, Tokyo 150-0022, Japan"}</p></div>
 <div lang="en"><h3>For overseas companies</h3><a href="services.html">Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="contact.html">Free Japan Check</a></div>
-<div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI</span></div>
+<div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI Inc.</span></div>
 </div></footer>
 <script>{{const m=document.getElementById('menu'),n=document.getElementById('nav');m.addEventListener('click',()=>{{m.setAttribute('aria-expanded',n.classList.toggle('on'));top()}});
 const h=document.querySelector('.hd'),top=()=>h.classList.toggle('on',scrollY>60||n.classList.contains('on'));addEventListener('scroll',top,{{passive:true}});top()}}</script>
+<div class="fix" lang="en"><a href="contact.html">Free Japan Check</a><a href="ja.html" lang="ja">日本企業の方へ</a></div>
+<script>{{const f=document.querySelector('.fix'),v=new Set();const io=new IntersectionObserver(es=>{{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('off',v.size>0)}});document.querySelectorAll('.hero,.ph,#form,.cta,.ft').forEach(e=>io.observe(e));
+const ln=document.querySelector('.line');if(ln&&!matchMedia('(prefers-reduced-motion: reduce)').matches){{ln.classList.add('anim');const o2=new IntersectionObserver(es=>{{if(es[0].isIntersecting){{ln.classList.add('go');o2.disconnect()}}}},{{threshold:.35}});o2.observe(ln)}}}}</script>
 {script}
 </body>
 </html>
@@ -74,14 +82,20 @@ ROLES = '''<div class="roles">
 </div>
 <p class="direct">You contract with each licensed professional directly and see their fee as it is. We do not prepare registration or visa documents ourselves, and we take no referral fee from them.</p>'''
 
+import sys as _s; _s.path.insert(0, str(pathlib.Path(__file__).parent)); import ja_page
+BRIDGE = ja_page._bridge("A line drawing of Tokyo and an overseas city joined by a bridge")
 P = {}
 P["index.html"] = ("Forward Deployed Marketer (FDM) for Japan | MICHINARI", "A marketer in Japan who works inside your team. MICHINARI tests demand in six weeks, speaks with Japanese buyers and partners, builds what sells, and hands it over to you.", f'''
-<section class="hero"><img src="img/hero-dusk.webp" width="1680" height="944" alt="Central Tokyo in dark blue, with Tokyo Tower in red" fetchpriority="high">
-<div class="w"><h1>Your marketer in Japan, working inside your team.</h1>
-<div class="foot"><p class="lead">MICHINARI is a Forward Deployed Marketer (FDM) for overseas companies. We find out in six weeks if Japan will buy, then do the work of selling here with you.</p>
-<div class="acts"><a class="btn" href="contact.html">Request a free Japan Check</a><a class="btn o" href="#test">See the six-week test</a></div></div></div></section>
+<section class="hero"><div class="hero__txt">
+<p class="tag"><span>Japan market entry</span><span>Forward Deployed Marketer</span></p>
+<h1>Your marketer in Japan, working <em>inside</em> your team.</h1>
+<p class="lead">MICHINARI is a Forward Deployed Marketer (FDM) for overseas companies. We find out in six weeks if Japan will buy, then do the work of selling here with you.</p>
+<div class="acts"><a class="btn" href="contact.html">Request a free Japan Check</a><a class="btn o" href="#test">See the six-week test</a></div></div>
+<div class="hero__pics"><figure class="p1"><img src="img/hero-dusk.webp" width="1680" height="944" alt="Central Tokyo in dark blue, with Tokyo Tower in red" fetchpriority="high"></figure>
+<figure class="p2"><img src="img/ja-hand.webp" width="1000" height="505" alt="Two business people shaking hands in a meeting room"></figure>
+<div class="hero__deco" aria-hidden="true"><i class="tri t1"></i><i class="tri t2"></i></div></div></section>
 
-<section class="b" id="fdm"><div class="w"><h2>What a Forward Deployed Marketer does</h2><p class="lead">An FDM joins your team instead of working from outside it. We sit in your regular meetings, work in your tools, and do the Japan work ourselves.</p>
+<section class="b" id="fdm"><div class="w"><p class="kick">FDM</p><h2>What a Forward Deployed Marketer does</h2><p class="lead">An FDM joins your team instead of working from outside it. We sit in your regular meetings, work in your tools, and do the Japan work ourselves.</p>
 <div class="jobs"><div><h3>Listen in Japan</h3><p>We speak with buyers, shops and possible partners in Japanese, and bring you what they said in English.</p></div>
 <div><h3>Build and run</h3><p>We make the Japanese page, the ads, the LINE account and the replies, then change them as answers come in.</p></div>
 <div><h3>Connect you</h3><p>We contact Japanese companies that fit, join the meetings and keep the follow-up moving.</p></div>
@@ -91,17 +105,17 @@ P["index.html"] = ("Forward Deployed Marketer (FDM) for Japan | MICHINARI", "A m
 <div><h3>Agency</h3><dl><dt>What you usually get</dt><dd>The ads, website or PR you order</dd><dt>Who does the Japan work</dt><dd>The agency, within that order</dd></dl></div>
 <div class="us"><h3>FDM</h3><dl><dt>What you usually get</dt><dd>A teammate who decides with you what to do next</dd><dt>Who does the Japan work</dt><dd>We do, and we show your team how</dd></dl></div></div></div></section>
 
-<section class="b red"><div class="w"><h2>Three steps, and you can stop after any of them</h2>
+<section class="b red"><div class="w"><p class="kick">STEPS</p><h2>Three steps, and you can stop after any of them</h2>
 <div class="path"><div><b>Free</b><h3>Japan Check</h3><p>One online meeting. We look at your offer, your likely buyers and any licence questions to settle first.</p></div>
 <div><b>6<small>weeks</small></b><h3>Japan Test</h3><p>A Japanese page, a small ad budget and a way for people to reply. You get numbers, and a clear recommendation: go, change or stop.</p></div>
 <div><b>3<small>months or more</small></b><h3>FDM for Japan</h3><p>We join your team each month. Marketing, partner search and company setup, in the order your test results call for.</p></div></div>
 <div class="acts"><a class="btn o" href="services.html">What each step includes</a></div></div></section>
 
-<section class="b navy"><div class="w"><h2>Language, hiring and partners shape the work in Japan</h2>
+<section class="b navy"><div class="w"><p class="kick">DATA</p><h2>Language, hiring and partners shape the work in Japan</h2>
 <div class="stats"><div><b>40.3<small>%</small></b><p>name language and communication as a barrier to doing business</p></div><div><b>38.4<small>%</small></b><p>name labour shortages and difficulty hiring</p></div><div><b>27.3<small>%</small></b><p>work with, or are considering working with, Japanese companies or research bodies</p></div></div>
 <p class="src">Source: <a href="{JETRO}">JETRO survey of foreign-affiliated companies in Japan</a>, 1,520 responses, September to October 2025.</p></div></section>
 
-<section class="b" id="test"><div class="w"><h2>What happens in the six weeks</h2><p class="lead">The test measures interest: enquiries, sign-ups and meeting requests from people in Japan. You keep the page, the accounts and the data.</p>
+<section class="b" id="test"><div class="w"><p class="kick">6 WEEKS</p><h2>What happens in the six weeks</h2><p class="lead">The test measures interest: enquiries, sign-ups and meeting requests from people in Japan. You keep the page, the accounts and the data.</p>
 <div class="weeks"><div class="wk head"><span style="border:0"></span><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>Week 6</span></div>
 <div class="wk"><b>Choose the offer</b><i style="grid-column:2/3">Week 1</i><p>Who to reach, what to promise, and what result would count as a yes.</p></div>
 <div class="wk"><b>Build in Japanese</b><i style="grid-column:3/5">Weeks 2 to 3</i><p>One page written for Japanese readers, not translated line by line, plus a LINE account when it fits your buyers.</p></div>
@@ -109,13 +123,13 @@ P["index.html"] = ("Forward Deployed Marketer (FDM) for Japan | MICHINARI", "A m
 <div class="wk"><b>Decide</b><i class="r" style="grid-column:7/8">Week 6</i><p>A report in English: cost per enquiry, what people asked, and what we would do next.</p></div></div>
 <p class="src">Six weeks is the standard plan. Products that need permits or label checks take longer to prepare.</p></div></section>
 
-<section class="b cream"><div class="w"><h2>One contact, with clear roles behind it</h2><p class="lead">In Japan, only licensed professionals may handle company registration and visa paperwork for a fee. So we run the project, and they do the legal work.</p>{ROLES}</div></section>
+<section class="b cream"><div class="w"><p class="kick">ROLES</p><h2>One contact, with clear roles behind it</h2><p class="lead">In Japan, only licensed professionals may handle company registration and visa paperwork for a fee. So we run the project, and they do the legal work.</p>{ROLES}{BRIDGE}</div></section>
 
-<section class="split"><div><h2>Why LINE comes up in most Japan plans</h2><p class="p">LINE is the messaging app people in Japan use every day. It passed 100 million monthly users in Japan at the end of 2025.</p><p class="p">For many consumer brands and local services, it does the job email does elsewhere: answer a question, send a coupon, book a visit. We connect your Japanese page, your ads and LINE, so interest does not get lost between them.</p><p class="p">For B2B products, email, search and introductions often matter more. We will tell you if LINE is not the right place to spend.</p><p class="src">Source: <a href="https://www.lycorp.co.jp/ja/news/release/020058/">LY Corporation</a> (Japanese), as of December 2025.</p></div><img src="img/biz-promo.webp" width="1000" height="562" alt="Shop counter in Japan with a phone showing a QR code beside the products" loading="lazy"></section>
+<section class="split"><div><p class="kick">LINE</p><h2>Why LINE comes up in most Japan plans</h2><p class="p">LINE is the messaging app people in Japan use every day. It passed 100 million monthly users in Japan at the end of 2025.</p><p class="p">For many consumer brands and local services, it does the job email does elsewhere: answer a question, send a coupon, book a visit. We connect your Japanese page, your ads and LINE, so interest does not get lost between them.</p><p class="p">For B2B products, email, search and introductions often matter more. We will tell you if LINE is not the right place to spend.</p><p class="src">Source: <a href="https://www.lycorp.co.jp/ja/news/release/020058/">LY Corporation</a> (Japanese), as of December 2025.</p></div><img src="img/biz-promo.webp" width="1000" height="562" alt="Shop counter in Japan with a phone showing a QR code beside the products" loading="lazy"></section>
 
-<section class="split navy"><img src="img/message-portrait.webp" width="1100" height="886" alt="Shuji Kawamoto speaking to an audience at an event" loading="lazy"><div><h2>Who you will work with</h2><p class="p"><strong>Shuji Kawamoto</strong>, founder of MICHINARI. Started in web marketing at an advertising agency in the Philippines, and has since worked on websites, ads and LINE for companies in Japan.</p><p class="p">MICHINARI is a new and small company. You talk to the person who does the work, and we take on only a few overseas projects at a time.</p><p class="p"><a href="https://michinari-inc.jp/en/company/">More about MICHINARI</a></p></div></section>
+<section class="split navy"><img src="img/message-portrait.webp" width="1100" height="886" alt="Shuji Kawamoto speaking to an audience at an event" loading="lazy"><div><p class="kick">TEAM</p><h2>Who you will work with</h2><p class="p"><strong>Shuji Kawamoto</strong>, founder of MICHINARI. Started in web marketing at an advertising agency in the Philippines, and has since worked on websites, ads and LINE for companies in Japan.</p><p class="p">MICHINARI is a new and small company. You talk to the person who does the work, and we take on only a few overseas projects at a time.</p><p class="p"><a href="https://michinari-inc.jp/en/company/">More about MICHINARI</a></p></div></section>
 
-<section class="b"><div class="w faq"><h2>Questions we expect from you</h2><div>
+<section class="b"><div class="w faq"><div><p class="kick">FAQ</p><h2>Questions we expect from you</h2></div><div>
 <details open><summary>Do we need a Japanese company before the test?</summary><p>Usually not, because the test measures interest and does not complete sales. If your plan involves importing, selling or a regulated product, a licensed professional should confirm what you need first. We will tell you when that applies.</p></details>
 <details><summary>How much does it cost?</summary><p>The Japan Check is free. After it, you get a fixed quote that lists our fee, the ad budget and any professional fees separately. Nothing starts until you accept it.</p></details>
 <details><summary>How long is the contract?</summary><p>The Japan Test and partner search are one-off projects. Monthly FDM work has a minimum of three months, then continues month to month.</p></details>
@@ -226,5 +240,9 @@ P["privacy.html"] = ("Privacy policy | MICHINARI", "How MICHINARI handles person
 
 for n,(t,d,b) in P.items():
     ja = n == "ja.html"
-    (OUT/n).write_text(page(n,t,d,b,"ja" if ja else "en", fscript(ja) if n in("contact.html","ja.html") else ""), encoding="utf-8")
+    if ja:
+        # 日本企業の方へは別デザイン（tools/japan/ja_page.py・japan/ja.css）
+        import sys; sys.path.insert(0, str(pathlib.Path(__file__).parent)); import ja_page
+        (OUT/n).write_text(ja_page.build(SHARED, form(True), fscript(True)), encoding="utf-8"); continue
+    (OUT/n).write_text(page(n,t,d,b,"en", fscript(False) if n=="contact.html" else ""), encoding="utf-8")
 print("built", len(P))

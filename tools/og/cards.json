@@ -166,7 +166,7 @@
   "label": "WEBSITE",
   "title": "ホームページ制作",
   "sub": "問い合わせにつながる「型」で、企画から公開まで",
-  "price": "50万円〜",
+  "price": "30万円〜",
   "img": "images/v2-web.webp",
   "lang": "ja"
  },
@@ -330,6 +330,15 @@
   "sub": "会社をつくる前に日本で試す6週間のテスト、協力先探し、設立の段取り、日本での集客までを14ページにまとめました。",
   "img": "document/japan-entry-guide/p01.jpg",
   "doc": true,
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/c/column-aio-aeo-llmo.jpg",
+  "label": "COLUMN・Web集客支援",
+  "title": "AIO・AEO・LLMOとは？違いとSEOとの関係、今日からできる対策をわかりやすく解説",
+  "sub": "",
+  "img": "images/head-news.webp",
+  "col": true,
   "lang": "ja"
  },
  {

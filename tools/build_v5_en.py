@@ -1,6 +1,6 @@
 # MICHINARI HP 英語版（/en/）：トップ・サービス・会社案内・お問い合わせを書き出す
 # tools/build_v5.py の最後から呼ばれる（部品 sec・feats・flow・faq・splash・CITY などは build_v5.py のものを使う）。
-# 文章はこのファイルで直す。お知らせ（/en/news/）と事業者情報（/en/about/）は tools/build_site.py が作る。
+# 文章はこのファイルで直す。お知らせ（/en/news/）と会社情報（/en/about/）は tools/build_site.py が作る。
 import os, re, json, html
 
 EN_SERVICES = [
@@ -10,7 +10,7 @@ EN_SERVICES = [
   ("marketing", "Marketing Support", "MARKETING", "A marketing lead from outside your company, from planning to execution and training.", "v2-cmo.webp",
    "From ¥50,000 / month", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
   ("homepage", "Website Production", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries.", "v2-web.webp",
-   "From ¥500,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Recruitment pages and blogs available"]),
+   "From ¥300,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Recruitment pages and blogs available"]),
   ("web-operation", "Website Operation", "OPERATION", "We watch the numbers every month and keep improving your site.", "v2-subsidy.webp",
    "From ¥20,000 / month", ["Updates, maintenance and security", "Monthly report on visits and inquiries", "Improvement proposals and A/B tests", "Content and SEO articles on larger plans"]),
   ("ads", "Web Advertising", "ADVERTISING", "Google, Yahoo! JAPAN, Instagram and more. No minimum spend.", "biz-promo.webp",
@@ -79,11 +79,11 @@ def en_footer():
     </div>
     <nav class="ft__nav" aria-label="Footer menu">
       <div><h4>Services<span class="en">SERVICES</span></h4><a href="/en/services/">All services &amp; pricing</a>{sv}</div>
-      <div><h4>Company<span class="en">COMPANY</span></h4><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/about/">Business information</a></div>
+      <div><h4>Company<span class="en">COMPANY</span></h4><a href="/en/company/">Company profile</a><a href="/en/company/#vision">Mission, vision &amp; values</a><a href="/en/company/#message">Message from the founder</a><a href="/en/about/">Company information</a></div>
       <div><h4>More<span class="en">CONTENTS</span></h4><a href="/en/news/">News</a><a href="/en/contact/">Contact</a><a href="/japan/">Entering Japan (for overseas companies)</a><a href="/column/" lang="ja">Column (Japanese)</a><a href="/" lang="ja">日本語サイト</a></div>
     </nav>
   </div>
-  <div class="wrap ft__btm"><span><a href="/privacy/" lang="ja">Privacy policy (Japanese)</a>　<a href="/en/about/">Business information</a></span><span class="en">©2026 MICHINARI</span></div>
+  <div class="wrap ft__btm"><span><a href="/privacy/" lang="ja">Privacy policy (Japanese)</a>　<a href="/en/about/">Company information</a></span><span class="en">© 2026 MICHINARI Inc.</span></div>
 </footer>
 <div class="fx fx--en" id="fx"><a class="r" href="/en/contact/">Free consultation</a></div>'''
 
@@ -402,7 +402,7 @@ profile = '''<table class="ctbl rv">
 hist = '''<ul class="hist rv">
 <li><time>2026.11</time><p>MICHINARI starts operating and unveils its brand logo</p></li>
 <li><time>2026.12</time><p>Launches its column and organizes services: marketing support, web marketing and AI for operations</p></li>
-<li><time>2026.12.25</time><p>MICHINARI Inc. incorporated</p></li>
+<li><time>2026.12.25</time><p>MICHINARI Inc. incorporated (registration filed with the Legal Affairs Bureau)</p></li>
 </ul>'''
 mvv = f'''<div class="mvv">
 <article class="rv"><p class="lb"><b>M</b>ISSION<small>Why we exist</small></p><div><h3>Deliver valuable products and services<br>to the people who need them.</h3><p>Good products and services often go unnoticed because the message and the channels are not in place. We want fewer companies to be in that position.</p></div></article>

@@ -607,3 +607,13 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 /* 英語版のバリュー（アイコンなし）：見出しと説明を縦に並べ、重なりを防ぐ */
 .vals li:not(:has(.vic)),.vals2 li:not(:has(.vic)){display:block}
 .vals li:not(:has(.vic)) b,.vals2 li:not(:has(.vic)) b{display:block;margin:0 0 .25rem}
+/* 料金の下の「無料相談でわかること」 */
+.ftalk{background:#fff;color:var(--navy);border-radius:18px;padding:2.25rem 2rem;margin:3rem auto 0;max-width:960px;text-align:left}
+.ftalk__en{font-family:var(--en);font-weight:700;letter-spacing:.14em;color:var(--red);font-size:.8125rem;margin:0 0 .5rem}
+.ftalk h3{font-size:clamp(1.25rem,2.6vw,1.625rem);line-height:1.5;margin:0 0 1.5rem}.ftalk h3 em{font-style:normal;color:var(--red)}
+.ftalk ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:ft}
+.ftalk li{counter-increment:ft;background:#F2F0EA;border-radius:12px;padding:1.125rem 1.125rem 1.25rem;font-size:.9375rem;line-height:1.7}
+.ftalk li b{display:block;font-size:.875rem;margin-bottom:.375rem}.ftalk li b::before{content:"0" counter(ft) ".";font-family:var(--en);color:var(--red);margin-right:.5rem}
+.ftalk__btn{display:flex;gap:.875rem;flex-wrap:wrap;justify-content:center;margin:1.75rem 0 0}
+.ftalk__nt{text-align:center;font-size:.8125rem;color:#555;margin:.875rem 0 0}
+@media(max-width:760px){.ftalk{padding:1.75rem 1.125rem}.ftalk ol{grid-template-columns:1fr}}
