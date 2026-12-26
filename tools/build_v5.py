@@ -116,6 +116,24 @@ def header(d):
     m_fdm = [("FDMとは", f"{r}fdm/index.html", ""), ("FDMの施策一覧", f"{r}fdm/shisaku/index.html", ""), ("FDMのサービス・料金", f"{r}service/fdm/index.html", ""),
              ("FDM サービス資料（無料）", f"{r}document/fdm-guide/index.html", "")]
     m_doc = [("資料一覧", f"{r}document/index.html", "")] + [(t, f"{r}document/{k}/index.html", c) for k, t, c in DOC_MENU]
+    # スマホのメニュー：最初は大項目の一覧、押すとその中の一覧に切り替わる（「← メニュートップ」で戻る）
+    def _dl(items): return "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items)
+    def _sub(pid, en, ja, top_t, top_u, body):
+        return (f'<div class="dw__p" id="dw-{pid}" aria-hidden="true"><button class="dw__back" type="button" data-dw="top">メニュートップ</button>'
+                f'<p class="dw__h"><b>{en}</b><span>{ja}</span></p><ul class="dw__l"><li><a href="{top_u}">{top_t}</a></li>{body}</ul></div>')
+    sv_body = "".join(f'<li class="dw__g">{g[0]}<span>{g[1]}</span></li>' + _dl(g[2]) for c in sv_cols for g in c)
+    drawer_html = (
+        '<div class="dw__p is-on" id="dw-top"><p class="dw__h"><b>Menu</b><span>メニュー</span></p><ul class="dw__l">'
+        '<li><button type="button" data-dw="sv">サービス</button></li><li><button type="button" data-dw="co">会社案内</button></li>'
+        '<li><button type="button" data-dw="fdm">FDMとは</button></li><li><button type="button" data-dw="doc">お役立ち資料</button></li>'
+        f'<li><a href="https://michinari-inc.jp/column/">コラム</a></li><li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>'
+        f'<li><a href="/en/" lang="en" hreflang="en">English</a></li></ul>'
+        f'<div class="dw__cta"><a class="pb pb--r pb--ja" href="{r}contact/index.html">無料相談を申し込む<i></i></a>'
+        f'<a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div></div>'
+        + _sub("sv", "Service", "サービス", "サービス一覧", f"{r}service/index.html", sv_body)
+        + _sub("co", "Company", "会社案内", "会社案内トップ", f"{r}company/index.html", _dl([(t, u) for t, u, _ in m_co[1:]]))
+        + _sub("fdm", "FDM", "現場に入るマーケター", "FDMとは", f"{r}fdm/index.html", _dl([(t, u) for t, u, _ in m_fdm[1:]]))
+        + _sub("doc", "Document", "お役立ち資料（無料）", "資料一覧", f"{r}document/index.html", _dl([(t, u) for t, u, _ in m_doc[1:]])))
     return f'''<header class="hd" id="hd">
   <a class="hd__logo" href="{r}index.html" aria-label="MICHINARI トップ"><img src="{r}img/logo-wordmark.webp" alt="michinari" width="720" height="141"></a>
   <nav class="gnav" aria-label="メインメニュー">
@@ -132,17 +150,7 @@ def header(d):
     <button class="burger" id="burger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   </nav>
 </header>
-<div class="drawer" id="drawer">
-  <ul>
-    <li><a href="{r}index.html">ホーム<span class="en">HOME</span></a></li>
-    <li><a href="/en/" lang="en" hreflang="en">English<span class="en">ENGLISH</span></a></li>
-  </ul>
-  <h5>SERVICE</h5><div class="sm"><a href="{r}service/index.html">サービス一覧</a>{sv_sm}</div>
-  <h5>COMPANY</h5><div class="sm">{co_sm}</div>
-  <h5>CONTENTS</h5><div class="sm"><a href="{r}fdm/index.html">FDMとは</a><a href="{r}fdm/shisaku/index.html">FDMの施策一覧</a><a href="https://michinari-inc.jp/column/">コラム</a><a href="https://michinari-inc.jp/news/">お知らせ</a><a href="{r}document/index.html">お役立ち資料</a></div>
-  <a class="pb pb--r pb--ja" style="margin-top:24px" href="{r}contact/index.html">無料相談を申し込む<i></i></a>
-  <a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a>
-</div>'''
+<div class="drawer" id="drawer">{drawer_html}</div>'''
 
 def footer(d):
     r = rel(d)
