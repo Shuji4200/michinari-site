@@ -616,3 +616,13 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .drawer .dw__lgo a[aria-current]::after{content:"✓"}
 .gnav ul.lsw__m{display:block}
 .gnav .lsw__m li{display:block;margin:0}
+/* サービスのメニュー：下の段（小さい文字）と準備中（グレー） */
+.gnav ul.mega__s{display:block;margin:0 0 .25rem;padding:.35rem 0 .5rem 1.25rem;border-bottom:1px solid #e6e2d8}
+.gnav .mega__g .mega__s a{min-height:0;padding:.35rem .5rem;border:0;font-size:.8125rem;font-weight:600;color:#4a515c}
+.gnav .mega__g .mega__s a::before{width:.3rem;height:.3rem;border-width:1.5px}
+.gnav .mega__g .mega__s a:hover{background:none;color:var(--red)}
+.gnav .mega__g li:has(+li) > a:has(+.mega__s){border-bottom:0}
+.gnav .mega__soon span{display:block;padding:1.05rem .75rem 1.05rem .5rem;border-bottom:1px solid #e6e2d8;font-size:.9375rem;font-weight:700;color:#a3a7ad;cursor:default}
+.drawer .dw__l .dw__s a{padding:.7rem .5rem .7rem 1.75rem;font-size:.875rem;font-weight:600;color:#4a515c}
+.drawer .dw__l .dw__s a::after{width:.35rem;height:.35rem;border-width:1.5px}
+.drawer .dw__l .dw__soon span{display:block;padding:1.15rem .5rem 1.15rem .875rem;font:700 1rem/1.5 var(--ja);color:#a3a7ad}

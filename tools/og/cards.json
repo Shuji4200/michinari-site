@@ -136,11 +136,19 @@
   "lang": "ja"
  },
  {
+  "out": "images/og/p-service-shisaku.jpg",
+  "label": "SUPPORT MENU",
+  "title": "MICHINARIの支援施策一覧",
+  "sub": "見つけてもらう・問い合わせ・受注・仕組みの4つの目的で13の施策。",
+  "img": "images/head-services.webp",
+  "lang": "ja"
+ },
+ {
   "out": "images/og/p-service-fdm.jpg",
   "label": "FDM",
   "title": "FDM（現場に入るマーケター）",
   "sub": "会社の中に入り、集客とAIの仕組みを一緒につくって、社内に渡す",
-  "price": "月5万円〜",
+  "price": "お見積り",
   "img": "images/biz-inhouse.webp",
   "lang": "ja"
  },
@@ -149,7 +157,7 @@
   "label": "MARKETING",
   "title": "マーケティング支援",
   "sub": "社外のマーケティング責任者として、外から計画と判断を支える",
-  "price": "月5万円〜",
+  "price": "月30万円〜",
   "img": "images/v2-cmo.webp",
   "lang": "ja"
  },
@@ -157,7 +165,7 @@
   "out": "images/og/p-service-homepage.jpg",
   "label": "WEBSITE",
   "title": "ホームページ制作・運用",
-  "sub": "問い合わせにつながる「型」でつくり、公開後は月2万円〜で保守運用",
+  "sub": "問い合わせにつながる「型」でつくり、公開後の保守運用まで",
   "price": "30万円〜",
   "img": "images/v2-web.webp",
   "lang": "ja"
@@ -209,10 +217,10 @@
  },
  {
   "out": "images/og/p-service-ai.jpg",
-  "label": "AI",
-  "title": "AIによる業務改善",
+  "label": "AI / AX",
+  "title": "AI活用・業務変革支援（AX）",
   "sub": "資料・議事録・顧客管理の手間をAIで減らす",
-  "price": "月5万円〜",
+  "price": "お見積り",
   "img": "images/v2-dx.webp",
   "lang": "ja"
  },

@@ -610,3 +610,10 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 .bzl__s a,.bzl__s .soon{display:inline-flex;padding:.45rem 1rem;border:1.5px solid #d9d4c6;border-radius:999px;font-weight:700;font-size:.875rem;background:#fff}
 .bzl__s a:hover{border-color:var(--red);color:var(--red)}
 @media(max-width:700px){.bzl{grid-template-columns:1fr;gap:.75rem;padding:1.5rem 1.25rem}.bzl__no b{font-size:2rem}}
+/* 個別お見積りの枠（料金表を出さないページ） */
+.qbox{max-width:760px;margin:0 auto;background:#fff;color:var(--navy,#0d172a);border-radius:12px;padding:2.75rem 2rem;text-align:center}
+.qbox__en{font-family:var(--en);font-size:.75rem;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.qbox__h{font-size:clamp(1.25rem,3.2vw,1.75rem);font-weight:900;line-height:1.5}
+.qbox__t{margin-top:1rem;font-size:.9375rem;line-height:1.9;color:#4a515c}
+.qbox__b{margin-top:1.75rem}
+@media(max-width:600px){.qbox{padding:2rem 1.25rem}.qbox__t br{display:none}}
