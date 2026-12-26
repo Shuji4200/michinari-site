@@ -562,6 +562,25 @@ section[id^="fdm-"],section[id^="m-"]{scroll-margin-top:5rem}
 .mc-diagram ol{list-style:none}.mc-diagram p{letter-spacing:.02em}
 
 
+/* FDMの2つの入り口 */
+.mc-diagram .mc-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mc-diagram .mc-entry{display:flex;flex-direction:column;align-items:flex-start;color:inherit;padding:26px;transition:background .2s}
+.mc-diagram .mc-entry p{word-break:auto-phrase}
+.mc-diagram .mc-entry ul{list-style:none;margin:14px 0 0;width:100%}
+.mc-diagram .mc-entry li{border-top:1px solid #d9dad2;padding:9px 0;font-weight:700}
+.mc-diagram .mc-entry:hover{background:#fff4f2}
+.mc-eno,.eno{flex:none;display:inline-grid;place-items:center;border-radius:50%;background:var(--red);color:#fff;font-family:var(--en);font-weight:700;line-height:1}
+.mc-eno{width:34px;height:34px;font-size:18px;margin-bottom:10px}
+.eno{width:28px;height:28px;font-size:15px}
+.mc-diagram .mc-more{margin-top:auto;padding-top:12px;font-size:14px;font-weight:800;color:var(--mc-red);text-decoration:underline;text-underline-offset:4px}
+.sct--e tr{scroll-margin-top:7rem}
+.sct--e tbody th,.sct--e td{word-break:auto-phrase}
+.sct--e .enr{display:flex;align-items:center;gap:.625rem}
+@media(min-width:769px){.sct--e tbody th{width:17rem}}
+.fdm-links{display:flex;flex-wrap:wrap;gap:.875rem;justify-content:center;margin-top:2.5rem}
+.fdm-ovs{text-align:center;margin-top:2rem;word-break:auto-phrase}
+.fdm-ovs a{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(max-width:600px){.mc-diagram .mc-two{grid-template-columns:1fr}}
 /* 制作例（tools/v5/works_pages.py） */
 .wks{position:relative;display:block;max-width:62rem;margin:0 auto 3rem;padding-bottom:2.5rem}
 .wks img{display:block;height:auto;box-shadow:0 1.25rem 3rem rgba(11,20,35,.2)}
