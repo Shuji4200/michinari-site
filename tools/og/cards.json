@@ -190,9 +190,9 @@
  },
  {
   "out": "images/og/p-service-seo.jpg",
-  "label": "SEO",
-  "title": "SEO記事",
-  "sub": "検索とAIに見つけてもらう記事を、設計から執筆・改善まで（AIO・LLMO対策込み）",
+  "label": "AIO/AEO",
+  "title": "AIO/AEO対策",
+  "sub": "ChatGPTやGoogleのAI検索で答えに選ばれる記事を、設計から執筆・改善まで（土台はSEO）",
   "price": "月5万円〜",
   "img": "images/head-news.webp",
   "lang": "ja"
