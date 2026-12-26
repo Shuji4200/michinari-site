@@ -1022,7 +1022,7 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
 <tr><th>代表</th><td>河本 修司</td></tr>
 <tr><th>資本金</th><td>100万円</td></tr>
 <tr><th>所在地</th><td>〒150-0022<br>東京都渋谷区恵比寿南3-1-1 いちご恵比寿グリーングラス6F<br><small>※打ち合わせはオンラインで全国対応</small></td></tr>
-<tr><th>事業内容</th><td>マーケティング支援・内製化支援／Web集客支援（ホームページ制作・運用、Web広告、公式LINE運用）／AIによる業務改善／新規事業支援</td></tr>
+<tr><th>事業内容</th><td>AI×デジタルマーケティング。FDM（Forward Deployed Marketer）として現場に入り、事業成長の仕組みを社内に残します。<br><small>FDM（伴走型マーケティング）・外部CMO／AI活用・業務変革支援（AX）／マーケティング支援（SEO・AIO、Web広告、PR、HP制作、公式LINE ほか）／海外企業の日本進出支援</small></td></tr>
 <tr><th>お問い合わせ</th><td>お問い合わせフォーム、または公式LINEから</td></tr>
 </table>''', "bg-w", "PROFILE", "会社概要") +
   sec('''<ul class="hist rv">
