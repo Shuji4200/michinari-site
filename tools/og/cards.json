@@ -26,7 +26,7 @@
  {
   "out": "images/og/p-company-vision.jpg",
   "label": "PHILOSOPHY",
-  "title": "ミッション・ビジョン・<br>バリュー",
+  "title": "企業理念",
   "sub": "AIとデジタルマーケティングで、価値ある商品やサービスを、必要としている人へ届ける。",
   "img": "images/head-philosophy.webp",
   "lang": "ja"
@@ -34,49 +34,41 @@
  {
   "out": "images/og/p-company-greeting.jpg",
   "label": "MESSAGE",
-  "title": "代表ご挨拶",
+  "title": "代表メッセージ",
   "sub": "企業の価値を、選ばれる理由へ。",
   "img": "images/v2-inhouse.webp",
   "lang": "ja"
  },
  {
-  "out": "images/og/p-company-difference.jpg",
-  "label": "DIFFERENCE",
-  "title": "ほかの会社との<br>ちがい",
-  "sub": "作る・売るだけでなく、売上の目標から逆算して。",
+  "out": "images/og/p-company-strength.jpg",
+  "label": "STRENGTH",
+  "title": "MICHINARIの強み",
+  "sub": "売上の目標から逆算し、成果に責任を持つ。",
   "img": "images/biz-cmo.webp",
   "lang": "ja"
  },
  {
-  "out": "images/og/p-company-method.jpg",
-  "label": "METHOD",
-  "title": "MICHINARI流<br>逆算メソッド",
-  "sub": "売上の目標から、やることを決める。",
-  "img": "images/v2-dx.webp",
+  "out": "images/og/p-company-business.jpg",
+  "label": "BUSINESS",
+  "title": "事業内容",
+  "sub": "AIとWebで、事業成長の仕組みをつくる。",
+  "img": "images/biz-web.webp",
   "lang": "ja"
  },
  {
-  "out": "images/og/p-company-target.jpg",
-  "label": "TARGET",
-  "title": "私たちのお客さまは<br>誰か",
+  "out": "images/og/p-service-reasons.jpg",
+  "label": "REASONS",
+  "title": "選ばれる理由",
+  "sub": "MICHINARIが選ばれる理由。",
+  "img": "images/v2-subsidy.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-reasons-target.jpg",
+  "label": "OUR CLIENTS",
+  "title": "私たちのお客さま",
   "sub": "マーケティングの担当がいない、これから成長したい会社へ。",
   "img": "images/biz-inhouse.webp",
-  "lang": "ja"
- },
- {
-  "out": "images/og/p-company-price.jpg",
-  "label": "PRICE",
-  "title": "適正価格で<br>ご提供できる理由",
-  "sub": "品質は下げずに、ムダなコストを下げる。",
-  "img": "images/v2-promo.webp",
-  "lang": "ja"
- },
- {
-  "out": "images/og/p-company-online.jpg",
-  "label": "ONLINE",
-  "title": "オンラインで<br>進めるメリット",
-  "sub": "打ち合わせはオンラインで、全国対応。",
-  "img": "images/v2-web.webp",
   "lang": "ja"
  },
  {

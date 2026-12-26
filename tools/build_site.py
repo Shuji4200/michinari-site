@@ -608,6 +608,7 @@ def sitemap(items_ja, items_en):
     add('/privacy/', '/privacy/', None, upd)
     # tools/build_v5.py で作るページ（サービス・会社情報・資料・お問い合わせ）
     v5 = ['/service/'] + ['/service/%s/' % p.parent.name for p in sorted((ROOT / 'service').glob('*/index.html'))] + \
+         ['/service/reasons/%s/' % p.parent.name for p in sorted((ROOT / 'service/reasons').glob('*/index.html'))] + \
          ['/company/'] + ['/company/%s/' % p.parent.name for p in sorted((ROOT / 'company').glob('*/index.html'))] + \
          ['/document/'] + ['/document/%s/' % p.parent.name for p in sorted((ROOT / 'document').glob('*/index.html'))] + ['/contact/'] + ['/fdm/', '/fdm/shisaku/', '/works/']
     for u in v5:

@@ -50,16 +50,23 @@ BIZ_GROUPS = [("01", "FDM", "FDM（現場に入るマーケター）", ["fdm"]),
 BIZ_LINKS = {"05": [("英語のサイト（for overseas companies）", "japan/index.html", "English site", "海外企業の方向けの、英語のご案内です", "hero-city.webp"),
                     ("海外企業と組みたい日本企業の方へ", "japan/ja.html", "Partner", "日本で販売先や協力先を探す海外企業と、日本の会社をおつなぎします", "about-street.webp")]}
 SV_BY = {s[0]: s for s in SERVICES}
+# 会社案内の6項目（12/26 本人の指示で9→6に。会社の信用を示す場所）。(キー, 名前, 英字, URL)
 COMPANY = [
-  ("",           "会社案内",               "COMPANY"),
-  ("vision",     "ミッション・ビジョン・バリュー", "VISION"),
-  ("greeting",   "代表ご挨拶",             "MESSAGE"),
-  ("difference", "ほかの会社とのちがい",   "DIFFERENCE"),
-  ("method",     "MICHINARI流 逆算メソッド", "METHOD"),
-  ("target",     "私たちのお客さまは誰か", "OUR CLIENTS"),
-  ("price",      "適正価格でご提供できる理由", "PRICE"),
-  ("online",     "オンラインで進めるメリット", "ONLINE"),
+  ("about",    "会社概要",         "PROFILE",  "/about/"),
+  ("vision",   "企業理念",         "PHILOSOPHY", "/company/vision/"),
+  ("greeting", "代表メッセージ",   "MESSAGE",  "/company/greeting/"),
+  ("business", "事業内容",         "BUSINESS", "/company/business/"),
+  ("strength", "MICHINARIの強み",  "STRENGTH", "/company/strength/"),
+  ("news",     "お知らせ",         "NEWS",     "/news/"),
 ]
+# サービス案内の「選ばれる理由」（会社案内から移した3ページ）
+REASONS = [
+  ("target", "私たちのお客さま",       "OUR CLIENTS", "/service/reasons/target/"),
+]
+# 会社案内から移したページの古いURL → 新しい場所
+MOVED = {"company/difference": "/company/strength/#difference", "company/method": "/company/strength/#method",
+         "company/target": "/service/reasons/target/", "company/price": "/service/reasons/", "company/online": "/service/reasons/"}
+DROPPED = {"price", "online"}   # 12/26 本人「オンライン・適正価格のページはいらない」（古いURLは選ばれる理由へ送る）
 
 TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
 
@@ -98,21 +105,22 @@ def header(d):
     sv = "".join(f'<li class="dd__g">{g[2]}</li>' + "".join(f'<li><a href="{r}service/{k}/index.html">{SV_BY[k][1]}</a></li>' for k in g[3] if k in SV_BY)
                  + "".join(f'<li><a href="{r}{u}">{t}</a></li>' for t, u, *_ in BIZ_LINKS.get(g[0], []))
                  + (f'<li><a href="{r}service/ip/index.html">IP事業について</a></li>' if g[1] == "IP" else "") for g in BIZ_GROUPS)
-    co = "".join(f'<li><a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a></li>' for c in COMPANY)
+    co = "".join(f'<li><a href="{c[3]}">{c[1]}</a></li>' for c in COMPANY)
     sv_sm = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
-    co_sm = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
+    co_sm = "".join(f'<a href="{c[3]}">{c[1]}</a>' for c in COMPANY)
     m_sv = [("サービス一覧", f"{r}service/index.html", "")]
     for g in BIZ_GROUPS:
         m_sv += [(SV_BY[k][1], f"{r}service/{k}/index.html", g[1]) for k in g[3] if k in SV_BY]
         m_sv += [({"japan/index.html": "英語のサイト（海外企業の方へ）"}.get(u, t), f"{r}{u}", g[1]) for t, u, *_ in BIZ_LINKS.get(g[0], [])]
         if g[1] == "IP": m_sv.append(("IP事業について", f"{r}service/ip/index.html", "IP"))
     def _sv(keys): return [(SV_BY[k][1], f"{r}service/{k}/index.html") for k in keys if k in SV_BY]
-    sv_cols = [[("MARKETING", "マーケティング", _sv(["fdm", "marketing", "newbiz"]))],
+    sv_cols = [[("MARKETING", "マーケティング", _sv(["fdm", "marketing", "newbiz"])),
+                ("REASONS", "選ばれる理由", [("選ばれる理由", "/service/reasons/")] + [(x[1], x[3]) for x in REASONS] + [("MICHINARIの強み", "/company/strength/")])],
                [("WEB", "Web集客", _sv(["homepage", "web-operation", "ads", "lp", "seo", "line", "video"]))],
                [("AI", "AI活用", _sv(["ai"])),
                 ("GLOBAL", "海外", _sv(["global"]) + [("英語のサイト（海外企業の方へ）", f"{r}japan/index.html"), ("海外企業と組みたい日本企業の方へ", f"{r}japan/ja.html")]),
                 ("IP", "IP事業", [("IP事業について（準備中）", f"{r}service/ip/index.html")])]]
-    m_co = [(c[1], f'{r}company/{c[0] + "/" if c[0] else ""}index.html', "") for c in COMPANY] + [("会社情報", "https://michinari-inc.jp/about/", "")]
+    m_co = [(c[1], c[3], "") for c in COMPANY]
     m_fdm = [("FDMとは", f"{r}fdm/index.html", ""), ("FDMの施策一覧", f"{r}fdm/shisaku/index.html", ""), ("FDMのサービス・料金", f"{r}service/fdm/index.html", ""),
              ("FDM サービス資料（無料）", f"{r}document/fdm-guide/index.html", "")]
     m_doc = [("資料一覧", f"{r}document/index.html", "")] + [(t, f"{r}document/{k}/index.html", c) for k, t, c in DOC_MENU]
@@ -160,7 +168,7 @@ def header(d):
 def footer(d):
     r = rel(d)
     sv = "".join(f'<a href="{r}service/{s[0]}/index.html">{s[1]}</a>' for s in SERVICES)
-    co = "".join(f'<a href="{r}company/{c[0] + "/" if c[0] else ""}index.html">{c[1]}</a>' for c in COMPANY)
+    co = "".join(f'<a href="{c[3]}">{c[1]}</a>' for c in COMPANY)
     return f'''<footer class="ft">
   <div class="wrap ft__g">
     <div>
@@ -313,13 +321,12 @@ OG_PAGES = {
   "/service/": ("SERVICE", "サービス一覧", "マーケティング支援・ホームページ制作・Web広告・AIなどを、必要な分だけ。", "biz-web.webp"),
   "/service/terms/": ("TERMS", "ご契約の条件", "月額のサービスは、最低契約期間3か月から。", "v2-subsidy.webp"),
   "/company/": ("COMPANY", "会社案内", "人、企業、社会と。ともに道を歩む。", "head-philosophy.webp"),
-  "/company/vision/": ("PHILOSOPHY", "ミッション・ビジョン・<br>バリュー", "AIとデジタルマーケティングで、価値ある商品やサービスを、必要としている人へ届ける。", "head-philosophy.webp"),
-  "/company/greeting/": ("MESSAGE", "代表ご挨拶", "企業の価値を、選ばれる理由へ。", "v2-inhouse.webp"),
-  "/company/difference/": ("DIFFERENCE", "ほかの会社との<br>ちがい", "作る・売るだけでなく、売上の目標から逆算して。", "biz-cmo.webp"),
-  "/company/method/": ("METHOD", "MICHINARI流<br>逆算メソッド", "売上の目標から、やることを決める。", "v2-dx.webp"),
-  "/company/target/": ("TARGET", "私たちのお客さまは<br>誰か", "マーケティングの担当がいない、これから成長したい会社へ。", "biz-inhouse.webp"),
-  "/company/price/": ("PRICE", "適正価格で<br>ご提供できる理由", "品質は下げずに、ムダなコストを下げる。", "v2-promo.webp"),
-  "/company/online/": ("ONLINE", "オンラインで<br>進めるメリット", "打ち合わせはオンラインで、全国対応。", "v2-web.webp"),
+  "/company/vision/": ("PHILOSOPHY", "企業理念", "AIとデジタルマーケティングで、価値ある商品やサービスを、必要としている人へ届ける。", "head-philosophy.webp"),
+  "/company/greeting/": ("MESSAGE", "代表メッセージ", "企業の価値を、選ばれる理由へ。", "v2-inhouse.webp"),
+  "/company/strength/": ("STRENGTH", "MICHINARIの強み", "売上の目標から逆算し、成果に責任を持つ。", "biz-cmo.webp"),
+  "/company/business/": ("BUSINESS", "事業内容", "AIとWebで、事業成長の仕組みをつくる。", "biz-web.webp"),
+  "/service/reasons/": ("REASONS", "選ばれる理由", "MICHINARIが選ばれる理由。", "v2-subsidy.webp"),
+  "/service/reasons/target/": ("OUR CLIENTS", "私たちのお客さま", "マーケティングの担当がいない、これから成長したい会社へ。", "biz-inhouse.webp"),
   "/service/ip/": ("IP｜COMING SOON", "IP事業（準備中）", "新しい事業を準備しています。", "about-street.webp"),
   "/contact/": ("CONTACT", "まずは、<br>無料相談から。", "今の状況を伺い、何から始めるとよいかをお伝えします。", "v2-cta.webp"),
   "/document/": ("DOCUMENT", "お役立ち資料<em>（無料）</em>", "かんたんな入力だけで、すぐにダウンロードできます。", "head-news.webp"),
@@ -377,11 +384,11 @@ META = {
                 "制作会社や広告代理店とMICHINARIのちがいをご紹介します。作る・売るだけでなく、売上の目標から逆算して成果に責任を持ち、ノウハウを社内に残すところまで伴走します。"),
   "/company/method/": ("MICHINARI流 逆算メソッド｜売上目標から施策を決める進め方",
                 "売上の目標から、必要な商談数・問い合わせ数・アクセス数を逆算し、いちばん効く一手から始めるMICHINARIの進め方をご紹介します。"),
-  "/company/target/": ("私たちのお客さまは誰か｜MICHINARI",
+  "/service/reasons/target/": ("私たちのお客さまは誰か｜MICHINARI",
                 "MICHINARIがお手伝いしているのは、マーケティングの担当がいない、これから成長したい会社です。どんな状況の会社に向いているかをご紹介します。"),
-  "/company/price/": ("適正価格でご提供できる理由｜MICHINARI",
+  "/service/reasons/price/": ("適正価格でご提供できる理由｜MICHINARI",
                 "品質は下げずにムダなコストを下げる。オンラインでの進行やAIの活用など、MICHINARIが適正な価格でサービスをご提供できる理由をご紹介します。"),
-  "/company/online/": ("オンラインで進めるメリット｜全国対応｜MICHINARI",
+  "/service/reasons/online/": ("オンラインで進めるメリット｜全国対応｜MICHINARI",
                 "打ち合わせはオンラインで全国対応。移動の時間とコストをなくし、早く・安く・しっかり進められるオンライン支援のメリットをご紹介します。"),
   "/service/terms/": ("ご契約の条件｜月額は最低3か月から｜MICHINARI",
                 "MICHINARIのご契約の条件です。月額のサービスは最低契約期間3か月で、4か月目からは1か月ごとの更新です。解約の連絡期限、お支払い、料金に含まないものをまとめています。"),
@@ -944,16 +951,30 @@ write("service/terms/index.html", page(2, "ご契約の条件｜MICHINARI", "月
 # ======================================================================
 #  会社案内
 # ======================================================================
-def clinks(d, skip=None):
-    r = rel(d)
+def clinks(d, skip=None, items=None):
     out = ""
-    for c in COMPANY:
+    for c in (items or COMPANY):
         if c[0] == skip: continue
-        out += f'<a class="rv" href="{r}company/{c[0] + "/" if c[0] else ""}index.html"><div><span class="en">{c[2]}</span><b>{c[1]}</b></div><i></i></a>'
+        out += f'<a class="rv" href="{c[3]}"><div><span class="en">{c[2]}</span><b>{c[1]}</b></div><i></i></a>'
     return f'<div class="clinks">{out}</div>'
 
+KEEP = {}   # 強みにまとめる2ページの中身（difference・method）
 def cpage(slug, en, ja, catch, inner, lead=""):
+    if slug in DROPPED:
+        return
+    if slug in ("difference", "method"):
+        KEEP[slug] = (en, ja, catch, inner, lead)
+        return
+    if slug in [x[0] for x in REASONS]:   # 「選ばれる理由」はサービス案内の下へ
+        name = next(x[1] for x in REASONS if x[0] == slug)
+        body = ph_hero(3, [("サービス", "/service/"), ("選ばれる理由", "/service/reasons/"), (name, None)], en, name, catch, lead, btns=False)
+        body += inner.replace('"../../', '"/')   # 2階層前提の相対パスを直す
+        body += sec(clinks(3, skip=slug, items=REASONS), "bg-c", "REASONS", "選ばれる理由")
+        body += cta(3)
+        write(f"service/reasons/{slug}/index.html", page(3, f"{name}｜MICHINARI", name, body))
+        return
     d = 2 if slug else 1
+    ja = next((x[1] for x in COMPANY if x[0] == slug), ja)
     body = ph_hero(d, ([("会社案内", "../index.html")] if slug else []) + [(ja, None)], en, ja, catch, lead, btns=False)
     body += inner
     body += sec(clinks(d, skip=slug), "bg-c", *(("COMPANY", "会社案内") if slug else ("ABOUT US", "MICHINARIをもっと知る")))
@@ -975,7 +996,7 @@ cpage("", "COMPANY", "会社案内", "人、企業、社会と。<br><em>とも�
 <li><time>2026.12.25</time><p>株式会社MICHINARIを設立（法務局へ設立の登記を申請）</p></li>
 </ul>''', "bg-c", "HISTORY", "沿革"))
 
-cpage("vision", "VISION", "ミッション・ビジョン・バリュー", "",
+cpage("vision", "PHILOSOPHY", "企業理念", "",
   sec('''<div class="mvv">
 <article class="rv"><p class="lb"><b>M</b>ISSION<small>使命</small></p><div><h3>AIとデジタルマーケティングで、<br>価値ある商品やサービスを、<br>必要としている人へ届ける。</h3><p>磨いてきた商品やサービスがあっても、伝え方や届け方が整っていないために知られていない。そんな会社を一社でも減らします。</p></div></article>
 <article class="rv"><p class="lb"><b>V</b>ISION<small>目指す未来</small></p><div><h3>人、企業、社会と。<br>ともに道を歩む。</h3><p>マーケティングの担当がいない会社でも、事業成長の仕組みを自分たちで回せる日本へ。一社一社の成長が、日本を明るくしていきます。</p></div></article>
@@ -1021,6 +1042,46 @@ cpage("price", "PRICE", "適正価格でご提供できる理由", "品質は下
 cpage("online", "ONLINE", "オンラインで進めるメリット", "全国どこからでも、<br><em>早く・安く・しっかり</em>。",
   sec(feats([("全国どこからでも", "地域を問わず、ご依頼いただけます。"), ("すぐに集まれる", "移動がない分、相談したいときにすぐ打ち合わせできます。"), ("記録が残る", "画面共有と録画で、決めたことをあとから確認できます。"), ("費用を抑えられる", "交通費や移動の時間がかかりません。")], n=2) +
       '<div class="prose" style="margin-top:50px"><h3 class="rv">使うツール</h3><p class="rv">Google Meet・Zoom・チャット（Chatwork・Slack・LINEなど）、お客さまの使い慣れたものに合わせます。</p></div>', "bg-w"))
+
+# ---------- MICHINARIの強み（「ほかの会社とのちがい」と「逆算メソッド」を1ページに） ----------
+_d, _m = KEEP["difference"], KEEP["method"]
+def _with_head(inner, id, en, ja, sub):
+    head = sec("", en=en, ja=ja, sub=sub)
+    head = head[head.index('<div class="sec-t'):head.rindex('</div></section>')]
+    return re.sub(r'<section class="sec ([^"]*)"><div class="wrap">', lambda m: f'<section class="sec {m.group(1)}" id="{id}"><div class="wrap">{head}', inner, count=1)
+cpage("strength", "STRENGTH", "MICHINARIの強み", "売上の目標から逆算し、<br><em>成果に責任を持つ</em>。",
+  _with_head(_d[3], "difference", "DIFFERENCE", "ほかの会社とのちがい", _d[2]) + _with_head(_m[3], "method", "METHOD", "MICHINARI流 逆算メソッド", _m[2]).replace('class="sec bg-w" id="method"', 'class="sec bg-c" id="method"', 1))
+
+# ---------- 事業内容（事業とその中のサービスを一覧で） ----------
+def _biz_rows():
+    out = ""
+    for no, en, name, keys in BIZ_GROUPS:
+        if keys:
+            links = "".join(f'<a href="/service/{k}/">{SV_BY[k][1]}</a>' for k in keys if k in SV_BY)
+        elif no in BIZ_LINKS:
+            links = "".join(f'<a href="/{u}">{t}</a>' for t, u, *_ in BIZ_LINKS[no])
+        else:
+            links = '<span class="soon">準備中</span>'
+        one = SV_BY[keys[0]][4] if keys and keys[0] in SV_BY else ("海外企業の日本での販売・協力先探しから集客まで" if no == "05" else "新しい事業を準備しています")
+        out += f'<article class="bzl rv"><p class="bzl__no"><b>{no}</b><span>{en}</span></p><div><h3>{name}</h3><p>{one}</p><div class="bzl__s">{links}</div></div></article>'
+    return f'<div class="bzls">{out}</div>'
+cpage("business", "BUSINESS", "事業内容", "AIとWebで、<br><em>事業成長の仕組み</em>をつくる。",
+  sec(_biz_rows() + '<p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="/service/">サービス一覧と料金を見る<i></i></a></p>', "bg-w"))
+
+# ---------- サービス案内「選ばれる理由」のまとめページ ----------
+body = ph_hero(2, [("サービス", "../index.html"), ("選ばれる理由", None)], "REASONS", "選ばれる理由", "MICHINARIが<br><em>選ばれる理由</em>。", "どんな会社のお役に立てるのか、ほかの会社と何がちがうのかをまとめました。", btns=False)
+body += sec(clinks(2, items=REASONS + [x for x in COMPANY if x[0] == "strength"]), "bg-w")
+body += sec(clinks(2, items=[x for x in COMPANY if x[0] != "strength"]), "bg-c", "COMPANY", "会社案内")
+body += cta(2)
+write("service/reasons/index.html", page(2, "選ばれる理由｜MICHINARI", "MICHINARIが選ばれる理由", body))
+
+# ---------- 移したページの古いURLは、新しい場所へ送る ----------
+for old, new in MOVED.items():
+    os.makedirs(os.path.join(ROOT, old), exist_ok=True)
+    open(os.path.join(ROOT, old, "index.html"), "w", encoding="utf-8").write(
+        f'<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>ページを移動しました｜MICHINARI</title><meta name="robots" content="noindex">'
+        f'<link rel="canonical" href="https://michinari-inc.jp{new.split("#")[0]}"><meta http-equiv="refresh" content="0; url={new}">'
+        f'<script>location.replace("{new}")</script></head><body><p><a href="{new}">新しいページへ移動しました</a></p></body></html>\n')
 
 # ======================================================================
 #  お役立ち資料・お問い合わせ
