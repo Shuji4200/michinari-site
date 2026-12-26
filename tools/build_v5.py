@@ -62,12 +62,11 @@ COMPANY = [
 # サービス案内の「選ばれる理由」（会社案内から移した3ページ）
 REASONS = [
   ("target", "私たちのお客さま",       "OUR CLIENTS", "/service/reasons/target/"),
-  ("price",  "適正価格の理由",         "PRICE",       "/service/reasons/price/"),
-  ("online", "オンラインで進める理由", "ONLINE",      "/service/reasons/online/"),
 ]
 # 会社案内から移したページの古いURL → 新しい場所
 MOVED = {"company/difference": "/company/strength/#difference", "company/method": "/company/strength/#method",
-         "company/target": "/service/reasons/target/", "company/price": "/service/reasons/price/", "company/online": "/service/reasons/online/"}
+         "company/target": "/service/reasons/target/", "company/price": "/service/reasons/", "company/online": "/service/reasons/"}
+DROPPED = {"price", "online"}   # 12/26 本人「オンライン・適正価格のページはいらない」（古いURLは選ばれる理由へ送る）
 
 TRI = '<svg viewBox="0 0 100 100"><path d="M22 12 L88 50 L22 88 Z"/></svg>'
 
@@ -116,7 +115,7 @@ def header(d):
         if g[1] == "IP": m_sv.append(("IP事業について", f"{r}service/ip/index.html", "IP"))
     def _sv(keys): return [(SV_BY[k][1], f"{r}service/{k}/index.html") for k in keys if k in SV_BY]
     sv_cols = [[("MARKETING", "マーケティング", _sv(["fdm", "marketing", "newbiz"])),
-                ("REASONS", "選ばれる理由", [("選ばれる理由（まとめ）", "/service/reasons/")] + [(x[1], x[3]) for x in REASONS])],
+                ("REASONS", "選ばれる理由", [("選ばれる理由", "/service/reasons/")] + [(x[1], x[3]) for x in REASONS] + [("MICHINARIの強み", "/company/strength/")])],
                [("WEB", "Web集客", _sv(["homepage", "web-operation", "ads", "lp", "seo", "line", "video"]))],
                [("AI", "AI活用", _sv(["ai"])),
                 ("GLOBAL", "海外", _sv(["global"]) + [("英語のサイト（海外企業の方へ）", f"{r}japan/index.html"), ("海外企業と組みたい日本企業の方へ", f"{r}japan/ja.html")]),
@@ -328,8 +327,6 @@ OG_PAGES = {
   "/company/business/": ("BUSINESS", "事業内容", "AIとWebで、事業成長の仕組みをつくる。", "biz-web.webp"),
   "/service/reasons/": ("REASONS", "選ばれる理由", "MICHINARIが選ばれる理由。", "v2-subsidy.webp"),
   "/service/reasons/target/": ("OUR CLIENTS", "私たちのお客さま", "マーケティングの担当がいない、これから成長したい会社へ。", "biz-inhouse.webp"),
-  "/service/reasons/price/": ("PRICE", "適正価格の理由", "品質は下げずに、ムダなコストを下げる。", "v2-promo.webp"),
-  "/service/reasons/online/": ("ONLINE", "オンラインで<br>進める理由", "打ち合わせはオンラインで、全国対応。", "v2-web.webp"),
   "/service/ip/": ("IP｜COMING SOON", "IP事業（準備中）", "新しい事業を準備しています。", "about-street.webp"),
   "/contact/": ("CONTACT", "まずは、<br>無料相談から。", "今の状況を伺い、何から始めるとよいかをお伝えします。", "v2-cta.webp"),
   "/document/": ("DOCUMENT", "お役立ち資料<em>（無料）</em>", "かんたんな入力だけで、すぐにダウンロードできます。", "head-news.webp"),
@@ -963,6 +960,8 @@ def clinks(d, skip=None, items=None):
 
 KEEP = {}   # 強みにまとめる2ページの中身（difference・method）
 def cpage(slug, en, ja, catch, inner, lead=""):
+    if slug in DROPPED:
+        return
     if slug in ("difference", "method"):
         KEEP[slug] = (en, ja, catch, inner, lead)
         return
@@ -1070,9 +1069,9 @@ cpage("business", "BUSINESS", "事業内容", "AIとWebで、<br><em>事業成�
   sec(_biz_rows() + '<p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="/service/">サービス一覧と料金を見る<i></i></a></p>', "bg-w"))
 
 # ---------- サービス案内「選ばれる理由」のまとめページ ----------
-body = ph_hero(2, [("サービス", "../index.html"), ("選ばれる理由", None)], "REASONS", "選ばれる理由", "MICHINARIが<br><em>選ばれる理由</em>。", "どんな会社のお役に立てるのか、なぜこの価格でできるのか、オンラインで進める良さをまとめました。", btns=False)
-body += sec(clinks(2, items=REASONS), "bg-w")
-body += sec(clinks(2, items=[x for x in COMPANY if x[0] in ("strength", "business")]), "bg-c", "COMPANY", "会社案内")
+body = ph_hero(2, [("サービス", "../index.html"), ("選ばれる理由", None)], "REASONS", "選ばれる理由", "MICHINARIが<br><em>選ばれる理由</em>。", "どんな会社のお役に立てるのか、ほかの会社と何がちがうのかをまとめました。", btns=False)
+body += sec(clinks(2, items=REASONS + [x for x in COMPANY if x[0] == "strength"]), "bg-w")
+body += sec(clinks(2, items=[x for x in COMPANY if x[0] != "strength"]), "bg-c", "COMPANY", "会社案内")
 body += cta(2)
 write("service/reasons/index.html", page(2, "選ばれる理由｜MICHINARI", "MICHINARIが選ばれる理由", body))
 
