@@ -11,7 +11,7 @@ content/news.json（お知らせ）と content/site.json（会社・代表の情
 
 使い方：リポジトリのルートで  python3 tools/build_site.py
 """
-import json, os, re, html, datetime
+import json, os, re, html, datetime, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -608,6 +608,7 @@ def sitemap(items_ja, items_en):
     add('/privacy/', '/privacy/', None, upd)
     # tools/build_v5.py で作るページ（サービス・会社情報・資料・お問い合わせ）
     v5 = ['/service/'] + ['/service/%s/' % p.parent.name for p in sorted((ROOT / 'service').glob('*/index.html'))] + \
+         ['/service/reasons/%s/' % p.parent.name for p in sorted((ROOT / 'service/reasons').glob('*/index.html'))] + \
          ['/company/'] + ['/company/%s/' % p.parent.name for p in sorted((ROOT / 'company').glob('*/index.html'))] + \
          ['/document/'] + ['/document/%s/' % p.parent.name for p in sorted((ROOT / 'document').glob('*/index.html'))] + ['/contact/'] + ['/fdm/', '/fdm/shisaku/', '/works/']
     for u in v5:
@@ -1214,3 +1215,7 @@ if __name__ == '__main__':
     build_shindan()
     sitemap(ja, en)
     print('built: %d ja news, %d en news, hardened %d pages' % (len(ja), len(en), harden()))
+    # 韓国語・中国語（香港）のページと4言語の切り替え（英語版から作る）
+    sys.path.insert(0, str(ROOT / 'tools/i18n'))
+    import build_i18n
+    build_i18n.build()

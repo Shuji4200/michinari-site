@@ -5,6 +5,8 @@
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/"/>
   </url>
   <url>
@@ -12,6 +14,26 @@
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/"/>
+  </url>
+  <url>
+    <loc>https://michinari-inc.jp/ko/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/"/>
+  </url>
+  <url>
+    <loc>https://michinari-inc.jp/zh-hk/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/"/>
   </url>
   <url>
@@ -97,6 +119,8 @@
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/about/"/>
   </url>
   <url>
@@ -104,6 +128,26 @@
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/about/"/>
+  </url>
+  <url>
+    <loc>https://michinari-inc.jp/ko/about/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/about/"/>
+  </url>
+  <url>
+    <loc>https://michinari-inc.jp/zh-hk/about/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michinari-inc.jp/ko/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://michinari-inc.jp/zh-hk/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/about/"/>
   </url>
   <url>
@@ -155,7 +199,15 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
+    <loc>https://michinari-inc.jp/service/reasons/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://michinari-inc.jp/service/seo/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://michinari-inc.jp/service/shisaku/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
@@ -167,7 +219,7 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://michinari-inc.jp/service/web-operation/</loc>
+    <loc>https://michinari-inc.jp/service/reasons/target/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
@@ -175,7 +227,7 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://michinari-inc.jp/company/difference/</loc>
+    <loc>https://michinari-inc.jp/company/business/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
@@ -183,19 +235,7 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://michinari-inc.jp/company/method/</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://michinari-inc.jp/company/online/</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://michinari-inc.jp/company/price/</loc>
-    <lastmod>2026-12-23</lastmod>
-  </url>
-  <url>
-    <loc>https://michinari-inc.jp/company/target/</loc>
+    <loc>https://michinari-inc.jp/company/strength/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>

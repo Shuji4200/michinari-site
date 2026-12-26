@@ -9,16 +9,14 @@ EN_SERVICES = [
    "From ¥50,000 / month", ["Start with a monthly review of your numbers and a 60-minute meeting", "Step up to hands-on work and one AI workflow (¥150,000 / month)", "More hours, more workflows and a full handover (¥250,000 / month)", "Minimum contract term of 3 months, then month to month"]),
   ("marketing", "Marketing Support", "MARKETING", "A marketing lead from outside your company, from planning to execution and training.", "v2-cmo.webp",
    "From ¥50,000 / month", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
-  ("homepage", "Website Production", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries.", "v2-web.webp",
-   "From ¥300,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Recruitment pages and blogs available"]),
-  ("web-operation", "Website Operation", "OPERATION", "We watch the numbers every month and keep improving your site.", "v2-subsidy.webp",
-   "From ¥20,000 / month", ["Updates, maintenance and security", "Monthly report on visits and inquiries", "Improvement proposals and A/B tests", "Content and SEO articles on larger plans"]),
+  ("homepage", "Website Production & Care", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries, kept safe after launch.", "v2-web.webp",
+   "From ¥300,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Care after launch from ¥20,000 / month"]),
   ("ads", "Web Advertising", "ADVERTISING", "Google, Yahoo! JAPAN, Instagram and more. No minimum spend.", "biz-promo.webp",
    "From 20% of ad spend", ["Campaign design based on your target cost per inquiry", "Ad copy, banners and landing pages", "Weekly tuning and monthly reports", "Minimum contract term of 3 months"]),
   ("line", "LINE Official Account", "LINE", "Japan's most used messaging app, set up to grow sales.", "biz-web.webp",
    "Setup ¥50,000, then from ¥50,000 / month", ["Account setup and rich menu design", "Ways to gain friends online and in store", "Message plans and segment delivery", "Reporting on clicks and conversions"]),
-  ("seo", "SEO Articles", "SEO", "Articles planned from what your customers search for, so they find you without paying for ads.", "head-news.webp",
-   "From ¥50,000 / month", ["Keyword plan based on search intent", "Article outlines, or full writing (about ¥20,000 per article)", "Monthly fixes based on Search Console", "Links from articles to your services"]),
+  ("seo", "AIO / AEO (AI Search Optimization)", "AIO/AEO", "Articles that AI search such as ChatGPT and Google AI Mode can quote as the answer, built on solid SEO.", "head-news.webp",
+   "From ¥50,000 / month", ["Keyword plan based on search intent", "Articles written so AI answers can quote them", "Monthly fixes based on Search Console", "Links from articles to your services"]),
   ("video", "Short Video", "SHORT VIDEO", "Instagram Reels, TikTok and YouTube Shorts, from planning to editing and posting.", "v2-inhouse.webp",
    "From ¥50,000 / month", ["Content formats that work in your industry", "Scripts, editing and posting (4 or 10 a month)", "Faceless formats available", "Monthly review of views and saves"]),
   ("lp", "Landing Pages", "LANDING PAGE", "A single page built to turn ad clicks into sign-ups.", "biz-cmo.webp",
@@ -443,7 +441,7 @@ form = f'''<form class="form rv" id="form" action="{FORM_ACTION}" method="POST">
 <div class="row"><span class="l">Confirmation<span class="req">Required</span></span><div class="chk"><label><input type="checkbox" id="nosales" required> This is not a sales pitch or a staffing offer</label></div></div>
 <p class="agree">By sending, you agree to our <a href="/privacy/" target="_blank" rel="noopener" lang="ja">privacy policy (Japanese)</a>.</p>
 <p class="sbm"><button class="pb pb--r pb--ja" type="submit">Agree and send<i></i></button></p>
-<p class="msg-ok" id="formok">Thank you. We will reply within two business days.</p>
+<p class="msg-ok" id="formok">Thank you. We will reply as soon as we can.</p>
 <p class="msg-ng" id="formng" role="alert" hidden>This looks like a sales message, so it was not sent. This form is for clients who want to consult with us. If that is you, please rephrase your message or contact us on <a href="{LINE}" target="_blank" rel="noopener">LINE</a>.</p>
 </form>
 <script src="/assets/v5/form-guard.js"></script>
@@ -460,8 +458,8 @@ en_page("/en/contact/", "Contact & free consultation | MICHINARI", "Book a free 
 
 # ---------- Thank-you page ----------
 body = en_hero([("Contact", "/en/contact/"), ("Thank you", None)], "THANK YOU", "Your message has been sent",
-               "Thank you for <em>contacting us.</em>", "We will read your message and reply by email within two business days.", btns=False)
-body += sec(flow([("Reply by email", "We reply within two business days."), ("Free consultation", "An online meeting to hear where you are and where you want to go."), ("Proposal and quote", "We suggest where to start, with a clear price.")])
+               "Thank you for <em>contacting us.</em>", "We will read your message and reply by email as soon as we can.", btns=False)
+body += sec(flow([("Reply by email", "We reply by email as soon as we can."), ("Free consultation", "An online meeting to hear where you are and where you want to go."), ("Proposal and quote", "We suggest where to start, with a clear price.")])
             + '<div class="ph-btns rv" style="justify-content:center;margin-top:48px"><a class="pb pb--ja" href="/en/">Back to home<i></i></a></div>', "bg-c", "NEXT", "What happens next")
 en_page("/en/thanks/", "Thank you | MICHINARI", "Your message has been sent.", body)
 _t = os.path.join(ROOT, "en/thanks/index.html")

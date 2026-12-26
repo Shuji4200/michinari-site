@@ -27,8 +27,9 @@
 <link rel="stylesheet" href="ja.css">
 </head>
 <body class="ja">
-<header class="jh"><a class="jh__logo" href="ja.html"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><span>日本企業の方へ</span></a>
-<nav class="jh__nav" id="nav"><a href="#form" class="jh__cta">ご相談</a><a href="./" lang="en">English</a><a href="https://michinari-inc.jp/">会社サイト</a></nav></header>
+<header class="jh"><div class="jh__l"><a class="jh__logo" href="/" aria-label="MICHINARI トップ"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"></a>
+<details class="jsw jsw--biz"><summary aria-label="事業を切り替える">日本企業の方へ</summary><ul><li><a href="/japan/ja.html" aria-current="true">日本企業の方へ（橋渡し）</a></li><li><a href="/service/global/">海外企業の日本進出支援</a></li><li><a href="/service/fdm/">FDM（現場に入るマーケター）</a></li><li><a href="/service/homepage/">ホームページ制作・運用</a></li><li><a href="/service/ai/">AIで業務改善</a></li><li><a href="/service/">サービス一覧</a></li></ul></details></div>
+<nav class="jh__nav" id="nav"><details class="jsw jsw--lang"><summary aria-label="Language / 言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>JP</summary><ul><li><a href="/japan/" lang="en" hreflang="en">English</a></li><li><a href="/japan/ja.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li><li><a href="/ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="/zh-hk/" lang="zh-HK" hreflang="zh-HK">中文（香港）</a></li></ul></details><a href="#form" class="jh__cta">ご相談</a><a href="./" lang="en">English</a><a href="https://michinari-inc.jp/">会社サイト</a></nav></header>
 <main>
 
 <section class="hero">
@@ -126,6 +127,7 @@
 
 </div>
 </main>
+<script>document.addEventListener('click',e=>document.querySelectorAll('.jsw[open]').forEach(d=>{if(!d.contains(e.target))d.open=false}))</script>
 <footer class="jf"><div class="jf__in">
 <img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari">
 <p>株式会社MICHINARI<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F</p>

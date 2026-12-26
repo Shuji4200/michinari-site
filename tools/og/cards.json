@@ -26,7 +26,7 @@
  {
   "out": "images/og/p-company-vision.jpg",
   "label": "PHILOSOPHY",
-  "title": "ミッション・ビジョン・<br>バリュー",
+  "title": "企業理念",
   "sub": "AIとデジタルマーケティングで、価値ある商品やサービスを、必要としている人へ届ける。",
   "img": "images/head-philosophy.webp",
   "lang": "ja"
@@ -34,49 +34,41 @@
  {
   "out": "images/og/p-company-greeting.jpg",
   "label": "MESSAGE",
-  "title": "代表ご挨拶",
+  "title": "代表メッセージ",
   "sub": "企業の価値を、選ばれる理由へ。",
   "img": "images/v2-inhouse.webp",
   "lang": "ja"
  },
  {
-  "out": "images/og/p-company-difference.jpg",
-  "label": "DIFFERENCE",
-  "title": "ほかの会社との<br>ちがい",
-  "sub": "作る・売るだけでなく、売上の目標から逆算して。",
+  "out": "images/og/p-company-strength.jpg",
+  "label": "STRENGTH",
+  "title": "MICHINARIの強み",
+  "sub": "売上の目標から逆算し、成果に責任を持つ。",
   "img": "images/biz-cmo.webp",
   "lang": "ja"
  },
  {
-  "out": "images/og/p-company-method.jpg",
-  "label": "METHOD",
-  "title": "MICHINARI流<br>逆算メソッド",
-  "sub": "売上の目標から、やることを決める。",
-  "img": "images/v2-dx.webp",
+  "out": "images/og/p-company-business.jpg",
+  "label": "BUSINESS",
+  "title": "事業内容",
+  "sub": "AIとWebで、事業成長の仕組みをつくる。",
+  "img": "images/biz-web.webp",
   "lang": "ja"
  },
  {
-  "out": "images/og/p-company-target.jpg",
-  "label": "TARGET",
-  "title": "私たちのお客さまは<br>誰か",
+  "out": "images/og/p-service-reasons.jpg",
+  "label": "REASONS",
+  "title": "選ばれる理由",
+  "sub": "MICHINARIが選ばれる理由。",
+  "img": "images/v2-subsidy.webp",
+  "lang": "ja"
+ },
+ {
+  "out": "images/og/p-service-reasons-target.jpg",
+  "label": "OUR CLIENTS",
+  "title": "私たちのお客さま",
   "sub": "マーケティングの担当がいない、これから成長したい会社へ。",
   "img": "images/biz-inhouse.webp",
-  "lang": "ja"
- },
- {
-  "out": "images/og/p-company-price.jpg",
-  "label": "PRICE",
-  "title": "適正価格で<br>ご提供できる理由",
-  "sub": "品質は下げずに、ムダなコストを下げる。",
-  "img": "images/v2-promo.webp",
-  "lang": "ja"
- },
- {
-  "out": "images/og/p-company-online.jpg",
-  "label": "ONLINE",
-  "title": "オンラインで<br>進めるメリット",
-  "sub": "打ち合わせはオンラインで、全国対応。",
-  "img": "images/v2-web.webp",
   "lang": "ja"
  },
  {
@@ -144,11 +136,19 @@
   "lang": "ja"
  },
  {
+  "out": "images/og/p-service-shisaku.jpg",
+  "label": "SUPPORT MENU",
+  "title": "MICHINARIの支援施策一覧",
+  "sub": "見つけてもらう・問い合わせ・受注・仕組みの4つの目的で13の施策。",
+  "img": "images/head-services.webp",
+  "lang": "ja"
+ },
+ {
   "out": "images/og/p-service-fdm.jpg",
   "label": "FDM",
   "title": "FDM（現場に入るマーケター）",
   "sub": "会社の中に入り、集客とAIの仕組みを一緒につくって、社内に渡す",
-  "price": "月5万円〜",
+  "price": "お見積り",
   "img": "images/biz-inhouse.webp",
   "lang": "ja"
  },
@@ -157,26 +157,17 @@
   "label": "MARKETING",
   "title": "マーケティング支援",
   "sub": "社外のマーケティング責任者として、外から計画と判断を支える",
-  "price": "月5万円〜",
+  "price": "月30万円〜",
   "img": "images/v2-cmo.webp",
   "lang": "ja"
  },
  {
   "out": "images/og/p-service-homepage.jpg",
   "label": "WEBSITE",
-  "title": "ホームページ制作",
-  "sub": "問い合わせにつながる「型」で、企画から公開まで",
+  "title": "ホームページ制作・運用",
+  "sub": "問い合わせにつながる「型」でつくり、公開後の保守運用まで",
   "price": "30万円〜",
   "img": "images/v2-web.webp",
-  "lang": "ja"
- },
- {
-  "out": "images/og/p-service-web-operation.jpg",
-  "label": "OPERATION",
-  "title": "ホームページ運用",
-  "sub": "数字を見て直し続け、問い合わせを増やす",
-  "price": "月2万円〜",
-  "img": "images/v2-subsidy.webp",
   "lang": "ja"
  },
  {
@@ -199,9 +190,9 @@
  },
  {
   "out": "images/og/p-service-seo.jpg",
-  "label": "SEO",
-  "title": "SEO記事",
-  "sub": "検索とAIに見つけてもらう記事を、設計から執筆・改善まで（AIO・LLMO対策込み）",
+  "label": "AIO/AEO",
+  "title": "AIO/AEO対策",
+  "sub": "ChatGPTやGoogleのAI検索で答えに選ばれる記事を、設計から執筆・改善まで（土台はSEO）",
   "price": "月5万円〜",
   "img": "images/head-news.webp",
   "lang": "ja"
@@ -226,10 +217,10 @@
  },
  {
   "out": "images/og/p-service-ai.jpg",
-  "label": "AI",
-  "title": "AIによる業務改善",
+  "label": "AI / AX",
+  "title": "AI活用・業務変革支援（AX）",
   "sub": "資料・議事録・顧客管理の手間をAIで減らす",
-  "price": "月5万円〜",
+  "price": "お見積り",
   "img": "images/v2-dx.webp",
   "lang": "ja"
  },
@@ -264,7 +255,7 @@
   "out": "images/og/p-document-fdm-guide.jpg",
   "label": "無料PDF・FDM GUIDE",
   "title": "FDM（現場に入るマーケター）<br>サービス資料",
-  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方、業種ごとにすること、料金を24ページにまとめました。",
+  "sub": "FDMとは何か、代理店や顧問とのちがい、最初の3か月の進め方、業種ごとにすること、料金を22ページにまとめました。",
   "img": "document/fdm-guide/p01.jpg",
   "doc": true,
   "lang": "ja"

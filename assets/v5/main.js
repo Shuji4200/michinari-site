@@ -84,3 +84,5 @@
 })();
 /* スマホ下の固定ボタン：最初の画面を過ぎたら出す */
 (function(){var b=document.querySelector('.sbar');if(!b)return;var f=function(){b.classList.toggle('on',window.scrollY>window.innerHeight*0.6)};window.addEventListener('scroll',f,{passive:true});f()})();
+/* 言語の切り替え：外を押す・Escで閉じる */
+(function(){var d=document.querySelector('.lsw');if(!d)return;document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})();
