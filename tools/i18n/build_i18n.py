@@ -146,14 +146,20 @@ def switcher(cur, alt):
 
 
 def drawer_langs(cur, alt, row):
+    """スマホのメニュー：「Language」を押すと4言語が出る"""
     hrefs = {l[0]: alt.get(l[0], TOPS[l[0]]) for l in LANGS}
-    others = [l for l in LANGS if l[1] != cur]
-    if row:   # 新しいドロワー（日本語）：1行に並べる
-        a = ''.join('<a href="%s" lang="%s" hreflang="%s">%s</a>' % (hrefs[l[0]], l[1], l[0], l[3]) for l in others)
-        return '<!--ldw--><li class="dw__lg">%s</li><!--/ldw-->' % a
-    sub = {'ja': 'JAPANESE', 'en': 'ENGLISH', 'ko': 'KOREAN', 'zh-HK': 'CHINESE (HK)'}
-    return '<!--ldw-->' + ''.join('<li><a href="%s" lang="%s" hreflang="%s">%s<span class="en">%s</span></a></li>' % (
-        hrefs[l[0]], l[1], l[0], l[3], sub[l[0]]) for l in others) + '<!--/ldw-->'
+    lab = next(l for l in LANGS if l[1] == cur)
+    def items(cls):
+        return ''.join('<li><a class="%s" href="%s" lang="%s" hreflang="%s"%s>%s</a></li>' % (
+            cls, hrefs[l[0]], l[1], l[0], ' aria-current="true"' if l[1] == cur else '', l[3]) for l in LANGS)
+    if row:   # 新しいドロワー（日本語）：大項目に「Language」、押すと言語のパネル
+        li = '<!--ldw--><li><button type="button" data-dw="lg"><span class="dw__lgb">Language<small>言語・%s</small></span></button></li><!--/ldw-->' % lab[3]
+        panel = ('<!--ldp--><div class="dw__p" id="dw-lg" data-lv="1" aria-hidden="true"><button class="dw__back" type="button" data-dw="top">メニュートップ</button>'
+                 '<p class="dw__h"><b>Language</b><span>言語を選ぶ</span></p><ul class="dw__l">%s</ul></div><!--/ldp-->') % items('dw__lga')
+        return li, panel
+    # 英語・韓国語・中国語のメニュー：「Language」を押すと下に開く
+    return ('<!--ldw--><li class="dw__lgo"><details><summary>Language<span class="en">%s</span></summary><ul>%s</ul></details></li><!--/ldw-->'
+            % (lab[3], items('dw__lga'))), ''
 
 
 LNG_A = re.compile(r'<!--lsw-->.*?<!--/lsw-->|<a class="lng" [^>]*>[^<]*</a>', re.S)
@@ -187,8 +193,12 @@ def fix_page(s):
         cur = 'ja'
     # 前回入れた切り替えは一度もとのボタンに戻してから入れ直す（何度実行しても同じになる）
     s = re.sub(r'<!--lsw-->.*?<!--/lsw-->', '<a class="lng" href="/">JP</a>', s, flags=re.S)
+    s = re.sub(r'<!--ldp-->.*?<!--/ldp-->', '', s, flags=re.S)
     new_dw = 'class="dw__p' in s
-    s = (DW_JA if new_dw else DW_EN).sub(lambda m: drawer_langs(cur, alt, new_dw), s, count=1)
+    li, panel = drawer_langs(cur, alt, new_dw)
+    s = (DW_JA if new_dw else DW_EN).sub(lambda m: li, s, count=1)
+    if panel:
+        s = s.replace('<div class="dw__p" id="dw-sv" ', panel + '<div class="dw__p" id="dw-sv" ', 1)
     s = LNG_A.sub(lambda m: switcher(cur, alt), s, count=1)
     return s
 
