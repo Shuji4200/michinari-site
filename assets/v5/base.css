@@ -564,3 +564,23 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .gnav ul.mega__g--1{grid-template-columns:1fr}
 .gnav .mega__g--1 a{padding:.8rem .75rem .8rem .5rem;min-height:0}
 @media(max-width:1200px){.mega__cols{gap:0 1.5rem}}
+/* スマホのメニュー（大項目→中項目に切り替わる） */
+.drawer:has(.dw__p){padding:0;display:block;overflow:hidden;background:#F2F0EA}
+.dw__p{position:absolute;inset:0;overflow:auto;padding:6.75rem 6% 3rem;transition:transform .45s var(--ease),opacity .35s;-webkit-overflow-scrolling:touch}
+.dw__p:not(.is-on){transform:translateX(100%);opacity:0;pointer-events:none}
+.drawer.is-sub #dw-top{transform:translateX(-30%);opacity:0}
+.dw__h{display:flex;flex-direction:column;align-items:center;gap:.25rem;margin:1rem 0 2.25rem;text-align:center}
+.dw__h b{font-family:var(--en);font-weight:700;font-size:2.75rem;line-height:1;letter-spacing:.01em;color:var(--navy)}
+.dw__h span{font-size:.875rem;font-weight:700;letter-spacing:.12em}
+.drawer .dw__l{margin:0;border-top:1px solid #dcd8cc}
+.drawer .dw__l li{border-bottom:1px solid #dcd8cc}
+.drawer .dw__l a,.drawer .dw__l button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem .5rem 1.15rem .875rem;font:700 1rem/1.5 var(--ja);letter-spacing:.06em;color:var(--navy);background:none;border:0;text-align:left;cursor:pointer}
+.drawer .dw__l a::after,.drawer .dw__l button::after{content:"";width:.5rem;height:.5rem;border-right:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg);flex:none;margin-right:.375rem}
+.drawer .dw__l a:active,.drawer .dw__l button:active{background:#e8e5dc}
+.drawer .dw__l li.dw__g{border-bottom:0;padding:1.5rem .875rem .375rem;font-family:var(--en);font-weight:700;font-size:.8125rem;letter-spacing:.14em;color:var(--red);display:flex;gap:.625rem;align-items:baseline}
+.drawer .dw__l li.dw__g span{font-family:var(--ja);font-size:.75rem;color:var(--navy);letter-spacing:.06em}
+.drawer .dw__l li.dw__g+li{border-top:1px solid #dcd8cc}
+.dw__back{display:flex;align-items:center;gap:.625rem;margin:.25rem 0 0;padding:.5rem .25rem;background:none;border:0;font:700 .875rem var(--ja);letter-spacing:.06em;color:var(--navy);cursor:pointer}
+.dw__back::before{content:"";width:.5rem;height:.5rem;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(45deg)}
+.dw__cta{display:grid;gap:.75rem;margin-top:2rem}
+.dw__p:not(#dw-top) .dw__h{margin-top:.75rem}

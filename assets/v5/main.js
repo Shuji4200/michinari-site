@@ -21,7 +21,10 @@
   if(s2){if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){go(s2);o.disconnect()}},{rootMargin:'0px 0px -15% 0px'});o.observe(s2)}else go(s2)}
   const hd=document.getElementById('hd'),fx=document.getElementById('fx');let ly=0;
   addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('hide',y>ly&&y>400&&!document.body.classList.contains('open'));ly=y;fx.classList.toggle('on',y>500)},{passive:true});
-  document.getElementById('burger').addEventListener('click',()=>document.body.classList.toggle('open'));
+  document.getElementById('burger').addEventListener('click',()=>{document.body.classList.toggle('open');dwGo('top')});
+  // スマホのメニュー：大項目→中項目の切り替え
+  function dwGo(id){document.querySelectorAll('#drawer .dw__p').forEach(p=>{const on=p.id==='dw-'+id;p.classList.toggle('is-on',on);p.setAttribute('aria-hidden',on?'false':'true');if(on)p.scrollTop=0});document.getElementById('drawer').classList.toggle('is-sub',id!=='top')}
+  document.querySelectorAll('#drawer [data-dw]').forEach(b=>b.addEventListener('click',()=>dwGo(b.dataset.dw)));
   document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('open')));
   document.querySelectorAll('.bar').forEach(b=>{const el=document.getElementById(b.dataset.for),s=b.querySelector('span');
     const u=()=>{const m=el.scrollWidth-el.clientWidth;const w=Math.min(100,Math.max(12,el.clientWidth/el.scrollWidth*100));s.style.width=w+'%';s.style.left=(m>0?el.scrollLeft/m*(100-w):0)+'%'};
