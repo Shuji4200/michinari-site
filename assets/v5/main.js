@@ -23,7 +23,7 @@
   addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('hide',y>ly&&y>400&&!document.body.classList.contains('open'));ly=y;fx.classList.toggle('on',y>500)},{passive:true});
   document.getElementById('burger').addEventListener('click',()=>{document.body.classList.toggle('open');dwGo('top')});
   // スマホのメニュー：大項目→中項目の切り替え
-  function dwGo(id){document.querySelectorAll('#drawer .dw__p').forEach(p=>{const on=p.id==='dw-'+id;p.classList.toggle('is-on',on);p.setAttribute('aria-hidden',on?'false':'true');if(on)p.scrollTop=0});document.getElementById('drawer').classList.toggle('is-sub',id!=='top')}
+  function dwGo(id){const t=document.getElementById('dw-'+id),lv=t?+t.dataset.lv:0;document.querySelectorAll('#drawer .dw__p').forEach(p=>{const on=p.id==='dw-'+id;p.classList.toggle('is-on',on);p.classList.toggle('is-l',!on&&+p.dataset.lv<lv);p.setAttribute('aria-hidden',on?'false':'true');if(on)p.scrollTop=0});document.getElementById('drawer').classList.toggle('is-sub',id!=='top')}
   document.querySelectorAll('#drawer [data-dw]').forEach(b=>b.addEventListener('click',()=>dwGo(b.dataset.dw)));
   document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('open')));
   document.querySelectorAll('.bar').forEach(b=>{const el=document.getElementById(b.dataset.for),s=b.querySelector('span');

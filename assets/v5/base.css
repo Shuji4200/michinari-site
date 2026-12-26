@@ -584,3 +584,6 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .dw__back::before{content:"";width:.5rem;height:.5rem;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(45deg)}
 .dw__cta{display:grid;gap:.75rem;margin-top:2rem}
 .dw__p:not(#dw-top) .dw__h{margin-top:.75rem}
+.dw__p.is-l:not(.is-on){transform:translateX(-30%)}
+.drawer .dw__cat{display:flex;flex-direction:column;gap:.125rem}
+.drawer .dw__cat em{font-style:normal;font-family:var(--en);font-size:.75rem;letter-spacing:.14em;color:var(--red);text-transform:uppercase}

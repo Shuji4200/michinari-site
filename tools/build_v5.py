@@ -118,19 +118,24 @@ def header(d):
     m_doc = [("資料一覧", f"{r}document/index.html", "")] + [(t, f"{r}document/{k}/index.html", c) for k, t, c in DOC_MENU]
     # スマホのメニュー：最初は大項目の一覧、押すとその中の一覧に切り替わる（「← メニュートップ」で戻る）
     def _dl(items): return "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in items)
-    def _sub(pid, en, ja, top_t, top_u, body):
-        return (f'<div class="dw__p" id="dw-{pid}" aria-hidden="true"><button class="dw__back" type="button" data-dw="top">メニュートップ</button>'
-                f'<p class="dw__h"><b>{en}</b><span>{ja}</span></p><ul class="dw__l"><li><a href="{top_u}">{top_t}</a></li>{body}</ul></div>')
-    sv_body = "".join(f'<li class="dw__g">{g[0]}<span>{g[1]}</span></li>' + _dl(g[2]) for c in sv_cols for g in c)
+    def _sub(pid, en, ja, top_t, top_u, body, back=("top", "メニュートップ"), lv=1):
+        head = f'<li><a href="{top_u}">{top_t}</a></li>' if top_t else ""
+        return (f'<div class="dw__p" id="dw-{pid}" data-lv="{lv}" aria-hidden="true"><button class="dw__back" type="button" data-dw="{back[0]}">{back[1]}</button>'
+                f'<p class="dw__h"><b>{en}</b><span>{ja}</span></p><ul class="dw__l">{head}{body}</ul></div>')
+    # サービスはもう1段：マーケティング・WEB・AIなどを押すと、その中のサービスが出る
+    sv_groups = [g for c in sv_cols for g in c]
+    _ttl = lambda e: e if len(e) <= 2 else e.title()
+    sv_body = "".join(f'<li><button type="button" data-dw="sv{i}"><span class="dw__cat"><em>{_ttl(g[0])}</em>{g[1]}</span></button></li>' for i, g in enumerate(sv_groups))
+    sv_panels = "".join(_sub(f"sv{i}", _ttl(g[0]), g[1], "", "", _dl(g[2]), back=("sv", "サービス"), lv=2) for i, g in enumerate(sv_groups))
     drawer_html = (
-        '<div class="dw__p is-on" id="dw-top"><p class="dw__h"><b>Menu</b><span>メニュー</span></p><ul class="dw__l">'
+        '<div class="dw__p is-on" id="dw-top" data-lv="0"><p class="dw__h"><b>Menu</b><span>メニュー</span></p><ul class="dw__l">'
         '<li><button type="button" data-dw="sv">サービス</button></li><li><button type="button" data-dw="co">会社案内</button></li>'
         '<li><button type="button" data-dw="fdm">FDMとは</button></li><li><button type="button" data-dw="doc">お役立ち資料</button></li>'
         f'<li><a href="https://michinari-inc.jp/column/">コラム</a></li><li><a href="https://michinari-inc.jp/news/">お知らせ</a></li>'
         f'<li><a href="/en/" lang="en" hreflang="en">English</a></li></ul>'
         f'<div class="dw__cta"><a class="pb pb--r pb--ja" href="{r}contact/index.html">無料相談を申し込む<i></i></a>'
         f'<a class="pb pb--g pb--ja" href="{LINE}" target="_blank" rel="noopener">LINEで相談する<i></i></a></div></div>'
-        + _sub("sv", "Service", "サービス", "サービス一覧", f"{r}service/index.html", sv_body)
+        + _sub("sv", "Service", "サービス", "サービス一覧", f"{r}service/index.html", sv_body) + sv_panels
         + _sub("co", "Company", "会社案内", "会社案内トップ", f"{r}company/index.html", _dl([(t, u) for t, u, _ in m_co[1:]]))
         + _sub("fdm", "FDM", "現場に入るマーケター", "FDMとは", f"{r}fdm/index.html", _dl([(t, u) for t, u, _ in m_fdm[1:]]))
         + _sub("doc", "Document", "お役立ち資料（無料）", "資料一覧", f"{r}document/index.html", _dl([(t, u) for t, u, _ in m_doc[1:]])))
