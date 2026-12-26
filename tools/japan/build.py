@@ -23,6 +23,8 @@ def _frame(body):
     i = body.index("</section>") + len("</section>")
     return body[:i] + '\n<div class="frame">' + body[i:] + "</div>"
 
+from hdr import switch, GLOBE, BIZ_EN, LANG_ITEMS, JSW_JS  # ヘッダーの切り替え（事業・言語）
+
 def page(name, title, desc, body, lang="en", script=""):
     ja = lang == "ja"
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h==name else ""}>{t}</a>' for h,t in NAV)
@@ -51,7 +53,9 @@ def page(name, title, desc, body, lang="en", script=""):
 </head>
 <body class="{"home" if name == "index.html" else "p-" + name[:-5]}">
 <header class="hd"><div class="w">
-<a class="logo" href="./"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><span>Japan market entry</span></a>
+<a class="logo" href="/en/" aria-label="MICHINARI home"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"></a>
+{switch("jsw--biz", "Japan market entry", BIZ_EN, "/japan/", "Switch service")}
+{switch("jsw--lang", GLOBE + "EN", LANG_ITEMS, "/japan/", "Language")}
 <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">{"メニュー" if ja else "Menu"}</button>
 <nav id="nav">{nav}{btn}</nav>
 </div></header>
@@ -63,6 +67,7 @@ def page(name, title, desc, body, lang="en", script=""):
 <div lang="en"><h3>For overseas companies</h3><a href="services.html">Services</a><a href="company-setup.html">Company setup</a><a href="partners.html">Japanese partners</a><a href="contact.html">Free Japan Check</a></div>
 <div lang="en"><h3>MICHINARI</h3><a href="ja.html" lang="ja">日本企業の方へ</a><a href="https://michinari-inc.jp/en/">Company website</a><a href="privacy.html">Privacy policy</a><span>© 2026 MICHINARI Inc.</span></div>
 </div></footer>
+{JSW_JS}
 <script>{{const m=document.getElementById('menu'),n=document.getElementById('nav');m.addEventListener('click',()=>{{m.setAttribute('aria-expanded',n.classList.toggle('on'));top()}});
 const h=document.querySelector('.hd'),top=()=>h.classList.toggle('on',scrollY>60||n.classList.contains('on'));addEventListener('scroll',top,{{passive:true}});top()}}</script>
 <div class="fix" lang="en"><a href="contact.html">Free Japan Check</a><a href="ja.html" lang="ja">日本企業の方へ</a></div>
