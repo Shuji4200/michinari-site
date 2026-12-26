@@ -11,7 +11,7 @@
 
 - [FDM（現場に入るマーケター）](https://michinari-inc.jp/service/fdm/)：会社の中に入り、集客とAIの仕組みを一緒につくって社内に渡す
 - [マーケティング支援](https://michinari-inc.jp/service/marketing/)：外から計画と判断を支える
-- [ホームページ制作](https://michinari-inc.jp/service/homepage/)・[ホームページ運用](https://michinari-inc.jp/service/web-operation/)
+- [ホームページ制作・運用](https://michinari-inc.jp/service/homepage/)（制作30万円〜、公開後の保守運用 月2万円〜）
 - [Web広告](https://michinari-inc.jp/service/ads/)・[LP制作](https://michinari-inc.jp/service/lp/)
 - [SEO記事・AI検索対策（AIO・AEO・LLMO）](https://michinari-inc.jp/service/seo/)
 - [公式LINE運用](https://michinari-inc.jp/service/line/)・[ショート動画](https://michinari-inc.jp/service/video/)

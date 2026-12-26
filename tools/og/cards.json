@@ -164,19 +164,10 @@
  {
   "out": "images/og/p-service-homepage.jpg",
   "label": "WEBSITE",
-  "title": "ホームページ制作",
-  "sub": "問い合わせにつながる「型」で、企画から公開まで",
+  "title": "ホームページ制作・運用",
+  "sub": "問い合わせにつながる「型」でつくり、公開後は月2万円〜で保守運用",
   "price": "30万円〜",
   "img": "images/v2-web.webp",
-  "lang": "ja"
- },
- {
-  "out": "images/og/p-service-web-operation.jpg",
-  "label": "OPERATION",
-  "title": "ホームページ運用",
-  "sub": "数字を見て直し続け、問い合わせを増やす",
-  "price": "月2万円〜",
-  "img": "images/v2-subsidy.webp",
   "lang": "ja"
  },
  {
