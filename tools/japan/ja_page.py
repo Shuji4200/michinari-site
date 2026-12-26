@@ -2,6 +2,7 @@
 型（クリーム地の斜めストライプ・枠で囲んだ白い面・大きな英字見出し・番号つきの色ブロック・丸いボタン）だけを参考にし、
 文章・写真・線画はすべて自作。色はMICHINARIの紺と赤。"""
 import html, re
+from hdr import switch, GLOBE, BIZ_JA, LANG_ITEMS, JSW_JS
 
 
 def _bridge(label="東京と海外の街を橋がつなぐ線画"):
@@ -157,11 +158,13 @@ def build(shared, form_html, script):
 <link rel="stylesheet" href="ja.css">
 </head>
 <body class="ja">
-<header class="jh"><a class="jh__logo" href="ja.html"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"><span>日本企業の方へ</span></a>
-<nav class="jh__nav" id="nav"><a href="#form" class="jh__cta">ご相談</a><a href="./" lang="en">English</a><a href="https://michinari-inc.jp/">会社サイト</a></nav></header>
+<header class="jh"><div class="jh__l"><a class="jh__logo" href="/" aria-label="MICHINARI トップ"><img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari"></a>
+{switch("jsw--biz", "日本企業の方へ", BIZ_JA, "/japan/ja.html", "事業を切り替える")}</div>
+<nav class="jh__nav" id="nav">{switch("jsw--lang", GLOBE + "JP", LANG_ITEMS, "/japan/ja.html", "Language / 言語")}<a href="#form" class="jh__cta">ご相談</a><a href="./" lang="en">English</a><a href="https://michinari-inc.jp/">会社サイト</a></nav></header>
 <main>
 {body}
 </main>
+{JSW_JS}
 <footer class="jf"><div class="jf__in">
 <img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari">
 <p>株式会社MICHINARI<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F</p>

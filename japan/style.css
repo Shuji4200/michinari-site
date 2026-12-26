@@ -223,3 +223,28 @@ input:not([type=checkbox]),textarea{border-radius:10px;border-color:#cfc9b8}
  .ft{padding:0 10px 24px}.ft .w{border-radius:20px;padding:40px 22px}
  ol.st li{padding:20px 18px}
 }
+
+/* ヘッダーの切り替え（事業・言語）tools/japan/hdr.py */
+.jsw{position:relative}
+.jsw>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none;font-weight:700;white-space:nowrap}
+.jsw>summary::-webkit-details-marker{display:none}
+.jsw>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:4px;transition:transform .2s}
+.jsw[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.jsw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.jsw ul{position:absolute;top:calc(100% + 10px);left:0;z-index:30;min-width:220px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #e4e0d6;border-radius:12px;box-shadow:0 12px 32px rgba(11,20,35,.14)}
+.jsw--lang ul{left:auto;right:0;min-width:170px}
+.jsw li{display:block;margin:0}
+.jsw ul a{display:block;padding:10px 14px;border-radius:8px;font-size:14px;font-weight:600;line-height:1.4;color:#0B1423;text-decoration:none;white-space:nowrap;background:none}
+.jsw ul a:hover{background:#F3F0E8;color:#C8372B}
+.jsw ul a[aria-current]{color:#C8372B}
+.jsw ul a[aria-current]::after{content:"✓";float:right;margin-left:14px}
+.jsw--biz>summary{font-size:13px;letter-spacing:.06em;border-left:1px solid #d9d4c6;padding:4px 0 4px 14px}
+.jsw--lang>summary{font-size:14px;letter-spacing:.06em;padding:7px 12px;border:1.5px solid #d9d4c6;border-radius:99px}
+.hd .logo{margin-right:0}.hd .jsw--biz{margin-right:auto}
+@media(max-width:520px){.jsw--biz>summary{font-size:11px;padding-left:9px;letter-spacing:.02em}.jsw--biz ul{left:-90px}}
+details.jsw{border-bottom:0}
+.jsw>summary{position:static;padding-right:0;color:inherit}
+.jsw>summary::after{position:static;display:block;border-radius:0;background:none;color:inherit;font-size:0;line-height:0}
+.jsw[open]>summary::after{content:"";background:none}
+.jsw--lang>summary{padding:7px 12px}
+@media(max-width:420px){.hd .logo img{width:86px}.jsw--biz>summary{white-space:normal;max-width:84px;line-height:1.2;padding-left:8px}.jsw--lang>summary{padding:6px 9px;font-size:12px}}
