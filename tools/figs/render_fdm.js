@@ -17,7 +17,7 @@ h1{font-size:44px;font-weight:900;line-height:1.4}h1 em{font-style:normal;color:
 .c.me .fl div{background:#1d2a40}
 .rs{margin-top:24px;font-size:23px;font-weight:700;color:#4a5160}.rs b{display:block;font-size:30px;font-weight:900;color:#0B1423;line-height:1.45}
 .c.me .rs{color:#c8ccd5}.c.me .rs b{color:#fff}
-.st{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end;margin-top:36px}
+.st{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:18px;align-items:end;margin-top:36px}
 .s{border-radius:22px;padding:30px 28px;background:#fff;display:flex;flex-direction:column}
 .s .n{font-size:23px;font-weight:700;color:#DC3F32}.s .p{font-size:50px;font-weight:900;font-family:Barlow,'Noto Sans JP';line-height:1.25}
 .s .p small{font-size:26px;font-weight:800}.s .h{font-size:22px;font-weight:700;color:#4a5160;margin-bottom:14px}
@@ -71,11 +71,10 @@ const pages = {
 <div class="c me"><h2>FDM</h2><small>現場に入って、一緒につくる</small><div class="fl"><div>仕事の流れを現場で見る</div><div>集客とAIの仕組みをつくる</div><div>社内の人が使えるまで付き添う</div></div><p class="rs">社内に残るもの<b>仕組みと手順書</b></p></div>
 </div><p class="nt">一般的な役割をまとめたものです。会社や契約の内容によって変わります。</p>`,
 'fdm-steps': `<h1>月5万円から始めて、<em>必要になったら</em>広げる。</h1><p class="sub">MICHINARIのFDMの進め方（料金は税抜の月額）</p>
-<div class="st">
-<div class="s" style="min-height:400px"><span class="n">はじめる</span><span class="p">5<small>万円</small></span><span class="h">月5時間まで</span><ul><li>集客の数字を見て改善案</li><li>毎月60分の打ち合わせ</li><li>手間の多い仕事の書き出し</li></ul></div>
-<div class="s" style="min-height:470px"><span class="n">一緒に進める</span><span class="p">15<small>万円</small></span><span class="h">月12時間まで</span><ul><li>集客の改善を一緒に実行</li><li>AIを使った仕組みを1つ</li><li>使い方の手順書</li></ul></div>
-<div class="s d" style="min-height:540px"><span class="n">現場に入る</span><span class="p">25<small>万円</small></span><span class="h">月25時間まで</span><ul><li>2つ目以降の仕組みづくり</li><li>外注先のとりまとめ</li><li>担当の方への引き継ぎ</li></ul></div>
-<div class="s w" style="min-height:400px"><span class="n">見守り</span><span class="p">5<small>万円</small></span><span class="h">引き継いだあと・月5時間</span><ul><li>不具合の対応</li><li>数字の確認</li><li>小さな改善</li></ul></div>
+<div class="st" style="--cols:3">
+<div class="s" style="min-height:400px"><span class="n">はじめる</span><span class="p">5<small>万円</small></span><span class="h"><b>戦略シート1枚</b></span><ul><li>狙う相手と直す順番</li><li>毎月の数字レポート</li><li>毎月60分の打ち合わせ</li></ul></div>
+<div class="s" style="min-height:470px"><span class="n">一緒に進める</span><span class="p">15<small>万円</small></span><span class="h"><b>AIの仕組み＋手順書</b></span><ul><li>AIを使った仕組みを1つ</li><li>手順書とAIへの指示文集</li><li>外注先への依頼の整理</li></ul></div>
+<div class="s d" style="min-height:540px"><span class="n">現場に入る</span><span class="p">25<small>万円</small></span><span class="h"><b>社内で回せる仕組み</b></span><ul><li>仕組みを続けてつくる</li><li>社内会議の進行</li><li>引き継ぎの完了まで</li></ul></div>
 </div><p class="nt">上げるかどうかは、3か月ごとの振り返りで一緒に決めます。最低契約期間は3か月で、月5万円のまま続けることもできます。</p>`,
 'fdm-day': `<h1>現場に入る日は、<em>見て・作って・渡す</em>。</h1><p class="sub">現場に入るプランの、ある1日の例</p>
 <div class="day">

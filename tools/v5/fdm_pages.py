@@ -228,10 +228,10 @@ def fdm_menu_body():
             cards += (f'<article class="fdx-m rv" id="s{i:02d}"><p class="fdx-m__no">{i:02d}{f"<em>{mark}</em>" if mark else ""}</p><h3>{t}</h3><p>{what}</p>'
                       f'<dl><div><dt>たとえば</dt><dd>{ex}</dd></div><div><dt>期間の目安</dt><dd>{term}</dd></div><div><dt>見る数字</dt><dd>{kpi}</dd></div></dl></article>')
         b += sec(f'<div class="fdx-ms">{cards}</div>', "bg-c" if code in ("FIND", "DEAL") else "bg-w", code, name, sub, id=f"m-{code.lower()}")
-    b += sec(sctable(["プラン", "月の時間", "施策の進め方"], [
-                ["はじめるプラン（月5万円）", "月5時間まで", "数字を見て、どの施策から始めるかを決め、改善案をお渡しします"],
-                ["一緒に進めるプラン（月15万円）", "月12時間まで", "施策を1つずつ、一緒につくって使える形にします"],
-                ["現場に入るプラン（月25万円）", "月25時間まで", "いくつかの施策を並べて進め、担当の方へ引き継ぎます"]])
+    b += sec(sctable(["プラン", "手に入るもの", "施策の進め方"], [
+                ["はじめるプラン（月5万円）", "戦略シート1枚", "数字を見て、どの施策から始めるかを決め、改善案をお渡しします"],
+                ["一緒に進めるプラン（月15万円）", "AIの仕組み1つと手順書", "施策を1つずつ、一緒につくって使える形にします"],
+                ["現場に入るプラン（月25万円）", "社内で回せる仕組み", "施策を1つずつ続けて進め、担当の方へ引き継ぎます"]])
              + ptx("表示は税抜です。記事や動画の量産、広告の配信、ホームページの制作など、量の多い作業は各サービスのプランを組み合わせます。くわしくは<a href=\"/service/fdm/#price\">FDMの料金プラン</a>をご覧ください。")
              + '<div class="fdx-next rv"><a href="/fdm/"><small>BACK</small><b>FDMとは</b><span>定義・3つの条件・ちがい・進め方</span></a><a href="/service/fdm/"><small>SERVICE</small><b>MICHINARIのFDM</b><span>料金・プラン・支援の範囲</span></a><a href="/column/fdm-work-example/"><small>COLUMN</small><b>1か月の作業の実物</b><span>連絡文・指示文・手順書</span></a></div>',
              "bg-w", "PLAN", "どれから始めるかは、一緒に決めます")
