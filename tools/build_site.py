@@ -211,7 +211,7 @@ def page(lang, title, desc, path, ja_url, en_url, body, ld_objs, og_image, og_ty
 <meta name="twitter:image" content="{og_image}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="{css}">
 {extra}
 {ld}
@@ -1219,3 +1219,7 @@ if __name__ == '__main__':
     sys.path.insert(0, str(ROOT / 'tools/i18n'))
     import build_i18n
     build_i18n.build()
+    # 表示を速くする仕上げ（フォント・写真の大きさ・フォームの項目名）。必ず最後に
+    sys.path.insert(0, str(ROOT / 'tools'))
+    import speed
+    speed.run()
