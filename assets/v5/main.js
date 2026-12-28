@@ -8,10 +8,12 @@
   sky('sky1',360,7);sky('sky2',260,21);
   /* 背景の街を線で描く：線を1本ずつ順番に引いていく（各0.5秒、少しずつずらして左から右へ） */
   const prep=svg=>{if(!svg)return;const els=[...svg.querySelectorAll('rect,line,path')],step=Math.min(.012,2.6/els.length);
-    els.forEach((el,i)=>{let L;try{L=el.getTotalLength()}catch(_){L=0}
-      if(!L&&el.tagName==='rect')L=2*(+el.getAttribute('width')+ +el.getAttribute('height'));
-      if(!L&&el.tagName==='line')L=Math.hypot(el.getAttribute('x2')-el.getAttribute('x1'),el.getAttribute('y2')-el.getAttribute('y1'));
-      L=Math.ceil(L)+1;el.style.transition='none';el.style.strokeDasharray=L;el.style.strokeDashoffset=L});
+    // 長さを先に全部測ってから書き込む（測る→書くを交互にすると、そのたびに計算し直して重くなる）
+    const len=els.map(el=>{const n=k=>+el.getAttribute(k)||0;
+      if(el.tagName==='rect')return 2*(n('width')+n('height'));
+      if(el.tagName==='line')return Math.hypot(n('x2')-n('x1'),n('y2')-n('y1'));
+      try{return el.getTotalLength()}catch(_){return 0}});
+    els.forEach((el,i)=>{const L=Math.ceil(len[i])+1;el.style.transition='none';el.style.strokeDasharray=L;el.style.strokeDashoffset=L});
     svg.classList.add('draw');svg.getBoundingClientRect();
     els.forEach((el,i)=>{el.style.transition=`stroke-dashoffset .5s linear ${(i*step).toFixed(3)}s`})};
   const go=svg=>{if(!svg)return;svg.getBoundingClientRect();setTimeout(()=>requestAnimationFrame(()=>svg.classList.add('drawn')),150)};
@@ -23,7 +25,8 @@
   addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('hide',y>ly&&y>400&&!document.body.classList.contains('open'));ly=y;fx.classList.toggle('on',y>500)},{passive:true});
   document.getElementById('burger').addEventListener('click',()=>{document.body.classList.toggle('open');dwGo('top')});
   // スマホのメニュー：大項目→中項目の切り替え
-  function dwGo(id){const t=document.getElementById('dw-'+id),lv=t?+t.dataset.lv:0;document.querySelectorAll('#drawer .dw__p').forEach(p=>{const on=p.id==='dw-'+id;p.classList.toggle('is-on',on);p.classList.toggle('is-l',!on&&+p.dataset.lv<lv);p.setAttribute('aria-hidden',on?'false':'true');if(on)p.scrollTop=0});document.getElementById('drawer').classList.toggle('is-sub',id!=='top')}
+  function dwGo(id){const t=document.getElementById('dw-'+id),lv=t?+t.dataset.lv:0;document.querySelectorAll('#drawer .dw__p').forEach(p=>{const on=p.id==='dw-'+id;p.classList.toggle('is-on',on);p.classList.toggle('is-l',!on&&+p.dataset.lv<lv);p.setAttribute('aria-hidden',on?'false':'true');p.inert=!on;if(on)p.scrollTop=0});document.getElementById('drawer').classList.toggle('is-sub',id!=='top')}
+  document.querySelectorAll('#drawer .dw__p').forEach(p=>{p.inert=p.getAttribute('aria-hidden')==='true'});
   document.querySelectorAll('#drawer [data-dw]').forEach(b=>b.addEventListener('click',()=>dwGo(b.dataset.dw)));
   document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('open')));
   document.querySelectorAll('.bar').forEach(b=>{const el=document.getElementById(b.dataset.for),s=b.querySelector('span');

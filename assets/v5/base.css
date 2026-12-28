@@ -1,7 +1,7 @@
 
 :root{
   --red:#DC3F32; --navy:#0B1423; --pill:#2B323D;
-  --cream:#EFF0E8; --cream2:#F6F6F1; --ink:#1d2430; --gray:#6d7480; --line:#d9dad2;
+  --cream:#EFF0E8; --cream2:#F6F6F1; --ink:#1d2430; --gray:#646b77; --line:#d9dad2;
   --en:"Barlow","DIN Alternate","Helvetica Neue",Arial,sans-serif;
   --ja:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
