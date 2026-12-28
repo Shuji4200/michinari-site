@@ -6,9 +6,9 @@ import os, re, json, html
 EN_SERVICES = [
   # (日本語版のslug, 英語名, 英字見出し, 一言, 画像, 料金の目安, 中身)
   ("fdm", "FDM (Forward Deployed Marketer)", "FDM", "A marketer who works inside your company, builds marketing and AI workflows with your team, and hands them over.", "biz-inhouse.webp",
-   "From ¥50,000 / month", ["Start with a monthly review of your numbers and a 60-minute meeting", "Step up to hands-on work and one AI workflow (¥150,000 / month)", "More hours, more workflows and a full handover (¥250,000 / month)", "Minimum contract term of 3 months, then month to month"]),
+   "Custom quote, based on your goals and support needs", ["Start with a monthly review of your numbers and a 60-minute meeting", "Step up to hands-on work and one AI workflow", "More hours, more workflows and a full handover", "Minimum contract term of 3 months, then month to month"]),
   ("marketing", "Marketing Support", "MARKETING", "A marketing lead from outside your company, from planning to execution and training.", "v2-cmo.webp",
-   "From ¥50,000 / month", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
+   "Guide: from ¥300,000 / month (scope designed to fit)", ["Set goals and priorities backward from your sales target", "Review proposals and quotes from agencies, neutrally", "Brief your team and vendors so work does not drift", "In-house training so your team can run it later"]),
   ("homepage", "Website Production & Care", "WEBSITE", "Websites built on a proven structure that turns visits into inquiries, kept safe after launch.", "v2-web.webp",
    "From ¥300,000", ["Clear first message and easy-to-find contact buttons", "Search-friendly structure, speed and SSL", "Analytics set up from day one", "Care after launch from ¥20,000 / month"]),
   ("ads", "Web Advertising", "ADVERTISING", "Google, Yahoo! JAPAN, Instagram and more. No minimum spend.", "biz-promo.webp",
@@ -22,7 +22,7 @@ EN_SERVICES = [
   ("lp", "Landing Pages", "LANDING PAGE", "A single page built to turn ad clicks into sign-ups.", "biz-cmo.webp",
    "From ¥150,000", ["Structure and copy based on who arrives and why", "Mobile-first design and fast loading", "Forms and tracking set up", "One month of follow-up on the numbers"]),
   ("ai", "AI for Operations", "AI", "Cut the time spent on documents, minutes and customer management with AI.", "v2-dx.webp",
-   "From ¥50,000 / month", ["Map your daily tasks and find what AI can take over", "Build simple tools and dashboards", "Train your team to use them", "Ongoing maintenance plan"]),
+   "Custom quote, based on your goals and support needs", ["Map your daily tasks and find what AI can take over", "Build simple tools and dashboards", "Train your team to use them", "Ongoing maintenance plan"]),
   ("recruit", "Recruiting Support", "RECRUITING", "Job ads and recruiting pages that lead from applications to interviews and hires.", "head-works.webp",
    "From ¥150,000 / month", ["Job postings written for the people you want", "Job board setup and ongoing tuning (Indeed and others)", "Scheduling interviews and following up to the start date", "Recruiting landing pages and sites"]),
   ("newbiz", "New Business Support", "NEW BUSINESS", "Talk to customers and run small tests to find a model that sells.", "v2-promo.webp",
@@ -377,7 +377,7 @@ body = en_hero([("Services", None)], "SERVICES", "Services &amp; pricing", "Plan
 body += sec(f'<div class="svl">{cards}</div>', "bg-c", "LINEUP", "All services")
 body += sec(f'<div class="esvs">{blocks}</div>', "bg-w", "DETAILS", "What is included")
 body += sec(flow([("Free consultation", "An online meeting to hear about your situation and goals."), ("Review", "We look at your numbers, website and current proposals."),
-                  ("Proposal", "We propose what to do, who does what, and a quote."), ("Start", "Start small. Marketing support begins at ¥50,000 a month."),
+                  ("Proposal", "We propose what to do, who does what, and a quote."), ("Start", "Start small. We agree the scope first, then send a custom quote."),
                   ("Monthly review", "We review the numbers each month and decide the next move.")]), "bg-c", "FLOW", "How we work", id="flow")
 body += sec(faq([("Can I contact you in English?", "Yes. Send your inquiry in English and we will reply in English."),
                  ("Do you work with companies outside Tokyo or outside Japan?", "Yes. Meetings are held online, so location is not a problem. We focus on reaching customers in Japan."),

@@ -24,6 +24,22 @@ SHISAKU = [
   ]),
 ]
 
+# 施策ごとの関連コラム（推進方針 12/26：施策一覧から記事へリンクを張る）
+COL = {
+  "インフルエンサー": [("SNSマーケティングの選び方", "sns-marketing")],
+  "SEO・集客メディア": [("問い合わせが来ない理由と直す順番", "hp-no-inquiry"), ("AIO・AEO・LLMOとは？", "aio-aeo-llmo")],
+  "AI検索（AIO/LLMO）": [("AIO・AEO・LLMOとは？", "aio-aeo-llmo")],
+  "Web広告": [("Web広告の種類と選び方", "web-ad-types"), ("代理店任せで確かめたい5つの数字", "agency-not-working")],
+  "SNS・ショート動画": [("SNSマーケティングの選び方", "sns-marketing")],
+  "HP制作・リニューアル": [("問い合わせが来ない理由と直す順番", "hp-no-inquiry")],
+  "LP制作・改善（LPO）": [("Web広告の種類と選び方", "web-ad-types")],
+  "公式LINE・診断コンテンツ": [("問い合わせ対応を早くする仕組み", "inquiry-response")],
+  "導入事例・営業資料": [("BtoBマーケティングの戦略の立て方", "btob-strategy")],
+  "CRM・顧客データ整備": [("問い合わせ対応を早くする仕組み", "inquiry-response")],
+  "GA4・計測設計と定例レポート": [("代理店任せで確かめたい5つの数字", "agency-not-working")],
+  "AI活用・内製化（AX）": [("AIで減らせる業務", "ai-gyomu"), ("マーケ担当を社内で育てる6か月", "inhouse-marketing")],
+}
+
 def shisaku_body():
     n = sum(len(g[4]) for g in SHISAKU)
     nav = "".join(f'<a href="#{g[1]}"><small>{g[0]}</small><b>{g[2]}</b><span>{len(g[4])}施策</span></a>' for g in SHISAKU)
@@ -39,6 +55,9 @@ def shisaku_body():
         for t, what, ex, term, kpi, links in items:
             i += 1
             rel = ("<div><dt>関連</dt><dd>" + "、".join(f'<a href="{u}">{lt}</a>' for lt, u in links) + "</dd></div>") if links else ""
+            cl = COL.get(t, [])
+            if cl:
+                rel += "<div><dt>関連記事</dt><dd>" + "、".join(f'<a href="/column/{sl}/">{lt}</a>' for lt, sl in cl) + "</dd></div>"
             cards += (f'<article class="fdx-m rv" id="s{i:02d}"><p class="fdx-m__no">{i:02d}</p><h3>{t}</h3><p>{what}</p>'
                       f'<dl><div><dt>具体例</dt><dd>{ex}</dd></div><div><dt>期間の目安</dt><dd>{term}</dd></div><div><dt>追う指標</dt><dd>{kpi}</dd></div>{rel}</dl></article>')
         b += sec(f'<div class="fdx-ms">{cards}</div>', "bg-c" if code in ("FIND", "DEAL") else "bg-w", code, name, sub, id=anc)
