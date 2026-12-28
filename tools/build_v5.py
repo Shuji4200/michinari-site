@@ -584,18 +584,32 @@ def fig(name, alt, w, h, cap=""):
 # HTMLの図解（tools/v5/diagrams.py）
 exec(open(os.path.join(HERE, "v5", "diagrams.py"), encoding="utf-8").read())
 
+# FDMの2つの入り口（日本企業用）：最初に見るもの・つくるもの・社内に渡すもの
+FDM_ENTRY = [("企業に売る（BtoB）", "今のお客さまと、商談が止まっている所", "狙う会社のリスト、提案資料、展示会の準備、商談後の連絡文", "会社ごとの進み具合の表と、連絡の手順書"),
+             ("消費者に売る（BtoC）", "問い合わせの数と、見積もりのあとの連絡", "ホームページ・地図検索・広告・LINEの改善、連絡文のひな形", "毎月の数字の表と、返信・連絡の手順書")]
+
+def fdm_entry():
+    hd = ["入り口", "最初に見るもの", "つくるもの", "社内に渡すもの"]
+    rows = "".join(f'<tr id="entry-{i}"><th><span class="enr"><span class="eno">{i}</span><span>{t}</span></span></th>' + "".join(f'<td data-h="{h}">{x}</td>' for h, x in zip(hd[1:], xs)) + '</tr>'
+                   for i, (t, *xs) in enumerate(FDM_ENTRY, 1))
+    return (DIAG["fdm-iriguchi"]
+            + '<table class="sct sct--e rv"><thead><tr>' + "".join(f"<th>{h}</th>" for h in hd) + f'</tr></thead><tbody>{rows}</tbody></table>'
+            + '<p class="rv fdm-links"><a class="pb pb--ja" href="/column/btob-strategy/">企業に売る会社の戦略<i></i></a><a class="pb pb--ja" href="/column/reform-followup/">リフォーム・工務店の進め方<i></i></a></p>'
+            + '<p class="fdm-ovs rv">海外の会社が日本で売るための支援は、専用のページでご案内しています。<a href="/service/global/">海外企業の日本進出支援</a></p>')
+
 # 無料相談でわかること（料金の下に置き、無料相談へつなぐ）
 FREE_TALK = ('<div class="ftalk rv"><p class="ftalk__en">FREE CONSULTATION</p><h3>まずは無料相談で、<em>何ができるか</em>を聞いてみてください。</h3>'
   '<ol><li><b>伺うこと</b>今の集客の数字と、手間のかかっている仕事</li><li><b>その場でお伝えすること</b>どこから直すと効くか、MICHINARIで何ができるか</li><li><b>そのあと</b>ご提案とお見積りまで無料。契約の義務はありません</li></ol>'
   '<p class="ftalk__btn"><a class="pb pb--r pb--ja" href="/contact/index.html">無料相談を申し込む<i></i></a><a class="pb pb--g pb--ja" href="' + LINE + '" target="_blank" rel="noopener">LINEで相談する<i></i></a></p><p class="ftalk__nt">オンラインで伺います。どのプランが合うかも、相談の中で一緒に決めます。</p></div>')
 SV["fdm"] = dict(
+  who=("bg-w", "WHO YOU SELL TO", "企業向けも、消費者向けも", fdm_entry()),
   catch="マーケの担当がいない会社に、<br><em>現場に入るマーケター</em>を。",
   lead="広告を増やす前に、届いた問い合わせの返信・見積もり・その後の連絡から直します。集客とAIの仕組みを一緒につくり、担当の方だけで回せるようになったら引き継ぎます。FDM（Forward Deployed Marketer）の支援を、小さく始めて必要な分だけ広げられます。",
   worries=[("問い合わせは来るのに、返信や見積もりが追いつかない", "気づいたら、ほかの会社に決まっている"),
            ("提案はもらうが、社内に実行する人がいない", "いつも計画で止まってしまう"),
            ("AIを使いたいが、どの仕事から始めればいいか分からない", "試した人だけが使って、広がらない")],
   ans="現場を見て、<em>使える形になるまで</em>一緒に進めます。",
-  intro=("bg-w", "WHAT IS FDM", "FDMとは", fig("fdm-compare", "顧問・コンサル、広告代理店・運用代行、FDMの3つの頼み方のちがい。FDMは仕組みと手順書が社内に残る", 1600, 865)
+  intro=("bg-c", "WHAT IS FDM", "FDMとは", fig("fdm-compare", "顧問・コンサル、広告代理店・運用代行、FDMの3つの頼み方のちがい。FDMは仕組みと手順書が社内に残る", 1600, 865)
          + '<p class="svtx rv">FDMは、IT企業で広がった「FDE（お客さまの現場に入るエンジニア）」の考え方を、マーケティングに当てはめた新しい呼び名です。決まった定義はまだないため、MICHINARIでは<b>「現場に入る・一緒につくる・社内に渡す」</b>の3つをそろえた支援をFDMと呼んでいます。くわしくは<a href="/fdm/">コラム「FDMとは？」</a>にまとめました。</p>'
          + DIAG["fdm-nayami"]
          + '<h3 class="svh3 rv" style="margin-top:3rem"><span>先</span>作業の前に、戦略を1枚にまとめます</h3>' + fig("fdm-abm-order", "3か月の順番。1か月目に見極めて戦略シート1枚、2か月目に仕事を1つ直してひな形とAIへの指示文、3か月目に手順書を渡す", 1600, 606)
@@ -629,6 +643,7 @@ SV["fdm"] = dict(
        ("小さく始めて、あとから広げられますか？", "はい。最初は範囲をしぼって始め、支援の範囲は3か月ごとの振り返りで必要だと感じたときだけ広げます。"),
        ("AIに詳しい人が社内にいなくても大丈夫ですか？", "はい。今の仕事を伺うところから始め、専門用語を使わずに説明します。使い方の手順書もお渡しします。"),
        ("社内では何を用意すればいいですか？", "窓口になる担当の方を1人決めていただき、アクセス解析などを見られるようにしてください。現場に入るプランでは、担当の方に週2時間ほどお時間をいただきます。"),
+       ("企業向けの商売でも、個人のお客さま向けでも頼めますか？", "はい。どちらも対応します。企業向けは狙う会社選びと商談後の連絡、個人向けは検索・広告・LINEと見積もり後の連絡を中心に進めます。"),
        ("地方の会社でも頼めますか？", "はい。全国からご依頼いただけます。進め方はご相談のうえで決めます。")])
 
 SV["marketing"] = dict(
@@ -905,6 +920,8 @@ for slug, name, en, grp, one, img, frm in SERVICES_ALL:
     d = SV[slug]
     body = ph_hero(2, [("サービス", "../index.html"), (name, None)], en, name, d["catch"], d["lead"])
     body += sec(worries(d["worries"], d["ans"]), "bg-c", "WORRIES", "こんなお悩みはありませんか")
+    if d.get("who"):
+        c, e_, j, h = d["who"]; body += sec(h, c, e_, j)
     if d.get("intro"):
         c, e_, j, h = d["intro"]; body += sec(h, c, e_, j)
     body += sec(feats(d["feats"], n=min(len(d["feats"]), 4) if len(d["feats"]) != 4 else 2), "bg-n", "SERVICE", f"{name}でできること", white=True)
