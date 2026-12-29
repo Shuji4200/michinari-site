@@ -20,18 +20,18 @@ def yen(n):  # 税抜 -> "150,000" と税込
 SERVICES = [
   # (slug, 名前, 英字, グループ, 一言, 画像, 「〜から」表示)
   ("fdm",           "FDM（現場に入るマーケター）", "FDM",      "現場でつくる",  "会社の中に入り、集客とAIの仕組みを一緒につくって、社内に渡す",     "biz-inhouse.webp", "お見積り"),
-  ("marketing",     "マーケティング支援", "MARKETING",     "考える・決める", "社外のマーケティング責任者として、外から計画と判断を支える", "v2-cmo.webp",     "月30万円〜"),
+  ("marketing",     "マーケティング支援", "MARKETING",     "考える・決める", "社外のマーケティング責任者として、外から計画と判断を支える", "v2-cmo.webp",     "お見積り"),
   ("homepage",      "ホームページ制作・運用", "WEBSITE",     "つくる・守る",  "問い合わせにつながる「型」でつくり、公開後の保守運用まで",             "v2-web.webp",     "30万円〜"),
   ("web-operation", "ホームページ運用",   "OPERATION",     "育てる",       "数字を見て直し続け、問い合わせを増やす",                       "v2-subsidy.webp", "月2万円〜"),
-  ("ads",           "Web広告",            "ADVERTISING",   "集める",       "Google・Yahoo!・Instagramなど。最低出稿額なし",       "biz-promo.webp",  "広告費の20%〜"),
-  ("line",          "公式LINE運用",       "LINE",          "つなぐ",       "友だち集めから配信・分析まで、売上につながるLINEに",           "biz-web.webp",    "月5万円〜"),
-  ("seo",           "AIO/AEO対策",        "AIO/AEO",       "AIに選ばれる", "ChatGPTやGoogleのAI検索で答えに選ばれる記事を、設計から執筆・改善まで（土台はSEO）",           "head-news.webp",  "月5万円〜"),
-  ("video",         "ショート動画",       "SHORT VIDEO",   "知ってもらう", "Instagram・TikTok・YouTubeショートの企画から制作まで",         "v2-inhouse.webp", "月5万円〜"),
+  ("ads",           "Web広告",            "ADVERTISING",   "集める",       "Google・Yahoo!・Instagramなど。最低出稿額なし",       "biz-promo.webp",  "お見積り"),
+  ("line",          "公式LINE運用",       "LINE",          "つなぐ",       "友だち集めから配信・分析まで、売上につながるLINEに",           "biz-web.webp",    "お見積り"),
+  ("seo",           "AIO/AEO対策",        "AIO/AEO",       "AIに選ばれる", "ChatGPTやGoogleのAI検索で答えに選ばれる記事を、設計から執筆・改善まで（土台はSEO）",           "head-news.webp",  "お見積り"),
+  ("video",         "ショート動画",       "SHORT VIDEO",   "知ってもらう", "Instagram・TikTok・YouTubeショートの企画から制作まで",         "v2-inhouse.webp", "お見積り"),
   ("lp",            "LP制作",             "LANDING PAGE",  "申し込んでもらう", "広告やキャンペーンの受け皿になる、1枚の申し込みページ",     "biz-cmo.webp",    "15万円〜"),
   ("ai",            "AI活用・業務変革支援（AX）",   "AI / AX",       "変える",       "資料・議事録・顧客管理の手間をAIで減らす",                     "v2-dx.webp",      "お見積り"),
-  ("recruit",       "採用支援",           "RECRUITING",    "採る",         "求人媒体の運用と採用サイトで、応募から面接・着座まで",         "head-works.webp", "月15万円〜"),
+  ("recruit",       "採用支援",           "RECRUITING",    "採る",         "求人媒体の運用と採用サイトで、応募から面接・着座まで",         "head-works.webp", "お見積り"),
   ("global",        "海外企業の日本進出支援", "JAPAN ENTRY", "つなぐ", "会社をつくる前に日本で小さく試し、協力先探し・設立の段取り・集客まで続けて進める", "hero-tokyo.webp", "お見積り"),
-  ("newbiz",        "新規事業支援",       "NEW BUSINESS",  "ひろげる",     "お客さまへのヒアリングと小さなテストで、売れる形を確かめる",   "v2-promo.webp",   "25万円〜"),
+  ("newbiz",        "新規事業支援",       "NEW BUSINESS",  "ひろげる",     "お客さまへのヒアリングと小さなテストで、売れる形を確かめる",   "v2-promo.webp",   "お見積り"),
 ]
 
 # 一時的に表に出さないサービス（2026-12-22 本人依頼で採用支援を非表示）。
@@ -674,7 +674,7 @@ SV["marketing"]["intro"] = ("bg-w", "PR × DIGITAL ADS", "PRとデジタル広�
 
 SV["homepage"] = dict(
   catch="センスではなく<em>データと戦略</em>で、<br>問い合わせにつながるホームページを。",
-  lead="問い合わせが来るホームページには「型」があります。見た目のよさだけでなく、5秒で伝わる言葉、迷わない導線、計測の設定まで、成果から逆算してつくります。公開したあとも、月2万円からの保守運用で止まらないように守ります。",
+  lead="問い合わせが来るホームページには「型」があります。見た目のよさだけでなく、5秒で伝わる言葉、迷わない導線、計測の設定まで、成果から逆算してつくります。公開したあとも、保守運用で止まらないように守ります。",
   worries=[("ホームページはあるのに、問い合わせがほとんど来ない", "見た目は悪くないのに、反応がない"),
            ("どこを直せばいいのか分からない", "作った会社に聞いても、はっきりした答えがない"),
            ("作って終わりで、更新も計測もできていない", "アクセス数や問い合わせ数を見ていない")],
@@ -697,7 +697,7 @@ SV["homepage"] = dict(
          dict(name="プロ", tag="採用ページや検索対策もまとめて", label="個別お見積り", meta=["9ページ以上"],
               items=["スタンダードの内容すべて", "採用ページ", "コラム（ブログ）機能", "検索対策を意識した設計", "大きなサイトの設計・公開後の運用設計"])],
   notes=["表示は税抜価格のお見積り例です。ページ数や機能により変わります。", "サーバー・ドメイン・SSLの費用は別途です。", "公開後の保守運用は月2万円〜です（最低契約期間は3か月、4か月目からは1か月ごとの更新）。"],
-  faq=[("費用はどれくらいかかりますか？", "上のお見積り例が目安です。ページ数や機能をお伺いし、無料でお見積りします。"),
+  faq=[("費用はどれくらいかかりますか？", "制作費は30万円〜（税抜）が目安です。ページ数や機能、文章づくりの有無を伺って、無料でお見積りします。"),
        ("文章や写真がなくても頼めますか？", "はい。ヒアリングをもとに文章をつくり、写真の撮り方や素材選びもご相談に乗ります。"),
        ("今のホームページの一部だけ直すこともできますか？", "できます。保守運用のプランで、数字を見ながら少しずつ直す進め方もあります。"),
        ("公開後に自分たちで更新できますか？", "スタンダード以上は、お知らせなどを社内で更新できる仕組みにします。"),
@@ -843,7 +843,7 @@ SV["seo"] = dict(
               items=["標準プランの内容すべて", "記事の構成と執筆（月6本）", "記事からサービスへの導線の改善", "AI検索での紹介のされ方の確認（毎月）"])],
   notes=["表示は税抜価格です。どのプランも、執筆の料金を含みます。", "1本の長さは、3,000〜5,000字が目安です。", "最低契約期間は3か月です。検索の結果が出るまで、3〜6か月の継続をおすすめしています。"],
   faq=[("今あるコラムも見てもらえますか？", "はい。無料の初期解析で、今の記事の順位と直す順番をお伝えします。"),
-       ("社内で書いた記事の添削だけでも頼めますか？", "はい。お試しプランで、執筆の代わりに構成づくりと添削をお受けします。"),
+       ("社内で書いた記事の添削だけでも頼めますか？", "はい。執筆の代わりに、構成づくりと添削だけでもお受けします。"),
        ("どれくらいで成果が出ますか？", "検索の結果に反映されるまで数か月かかります。3〜6か月を目安にしてください。"),
        ("AIOとは何ですか？", "AI最適化のことで、ChatGPTやGoogleのAI検索などの答えの中で、自社の情報が使われ、紹介されるように整える取り組みです。くわしくは<a href=\"/document/ai-search-guide/\">解説資料</a>にまとめています。"),
        ("AEOとは何ですか？", "回答エンジン最適化のことで、AIや検索に質問されたとき、自社の記事が「答え」として引用されるように、見出しのすぐ後に答えを書くなどの形に整える取り組みです。"),
@@ -911,11 +911,19 @@ SV["homepage"]["extra"] = ("bg-c", "WORKS", "制作例", WORKS_TEASER)
 works_page()
 
 # 料金を出さないページ（12/26 本人の指示）：表のかわりに「個別お見積り」の枠。マーケ支援だけ目安を1行
-QUOTE_PAGES = {"fdm": None, "ai": None, "global": None, "marketing": "ご支援の目安：月額30万円〜（支援範囲に応じて個別設計）"}
-def quote_box(line=None):
+# 12/29 本人「料金はHPに出さず、商談で費用感を決める」：HP制作・LPだけ「〇円〜」の目安を1行残す
+QUOTE_PAGES = {"fdm": None, "ai": None, "global": None, "marketing": None, "newbiz": None, "ads": None, "line": None, "seo": None, "video": None, "recruit": None,
+               "homepage": "制作費の目安：30万円〜（税抜）", "lp": "制作費の目安：15万円〜（税抜）"}
+ONE_OFF = {"homepage", "lp"}  # 制作もの（月額ではない）
+def quote_box(line=None, one_off=False):
     head = line or "課題・支援体制に応じた個別お見積り"
+    fac = ([("内容", "ページ数・機能・文章づくり"), ("範囲", "どこまでお任せいただくか"), ("時期", "公開したい時期")] if one_off else
+           [("課題", "何を解決したいか"), ("範囲", "どこまでお任せいただくか"), ("期間", "どのくらい続けるか")])
+    fl = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in fac)
+    tail = "ご提案とお見積りまでは無料です。" if one_off else "ご提案とお見積りまでは無料です。最低契約期間は3か月です。"
     return (f'<div class="qbox rv"><p class="qbox__h">{head}</p>'
-            '<p class="qbox__t">支援の範囲・期間・関わり方は、事業の目標と現状のボトルネックを伺ってから一緒に決めます。<br>ご提案とお見積りまでは無料です。最低契約期間は3か月です。</p>'
+            f'<p class="qbox__s">費用は、この3つで決まります</p><ul class="qbox__f">{fl}</ul>'
+            f'<p class="qbox__t">ご予算に合わせてご提案します。<br>{tail}</p>'
             '<p class="qbox__b"><a class="pb pb--r pb--ja" href="/contact/index.html">無料相談でお見積りを依頼する<i></i></a></p></div>')
 for slug, name, en, grp, one, img, frm in SERVICES_ALL:
     d = SV[slug]
@@ -932,7 +940,7 @@ for slug, name, en, grp, one, img, frm in SERVICES_ALL:
         c, e_, j, h = d["extra2"]; body += sec(h, c, e_, j)
     body += sec(flow(d["flow"]), "bg-w", "FLOW", "ご依頼の流れ")
     if slug in QUOTE_PAGES:
-        pr = quote_box(QUOTE_PAGES[slug])
+        pr = quote_box(QUOTE_PAGES[slug], slug in ONE_OFF)
     else:
         pr = prices(d["plans"], d.get("notes", ()))
     if d.get("table") and slug not in QUOTE_PAGES:
@@ -1071,7 +1079,7 @@ cpage("difference", "DIFFERENCE", "ほかの会社とのちがい", "作る会�
       ["実行（制作・広告・LINE）", "◯", "制作のみ", "広告のみ", "×"],
       ["数字での振り返り", "毎月", "なし", "毎月", "◯"],
       ["社内への引き継ぎ・育成", "◯", "×", "×", "△"],
-      ["料金", "月2万円〜で必要な分だけ", "制作ごと", "広告費の割合", "高額になりやすい"]]) +
+      ["料金", "課題と範囲に合わせて個別にお見積り", "制作ごと", "広告費の割合", "高額になりやすい"]]) +
       '<div class="prose" style="margin-top:50px"><h3 class="rv">考える人と、手を動かす人が同じチーム</h3><p class="rv">戦略だけで終わらず、制作・広告・LINEまで同じチームで動くので、指示のずれや待ち時間が生まれません。</p><h3 class="rv">乗り換えを前提にせず、今の契約から確認する</h3><p class="rv">制作や広告の運用もお受けしていますが、それを前提にはしません。今の代理店や制作会社のままでよい場合は、そのようにお伝えします。</p><h3 class="rv">最後は社内で回せるように</h3><p class="rv">ずっと外注し続ける前提ではなく、手順と考え方を社内に残すことをゴールにしています。</p></div>', "bg-w"))
 
 cpage("method", "METHOD", "MICHINARI流 逆算メソッド", "売上の目標から逆算して、<br><em>いちばん効く一手</em>から。",
@@ -1088,7 +1096,7 @@ cpage("price", "PRICE", "適正価格でご提供できる理由", "品質は下
              ("大きな事務所を持たない", "家賃などの固定費を抑え、必要なところにお金を使います。"),
              ("経験のあるメンバーが担当", "実務経験のあるメンバーが直接担当するので、育成のコストがかかりません。"),
              ("AIで作業を減らす", "資料づくりや集計など、AIでできる作業は自動化しています。")], n=2) +
-      '<div class="prose" style="margin-top:50px"><h3 class="rv">必要な分だけ、選べる料金</h3><p class="rv">月2万円の保守から、責任者として全体を任せていただくプランまで、段階を分けて料金を公開しています。小さく始めて、成果に合わせて広げていただけます。</p><p class="rv"><a class="pb" href="../../service/index.html">サービス一覧を見る<i></i></a></p></div>', "bg-w"))
+      '<div class="prose" style="margin-top:50px"><h3 class="rv">必要な分だけ、御社に合わせた費用で</h3><p class="rv">会社ごとに課題も、任せたい範囲もちがうため、決まった料金表ではなく、お話を伺ってから費用をご提案します。小さく始めて、成果に合わせて広げていただけます。お見積りまでは無料です。</p><p class="rv"><a class="pb" href="../../service/index.html">サービス一覧を見る<i></i></a></p></div>', "bg-w"))
 
 cpage("online", "ONLINE", "オンラインで進めるメリット", "全国どこからでも、<br><em>早く・安く・しっかり</em>。",
   sec(feats([("全国どこからでも", "地域を問わず、ご依頼いただけます。"), ("すぐに集まれる", "移動がない分、相談したいときにすぐ打ち合わせできます。"), ("記録が残る", "画面共有と録画で、決めたことをあとから確認できます。"), ("費用を抑えられる", "交通費や移動の時間がかかりません。")], n=2) +
@@ -1161,7 +1169,7 @@ DOCS = [
      "lead": "マーケティングの担当がいない会社が、最初の3か月で「決める・計る → 1つ試す → 仕組みにする」まで進めるための手順書です。",
      "points": ["売上の目標を、毎月の問い合わせ数に直す計算", "今を計る5つの数字と、試す方法の選び方", "毎週の短い定例と、社内・外注・AIの役割分担"],
      "shots": [("p03", "3か月の全体の地図"), ("p04", "目標を問い合わせ数に直す"), ("p06", "試す方法の選び方"), ("p08", "毎週の短い定例"), ("p09", "役割の分け方"), ("p11", "3か月後のチェック")],
-     "cta": ("3か月の計画づくりから、ご一緒します。", "マーケティングの担当がいなくても、何を・どの順番で進めるかを一緒に決めます。<br>マーケティング支援は月5万円から始められます。")},
+     "cta": ("3か月の計画づくりから、ご一緒します。", "マーケティングの担当がいなくても、何を・どの順番で進めるかを一緒に決めます。<br>費用はご予算に合わせてご提案します。")},
     {"slug": "ai-task-sheet", "pdf": "michinari-ai-task-sheet.pdf", "pages": 10, "cat": "ai", "tag": "AI活用", "en": "WORKSHEET",
      "title": "AIで減らせる業務 書き出しシート", "title_br": "AIで減らせる業務<br>書き出しシート",
      "card": "社内の業務を書き出して仕分けるだけで、AIに任せられる業務と減らせる時間が見えてきます。",
@@ -1283,6 +1291,7 @@ form = f'''<div class="ways rv"><a class="l" href="{LINE}" target="_blank" rel="
 <div class="row"><label class="l">電話番号</label><input type="tel" name="電話番号" maxlength="30"></div>
 <div class="row"><label class="l">ホームページURL<span class="req">必須</span></label><input type="text" name="URL" maxlength="300" required placeholder="https://（ない場合は「なし」とご記入ください）"></div>
 <div class="row"><label class="l">興味のあるサービス<span class="req">必須</span><small class="l__s">1つ以上お選びください</small></label><div class="chk">{opts}</div></div>
+<div class="row"><label class="l" for="budget">ご予算感<small class="l__s">任意・月額でも制作費でも、おおよそで大丈夫です</small></label><select id="budget" name="ご予算感"><option value="">選択してください</option><option>未定（相談して決めたい）</option><option>10万円未満</option><option>10万〜30万円</option><option>30万〜50万円</option><option>50万〜100万円</option><option>100万円以上</option></select></div>
 <div class="row"><label class="l">ご相談の詳細</label><textarea name="詳細" maxlength="3000" placeholder="今の状況や、お困りのことをお書きください"></textarea></div>
 <div class="row"><span class="l">ご確認<span class="req">必須</span></span><div class="chk"><label><input type="checkbox" id="nosales" required> 営業・売り込みや、人材・案件の紹介ではありません</label></div></div>
 <p class="agree"><a href="https://michinari-inc.jp/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意のうえ送信してください。</p>
