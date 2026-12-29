@@ -656,6 +656,22 @@ SV["marketing"] = dict(
        ("今の代理店との契約はそのままでいいですか？", "そのままで大丈夫です。提案やレポートを一緒に確認し、必要なときだけ見直しをご提案します。"),
        ("最低契約期間はありますか？", "はい。3か月です。4か月目からは1か月ごとの更新で、終了したい月の1か月前までにご連絡いただければ終えられます。")])
 
+# マーケティング支援：PRとデジタル広告を、お客さまの動き（認知〜リピート）にそって組み合わせる図（12/29 本人の依頼。型だけ参考、言葉と色は自社）
+MK_FUNNEL = (
+  '<div class="mfun rv">'
+  '<div class="mfun__side mfun__side--l"><p class="mfun__h"><small>PR・CONTENT</small>戦略PR</p><ul>'
+  + "".join(f"<li>{x}</li>" for x in ["プレスリリース", "PR・イベント", "インフルエンサー", "オウンドメディア", "SNS・アフィリエイト", "SEO・AIO・MEO対策"])
+  + '</ul></div>'
+  '<div class="mfun__mid" aria-label="お客さまの動き">'
+  '<div class="mfun__top">' + "".join(f'<p class="mfun__s mfun__s{i}">{x}</p>' for i, x in enumerate(["接触・認知", "興味・関心", "検索", "問い合わせ<br>申込"])) + '</div>'
+  '<div class="mfun__bot">' + "".join(f'<p class="mfun__s mfun__b{i}">{x}</p>' for i, x in enumerate(["シェア", "リピート"])) + '</div>'
+  '</div>'
+  '<div class="mfun__side mfun__side--r"><p class="mfun__h"><small>DIGITAL ADS</small>デジタル広告</p><ul>'
+  + "".join(f"<li>{x}</li>" for x in ["コネクテッドTV<small>（TVer・ABEMAなど）</small>", "タクシー広告", "YouTube広告", "SNS広告", "ディスプレイ広告", "検索連動型広告"])
+  + '</ul></div></div>'
+  '<p class="svtx rv" style="text-align:center;margin-top:2rem">知ってもらう段階から、検索・申込、その後のシェアやリピートまで。<br class="only-pc">PRと広告を別々に頼むのではなく、お客さまの動きにそって一つの計画にまとめます。</p>')
+SV["marketing"]["intro"] = ("bg-w", "PR × DIGITAL ADS", "PRとデジタル広告を、お客さまの動きでつなぐ", MK_FUNNEL)
+
 SV["homepage"] = dict(
   catch="センスではなく<em>データと戦略</em>で、<br>問い合わせにつながるホームページを。",
   lead="問い合わせが来るホームページには「型」があります。見た目のよさだけでなく、5秒で伝わる言葉、迷わない導線、計測の設定まで、成果から逆算してつくります。公開したあとも、月2万円からの保守運用で止まらないように守ります。",
