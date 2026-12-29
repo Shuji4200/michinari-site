@@ -45,12 +45,13 @@
   sp.addEventListener('click',end);
   const imgs=[...sp.querySelectorAll('.sp-logo img')],dots=[...sp.querySelectorAll('.sp-dot')];
   const at=(t,f)=>setTimeout(f,t);
-  at(60,()=>sp.classList.add('s1'));
-  at(750,()=>sp.classList.add('s2'));
-  imgs.slice(1).forEach((im,i)=>{at(1000+i*85,()=>im.classList.add('on'))});
-  dots.forEach((d,i)=>{at(950+i*85,()=>d.classList.add('on'));at(1300+i*85,()=>d.classList.add('out'))});
-  at(1950,()=>sp.classList.add('s3'));
-  at(2900,end);
+  // 12/29 短縮：約2.9秒→約1.2秒（スマホのアプリ内ブラウザで待たせない）
+  at(30,()=>sp.classList.add('s1'));
+  at(280,()=>sp.classList.add('s2'));
+  imgs.slice(1).forEach((im,i)=>{at(380+i*35,()=>im.classList.add('on'))});
+  dots.forEach((d,i)=>{at(360+i*35,()=>d.classList.add('on'));at(520+i*35,()=>d.classList.add('out'))});
+  at(780,()=>sp.classList.add('s3'));
+  at(1150,end);
 })();
 
 /* ---------- 計測（GA4）：どこで・何が押されたか ----------

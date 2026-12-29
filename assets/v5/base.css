@@ -626,3 +626,18 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .drawer .dw__l .dw__s a{padding:.7rem .5rem .7rem 1.75rem;font-size:.875rem;font-weight:600;color:#4a515c}
 .drawer .dw__l .dw__s a::after{width:.35rem;height:.35rem;border-width:1.5px}
 .drawer .dw__l .dw__soon span{display:block;padding:1.15rem .5rem 1.15rem .875rem;font:700 1rem/1.5 var(--ja);color:#a3a7ad}
+
+/* 12/29 最初の待ち時間を短く：オープニング約1.2秒、見出し・ボタンは幕が開いて約1秒で出そろう */
+.splash{transition:opacity .35s var(--ease),visibility .35s}
+.sp-logo{transition:transform .3s cubic-bezier(.7,0,.2,1)}
+.splash.s2 .sp-grid i{transition:opacity .2s,transform .3s var(--ease)}
+.fv.go .fv__word{animation:fadein .6s var(--ease) .2s both}
+.fv.go .fv__in span i{animation:slideup .6s cubic-bezier(0,0,0,1) .35s both}
+.fv.go .hero__ttl span:nth-child(2) i{animation-delay:.45s}
+.fv.go .hero__lead span i{animation-delay:.55s}
+.fv.go .hero__entxt span i{animation-delay:.6s}
+.fv.go .hero__btns{animation:fadein .5s var(--ease) .7s both}
+.fv.go .fvdl{animation:fadein .5s var(--ease) .9s both}
+.fv.go .fp__it{animation:maskon .8s cubic-bezier(.78,0,.22,1) .7s both}
+.fv.go .fp__it::after{animation:maskoff .8s cubic-bezier(.5,0,.75,0) 1.4s both}
+.fv.go .fv__back,.fv.go .fv__tri,.fv.go .fv__scroll{animation:fadein .8s cubic-bezier(.78,0,.22,1) 1.4s both}
