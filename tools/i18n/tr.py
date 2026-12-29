@@ -318,4 +318,6 @@ EXTRA = {
     "Thank you. We will reply as soon as we can.": ("감사합니다. 최대한 빨리 답장드리겠습니다.", "多謝你的查詢，我們會盡快回覆。"),
     "We will read your message and reply by email as soon as we can.": ("메시지를 읽고 최대한 빨리 이메일로 답장드리겠습니다.", "我們會細閱你的訊息，並盡快以電郵回覆。"),
     "We reply by email as soon as we can.": ("최대한 빨리 이메일로 답장드립니다.", "我們會盡快以電郵回覆。"),
+    "Guide: from ¥300,000 (custom quote)": ("기준: ¥300,000부터 (개별 견적)", "參考：¥300,000起（個別報價）"),
+    "Guide: from ¥150,000 (custom quote)": ("기준: ¥150,000부터 (개별 견적)", "參考：¥150,000起（個別報價）"),
 }
