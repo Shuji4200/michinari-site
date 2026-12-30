@@ -109,6 +109,18 @@ DIAG["hp-katachi"] = _dg("hp-katachi", "問い合わせにつながるホーム�
         ("公開してからの「型」", "数字を見て直す", "毎月の数字で、離れている所を直していく", "mc-accent")])
     + _foot("見た目だけでなく、裏側の設計と、公開してからの改善までつくります。"))
 
+# FDMの2つの入り口（日本企業用）。海外企業用は /japan/ に分ける（2026-12-24 本人決定）
+def _entry(no, to, eg, does):
+    li = "".join(f"<li>{x}</li>" for x in does)
+    return (f'<a class="mc-box mc-entry" href="#entry-{no}"><span class="mc-eno">{no}</span><div class="mc-h3">{to}</div><p>{eg}</p><ul>{li}</ul>'
+            '<span class="mc-more">進め方を見る</span></a>')
+
+DIAG["fdm-iriguchi"] = _dg("fdm-iriguchi", "どなたに売っていますか？",
+    '<div class="mc-two">'
+    + _entry(1, "企業に売る（BtoB）", "製造業、専門商社、企業向けサービスなど", ["狙う会社を決める", "提案資料と展示会の準備", "商談後の連絡を続ける"])
+    + _entry(2, "消費者に売る（BtoC）", "リフォーム・工務店、不動産、お店など", ["検索・地図・広告で見つけてもらう", "LINEで相談を受ける", "見積もり後の連絡を続ける"]) + '</div>'
+    + _foot("どちらの入り口でも、「現場に入る・一緒につくる・社内に渡す」という進め方は同じです。"))
+
 DIAG["ai-nagare"] = _dg("ai-nagare", "くり返しの作業をAIで減らし、人は確かめて決める",
     '<div class="mc-compareflow"><div class="mc-flowlabel">今</div><div class="mc-row">'
     + _box("書き写す") + AR + _box("確かめる") + AR + _box("まとめる") + AR + _box("送る") + '</div>'
