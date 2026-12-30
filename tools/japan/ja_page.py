@@ -119,7 +119,7 @@ def build(shared, form_html, script):
   </ol>
   <div class="note">
     <div><h3>ご負担について</h3><p>日本企業の方のご登録とご相談は無料です。</p></div>
-    <div><h3>行っていないこと</h3><p>契約の交渉や契約書の作成、人材の紹介、不動産の仲介、投資の勧誘は行っていません。</p></div>
+    <div><h3>行っていないこと</h3><p>契約の交渉や契約書の作成、人材の紹介、不動産の仲介、投資の勧誘、お酒の買い手の紹介や注文の取り次ぎは行っていません。</p></div>
   </div>
 </section>
 
@@ -169,7 +169,7 @@ def build(shared, form_html, script):
 <img src="img/logo-wordmark.webp" width="720" height="141" alt="michinari">
 <p>株式会社MICHINARI<br>〒150-0022 東京都渋谷区恵比寿南3-1-1<br>いちご恵比寿グリーングラス6F</p>
 <a class="pill" href="#form">ご相談<b></b></a>
-<ul><li><a href="./" lang="en">For overseas companies（英語）</a></li><li><a href="https://michinari-inc.jp/">会社サイト</a></li><li><a href="https://michinari-inc.jp/about/">会社情報</a></li><li><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a></li></ul>
+<ul><li><a href="./" lang="en">For overseas companies（英語）</a></li><li><a href="https://michinari-inc.jp/">会社サイト</a></li><li><a href="https://michinari-inc.jp/fdm/">FDMについて</a></li><li><a href="https://michinari-inc.jp/about/">会社情報</a></li><li><a href="https://michinari-inc.jp/privacy/">プライバシーポリシー</a></li></ul>
 <small>© 2026 MICHINARI Inc.</small></div></footer>
 <div class="fix"><a href="#form">ご相談はこちら</a><a href="./" lang="en">English</a></div>
 <script>{{const f=document.querySelector('.fix'),v=new Set();const io=new IntersectionObserver(es=>{{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));f.classList.toggle('off',v.size>0)}});document.querySelectorAll('.hero,#form,.jf').forEach(e=>io.observe(e));
