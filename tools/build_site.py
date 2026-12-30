@@ -1017,6 +1017,9 @@ def build_columns():
     body = """  <section class="panel block"><p class="crumb" style="margin:0 0 8px"><a href="/">TOP</a> / <span>コラム</span></p>
   <h1 style="font-size:clamp(24px,3vw,32px);font-weight:900">コラム</h1>
   <p style="margin-top:10px">中小企業のWebマーケティング、マーケティング支援・内製化、AI活用について、支援の現場で見てきたことをまとめています。</p>
+  <div class="mrb"><a class="mrb__im" href="https://markeroad.com/" tabindex="-1" aria-hidden="true"><img src="/images/news-markeroad.webp" alt="" width="1200" height="630" loading="lazy"></a>
+      <div class="mrb__b"><p class="mrb__k">まだ頼むか決めていない方へ</p><h2>何から直すか、<br>60秒で確かめる</h2><p>MICHINARIが運営する「MARKETING ROAD」で、8つの質問に答えると、最初に直す所が1つ分かります。手順の記事とひな形も、会員登録なしで無料です。</p><a class="pb pb--ja" href="https://markeroad.com/check.html">無料で60秒診断する<i></i></a><a class="mrb__tx" href="https://markeroad.com/">MARKETING ROADの記事を見る</a><small>別のサイト（markeroad.com）が開きます</small></div>
+      <div class="mrb__ask"><p><b>困りごとが決まっている方へ</b>オンラインで状況を伺い、課題と手をつける順番を1枚にまとめてお送りします。ここまで無料です。</p><div class="mrb__bt"><a class="pb pb--r pb--ja" href="/contact/">無料で相談する<i></i></a><a class="pb pb--ja mrb__ln" href="https://lin.ee/5DKzvf8P" target="_blank" rel="noopener">LINEで気軽に聞く<i></i></a></div></div></div>
   <ul class="col-list" style="margin-top:24px">
 {cards}
   </ul></section>""".format(cards='\n'.join(cards))

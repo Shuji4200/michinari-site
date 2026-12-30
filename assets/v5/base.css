@@ -626,3 +626,25 @@ h1,h2,h3,h4,.hero__lead,.cc h3,.alls b,.vals li,.vals2 li,.tile small,.lg .col-c
 .drawer .dw__l .dw__s a{padding:.7rem .5rem .7rem 1.75rem;font-size:.875rem;font-weight:600;color:#4a515c}
 .drawer .dw__l .dw__s a::after{width:.35rem;height:.35rem;border-width:1.5px}
 .drawer .dw__l .dw__soon span{display:block;padding:1.15rem .5rem 1.15rem .875rem;font:700 1rem/1.5 var(--ja);color:#a3a7ad}
+
+/* MARKETING ROAD への入口（トップのコラムの下、コラム一覧の上） */
+.mrb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:3.5rem;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 .625rem 1.875rem rgba(11,20,35,.06)}
+.mrb__im{display:block;background:#eeeee9}
+.mrb__im img{display:block;width:100%;height:100%;object-fit:contain}
+.mrb__b{padding:2.25rem 2.5rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.75rem}
+.mrb__b p,.mrb__b h2,.mrb__b h3{margin:0}
+.mrb__k{font-size:.875rem;font-weight:700;color:var(--red)}
+.mrb__b h2,.mrb__b h3{font-size:1.625rem;font-weight:900;line-height:1.45}
+.mrb__b p{line-height:1.8}
+.mrb__b .pb{margin-top:.5rem}
+.mrb__b small{font-size:.8125rem;color:#4a515c}
+.mrb__tx{font-weight:700;text-decoration:underline;text-underline-offset:.25em;padding:.5rem 0}
+.mrb__ask{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:1.5rem 2.5rem;padding:1.75rem 2.5rem;border-top:1px solid #e6e2d8}
+.mrb__ask p{margin:0;line-height:1.8}
+.mrb__ask b{display:block;font-size:1.125rem;font-weight:900}
+.mrb__bt{flex:none;display:flex;gap:.875rem}
+.mrb__bt .pb{min-width:0;gap:1.25rem;white-space:nowrap}
+.mrb__ln{background:#06793a}.mrb__ln i{background:#fff}.mrb__ln i::after{border-left-color:#06793a}
+.article .mrb,.panel .mrb{margin-top:1.75rem;border:1px solid #e6e2d8;box-shadow:none}
+@media(max-width:1100px){.mrb__ask{flex-direction:column;align-items:flex-start}}
+@media(max-width:768px){.mrb{grid-template-columns:1fr;margin-top:2.5rem}.mrb__b{padding:1.5rem 1.25rem 1.75rem}.mrb__b h2,.mrb__b h3{font-size:1.375rem}.mrb__ask{flex-direction:column;align-items:flex-start;padding:1.5rem 1.25rem 1.75rem}.mrb__bt{flex-direction:column;width:100%;gap:.75rem}}

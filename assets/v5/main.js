@@ -56,6 +56,7 @@
 /* ---------- 計測（GA4）：どこで・何が押されたか ----------
    line_click   公式LINEボタン        link_location
    cta_click    無料相談・問い合わせへのボタン  link_location, link_text
+   media_click  MARKETING ROADへのリンク  link_location, link_text
    select_content コラム・資料・サービスのカード  content_type, item_id, list_name, index
    column_tab   トップのコラムの人気／新着タブ  tab
    lang_switch  日本語／英語の切り替え  language
@@ -72,6 +73,7 @@
     const h=a.getAttribute('href')||'';
     if(/lin\.ee/.test(h)){send('line_click',{link_location:where(a)});return}
     if(/(?:^|\/)contact\/(index\.html)?(#.*)?$/.test(h)&&!a.closest('nav .gnav,.gnav')){send('cta_click',{link_location:where(a),link_text:(a.textContent||'').trim().slice(0,40)});return}
+    if(/^https:\/\/markeroad\.com/.test(h)){send('media_click',{link_location:where(a),link_text:(a.textContent||'').trim().slice(0,40)});return}
     if(a.matches('.ctab button')){send('column_tab',{tab:a.dataset.t==='hsColP'?'popular':'new'});return}
     if(a.matches('.lang a,a[hreflang],.hd__lang a')){send('lang_switch',{language:a.getAttribute('hreflang')||(/\/en\//.test(h)?'en':'ja')});return}
     const s=slug(h);
