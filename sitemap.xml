@@ -38,17 +38,25 @@
   </url>
   <url>
     <loc>https://michinari-inc.jp/news/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/news/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/news/"/>
   </url>
   <url>
     <loc>https://michinari-inc.jp/en/news/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="ja" href="https://michinari-inc.jp/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://michinari-inc.jp/en/news/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://michinari-inc.jp/news/"/>
+  </url>
+  <url>
+    <loc>https://michinari-inc.jp/news/2026-12-30-markeroad/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://michinari-inc.jp/news/2026-12-30-maptokyo/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://michinari-inc.jp/news/2026-12-25-logo-guide/</loc>

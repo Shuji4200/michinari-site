@@ -1124,8 +1124,16 @@ def _biz_rows():
         one = SV_BY[keys[0]][4] if keys and keys[0] in SV_BY else ("海外企業の日本での販売・協力先探しから集客まで" if no == "04" else "新しい事業を準備しています")
         out += f'<article class="bzl rv"><p class="bzl__no"><b>{no}</b><span>{en}</span></p><div><h3>{name}</h3><p>{one}</p><div class="bzl__s">{links}</div></div></article>'
     return f'<div class="bzls">{out}</div>'
+# 運営メディア（2026-12-30 本人の了承で追加）。全ページのフッターなどには広げない
+def _media_rows():
+    rows = [("MARKETING", "マーケの道筋", "マーケティングの手順、比べ方、ひな形を無料で読めるメディア。7つの言語で公開しています", "https://markeroad.com/"),
+            ("TOKYO", "MAP TOKYO", "東京を訪れる方のための地図とガイド。料金、営業時間、行き方を5つの言語で調べられます", "https://maptokyo.com/ja/")]
+    return '<div class="bzls">' + "".join(
+        f'<article class="bzl rv"><p class="bzl__no"><span>{en}</span></p><div><h3>{name}</h3><p>{one}</p><div class="bzl__s"><a href="{u}">運営メディア「{name}」</a></div></div></article>'
+        for en, name, one, u in rows) + '</div>'
 cpage("business", "BUSINESS", "事業内容", "AIとWebで、<br><em>事業成長の仕組み</em>をつくる。",
-  sec(_biz_rows() + '<p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="/service/">サービス一覧と料金を見る<i></i></a></p>', "bg-w"))
+  sec(_biz_rows() + '<p class="rv" style="margin-top:40px;text-align:center"><a class="pb pb--ja" href="/service/">サービス一覧と料金を見る<i></i></a></p>', "bg-w")
+  + sec(_media_rows(), "bg-c", en="MEDIA", ja="運営メディア", id="media"))
 
 # ---------- サービス案内「選ばれる理由」のまとめページ ----------
 body = ph_hero(2, [("サービス", "../index.html"), ("選ばれる理由", None)], "REASONS", "選ばれる理由", "MICHINARIが<br><em>選ばれる理由</em>。", "どんな会社のお役に立てるのか、ほかの会社と何がちがうのかをまとめました。", btns=False)
